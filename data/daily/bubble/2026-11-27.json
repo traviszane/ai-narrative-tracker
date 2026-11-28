@@ -7,26 +7,27 @@
   "sampled": 345,
   "classified": 329,
   "by_source": {
-    "bluesky": 293,
+    "bluesky": 294,
     "gdelt": 12,
-    "hn": 24
+    "hn": 23
   },
   "off_topic_by_source": {
-    "bluesky": 8,
-    "gdelt": 8
+    "bluesky": 7,
+    "gdelt": 8,
+    "hn": 1
   },
   "labels": {
     "stance": {
       "skeptic": 200,
-      "booster": 33,
-      "analysis": 72,
-      "joke": 19,
-      "other": 5
+      "booster": 24,
+      "analysis": 85,
+      "joke": 18,
+      "other": 2
     },
     "subject": {
-      "valuations": 181,
-      "capex": 47,
-      "jobs": 17,
+      "valuations": 185,
+      "capex": 42,
+      "jobs": 18,
       "capabilities": 63,
       "other": 21
     }
@@ -34,15 +35,15 @@
   "shares": {
     "stance": {
       "skeptic": 0.6079,
-      "booster": 0.1003,
-      "analysis": 0.2188,
-      "joke": 0.0578,
-      "other": 0.0152
+      "booster": 0.0729,
+      "analysis": 0.2584,
+      "joke": 0.0547,
+      "other": 0.0061
     },
     "subject": {
-      "valuations": 0.5502,
-      "capex": 0.1429,
-      "jobs": 0.0517,
+      "valuations": 0.5623,
+      "capex": 0.1277,
+      "jobs": 0.0547,
       "capabilities": 0.1915,
       "other": 0.0638
     }
@@ -50,15 +51,15 @@
   "estimated": {
     "stance": {
       "skeptic": 200,
-      "booster": 33,
-      "analysis": 72,
-      "joke": 19,
-      "other": 5
+      "booster": 24,
+      "analysis": 85,
+      "joke": 18,
+      "other": 2
     },
     "subject": {
-      "valuations": 181,
-      "capex": 47,
-      "jobs": 17,
+      "valuations": 185,
+      "capex": 42,
+      "jobs": 18,
       "capabilities": 63,
       "other": 21
     }
@@ -73,38 +74,38 @@
     "columns": "subject",
     "counts": {
       "skeptic": {
-        "valuations": 113,
-        "capex": 36,
-        "jobs": 17,
-        "capabilities": 25,
-        "other": 9
+        "valuations": 124,
+        "capex": 31,
+        "jobs": 10,
+        "capabilities": 24,
+        "other": 11
       },
       "booster": {
-        "valuations": 19,
-        "capex": 4,
+        "valuations": 9,
+        "capex": 3,
         "jobs": 0,
-        "capabilities": 10,
+        "capabilities": 12,
         "other": 0
       },
       "analysis": {
-        "valuations": 41,
-        "capex": 7,
-        "jobs": 0,
-        "capabilities": 19,
-        "other": 5
+        "valuations": 45,
+        "capex": 8,
+        "jobs": 7,
+        "capabilities": 21,
+        "other": 4
       },
       "joke": {
-        "valuations": 8,
+        "valuations": 7,
         "capex": 0,
-        "jobs": 0,
+        "jobs": 1,
         "capabilities": 5,
-        "other": 6
+        "other": 5
       },
       "other": {
         "valuations": 0,
         "capex": 0,
         "jobs": 0,
-        "capabilities": 4,
+        "capabilities": 1,
         "other": 1
       }
     }

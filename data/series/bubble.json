@@ -1,6 +1,6 @@
 {
   "module": "bubble",
-  "updated": "2026-11-28T22:45:33+00:00",
+  "updated": "2026-11-28T22:51:01+00:00",
   "days": [
     {
       "date": "2026-11-21",
@@ -367,22 +367,22 @@
       "on_topic": 329,
       "classified": 329,
       "by_source": {
-        "bluesky": 293,
+        "bluesky": 294,
         "gdelt": 12,
-        "hn": 24
+        "hn": 23
       },
       "labels": {
         "stance": {
           "skeptic": 200,
-          "booster": 33,
-          "analysis": 72,
-          "joke": 19,
-          "other": 5
+          "booster": 24,
+          "analysis": 85,
+          "joke": 18,
+          "other": 2
         },
         "subject": {
-          "valuations": 181,
-          "capex": 47,
-          "jobs": 17,
+          "valuations": 185,
+          "capex": 42,
+          "jobs": 18,
           "capabilities": 63,
           "other": 21
         }
@@ -390,15 +390,15 @@
       "shares": {
         "stance": {
           "skeptic": 0.6079,
-          "booster": 0.1003,
-          "analysis": 0.2188,
-          "joke": 0.0578,
-          "other": 0.0152
+          "booster": 0.0729,
+          "analysis": 0.2584,
+          "joke": 0.0547,
+          "other": 0.0061
         },
         "subject": {
-          "valuations": 0.5502,
-          "capex": 0.1429,
-          "jobs": 0.0517,
+          "valuations": 0.5623,
+          "capex": 0.1277,
+          "jobs": 0.0547,
           "capabilities": 0.1915,
           "other": 0.0638
         }
@@ -406,15 +406,15 @@
       "estimated": {
         "stance": {
           "skeptic": 200,
-          "booster": 33,
-          "analysis": 72,
-          "joke": 19,
-          "other": 5
+          "booster": 24,
+          "analysis": 85,
+          "joke": 18,
+          "other": 2
         },
         "subject": {
-          "valuations": 181,
-          "capex": 47,
-          "jobs": 17,
+          "valuations": 185,
+          "capex": 42,
+          "jobs": 18,
           "capabilities": 63,
           "other": 21
         }

@@ -1,6 +1,6 @@
 {
   "module": "slop",
-  "updated": "2026-11-28T22:45:33+00:00",
+  "updated": "2026-11-28T22:51:01+00:00",
   "days": [
     {
       "date": "2026-11-21",
@@ -270,45 +270,46 @@
     },
     {
       "date": "2026-11-27",
-      "collected": 573,
-      "off_topic": 1,
-      "on_topic": 572,
-      "classified": 572,
+      "collected": 594,
+      "off_topic": 6,
+      "on_topic": 588,
+      "classified": 588,
       "by_source": {
-        "bluesky": 527,
+        "bluesky": 528,
+        "gdelt": 15,
         "hn": 45
       },
       "labels": {
         "where": {
-          "search": 17,
-          "feeds": 73,
-          "marketing": 87,
-          "books_and_art": 233,
-          "code": 56,
-          "customer_support": 3,
-          "other": 103
+          "search": 13,
+          "feeds": 89,
+          "marketing": 88,
+          "books_and_art": 235,
+          "code": 58,
+          "customer_support": 5,
+          "other": 100
         }
       },
       "shares": {
         "where": {
-          "search": 0.0297,
-          "feeds": 0.1276,
-          "marketing": 0.1521,
-          "books_and_art": 0.4073,
-          "code": 0.0979,
-          "customer_support": 0.0052,
-          "other": 0.1801
+          "search": 0.0221,
+          "feeds": 0.1514,
+          "marketing": 0.1497,
+          "books_and_art": 0.3997,
+          "code": 0.0986,
+          "customer_support": 0.0085,
+          "other": 0.1701
         }
       },
       "estimated": {
         "where": {
-          "search": 17,
-          "feeds": 73,
-          "marketing": 87,
-          "books_and_art": 233,
-          "code": 56,
-          "customer_support": 3,
-          "other": 103
+          "search": 13,
+          "feeds": 89,
+          "marketing": 88,
+          "books_and_art": 235,
+          "code": 58,
+          "customer_support": 5,
+          "other": 100
         }
       }
     }

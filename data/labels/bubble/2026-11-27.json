@@ -32,7 +32,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "valuations"
+      "subject": "capex"
     }
   },
   {
@@ -41,11 +41,8 @@
     "url": "https://news.ycombinator.com/item?id=50665914",
     "created": "2026-11-27T12:02:42Z",
     "score": 0,
-    "off_topic": false,
-    "labels": {
-      "stance": "other",
-      "subject": "other"
-    }
+    "off_topic": true,
+    "labels": null
   },
   {
     "id": "hn:50665890",
@@ -56,7 +53,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "capex"
+      "subject": "valuations"
     }
   },
   {
@@ -248,7 +245,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "valuations"
+      "subject": "capabilities"
     }
   },
   {
@@ -272,7 +269,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "capex"
+      "subject": "valuations"
     }
   },
   {
@@ -296,7 +293,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "capex"
+      "subject": "valuations"
     }
   },
   {
@@ -343,7 +340,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
+      "stance": "joke",
       "subject": "jobs"
     }
   },
@@ -353,11 +350,8 @@
     "url": "https://bsky.app/profile/aellaeldritch.bsky.social/post/3n3dbvpic2c2k",
     "created": "2026-11-27T22:56:10Z",
     "score": 1,
-    "off_topic": false,
-    "labels": {
-      "stance": "joke",
-      "subject": "other"
-    }
+    "off_topic": true,
+    "labels": null
   },
   {
     "id": "bluesky:at://did:plc:3miydopadtxcap5d5dq7sydf/app.bsky.feed.post/3n3dazr3ygs2l",
@@ -416,7 +410,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "capabilities"
+      "subject": "valuations"
     }
   },
   {
@@ -584,7 +578,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "capex"
+      "subject": "valuations"
     }
   },
   {
@@ -619,7 +613,7 @@
     "score": 5,
     "off_topic": false,
     "labels": {
-      "stance": "joke",
+      "stance": "skeptic",
       "subject": "valuations"
     }
   },
@@ -631,7 +625,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
+      "stance": "joke",
       "subject": "valuations"
     }
   },
@@ -716,7 +710,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "valuations"
+      "subject": "capex"
     }
   },
   {
@@ -943,7 +937,7 @@
     "score": 1,
     "off_topic": false,
     "labels": {
-      "stance": "joke",
+      "stance": "skeptic",
       "subject": "valuations"
     }
   },
@@ -1243,7 +1237,7 @@
     "score": 1,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
+      "stance": "analysis",
       "subject": "valuations"
     }
   },
@@ -1339,7 +1333,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
+      "stance": "skeptic",
       "subject": "valuations"
     }
   },
@@ -1409,8 +1403,11 @@
     "url": "https://bsky.app/profile/evil.pikachannel.xyz/post/3n3b5scnjv526",
     "created": "2026-11-27T02:37:21Z",
     "score": 0,
-    "off_topic": true,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "joke",
+      "subject": "other"
+    }
   },
   {
     "id": "bluesky:at://did:plc:wfdwisx52ltpfeeemutmbag5/app.bsky.feed.post/3n3b4xvdgd22o",
@@ -1492,7 +1489,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "booster",
+      "stance": "skeptic",
       "subject": "valuations"
     }
   },
@@ -1576,7 +1573,7 @@
     "score": 1,
     "off_topic": false,
     "labels": {
-      "stance": "joke",
+      "stance": "skeptic",
       "subject": "capabilities"
     }
   },
@@ -1588,7 +1585,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "other",
+      "stance": "analysis",
       "subject": "capabilities"
     }
   },
@@ -1600,7 +1597,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "other",
+      "stance": "analysis",
       "subject": "capabilities"
     }
   },
@@ -1612,7 +1609,7 @@
     "score": 1,
     "off_topic": false,
     "labels": {
-      "stance": "other",
+      "stance": "booster",
       "subject": "capabilities"
     }
   },
@@ -1624,7 +1621,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
+      "stance": "analysis",
       "subject": "capabilities"
     }
   },
@@ -1708,7 +1705,7 @@
     "score": 1,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
+      "stance": "booster",
       "subject": "capabilities"
     }
   },
@@ -1739,8 +1736,11 @@
     "url": "https://bsky.app/profile/kate10010.bsky.social/post/3n3cqfirnsk2s",
     "created": "2026-11-27T17:42:52Z",
     "score": 2,
-    "off_topic": true,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "analysis",
+      "subject": "valuations"
+    }
   },
   {
     "id": "bluesky:at://did:plc:ba3ytwdkvldsmodowmzxzspf/app.bsky.feed.post/3n3cpnha75t2k",
@@ -1750,7 +1750,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
+      "stance": "analysis",
       "subject": "capabilities"
     }
   },
@@ -1783,7 +1783,7 @@
     "score": 2,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
+      "stance": "analysis",
       "subject": "capex"
     }
   },
@@ -1831,7 +1831,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
+      "stance": "booster",
       "subject": "valuations"
     }
   },
@@ -1855,8 +1855,8 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "booster",
-      "subject": "capex"
+      "stance": "analysis",
+      "subject": "capabilities"
     }
   },
   {
@@ -1955,7 +1955,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "capabilities"
+      "subject": "valuations"
     }
   },
   {
@@ -1967,7 +1967,7 @@
     "off_topic": false,
     "labels": {
       "stance": "joke",
-      "subject": "other"
+      "subject": "capabilities"
     }
   },
   {
@@ -1999,7 +1999,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
+      "stance": "analysis",
       "subject": "jobs"
     }
   },
@@ -2024,7 +2024,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "capex"
+      "subject": "other"
     }
   },
   {
@@ -2035,7 +2035,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
+      "stance": "analysis",
       "subject": "jobs"
     }
   },
@@ -2083,7 +2083,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
+      "stance": "analysis",
       "subject": "jobs"
     }
   },
@@ -2108,7 +2108,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "capex"
+      "subject": "other"
     }
   },
   {
@@ -2143,7 +2143,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
+      "stance": "analysis",
       "subject": "jobs"
     }
   },
@@ -2203,7 +2203,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
+      "stance": "analysis",
       "subject": "jobs"
     }
   },
@@ -2239,7 +2239,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
+      "stance": "analysis",
       "subject": "other"
     }
   },
@@ -2287,8 +2287,8 @@
     "score": 2,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
-      "subject": "capabilities"
+      "stance": "analysis",
+      "subject": "jobs"
     }
   },
   {
@@ -2335,7 +2335,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
+      "stance": "analysis",
       "subject": "capex"
     }
   },
@@ -2371,7 +2371,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
+      "stance": "booster",
       "subject": "valuations"
     }
   },
@@ -2407,7 +2407,7 @@
     "score": 1,
     "off_topic": false,
     "labels": {
-      "stance": "booster",
+      "stance": "analysis",
       "subject": "valuations"
     }
   },
@@ -2419,7 +2419,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "booster",
+      "stance": "analysis",
       "subject": "valuations"
     }
   },
@@ -2431,7 +2431,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "booster",
+      "stance": "analysis",
       "subject": "valuations"
     }
   },
@@ -2443,7 +2443,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "booster",
+      "stance": "analysis",
       "subject": "valuations"
     }
   },
@@ -2455,7 +2455,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "booster",
+      "stance": "analysis",
       "subject": "valuations"
     }
   },
@@ -2491,7 +2491,7 @@
     "score": 1,
     "off_topic": false,
     "labels": {
-      "stance": "booster",
+      "stance": "analysis",
       "subject": "valuations"
     }
   },
@@ -2515,7 +2515,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "booster",
+      "stance": "analysis",
       "subject": "valuations"
     }
   },
@@ -2527,7 +2527,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "booster",
+      "stance": "analysis",
       "subject": "valuations"
     }
   },
@@ -2599,7 +2599,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
+      "stance": "skeptic",
       "subject": "valuations"
     }
   },
@@ -2623,7 +2623,7 @@
     "score": 1,
     "off_topic": false,
     "labels": {
-      "stance": "booster",
+      "stance": "analysis",
       "subject": "valuations"
     }
   },
@@ -2635,7 +2635,7 @@
     "score": 1,
     "off_topic": false,
     "labels": {
-      "stance": "booster",
+      "stance": "analysis",
       "subject": "valuations"
     }
   },
@@ -2659,7 +2659,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "booster",
+      "stance": "analysis",
       "subject": "valuations"
     }
   },
@@ -2875,8 +2875,8 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
-      "subject": "other"
+      "stance": "skeptic",
+      "subject": "valuations"
     }
   },
   {
@@ -3055,7 +3055,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
+      "stance": "skeptic",
       "subject": "valuations"
     }
   },
@@ -3116,7 +3116,7 @@
     "off_topic": false,
     "labels": {
       "stance": "analysis",
-      "subject": "valuations"
+      "subject": "capex"
     }
   },
   {
@@ -3199,7 +3199,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
+      "stance": "skeptic",
       "subject": "valuations"
     }
   },
@@ -3224,7 +3224,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "valuations"
+      "subject": "jobs"
     }
   },
   {
@@ -3247,7 +3247,7 @@
     "score": 1,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
+      "stance": "skeptic",
       "subject": "valuations"
     }
   },
@@ -3427,7 +3427,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
+      "stance": "analysis",
       "subject": "jobs"
     }
   },
@@ -3439,8 +3439,8 @@
     "score": 19,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
-      "subject": "other"
+      "stance": "skeptic",
+      "subject": "valuations"
     }
   },
   {
@@ -3451,8 +3451,8 @@
     "score": 1,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
-      "subject": "valuations"
+      "stance": "other",
+      "subject": "other"
     }
   },
   {
@@ -3464,7 +3464,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "jobs"
+      "subject": "other"
     }
   },
   {
@@ -3472,11 +3472,11 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/maxberger.bsky.social/post/3n3cyz32xik2s",
     "created": "2026-11-27T20:16:59Z",
-    "score": 250,
+    "score": 251,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
-      "subject": "other"
+      "stance": "skeptic",
+      "subject": "capabilities"
     }
   },
   {
@@ -3496,7 +3496,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/edzitron.com/post/3n3cwbxkrak2i",
     "created": "2026-11-27T19:28:16Z",
-    "score": 751,
+    "score": 752,
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
@@ -3511,7 +3511,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
+      "stance": "skeptic",
       "subject": "capex"
     }
   },
@@ -3548,7 +3548,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "capabilities"
+      "subject": "other"
     }
   },
   {
@@ -3716,7 +3716,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "capabilities"
+      "subject": "valuations"
     }
   },
   {
@@ -3764,7 +3764,7 @@
     "off_topic": false,
     "labels": {
       "stance": "analysis",
-      "subject": "capabilities"
+      "subject": "valuations"
     }
   },
   {
@@ -3788,7 +3788,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "valuations"
+      "subject": "capabilities"
     }
   },
   {
@@ -3800,7 +3800,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "other"
+      "subject": "capabilities"
     }
   },
   {
@@ -3824,7 +3824,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "valuations"
+      "subject": "capabilities"
     }
   },
   {
@@ -3943,7 +3943,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
+      "stance": "skeptic",
       "subject": "valuations"
     }
   },
@@ -4007,7 +4007,7 @@
     "off_topic": false,
     "labels": {
       "stance": "analysis",
-      "subject": "capabilities"
+      "subject": "other"
     }
   },
   {
@@ -4030,8 +4030,8 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
-      "subject": "capex"
+      "stance": "skeptic",
+      "subject": "valuations"
     }
   },
   {

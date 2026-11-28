@@ -1,0 +1,87 @@
+{
+  "run_date": "2026-11-28",
+  "days": [
+    "2026-11-27"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-11-28T22:51:12+00:00",
+  "gemini_requests": 19,
+  "request_cap": 200,
+  "classification": {
+    "batches_ok": 19,
+    "batches_failed": 0,
+    "stopped": null,
+    "errors": []
+  },
+  "sources": {
+    "bluesky": {
+      "status": "ok",
+      "ok_queries": 17,
+      "errors": [],
+      "error_count": 0
+    },
+    "gdelt": {
+      "status": "ok",
+      "ok_queries": 2,
+      "errors": [],
+      "error_count": 0
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 17,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [
+    {
+      "key": "bubble/2026-11-27",
+      "collected": 345,
+      "sampled": 345,
+      "classified": 345,
+      "off_topic": 16,
+      "by_source": {
+        "bluesky": 301,
+        "gdelt": 20,
+        "hn": 24
+      }
+    },
+    {
+      "key": "slop/2026-11-27",
+      "collected": 594,
+      "sampled": 594,
+      "classified": 594,
+      "off_topic": 6,
+      "by_source": {
+        "bluesky": 528,
+        "gdelt": 21,
+        "hn": 45
+      }
+    }
+  ],
+  "off_topic_rate": {
+    "bluesky": {
+      "labeled": 829,
+      "off_topic": 7,
+      "rate": 0.0084
+    },
+    "gdelt": {
+      "labeled": 41,
+      "off_topic": 14,
+      "rate": 0.3415
+    },
+    "hn": {
+      "labeled": 69,
+      "off_topic": 1,
+      "rate": 0.0145
+    }
+  },
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-11-27.json"
+  ],
+  "candidates": {
+    "count": 25,
+    "errors": {}
+  }
+}
