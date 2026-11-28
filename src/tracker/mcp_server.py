@@ -118,9 +118,12 @@ def get_launch_scorecard(launch_id: str) -> dict:
         "claims": entry.get("claims", []),
         "days_tracked": len(entry.get("days", [])),
         "collected": totals.get("collected", 0),
+        "off_topic": totals.get("off_topic", 0),
+        "posts": _first(totals.get("on_topic"), totals.get("collected", 0)),
         "classified": totals.get("classified", 0),
         "themes": themes,
-        "daily": [{"date": d["date"], "collected": d.get("collected"), "classified": d.get("classified")}
+        "daily": [{"date": d["date"], "posts": _first(d.get("on_topic"), d.get("collected")),
+                   "off_topic": d.get("off_topic", 0), "classified": d.get("classified")}
                   for d in entry.get("days", [])],
     }
 
@@ -130,11 +133,17 @@ def _compact(day: dict, *fields: str) -> dict:
     estimated = day.get("estimated") or {}
     return {
         "date": day.get("date"),
+        "posts": _first(day.get("on_topic"), day.get("collected")),  # off-topic posts excluded
         "collected": day.get("collected"),
+        "off_topic": day.get("off_topic", 0),
         "classified": day.get("classified"),
         "by_source": day.get("by_source"),
         **{f: {"shares": shares.get(f, {}), "estimated": estimated.get(f, {})} for f in fields},
     }
+
+
+def _first(*values):
+    return next((v for v in values if v is not None), None)
 
 
 def main() -> None:

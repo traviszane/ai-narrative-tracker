@@ -14,6 +14,7 @@
         "additionalProperties": false,
         "required": [
           "i",
+          "off_topic",
           "where"
         ],
         "properties": {
@@ -21,6 +22,10 @@
             "type": "integer",
             "minimum": 0,
             "description": "The post's i value"
+          },
+          "off_topic": {
+            "type": "boolean",
+            "description": "true if the post is not about artificial intelligence"
           },
           "where": {
             "type": "string",

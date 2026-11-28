@@ -56,10 +56,12 @@ def day_window(day: date) -> tuple[datetime, datetime]:
     return start, start + timedelta(days=1)
 
 
-def collect_day(sources: dict, source_names: list[str], queries: list[str], day: date,
-                health: SourceHealth) -> tuple[list[dict], dict[str, str]]:
-    """Return (items, per-source status for this day)."""
+def collect_day(sources: dict, source_names: list[str], queries: list[str] | dict[str, list[str]],
+                day: date, health: SourceHealth) -> tuple[list[dict], dict[str, str]]:
+    """Return (items, per-source status for this day). `queries` is one list for every source,
+    or {source: list} when sources get different queries (GDELT gets AI-specific phrases)."""
     start, end = day_window(day)
+    per_source = queries if isinstance(queries, dict) else {n: queries for n in source_names}
     items: list[dict] = []
     status: dict[str, str] = {}
     for name in source_names:
@@ -67,7 +69,11 @@ def collect_day(sources: dict, source_names: list[str], queries: list[str], day:
         if source is None:
             status[name] = "disabled"
             continue
-        groups = [queries] if source.batch_queries else [[q] for q in queries]
+        source_queries = per_source.get(name, [])
+        if not source_queries:
+            status[name] = "no_queries"
+            continue
+        groups = [source_queries] if source.batch_queries else [[q] for q in source_queries]
         succeeded = 0
         for group in groups:
             if name in health.down:

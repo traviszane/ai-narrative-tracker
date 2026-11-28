@@ -1,7 +1,8 @@
 """Spike detection: flag a count that is well above its recent baseline.
 
-For each topic module and day, the metrics are the total item count plus every label's
-estimated count. A metric spikes when ALL of these hold ([spikes] in config.toml):
+For each topic module and day, the metrics are the on-topic post count plus every label's
+estimated count (off-topic posts are never counted). A metric spikes when ALL of these
+hold ([spikes] in config.toml):
 
     baseline = the same metric on up to `baseline_days` earlier days that have data
     len(baseline) >= min_baseline_days
@@ -17,7 +18,8 @@ from datetime import date
 
 
 def metrics(day: dict) -> dict[tuple[str, str], int]:
-    out = {("total", "all"): int(day.get("collected", 0))}
+    on_topic = day.get("on_topic")
+    out = {("total", "all"): int(on_topic if on_topic is not None else day.get("collected") or 0)}
     for field, counts in (day.get("estimated") or {}).items():
         for label, count in counts.items():
             out[(field, label)] = int(count)
@@ -61,6 +63,7 @@ def detect(series_days: list[dict], target: date, settings: dict) -> tuple[list[
 
 def top_links(items: list[dict], field: str, label: str, limit: int) -> list[dict]:
     """Highest-scoring items behind a spike (public fields only: url, source, score)."""
+    items = [i for i in items if not i.get("off_topic")]
     if field == "total":
         chosen = items
     else:

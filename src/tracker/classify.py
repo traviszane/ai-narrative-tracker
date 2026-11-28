@@ -95,11 +95,17 @@ def sample(items: list[dict], limit: int, seed: str) -> list[dict]:
 
 
 def classify_groups(groups: list[Group], config: Config) -> ClassifyStats:
-    """Set item["labels"] (dict or None) on every item. Unsent or failed items get None."""
+    """Set item["labels"] and item["off_topic"] on every item.
+
+    on topic:     labels = {field: value}, off_topic = False
+    off topic:    labels = None,           off_topic = True
+    not labeled:  labels = None,           off_topic = None  (unsent, failed, or over the cap)
+    """
     stats = ClassifyStats()
     for g in groups:
         for item in g.items:
             item["labels"] = None
+            item["off_topic"] = None
     remaining = max(config.max_requests - ai.requests_used(), 0) if config.max_requests else 10**9
     reserve = max(1, remaining // 10) if config.max_requests else 0  # head-room for retries
     alloc = plan(groups, max(remaining - reserve, 0), config.batch_size)
@@ -136,7 +142,10 @@ def classify_groups(groups: list[Group], config: Config) -> ClassifyStats:
             log.error("Stopping classification: %s", exc)
             break
         for item, value in zip(batch, labels):
-            item["labels"] = value
+            if value is None:
+                continue
+            item["off_topic"] = value["off_topic"]
+            item["labels"] = None if value["off_topic"] else value["labels"]
         stats.batches_ok += 1
     return stats
 
@@ -148,15 +157,18 @@ def classify_batch(module: Module, batch: list[dict], config: Config, context: d
 
 
 def parse_labels(reply: dict, module: Module, count: int) -> list[dict | None]:
-    """Map the reply back to batch positions. Unknown positions and duplicates are ignored."""
+    """Map the reply back to batch positions: [{"off_topic": bool, "labels": {...}} | None].
+    Unknown positions and duplicates are ignored."""
     out: list[dict | None] = [None] * count
     for row in reply.get("labels", []):
         n = row.get("i")
         if not isinstance(n, int) or not 0 <= n < count or out[n] is not None:
             continue
+        if not isinstance(row.get("off_topic"), bool):
+            continue
         value = {f: row.get(f) for f in module.labels}
         if all(value[f] in allowed for f, allowed in module.labels.items()):
-            out[n] = value
+            out[n] = {"off_topic": row["off_topic"], "labels": value}
     return out
 
 

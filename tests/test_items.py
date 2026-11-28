@@ -76,3 +76,9 @@ def test_clean_filters_matches_language_and_duplicates(project):
     ]
     out = clean(items, modules["bubble"].matches)
     assert [i["id"] for i in out] == ["hn:1"]
+
+
+def test_source_matched_items_skip_the_text_check(project):
+    modules = load_modules(load_config())
+    gdelt = {**item("gdelt:1", "https://n", "Markets slide on chip worries"), "source_matched": True}
+    assert clean([gdelt], modules["bubble"].matches) == [gdelt]

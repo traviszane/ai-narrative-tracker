@@ -1,0 +1,54 @@
+{
+  "module": "slop",
+  "date": "2026-11-24",
+  "collected": 670,
+  "off_topic": 1,
+  "on_topic": 669,
+  "sampled": 670,
+  "classified": 669,
+  "by_source": {
+    "bluesky": 548,
+    "hn": 121
+  },
+  "off_topic_by_source": {
+    "bluesky": 1
+  },
+  "labels": {
+    "where": {
+      "search": 18,
+      "feeds": 101,
+      "marketing": 70,
+      "books_and_art": 308,
+      "code": 58,
+      "customer_support": 4,
+      "other": 110
+    }
+  },
+  "shares": {
+    "where": {
+      "search": 0.0269,
+      "feeds": 0.151,
+      "marketing": 0.1046,
+      "books_and_art": 0.4604,
+      "code": 0.0867,
+      "customer_support": 0.006,
+      "other": 0.1644
+    }
+  },
+  "estimated": {
+    "where": {
+      "search": 18,
+      "feeds": 101,
+      "marketing": 70,
+      "books_and_art": 308,
+      "code": 58,
+      "customer_support": 4,
+      "other": 110
+    }
+  },
+  "sources": {
+    "hn": "ok",
+    "bluesky": "ok",
+    "gdelt": "error"
+  }
+}

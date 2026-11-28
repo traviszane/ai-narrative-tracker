@@ -46,8 +46,10 @@ max_pages = 3          # per keyword per day
 
 [sources.gdelt]
 enabled = true
-min_interval = 6.0     # GDELT asks for at most one request every 5 seconds
+min_interval = 6.0     # GDELT asks for at most one request every 5 seconds (code enforces >= 5)
 max_records = 250      # GDELT maximum per query
+max_retries = 3        # on HTTP 429/5xx: wait 15 s, 30 s, 60 s (or longer if Retry-After says so)
+retry_delay = 15.0
 
 [launches]
 reaction_days = 7            # days of reaction tracked per approved launch (launch day + 6)

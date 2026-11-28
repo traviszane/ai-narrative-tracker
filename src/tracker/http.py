@@ -42,8 +42,10 @@ class HttpClient:
         except json.JSONDecodeError as exc:
             raise SourceError(f"{_host(url)}: response was not JSON ({body[:120]!r})") from exc
 
-    def get_text(self, url: str, params: dict | None = None, *, min_interval: float = 0.0) -> str:
-        return self.request(url, params, min_interval=min_interval)
+    def get_text(self, url: str, params: dict | None = None, *, min_interval: float = 0.0,
+                 max_retries: int | None = None, retry_delay: float | None = None) -> str:
+        return self.request(url, params, min_interval=min_interval, max_retries=max_retries,
+                            retry_delay=retry_delay)
 
     def post_json(self, url: str, payload: dict, *, min_interval: float = 0.0) -> Any:
         body = self.request(url, data=json.dumps(payload).encode(),
@@ -51,22 +53,32 @@ class HttpClient:
         return json.loads(body)
 
     def request(self, url: str, params: dict | None = None, *, data: bytes | None = None,
-                headers: dict | None = None, min_interval: float = 0.0) -> str:
+                headers: dict | None = None, min_interval: float = 0.0,
+                max_retries: int | None = None, retry_delay: float | None = None) -> str:
+        """GET (or POST with `data`). Retries 429 and 5xx with exponential backoff, honoring a
+        numeric Retry-After header when it asks for longer."""
         if params:
             url = f"{url}?{urllib.parse.urlencode(params, doseq=True)}"
+        retries = self.max_retries if max_retries is None else max_retries
+        base = self.retry_delay if retry_delay is None else retry_delay
         attempt = 0
         while True:
             self._space(url, min_interval)
+            delay = base * 2**attempt
             try:
-                return self.fetch(url, data=data, headers=headers or {})
+                body = self.fetch(url, data=data, headers=headers or {})
+                self._done(url)
+                return body
             except urllib.error.HTTPError as exc:
+                self._done(url)
                 retryable = exc.code == 429 or exc.code >= 500
-                if not retryable or attempt >= self.max_retries:
+                if not retryable or attempt >= retries:
                     raise SourceError(f"{_host(url)}: HTTP {exc.code}") from exc
+                delay = max(delay, _retry_after(exc))
             except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
-                if attempt >= self.max_retries:
+                self._done(url)
+                if attempt >= retries:
                     raise SourceError(f"{_host(url)}: {exc}") from exc
-            delay = self.retry_delay * 2**attempt
             log.info("%s: retrying in %.0fs", _host(url), delay)
             self.sleep(delay)
             attempt += 1
@@ -88,6 +100,17 @@ class HttpClient:
             if wait > 0:
                 self.sleep(wait)
         self._last[host] = self.clock()
+
+    def _done(self, url: str) -> None:
+        """Spacing counts from the end of a request, so slow responses don't shorten the gap."""
+        self._last[_host(url)] = self.clock()
+
+
+def _retry_after(exc: urllib.error.HTTPError) -> float:
+    try:
+        return min(float((exc.headers or {}).get("Retry-After", 0)), 300.0)
+    except (TypeError, ValueError):
+        return 0.0
 
 
 def _host(url: str) -> str:

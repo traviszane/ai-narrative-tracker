@@ -2,11 +2,13 @@
   "labels": [
     {
       "i": 0,
+      "off_topic": false,
       "theme": "price",
       "sentiment": "positive"
     },
     {
       "i": 1,
+      "off_topic": true,
       "theme": "other",
       "sentiment": "mixed"
     }

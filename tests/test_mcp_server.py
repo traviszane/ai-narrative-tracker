@@ -15,7 +15,8 @@ def data(project):
         write_json(d / "spikes" / f"{day}.json", {"date": day, "checked": {}, "spikes": [
             {"module": "bubble", "field": "stance", "label": "skeptic", "count": 10 * n,
              "links": [{"url": "https://x", "source": "hn", "score": 1}]}]})
-    rows = [{"date": f"2026-11-2{n}", "collected": 10, "classified": 10, "by_source": {"hn": 10},
+    rows = [{"date": f"2026-11-2{n}", "collected": 12, "off_topic": 2, "on_topic": 10, "classified": 10,
+             "by_source": {"hn": 10},
              "shares": {"stance": {"skeptic": 0.6, "booster": 0.2}, "subject": {"jobs": 1.0},
                         "where": {"code": 0.5, "feeds": 0.5}},
              "estimated": {"stance": {"skeptic": 6, "booster": 2}, "subject": {"jobs": 10},
@@ -56,6 +57,7 @@ def test_get_bubble_meter(data):
     day = mcp_server.get_bubble_meter(days=30)["days"][-1]
     assert day["skeptic_minus_booster"] == 0.4
     assert day["stance"]["shares"]["skeptic"] == 0.6 and day["subject"]["estimated"]["jobs"] == 10
+    assert (day["posts"], day["off_topic"]) == (10, 2)  # off-topic excluded from the count
 
 
 def test_get_launch_scorecard(data):

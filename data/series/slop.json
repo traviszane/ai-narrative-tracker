@@ -1,0 +1,316 @@
+{
+  "module": "slop",
+  "updated": "2026-11-28T22:35:09+00:00",
+  "days": [
+    {
+      "date": "2026-11-21",
+      "collected": 574,
+      "off_topic": 2,
+      "on_topic": 572,
+      "classified": 572,
+      "by_source": {
+        "bluesky": 512,
+        "gdelt": 1,
+        "hn": 59
+      },
+      "labels": {
+        "where": {
+          "search": 24,
+          "feeds": 67,
+          "marketing": 93,
+          "books_and_art": 213,
+          "code": 55,
+          "customer_support": 7,
+          "other": 113
+        }
+      },
+      "shares": {
+        "where": {
+          "search": 0.042,
+          "feeds": 0.1171,
+          "marketing": 0.1626,
+          "books_and_art": 0.3724,
+          "code": 0.0962,
+          "customer_support": 0.0122,
+          "other": 0.1976
+        }
+      },
+      "estimated": {
+        "where": {
+          "search": 24,
+          "feeds": 67,
+          "marketing": 93,
+          "books_and_art": 213,
+          "code": 55,
+          "customer_support": 7,
+          "other": 113
+        }
+      }
+    },
+    {
+      "date": "2026-11-22",
+      "collected": 595,
+      "off_topic": 10,
+      "on_topic": 585,
+      "classified": 585,
+      "by_source": {
+        "bluesky": 529,
+        "gdelt": 2,
+        "hn": 54
+      },
+      "labels": {
+        "where": {
+          "search": 17,
+          "feeds": 61,
+          "marketing": 111,
+          "books_and_art": 248,
+          "code": 66,
+          "customer_support": 5,
+          "other": 77
+        }
+      },
+      "shares": {
+        "where": {
+          "search": 0.0291,
+          "feeds": 0.1043,
+          "marketing": 0.1897,
+          "books_and_art": 0.4239,
+          "code": 0.1128,
+          "customer_support": 0.0085,
+          "other": 0.1316
+        }
+      },
+      "estimated": {
+        "where": {
+          "search": 17,
+          "feeds": 61,
+          "marketing": 111,
+          "books_and_art": 248,
+          "code": 66,
+          "customer_support": 5,
+          "other": 77
+        }
+      }
+    },
+    {
+      "date": "2026-11-23",
+      "collected": 567,
+      "off_topic": 0,
+      "on_topic": 567,
+      "classified": 567,
+      "by_source": {
+        "bluesky": 512,
+        "hn": 55
+      },
+      "labels": {
+        "where": {
+          "search": 13,
+          "feeds": 88,
+          "marketing": 78,
+          "books_and_art": 209,
+          "code": 62,
+          "customer_support": 8,
+          "other": 109
+        }
+      },
+      "shares": {
+        "where": {
+          "search": 0.0229,
+          "feeds": 0.1552,
+          "marketing": 0.1376,
+          "books_and_art": 0.3686,
+          "code": 0.1093,
+          "customer_support": 0.0141,
+          "other": 0.1922
+        }
+      },
+      "estimated": {
+        "where": {
+          "search": 13,
+          "feeds": 88,
+          "marketing": 78,
+          "books_and_art": 209,
+          "code": 62,
+          "customer_support": 8,
+          "other": 109
+        }
+      }
+    },
+    {
+      "date": "2026-11-24",
+      "collected": 670,
+      "off_topic": 1,
+      "on_topic": 669,
+      "classified": 669,
+      "by_source": {
+        "bluesky": 548,
+        "hn": 121
+      },
+      "labels": {
+        "where": {
+          "search": 18,
+          "feeds": 101,
+          "marketing": 70,
+          "books_and_art": 308,
+          "code": 58,
+          "customer_support": 4,
+          "other": 110
+        }
+      },
+      "shares": {
+        "where": {
+          "search": 0.0269,
+          "feeds": 0.151,
+          "marketing": 0.1046,
+          "books_and_art": 0.4604,
+          "code": 0.0867,
+          "customer_support": 0.006,
+          "other": 0.1644
+        }
+      },
+      "estimated": {
+        "where": {
+          "search": 18,
+          "feeds": 101,
+          "marketing": 70,
+          "books_and_art": 308,
+          "code": 58,
+          "customer_support": 4,
+          "other": 110
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "collected": 631,
+      "off_topic": 4,
+      "on_topic": 627,
+      "classified": 627,
+      "by_source": {
+        "bluesky": 533,
+        "hn": 94
+      },
+      "labels": {
+        "where": {
+          "search": 17,
+          "feeds": 103,
+          "marketing": 90,
+          "books_and_art": 219,
+          "code": 69,
+          "customer_support": 2,
+          "other": 127
+        }
+      },
+      "shares": {
+        "where": {
+          "search": 0.0271,
+          "feeds": 0.1643,
+          "marketing": 0.1435,
+          "books_and_art": 0.3493,
+          "code": 0.11,
+          "customer_support": 0.0032,
+          "other": 0.2026
+        }
+      },
+      "estimated": {
+        "where": {
+          "search": 17,
+          "feeds": 103,
+          "marketing": 90,
+          "books_and_art": 219,
+          "code": 69,
+          "customer_support": 2,
+          "other": 127
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "collected": 647,
+      "off_topic": 0,
+      "on_topic": 647,
+      "classified": 647,
+      "by_source": {
+        "bluesky": 537,
+        "hn": 110
+      },
+      "labels": {
+        "where": {
+          "search": 17,
+          "feeds": 93,
+          "marketing": 94,
+          "books_and_art": 235,
+          "code": 68,
+          "customer_support": 5,
+          "other": 135
+        }
+      },
+      "shares": {
+        "where": {
+          "search": 0.0263,
+          "feeds": 0.1437,
+          "marketing": 0.1453,
+          "books_and_art": 0.3632,
+          "code": 0.1051,
+          "customer_support": 0.0077,
+          "other": 0.2087
+        }
+      },
+      "estimated": {
+        "where": {
+          "search": 17,
+          "feeds": 93,
+          "marketing": 94,
+          "books_and_art": 235,
+          "code": 68,
+          "customer_support": 5,
+          "other": 135
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "collected": 573,
+      "off_topic": 1,
+      "on_topic": 572,
+      "classified": 572,
+      "by_source": {
+        "bluesky": 527,
+        "hn": 45
+      },
+      "labels": {
+        "where": {
+          "search": 17,
+          "feeds": 73,
+          "marketing": 87,
+          "books_and_art": 233,
+          "code": 56,
+          "customer_support": 3,
+          "other": 103
+        }
+      },
+      "shares": {
+        "where": {
+          "search": 0.0297,
+          "feeds": 0.1276,
+          "marketing": 0.1521,
+          "books_and_art": 0.4073,
+          "code": 0.0979,
+          "customer_support": 0.0052,
+          "other": 0.1801
+        }
+      },
+      "estimated": {
+        "where": {
+          "search": 17,
+          "feeds": 73,
+          "marketing": 87,
+          "books_and_art": 233,
+          "code": 56,
+          "customer_support": 3,
+          "other": 103
+        }
+      }
+    }
+  ]
+}

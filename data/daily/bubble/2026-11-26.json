@@ -1,0 +1,112 @@
+{
+  "module": "bubble",
+  "date": "2026-11-26",
+  "collected": 428,
+  "off_topic": 52,
+  "on_topic": 376,
+  "sampled": 428,
+  "classified": 376,
+  "by_source": {
+    "bluesky": 301,
+    "gdelt": 31,
+    "hn": 44
+  },
+  "off_topic_by_source": {
+    "bluesky": 12,
+    "gdelt": 40
+  },
+  "labels": {
+    "stance": {
+      "skeptic": 228,
+      "booster": 26,
+      "analysis": 90,
+      "joke": 27,
+      "other": 5
+    },
+    "subject": {
+      "valuations": 220,
+      "capex": 34,
+      "jobs": 4,
+      "capabilities": 97,
+      "other": 21
+    }
+  },
+  "shares": {
+    "stance": {
+      "skeptic": 0.6064,
+      "booster": 0.0691,
+      "analysis": 0.2394,
+      "joke": 0.0718,
+      "other": 0.0133
+    },
+    "subject": {
+      "valuations": 0.5851,
+      "capex": 0.0904,
+      "jobs": 0.0106,
+      "capabilities": 0.258,
+      "other": 0.0559
+    }
+  },
+  "estimated": {
+    "stance": {
+      "skeptic": 228,
+      "booster": 26,
+      "analysis": 90,
+      "joke": 27,
+      "other": 5
+    },
+    "subject": {
+      "valuations": 220,
+      "capex": 34,
+      "jobs": 4,
+      "capabilities": 97,
+      "other": 21
+    }
+  },
+  "sources": {
+    "hn": "ok",
+    "bluesky": "ok",
+    "gdelt": "ok"
+  },
+  "matrix": {
+    "rows": "stance",
+    "columns": "subject",
+    "counts": {
+      "skeptic": {
+        "valuations": 164,
+        "capex": 23,
+        "jobs": 4,
+        "capabilities": 32,
+        "other": 5
+      },
+      "booster": {
+        "valuations": 7,
+        "capex": 3,
+        "jobs": 0,
+        "capabilities": 14,
+        "other": 2
+      },
+      "analysis": {
+        "valuations": 40,
+        "capex": 8,
+        "jobs": 0,
+        "capabilities": 36,
+        "other": 6
+      },
+      "joke": {
+        "valuations": 9,
+        "capex": 0,
+        "jobs": 0,
+        "capabilities": 14,
+        "other": 4
+      },
+      "other": {
+        "valuations": 0,
+        "capex": 0,
+        "jobs": 0,
+        "capabilities": 1,
+        "other": 4
+      }
+    }
+  }
+}

@@ -116,13 +116,13 @@ def echo_provider(monkeypatch):
         state["calls"] += 1
         posts = json.loads(re.search(r"<posts>\n(.*)\n</posts>", prompt, re.S).group(1))
         item_props = schema["properties"]["labels"]["items"]["properties"]
-        fields = {k: v["enum"] for k, v in item_props.items() if k != "i"}
+        fields = {k: v["enum"] for k, v in item_props.items() if "enum" in v}
         rows = []
         for post in posts:
-            row = {"i": post["i"], **{f: values[0] for f, values in fields.items()}}
+            row = {"i": post["i"], "off_topic": False, **{f: values[0] for f, values in fields.items()}}
             for needle, labels in state["rules"]:
                 if needle in post["text"]:
-                    row.update({k: v for k, v in labels.items() if k in fields})
+                    row.update({k: v for k, v in labels.items() if k in fields or k == "off_topic"})
             rows.append(row)
         return json.dumps({"labels": rows})
 

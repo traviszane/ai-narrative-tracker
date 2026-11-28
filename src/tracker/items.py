@@ -64,7 +64,8 @@ def looks_english(text: str) -> bool:
 
 
 def clean(items: Iterable[dict], matcher: Callable[[str], bool], *, english_only: bool = True) -> list[dict]:
-    kept = (i for i in items if i.get("text") and matcher(i["text"]))
+    # Items a source already matched on full text it doesn't return (GDELT) skip the text check.
+    kept = (i for i in items if i.get("text") and (i.get("source_matched") or matcher(i["text"])))
     if english_only:
         kept = (i for i in kept if is_english(i))
     return dedupe(kept)

@@ -14,6 +14,11 @@ keywords = ["AI bubble", "AI winter", "AGI", "AI hype", "AI valuations", "AI cap
 context_keywords = ["overvalued", "bubble", "hype", "dot-com"]
 context_terms = ["AI", "A.I.", "LLM", "LLMs", "OpenAI", "Anthropic", "Nvidia", "ChatGPT", "Gemini", "Claude", "artificial intelligence"]
 
+# GDELT searches full news articles but returns only headlines, so its matches can't be checked
+# here. It gets AI-specific phrases only: never a generic word like "overvalued" on its own.
+# ("AGI" is left out: in news it often means adjusted gross income.)
+gdelt_keywords = ["AI bubble", "artificial intelligence bubble", "AI winter", "AI hype", "AI valuations", "AI capex", "AI stocks"]
+
 # Label fields and their allowed values. Must match the enums in the schema.
 [labels]
 stance = ["skeptic", "booster", "analysis", "joke", "other"]

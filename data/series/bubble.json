@@ -1,0 +1,424 @@
+{
+  "module": "bubble",
+  "updated": "2026-11-28T22:35:09+00:00",
+  "days": [
+    {
+      "date": "2026-11-21",
+      "collected": 594,
+      "off_topic": 9,
+      "on_topic": 585,
+      "classified": 585,
+      "by_source": {
+        "bluesky": 536,
+        "hn": 49
+      },
+      "labels": {
+        "stance": {
+          "skeptic": 383,
+          "booster": 21,
+          "analysis": 139,
+          "joke": 40,
+          "other": 2
+        },
+        "subject": {
+          "valuations": 378,
+          "capex": 42,
+          "jobs": 18,
+          "capabilities": 129,
+          "other": 18
+        }
+      },
+      "shares": {
+        "stance": {
+          "skeptic": 0.6547,
+          "booster": 0.0359,
+          "analysis": 0.2376,
+          "joke": 0.0684,
+          "other": 0.0034
+        },
+        "subject": {
+          "valuations": 0.6462,
+          "capex": 0.0718,
+          "jobs": 0.0308,
+          "capabilities": 0.2205,
+          "other": 0.0308
+        }
+      },
+      "estimated": {
+        "stance": {
+          "skeptic": 383,
+          "booster": 21,
+          "analysis": 139,
+          "joke": 40,
+          "other": 2
+        },
+        "subject": {
+          "valuations": 378,
+          "capex": 42,
+          "jobs": 18,
+          "capabilities": 129,
+          "other": 18
+        }
+      }
+    },
+    {
+      "date": "2026-11-22",
+      "collected": 463,
+      "off_topic": 5,
+      "on_topic": 458,
+      "classified": 458,
+      "by_source": {
+        "bluesky": 418,
+        "gdelt": 5,
+        "hn": 35
+      },
+      "labels": {
+        "stance": {
+          "skeptic": 296,
+          "booster": 23,
+          "analysis": 109,
+          "joke": 24,
+          "other": 6
+        },
+        "subject": {
+          "valuations": 265,
+          "capex": 40,
+          "jobs": 20,
+          "capabilities": 119,
+          "other": 14
+        }
+      },
+      "shares": {
+        "stance": {
+          "skeptic": 0.6463,
+          "booster": 0.0502,
+          "analysis": 0.238,
+          "joke": 0.0524,
+          "other": 0.0131
+        },
+        "subject": {
+          "valuations": 0.5786,
+          "capex": 0.0873,
+          "jobs": 0.0437,
+          "capabilities": 0.2598,
+          "other": 0.0306
+        }
+      },
+      "estimated": {
+        "stance": {
+          "skeptic": 296,
+          "booster": 23,
+          "analysis": 109,
+          "joke": 24,
+          "other": 6
+        },
+        "subject": {
+          "valuations": 265,
+          "capex": 40,
+          "jobs": 20,
+          "capabilities": 119,
+          "other": 14
+        }
+      }
+    },
+    {
+      "date": "2026-11-23",
+      "collected": 654,
+      "off_topic": 11,
+      "on_topic": 643,
+      "classified": 643,
+      "by_source": {
+        "bluesky": 592,
+        "gdelt": 9,
+        "hn": 42
+      },
+      "labels": {
+        "stance": {
+          "skeptic": 460,
+          "booster": 40,
+          "analysis": 112,
+          "joke": 28,
+          "other": 3
+        },
+        "subject": {
+          "valuations": 470,
+          "capex": 31,
+          "jobs": 9,
+          "capabilities": 105,
+          "other": 28
+        }
+      },
+      "shares": {
+        "stance": {
+          "skeptic": 0.7154,
+          "booster": 0.0622,
+          "analysis": 0.1742,
+          "joke": 0.0435,
+          "other": 0.0047
+        },
+        "subject": {
+          "valuations": 0.7309,
+          "capex": 0.0482,
+          "jobs": 0.014,
+          "capabilities": 0.1633,
+          "other": 0.0435
+        }
+      },
+      "estimated": {
+        "stance": {
+          "skeptic": 460,
+          "booster": 40,
+          "analysis": 112,
+          "joke": 28,
+          "other": 3
+        },
+        "subject": {
+          "valuations": 470,
+          "capex": 31,
+          "jobs": 9,
+          "capabilities": 105,
+          "other": 28
+        }
+      }
+    },
+    {
+      "date": "2026-11-24",
+      "collected": 551,
+      "off_topic": 9,
+      "on_topic": 542,
+      "classified": 542,
+      "by_source": {
+        "bluesky": 506,
+        "hn": 36
+      },
+      "labels": {
+        "stance": {
+          "skeptic": 383,
+          "booster": 23,
+          "analysis": 107,
+          "joke": 26,
+          "other": 3
+        },
+        "subject": {
+          "valuations": 373,
+          "capex": 35,
+          "jobs": 12,
+          "capabilities": 110,
+          "other": 12
+        }
+      },
+      "shares": {
+        "stance": {
+          "skeptic": 0.7066,
+          "booster": 0.0424,
+          "analysis": 0.1974,
+          "joke": 0.048,
+          "other": 0.0055
+        },
+        "subject": {
+          "valuations": 0.6882,
+          "capex": 0.0646,
+          "jobs": 0.0221,
+          "capabilities": 0.203,
+          "other": 0.0221
+        }
+      },
+      "estimated": {
+        "stance": {
+          "skeptic": 383,
+          "booster": 23,
+          "analysis": 107,
+          "joke": 26,
+          "other": 3
+        },
+        "subject": {
+          "valuations": 373,
+          "capex": 35,
+          "jobs": 12,
+          "capabilities": 110,
+          "other": 12
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "collected": 698,
+      "off_topic": 51,
+      "on_topic": 647,
+      "classified": 647,
+      "by_source": {
+        "bluesky": 538,
+        "gdelt": 72,
+        "hn": 37
+      },
+      "labels": {
+        "stance": {
+          "skeptic": 395,
+          "booster": 49,
+          "analysis": 165,
+          "joke": 37,
+          "other": 1
+        },
+        "subject": {
+          "valuations": 430,
+          "capex": 47,
+          "jobs": 14,
+          "capabilities": 134,
+          "other": 22
+        }
+      },
+      "shares": {
+        "stance": {
+          "skeptic": 0.6105,
+          "booster": 0.0757,
+          "analysis": 0.255,
+          "joke": 0.0572,
+          "other": 0.0015
+        },
+        "subject": {
+          "valuations": 0.6646,
+          "capex": 0.0726,
+          "jobs": 0.0216,
+          "capabilities": 0.2071,
+          "other": 0.034
+        }
+      },
+      "estimated": {
+        "stance": {
+          "skeptic": 395,
+          "booster": 49,
+          "analysis": 165,
+          "joke": 37,
+          "other": 1
+        },
+        "subject": {
+          "valuations": 430,
+          "capex": 47,
+          "jobs": 14,
+          "capabilities": 134,
+          "other": 22
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "collected": 428,
+      "off_topic": 52,
+      "on_topic": 376,
+      "classified": 376,
+      "by_source": {
+        "bluesky": 301,
+        "gdelt": 31,
+        "hn": 44
+      },
+      "labels": {
+        "stance": {
+          "skeptic": 228,
+          "booster": 26,
+          "analysis": 90,
+          "joke": 27,
+          "other": 5
+        },
+        "subject": {
+          "valuations": 220,
+          "capex": 34,
+          "jobs": 4,
+          "capabilities": 97,
+          "other": 21
+        }
+      },
+      "shares": {
+        "stance": {
+          "skeptic": 0.6064,
+          "booster": 0.0691,
+          "analysis": 0.2394,
+          "joke": 0.0718,
+          "other": 0.0133
+        },
+        "subject": {
+          "valuations": 0.5851,
+          "capex": 0.0904,
+          "jobs": 0.0106,
+          "capabilities": 0.258,
+          "other": 0.0559
+        }
+      },
+      "estimated": {
+        "stance": {
+          "skeptic": 228,
+          "booster": 26,
+          "analysis": 90,
+          "joke": 27,
+          "other": 5
+        },
+        "subject": {
+          "valuations": 220,
+          "capex": 34,
+          "jobs": 4,
+          "capabilities": 97,
+          "other": 21
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "collected": 345,
+      "off_topic": 16,
+      "on_topic": 329,
+      "classified": 329,
+      "by_source": {
+        "bluesky": 293,
+        "gdelt": 12,
+        "hn": 24
+      },
+      "labels": {
+        "stance": {
+          "skeptic": 200,
+          "booster": 33,
+          "analysis": 72,
+          "joke": 19,
+          "other": 5
+        },
+        "subject": {
+          "valuations": 181,
+          "capex": 47,
+          "jobs": 17,
+          "capabilities": 63,
+          "other": 21
+        }
+      },
+      "shares": {
+        "stance": {
+          "skeptic": 0.6079,
+          "booster": 0.1003,
+          "analysis": 0.2188,
+          "joke": 0.0578,
+          "other": 0.0152
+        },
+        "subject": {
+          "valuations": 0.5502,
+          "capex": 0.1429,
+          "jobs": 0.0517,
+          "capabilities": 0.1915,
+          "other": 0.0638
+        }
+      },
+      "estimated": {
+        "stance": {
+          "skeptic": 200,
+          "booster": 33,
+          "analysis": 72,
+          "joke": 19,
+          "other": 5
+        },
+        "subject": {
+          "valuations": 181,
+          "capex": 47,
+          "jobs": 17,
+          "capabilities": 63,
+          "other": 21
+        }
+      }
+    }
+  ]
+}

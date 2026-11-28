@@ -12,5 +12,8 @@ keywords = ["AI slop", "AI-generated", "AI generated", "slopified", "LLM slop"]
 context_keywords = ["slop"]
 context_terms = ["AI", "A.I.", "LLM", "LLMs", "ChatGPT", "Gemini", "Claude", "generated", "generative", "chatbot", "Midjourney", "Sora"]
 
+# AI-specific phrases only for GDELT (see bubble.toml).
+gdelt_keywords = ["AI slop", "AI-generated content", "AI generated content", "LLM slop"]
+
 [labels]
 where = ["search", "feeds", "marketing", "books_and_art", "code", "customer_support", "other"]

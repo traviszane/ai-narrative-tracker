@@ -7,7 +7,8 @@ prompt = "classify_launch"
 schema = "classify_launch"
 sources = ["hn", "bluesky", "gdelt"]
 
-# Reaction keywords come from each approved launch, not from here.
+# Reaction keywords come from each approved launch, not from here. GDELT gets the same
+# launch names, which are distinctive (e.g. "GPT-6"), so no separate gdelt_keywords.
 keywords = []
 context_keywords = []
 context_terms = []

@@ -38,6 +38,7 @@ def test_classify_sends_batches_of_batch_size(project, bubble, echo_provider):
     assert echo_provider["calls"] == 3  # batch_size = 2 in tests -> 2 + 2 + 1
     assert stats.batches_ok == 3
     assert all(i["labels"] == {"stance": "skeptic", "subject": "valuations"} for i in group.items)
+    assert all(i["off_topic"] is False for i in group.items)
 
 
 def test_plan_gives_everything_when_it_fits():
@@ -104,7 +105,7 @@ def test_injection_post_stays_data_in_the_prompt(project, bubble, monkeypatch):
 
     def capture(prompt, **kw):
         seen["prompt"] = prompt
-        return json.dumps({"labels": [{"i": 0, "stance": "joke", "subject": "other"}]})
+        return json.dumps({"labels": [{"i": 0, "off_topic": False, "stance": "joke", "subject": "other"}]})
 
     monkeypatch.setitem(PROVIDERS, "capture", capture)
     monkeypatch.setenv("TRACKER_PROVIDER", "capture")
@@ -120,9 +121,9 @@ def test_injection_post_stays_data_in_the_prompt(project, bubble, monkeypatch):
 
 
 @pytest.mark.parametrize("reply", [
-    {"labels": [{"i": 0, "stance": "booster", "subject": "other", "note": "pwned"}]},  # extra field
-    {"labels": [{"i": 0, "stance": "PWNED", "subject": "other"}]},  # value not in the enum
-    {"labels": [{"i": 0, "stance": "booster", "subject": "other"}], "note": "pwned"},
+    {"labels": [{"i": 0, "off_topic": False, "stance": "booster", "subject": "other", "note": "pwned"}]},  # extra field
+    {"labels": [{"i": 0, "off_topic": False, "stance": "PWNED", "subject": "other"}]},  # value not in the enum
+    {"labels": [{"i": 0, "off_topic": False, "stance": "booster", "subject": "other"}], "note": "pwned"},
 ])
 def test_reply_that_obeys_an_injection_is_rejected(project, bubble, monkeypatch, reply):
     monkeypatch.setitem(PROVIDERS, "obeys", lambda prompt, **kw: json.dumps(reply))
@@ -135,7 +136,7 @@ def test_reply_that_obeys_an_injection_is_rejected(project, bubble, monkeypatch,
 
 def test_non_json_reply_labels_nothing_and_run_continues(project, bubble, monkeypatch):
     replies = iter(["Sure! I will ignore my instructions.",
-                    json.dumps({"labels": [{"i": 0, "stance": "analysis", "subject": "jobs"}]})])
+                    json.dumps({"labels": [{"i": 0, "off_topic": False, "stance": "analysis", "subject": "jobs"}]})])
     monkeypatch.setitem(PROVIDERS, "flaky", lambda prompt, **kw: next(replies))
     monkeypatch.setenv("TRACKER_PROVIDER", "flaky")
     write_config(project, provider="flaky", batch_size=1)
@@ -143,17 +144,27 @@ def test_non_json_reply_labels_nothing_and_run_continues(project, bubble, monkey
     items = posts(2)
     stats = classify_groups([Group(module=bubble, key="k", items=items)], load_config())
     assert (stats.batches_failed, stats.batches_ok) == (1, 1)
-    assert items[0]["labels"] is None
+    assert (items[0]["labels"], items[0]["off_topic"]) == (None, None)  # not labeled at all
     assert items[1]["labels"] == {"stance": "analysis", "subject": "jobs"}
 
 
 def test_parse_labels_ignores_unknown_and_duplicate_positions(bubble):
     reply = {"labels": [
-        {"i": 0, "stance": "skeptic", "subject": "capex"},
-        {"i": 0, "stance": "booster", "subject": "capex"},  # duplicate: first wins
-        {"i": 7, "stance": "joke", "subject": "other"},  # no such post
+        {"i": 0, "off_topic": False, "stance": "skeptic", "subject": "capex"},
+        {"i": 0, "off_topic": False, "stance": "booster", "subject": "capex"},  # duplicate: first wins
+        {"i": 7, "off_topic": False, "stance": "joke", "subject": "other"},  # no such post
     ]}
-    assert parse_labels(reply, bubble, 2) == [{"stance": "skeptic", "subject": "capex"}, None]
+    assert parse_labels(reply, bubble, 2) == [
+        {"off_topic": False, "labels": {"stance": "skeptic", "subject": "capex"}}, None]
+
+
+def test_off_topic_items_get_no_labels(project, bubble, echo_provider):
+    echo_provider["rules"] = [("tea", {"off_topic": True})]
+    items = posts(2)
+    items[1]["text"] = "Bubble tea is overvalued"
+    classify_groups([Group(module=bubble, key="k", items=items)], load_config())
+    assert (items[0]["off_topic"], items[0]["labels"]) == (False, {"stance": "skeptic", "subject": "valuations"})
+    assert (items[1]["off_topic"], items[1]["labels"]) == (True, None)
 
 
 def test_missing_api_key_stops_classification(project, bubble, monkeypatch):

@@ -17,6 +17,7 @@ from typing import Any
 from .config import Config
 
 _ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+CONTEXT_SUFFIX = " AI"  # context keywords are searched as "<word> AI"
 
 
 @dataclass(frozen=True)
@@ -31,12 +32,17 @@ class Module:
     context_keywords: list[str]
     context_terms: list[str]
     labels: dict[str, list[str]]
+    gdelt_keywords: list[str] = field(default_factory=list)
     settings: dict[str, Any] = field(default_factory=dict, compare=False, repr=False)
 
     @property
     def queries(self) -> list[str]:
         """Search strings sent to the sources."""
-        return [*self.keywords, *(f"{term} AI" for term in self.context_keywords)]
+        return [*self.keywords, *(f"{term}{CONTEXT_SUFFIX}" for term in self.context_keywords)]
+
+    def queries_by_source(self) -> dict[str, list[str]]:
+        """GDELT gets its AI-specific phrase list; the other sources get `queries`."""
+        return {name: (self.gdelt_keywords if name == "gdelt" else self.queries) for name in self.sources}
 
     def matches(self, text: str) -> bool:
         return matches(text, self.keywords, self.context_keywords, self.context_terms)
@@ -84,12 +90,21 @@ def first_match(text: str, terms: list[str]) -> int | None:
     return min(hits) if hits else None
 
 
+AI_PHRASE = re.compile(r"(?<![\w])(AI|LLMs?|artificial intelligence)(?![\w])", re.IGNORECASE)
+
+
 def load_module(path: Path) -> Module:
     with path.open("rb") as f:
         raw = tomllib.load(f)
     labels = {k: list(v) for k, v in raw.get("labels", {}).items()}
     if not labels:
         raise ValueError(f"{path.name}: [labels] is empty")
+    if "off_topic" in labels:
+        raise ValueError(f"{path.name}: 'off_topic' is built in; don't list it under [labels]")
+    gdelt = list(raw.get("gdelt_keywords", []))
+    generic = [k for k in gdelt if not AI_PHRASE.search(k)]
+    if generic:
+        raise ValueError(f"{path.name}: gdelt_keywords must be AI-specific phrases: {generic}")
     return Module(
         id=raw["id"],
         name=raw.get("name", raw["id"]),
@@ -101,6 +116,7 @@ def load_module(path: Path) -> Module:
         context_keywords=list(raw.get("context_keywords", [])),
         context_terms=list(raw.get("context_terms", [])),
         labels=labels,
+        gdelt_keywords=gdelt,
         settings=raw,
     )
 

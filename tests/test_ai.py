@@ -38,7 +38,7 @@ def test_fake_provider_text(project):
 
 def test_fake_provider_json_validated(project):
     result = ai.ask("classify_bubble", {"posts": "[]"}, "classify_bubble")
-    assert result["labels"][0] == {"i": 0, "stance": "skeptic", "subject": "valuations"}
+    assert result["labels"][0] == {"i": 0, "off_topic": False, "stance": "skeptic", "subject": "valuations"}
 
 
 def test_unknown_provider(project, monkeypatch):
@@ -63,19 +63,21 @@ def _ask_slop():
 
 
 def test_valid_json_passes(project, reply):
-    reply["text"] = json.dumps({"labels": [{"i": 0, "where": "code"}]})
+    reply["text"] = json.dumps({"labels": [{"i": 0, "off_topic": False, "where": "code"}]})
     assert _ask_slop()["labels"][0]["where"] == "code"
 
 
 def test_json_in_code_fence_is_accepted(project, reply):
-    reply["text"] = '```json\n{"labels": [{"i": 0, "where": "feeds"}]}\n```'
+    reply["text"] = '```json\n{"labels": [{"i": 0, "off_topic": false, "where": "feeds"}]}\n```'
     assert _ask_slop()["labels"][0]["where"] == "feeds"
 
 
 @pytest.mark.parametrize(
     "bad",
     [
-        {"labels": [{"i": 0}]},  # missing field
+        {"labels": [{"i": 0}]},  # missing fields
+        {"labels": [{"i": 0, "where": "code"}]},  # missing off_topic
+        {"labels": [{"i": 0, "off_topic": "no", "where": "code"}]},  # off_topic not a boolean
         {"labels": [{"i": 0, "where": "everywhere"}]},  # not in enum
         {"labels": [{"i": "0", "where": "code"}]},  # wrong type
         {"labels": [{"i": 0, "where": "code", "note": "hi"}]},  # extra field

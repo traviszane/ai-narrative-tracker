@@ -1,0 +1,110 @@
+{
+  "module": "bubble",
+  "date": "2026-11-21",
+  "collected": 594,
+  "off_topic": 9,
+  "on_topic": 585,
+  "sampled": 594,
+  "classified": 585,
+  "by_source": {
+    "bluesky": 536,
+    "hn": 49
+  },
+  "off_topic_by_source": {
+    "bluesky": 9
+  },
+  "labels": {
+    "stance": {
+      "skeptic": 383,
+      "booster": 21,
+      "analysis": 139,
+      "joke": 40,
+      "other": 2
+    },
+    "subject": {
+      "valuations": 378,
+      "capex": 42,
+      "jobs": 18,
+      "capabilities": 129,
+      "other": 18
+    }
+  },
+  "shares": {
+    "stance": {
+      "skeptic": 0.6547,
+      "booster": 0.0359,
+      "analysis": 0.2376,
+      "joke": 0.0684,
+      "other": 0.0034
+    },
+    "subject": {
+      "valuations": 0.6462,
+      "capex": 0.0718,
+      "jobs": 0.0308,
+      "capabilities": 0.2205,
+      "other": 0.0308
+    }
+  },
+  "estimated": {
+    "stance": {
+      "skeptic": 383,
+      "booster": 21,
+      "analysis": 139,
+      "joke": 40,
+      "other": 2
+    },
+    "subject": {
+      "valuations": 378,
+      "capex": 42,
+      "jobs": 18,
+      "capabilities": 129,
+      "other": 18
+    }
+  },
+  "sources": {
+    "hn": "ok",
+    "bluesky": "ok",
+    "gdelt": "error"
+  },
+  "matrix": {
+    "rows": "stance",
+    "columns": "subject",
+    "counts": {
+      "skeptic": {
+        "valuations": 275,
+        "capex": 34,
+        "jobs": 10,
+        "capabilities": 54,
+        "other": 10
+      },
+      "booster": {
+        "valuations": 6,
+        "capex": 2,
+        "jobs": 1,
+        "capabilities": 12,
+        "other": 0
+      },
+      "analysis": {
+        "valuations": 77,
+        "capex": 5,
+        "jobs": 7,
+        "capabilities": 47,
+        "other": 3
+      },
+      "joke": {
+        "valuations": 20,
+        "capex": 1,
+        "jobs": 0,
+        "capabilities": 14,
+        "other": 5
+      },
+      "other": {
+        "valuations": 0,
+        "capex": 0,
+        "jobs": 0,
+        "capabilities": 2,
+        "other": 0
+      }
+    }
+  }
+}

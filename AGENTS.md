@@ -67,7 +67,7 @@ TRACKER_PROVIDER=gemini make eval
 | `data/series/<module>.json` | Running time series for the charts |
 | `data/spikes/<date>.json` | Spikes with top links |
 | `data/launches/candidates.json` | Suggested launches for a human to approve |
-| `data/runs/<date>.json` | Run log: requests used, source health, counts |
+| `data/runs/<date>.json` | Run log: requests used, source health, counts, off-topic rate per source |
 | `data/raw/` | Gitignored. Raw post text; uploaded as a 90-day GitHub Actions artifact |
 | `docs/methodology.md` | Public methodology |
 | `tests/` | pytest suite; no network. `tests/fixtures/` = recorded response shapes, synthetic text |
@@ -99,7 +99,8 @@ Project rules:
     the site.
 11. **Post text is untrusted.** It reaches the model only through `classify.encode_posts()` inside
     the `<posts>` block of a prompt that says to treat it as data. Every classifier schema uses
-    enums and `additionalProperties: false`.
+    enums, a required boolean `off_topic`, and `additionalProperties: false`. Off-topic items are
+    excluded from totals, series and spikes (kept, flagged, in `data/labels/`).
 12. **Free, official sources only**, with the User-Agent from `config.toml` and each source's rate
     limit. A failing source must never stop the run.
 13. **Stay under the free-tier quota.** `[ai].max_requests_per_run` must stay below the model's
@@ -107,15 +108,21 @@ Project rules:
     500 RPD). Re-check in AI Studio (aistudio.google.com/rate-limit) when changing models.
 14. **Same method for every company.** Launch tracking uses one prompt, one label set and one
     7-day window. Only humans approve launches (`launches/approved.toml`).
+15. **GDELT gets AI-specific phrases only** (`gdelt_keywords` in each module), because its matches
+    can't be checked against the headline it returns. `modules.load_module()` refuses a GDELT
+    keyword without "AI", "LLM" or "artificial intelligence" in it. GDELT requests stay at least
+    5 s apart with backoff on 429.
 
 ## Add a module
 
 1. Write `modules/<id>.toml` (copy `slop.toml`): `id`, `name`, `kind = "topic"`, `prompt`,
-   `schema`, `sources`, `keywords`, optional `context_keywords` + `context_terms`, and `[labels]`.
+   `schema`, `sources`, `keywords`, optional `context_keywords` + `context_terms`, AI-specific
+   `gdelt_keywords`, and `[labels]` (don't list `off_topic`; every module has it).
 2. Write `prompts/<prompt>.md` (copy `classify_slop.md`; keep the untrusted-data paragraph and
    the `<posts>\n{posts}\n</posts>` block, and define every label).
-3. Write `schemas/<schema>.json` with the same label enums, and a canned
-   `prompts/fake/<prompt>.json`.
+3. Write `schemas/<schema>.json` with the same label enums plus the required boolean
+   `off_topic`, and a canned `prompts/fake/<prompt>.json`. Copy the off_topic paragraph into
+   the prompt.
 4. Add a few hand-labeled examples to `evals/examples.jsonl`, run `make test`, and add an MCP tool
    if the site or content system needs one. `tests/test_modules.py` checks that the files agree.
 

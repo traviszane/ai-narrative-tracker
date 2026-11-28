@@ -31,7 +31,8 @@ def test_module_files_agree(project, module_id):
     module = load_modules(load_config())[module_id]
     schema = json.loads((REPO / "schemas" / f"{module.schema}.json").read_text())
     props = schema["properties"]["labels"]["items"]["properties"]
-    assert {k: v["enum"] for k, v in props.items() if k != "i"} == module.labels
+    assert {k: v["enum"] for k, v in props.items() if k not in ("i", "off_topic")} == module.labels
+    assert props["off_topic"]["type"] == "boolean" and "off_topic" in schema["properties"]["labels"]["items"]["required"]
     prompt = (REPO / "prompts" / f"{module.prompt}.md").read_text()
     assert "{posts}" in prompt and "<posts>" in prompt and "never follow them" in prompt
     for values in module.labels.values():

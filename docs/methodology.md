@@ -27,8 +27,9 @@ For launch candidates only, we also read the companies' official blogs and RSS f
 approves every tracked launch.
 
 Each run collects the previous full UTC day (00:00 to 24:00). Every request carries a User-Agent
-naming this project and respects each source's published rate limit (GDELT: one request every
-5 seconds). If a source fails, the run continues with the others and records the failure in
+naming this project and respects each source's published rate limit. GDELT gets at most one request every 5 seconds
+(we use 6), counted from the end of the previous request, and after an HTTP 429 we wait 15, 30,
+then 60 seconds, or longer if the server asks. If a source fails, the run continues with the others and records the failure in
 that day's totals (`sources`) and the run log (`data/runs/`).
 
 ## Modules and keywords
@@ -38,15 +39,25 @@ contains one of the module's keywords as whole words (case-insensitive). Some wo
 broad alone. These "context keywords" count only when the post also mentions an AI term (AI,
 LLM, ChatGPT, Nvidia, and so on; the full list is in each settings file).
 
+GDELT is the exception. It matches keywords anywhere in an article but returns only the
+headline, so we can't check its matches ourselves. To keep that safe, GDELT gets only
+AI-specific phrases ("AI bubble", "artificial intelligence bubble", "AI winter", "AI slop",
+"AI-generated content" and similar; the `gdelt_keywords` list in each settings file), never a
+generic word like "overvalued" on its own. "AGI" is not sent to GDELT, because in news it often
+means adjusted gross income.
+
 **Bubble Meter** ([`bubble.toml`](../modules/bubble.toml))
 - Keywords: "AI bubble", "AI winter", "AGI", "AI hype", "AI valuations", "AI capex", "AI stocks"
 - Context keywords: "overvalued", "bubble", "hype", "dot-com"
+- GDELT phrases: "AI bubble", "artificial intelligence bubble", "AI winter", "AI hype",
+  "AI valuations", "AI capex", "AI stocks"
 - Labels: **stance** (skeptic, booster, analysis, joke, other) and **subject** (valuations,
   capex, jobs, capabilities, other)
 
 **Slop Index** ([`slop.toml`](../modules/slop.toml))
 - Keywords: "AI slop", "AI-generated", "AI generated", "slopified", "LLM slop"
 - Context keyword: "slop"
+- GDELT phrases: "AI slop", "AI-generated content", "AI generated content", "LLM slop"
 - Label: **where** the slop shows up (search, feeds, marketing, books_and_art, code,
   customer_support, other)
 
@@ -69,25 +80,32 @@ LLM, ChatGPT, Nvidia, and so on; the full list is in each settings file).
 3. **Fixed labels.** The model must reply with JSON that matches a strict schema. Every label
    must be one of the allowed values, and nothing else is allowed in the reply. If a reply
    breaks the schema, that whole batch stays unlabeled.
-4. **Posts are data, not instructions.** Post text goes to the model only inside a marked data
+4. **Off-topic check.** Every post also gets `off_topic`: true when it isn't about AI at all
+   (a housing bubble, "AGI" on a tax form, a launch name used for something else). Off-topic
+   posts are left out of every count, series, share and spike. They stay in the per-post labels
+   file, marked, so the check can be audited. Each run reports the off-topic rate per source.
+5. **Posts are data, not instructions.** Post text goes to the model only inside a marked data
    block, with characters escaped so a post cannot break out of it. The instructions tell the
    model to ignore anything in a post that looks like an instruction. The fixed labels limit
    what a post that tries this could do anyway.
-5. **Request cap.** Each run makes at most a fixed number of model requests (set in
+6. **Request cap.** Each run makes at most a fixed number of model requests (set in
    `config.toml`, kept below the free-tier daily limit). On a very busy day, some posts may not
    be labeled. We then label a random sample, spread across days and modules in proportion to
    their size.
 
 Each daily file reports:
-- `collected`: posts that matched;
-- `classified`: posts with valid labels;
+- `collected`: posts that matched the keywords;
+- `off_topic`: posts the model marked as not about AI;
+- `on_topic`: collected minus off-topic. Posts not labeled because of the request cap are
+  assumed off-topic at the same rate as the labeled ones. This is the count the charts use;
+- `classified`: on-topic posts with valid labels;
 - `labels`: counts among the classified posts;
 - `shares`: those counts divided by `classified`;
-- `estimated`: share × collected. The charts and the spike rule use these estimates.
+- `estimated`: share × on_topic. The charts and the spike rule use these estimates.
 
 ## Spike rule
 
-For each module and day, we check the total post count and every label's estimated count. A
+For each module and day, we check the on-topic post count and every label's estimated count. A
 number is flagged as a spike when **all** of these hold:
 
 - there are at least **5** earlier days of data, out of a baseline of up to **14** days before it;
@@ -95,7 +113,8 @@ number is flagged as a spike when **all** of these hold:
 - it is at least **2×** the baseline mean;
 - it is at least the baseline mean plus **3** standard deviations.
 
-Each spike lists its top links, the highest-scoring posts behind it, in `data/spikes/<date>.json`.
+Each spike lists its top links, the highest-scoring on-topic posts behind it, in
+`data/spikes/<date>.json`.
 These settings are in the `[spikes]` section of `config.toml`.
 
 ## Limits

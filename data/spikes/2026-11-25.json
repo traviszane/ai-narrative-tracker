@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-25",
+  "rule": {
+    "baseline_days": 14,
+    "min_baseline_days": 5,
+    "min_count": 10,
+    "ratio": 2.0,
+    "z": 3.0
+  },
+  "checked": {
+    "bubble": {
+      "baseline_days": 4,
+      "enough_history": false
+    },
+    "slop": {
+      "baseline_days": 4,
+      "enough_history": false
+    }
+  },
+  "spikes": []
+}

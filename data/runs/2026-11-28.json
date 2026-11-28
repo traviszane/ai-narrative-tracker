@@ -1,0 +1,243 @@
+{
+  "run_date": "2026-11-28",
+  "days": [
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-11-28T22:35:23+00:00",
+  "gemini_requests": 166,
+  "request_cap": 200,
+  "classification": {
+    "batches_ok": 166,
+    "batches_failed": 0,
+    "stopped": null,
+    "errors": []
+  },
+  "sources": {
+    "bluesky": {
+      "status": "ok",
+      "ok_queries": 119,
+      "errors": [],
+      "error_count": 0
+    },
+    "gdelt": {
+      "status": "down",
+      "ok_queries": 7,
+      "errors": [
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429"
+      ],
+      "error_count": 5
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 119,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [
+    {
+      "key": "bubble/2026-11-21",
+      "collected": 594,
+      "sampled": 594,
+      "classified": 594,
+      "off_topic": 9,
+      "by_source": {
+        "bluesky": 545,
+        "hn": 49
+      }
+    },
+    {
+      "key": "bubble/2026-11-22",
+      "collected": 463,
+      "sampled": 463,
+      "classified": 463,
+      "off_topic": 5,
+      "by_source": {
+        "bluesky": 421,
+        "gdelt": 7,
+        "hn": 35
+      }
+    },
+    {
+      "key": "bubble/2026-11-23",
+      "collected": 654,
+      "sampled": 654,
+      "classified": 654,
+      "off_topic": 11,
+      "by_source": {
+        "bluesky": 600,
+        "gdelt": 12,
+        "hn": 42
+      }
+    },
+    {
+      "key": "bubble/2026-11-24",
+      "collected": 551,
+      "sampled": 551,
+      "classified": 551,
+      "off_topic": 9,
+      "by_source": {
+        "bluesky": 514,
+        "hn": 37
+      }
+    },
+    {
+      "key": "bubble/2026-11-25",
+      "collected": 698,
+      "sampled": 698,
+      "classified": 698,
+      "off_topic": 51,
+      "by_source": {
+        "bluesky": 545,
+        "gdelt": 116,
+        "hn": 37
+      }
+    },
+    {
+      "key": "bubble/2026-11-26",
+      "collected": 428,
+      "sampled": 428,
+      "classified": 428,
+      "off_topic": 52,
+      "by_source": {
+        "bluesky": 313,
+        "gdelt": 71,
+        "hn": 44
+      }
+    },
+    {
+      "key": "bubble/2026-11-27",
+      "collected": 345,
+      "sampled": 345,
+      "classified": 345,
+      "off_topic": 16,
+      "by_source": {
+        "bluesky": 301,
+        "gdelt": 20,
+        "hn": 24
+      }
+    },
+    {
+      "key": "slop/2026-11-21",
+      "collected": 574,
+      "sampled": 574,
+      "classified": 574,
+      "off_topic": 2,
+      "by_source": {
+        "bluesky": 513,
+        "gdelt": 2,
+        "hn": 59
+      }
+    },
+    {
+      "key": "slop/2026-11-22",
+      "collected": 595,
+      "sampled": 595,
+      "classified": 595,
+      "off_topic": 10,
+      "by_source": {
+        "bluesky": 530,
+        "gdelt": 11,
+        "hn": 54
+      }
+    },
+    {
+      "key": "slop/2026-11-23",
+      "collected": 567,
+      "sampled": 567,
+      "classified": 567,
+      "off_topic": 0,
+      "by_source": {
+        "bluesky": 512,
+        "hn": 55
+      }
+    },
+    {
+      "key": "slop/2026-11-24",
+      "collected": 670,
+      "sampled": 670,
+      "classified": 670,
+      "off_topic": 1,
+      "by_source": {
+        "bluesky": 549,
+        "hn": 121
+      }
+    },
+    {
+      "key": "slop/2026-11-25",
+      "collected": 631,
+      "sampled": 631,
+      "classified": 631,
+      "off_topic": 4,
+      "by_source": {
+        "bluesky": 537,
+        "hn": 94
+      }
+    },
+    {
+      "key": "slop/2026-11-26",
+      "collected": 647,
+      "sampled": 647,
+      "classified": 647,
+      "off_topic": 0,
+      "by_source": {
+        "bluesky": 537,
+        "hn": 110
+      }
+    },
+    {
+      "key": "slop/2026-11-27",
+      "collected": 573,
+      "sampled": 573,
+      "classified": 573,
+      "off_topic": 1,
+      "by_source": {
+        "bluesky": 528,
+        "hn": 45
+      }
+    }
+  ],
+  "off_topic_rate": {
+    "bluesky": {
+      "labeled": 6945,
+      "off_topic": 63,
+      "rate": 0.0091
+    },
+    "gdelt": {
+      "labeled": 239,
+      "off_topic": 107,
+      "rate": 0.4477
+    },
+    "hn": {
+      "labeled": 806,
+      "off_topic": 1,
+      "rate": 0.0012
+    }
+  },
+  "spikes": [
+    "spikes/2026-11-21.json",
+    "spikes/2026-11-22.json",
+    "spikes/2026-11-23.json",
+    "spikes/2026-11-24.json",
+    "spikes/2026-11-25.json",
+    "spikes/2026-11-26.json",
+    "spikes/2026-11-27.json"
+  ],
+  "candidates": {
+    "count": 23,
+    "errors": {
+      "https://deepmind.google/blog/rss.xml": "not well-formed (invalid token): line 1, column 0"
+    }
+  }
+}

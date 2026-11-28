@@ -171,3 +171,20 @@ def test_main_prints_summary(project, monkeypatch, capsys, echo_provider):
     assert daily.main(["--date", "2026-11-28", "--no-candidates"]) == 0
     out = capsys.readouterr().out
     assert "Model requests:" in out and "bubble/2026-11-27" in out
+
+
+def test_off_topic_rate_per_source_and_exclusion(project, stubs, echo_provider):
+    echo_provider["rules"] = [("Thinking about AGI", {"off_topic": True})]  # e.g. adjusted gross income
+    summary = run(stubs)
+    rates = summary["off_topic_rate"]
+    assert rates["hn"]["off_topic"] == 1 and rates["bluesky"]["off_topic"] == 1
+    assert rates["hn"]["rate"] == round(1 / rates["hn"]["labeled"], 4)
+    totals = json.loads((project / "data" / "daily" / "bubble" / "2026-11-27.json").read_text())
+    assert (totals["collected"], totals["off_topic"], totals["on_topic"]) == (22, 2, 20)
+    assert totals["by_source"] == {"bluesky": 10, "hn": 10}
+    assert sum(totals["labels"]["stance"].values()) == 20
+    series = json.loads((project / "data" / "series" / "bubble.json").read_text())["days"][-1]
+    assert series["on_topic"] == 20 and series["off_topic"] == 2
+    labels = json.loads((project / "data" / "labels" / "bubble" / "2026-11-27.json").read_text())
+    assert sum(1 for i in labels if i["off_topic"]) == 2  # kept for audit, flagged
+    assert "Off-topic hn: 1/" in daily.format_summary(summary)

@@ -2,10 +2,12 @@
   "labels": [
     {
       "i": 0,
+      "off_topic": false,
       "where": "search"
     },
     {
       "i": 1,
+      "off_topic": true,
       "where": "other"
     }
   ]

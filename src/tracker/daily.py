@@ -60,7 +60,7 @@ def run(today: date | None = None, *, backfill: int = 0, from_raw: Path | None =
     groups: list[Group] = []
     meta: dict[str, dict] = {}  # group key -> where to write and per-source status
 
-    def gather(module: Module, matcher, first, queries: list[str], day: date, raw_rel: str) -> list[dict]:
+    def gather(module: Module, matcher, first, queries, day: date, raw_rel: str) -> list[dict]:
         if from_raw is not None:
             return _read_jsonl(raw_root / raw_rel)
         found, status = collect_day(sources, module.sources, queries, day, health)
@@ -78,7 +78,7 @@ def run(today: date | None = None, *, backfill: int = 0, from_raw: Path | None =
             continue
         for day in days:
             rel = f"{module.id}/{day.isoformat()}.jsonl"
-            items = gather(module, module.matches, module.first_match, module.queries, day, rel)
+            items = gather(module, module.matches, module.first_match, module.queries_by_source(), day, rel)
             key = f"{module.id}/{day.isoformat()}"
             groups.append(Group(module=module, key=key, items=items))
             meta[key] = {"module": module, "day": day, "rel": rel, "launch": None}
@@ -141,8 +141,10 @@ def run(today: date | None = None, *, backfill: int = 0, from_raw: Path | None =
                            "stopped": stats.stopped, "errors": stats.errors[:20]},
         "sources": health.summary(),
         "groups": [{"key": g.key, "collected": len(g.items), "sampled": g.sampled,
-                    "classified": sum(1 for i in g.items if i.get("labels")),
+                    "classified": sum(1 for i in g.items if i.get("off_topic") is not None),
+                    "off_topic": sum(1 for i in g.items if i.get("off_topic")),
                     "by_source": _by_source(g.items)} for g in groups],
+        "off_topic_rate": off_topic_rates(groups),
         "spikes": [str(p.relative_to(data)) for p in spike_files],
         "candidates": candidate_info,
     }
@@ -193,6 +195,21 @@ def write_spikes(config: Config, modules: dict[str, Module], series: dict[str, d
     })
 
 
+def off_topic_rates(groups: list[Group]) -> dict[str, dict]:
+    """Per source: labeled items, how many were off topic, and the rate."""
+    out: dict[str, dict] = {}
+    for g in groups:
+        for i in g.items:
+            if i.get("off_topic") is None:
+                continue
+            row = out.setdefault(i["source"], {"labeled": 0, "off_topic": 0})
+            row["labeled"] += 1
+            row["off_topic"] += int(i["off_topic"])
+    for row in out.values():
+        row["rate"] = round(row["off_topic"] / row["labeled"], 4) if row["labeled"] else 0.0
+    return dict(sorted(out.items()))
+
+
 def _by_source(items: list[dict]) -> dict[str, int]:
     out: dict[str, int] = {}
     for i in items:
@@ -235,8 +252,11 @@ def format_summary(s: dict) -> str:
         lines.append(f"Classification stopped early: {s['classification']['stopped']}")
     for name, info in s["sources"].items():
         lines.append(f"Source {name}: {info['status']} ({info['ok_queries']} ok, {info['error_count']} errors)")
+    for name, row in s.get("off_topic_rate", {}).items():
+        lines.append(f"Off-topic {name}: {row['off_topic']}/{row['labeled']} = {row['rate']:.1%}")
     for g in s["groups"]:
-        lines.append(f"  {g['key']}: {g['collected']} collected, {g['classified']} classified {g['by_source']}")
+        lines.append(f"  {g['key']}: {g['collected']} collected, {g['classified']} labeled, "
+                     f"{g['off_topic']} off-topic {g['by_source']}")
     return "\n".join(lines)
 
 
