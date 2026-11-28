@@ -21,3 +21,6 @@ dist/
 
 # Agent-local settings (shared skills in .agents/ are committed)
 .claude/settings.local.json
+
+# Raw collected text: never committed (uploaded as a GitHub Actions artifact instead)
+data/raw/

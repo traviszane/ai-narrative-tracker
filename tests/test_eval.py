@@ -11,14 +11,17 @@ spec.loader.exec_module(run_eval)
 def test_score_one():
     assert run_eval.score_one({"sentiment": "neutral", "x": 1}, {"sentiment": "neutral"})
     assert not run_eval.score_one({"sentiment": "positive"}, {"sentiment": "neutral"})
+    assert run_eval.score_one({"labels": [{"i": 0, "where": "code"}]}, {"labels": [{"i": 0, "where": "code"}]})
     assert run_eval.score_one("hi", {"text": "hi"})
 
 
 def test_eval_runner_scores_examples(project, tmp_path):
     examples = tmp_path / "ex.jsonl"
+    fake = json.loads((REPO / "prompts" / "fake" / "classify_bubble.json").read_text())
     rows = [
-        {"prompt": "summarize", "schema": "summary", "inputs": {"items": "a"}, "expected": {"sentiment": "neutral"}},
-        {"prompt": "summarize", "schema": "summary", "inputs": {"items": "b"}, "expected": {"sentiment": "positive"}},
+        {"prompt": "classify_bubble", "schema": "classify_bubble", "inputs": {"posts": "[]"}, "expected": fake},
+        {"prompt": "classify_bubble", "schema": "classify_bubble", "inputs": {"posts": "[]"},
+         "expected": {"labels": [{"i": 0, "stance": "joke", "subject": "other"}]}},
         {"prompt": "missing_prompt", "inputs": {}, "expected": {"text": "x"}},
     ]
     examples.write_text("\n".join(json.dumps(r) for r in rows))
@@ -26,3 +29,8 @@ def test_eval_runner_scores_examples(project, tmp_path):
     assert (report["passed"], report["total"]) == (1, 3)
     assert run_eval.main([str(examples), "--min-score", "0.5"]) == 1
     assert run_eval.main([str(examples)]) == 0
+
+
+def test_repo_examples_cover_every_module():
+    rows = [json.loads(line) for line in (REPO / "evals" / "examples.jsonl").read_text().splitlines()]
+    assert {r["prompt"] for r in rows} == {"classify_bubble", "classify_slop", "classify_launch"}

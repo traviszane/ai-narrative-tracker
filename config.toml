@@ -4,23 +4,70 @@
 [ai]
 # "fake" returns canned responses (offline, free, used by tests).
 # "gemini" calls the Gemini API with GEMINI_API_KEY from .env or the environment.
-# The APP_PROVIDER environment variable overrides this value.
+# The TRACKER_PROVIDER environment variable overrides this value.
 provider = "fake"
-# Gemini free tier. Checked 2026-11-28 at https://ai.google.dev/gemini-api/docs/models
+# Gemini free tier. Checked 2026-11-28 in Google AI Studio (aistudio.google.com/rate-limit):
+# Gemini 3.5 Flash-Lite free tier = 15 RPM, 250K TPM, 500 RPD (per Google Cloud project).
 model = "gemini-3.5-flash-lite"
-temperature = 0.2
-batch_size = 10
+temperature = 0.0
+# Posts per classification request.
+batch_size = 50
+# Hard cap on model requests in one run (retries count). 200 leaves room for a backfill and a
+# scheduled run on the same day, plus manual testing, inside the 500 RPD free limit.
+max_requests_per_run = 200
+# 5 s between requests = at most 12 RPM, under the 15 RPM limit.
+min_seconds_between_requests = 5.0
+# Long posts are cut to this many characters before classification (~150 tokens).
+max_chars_per_item = 600
 
 [ai.retry]
-max_retries = 5        # extra attempts after the first, on rate limits only
-base_delay = 2.0       # seconds; doubles each retry
+max_retries = 3        # extra attempts after the first, on rate limits only
+base_delay = 5.0       # seconds; doubles each retry
 max_delay = 60.0
+
+[http]
+user_agent = "ai-narrative-tracker/0.1 (+https://github.com/traviszane/ai-narrative-tracker)"
+timeout = 30
+max_retries = 2        # per request, on 429 and 5xx
+retry_delay = 10.0     # seconds; doubles each retry
+
+# Per-source limits. "min_interval" is the minimum gap between two requests to that source.
+[sources.hn]
+enabled = true
+min_interval = 0.5     # Algolia allows 10,000 requests/hour
+hits_per_page = 100
+max_pages = 5          # per keyword per day
+
+[sources.bluesky]
+enabled = true
+min_interval = 1.0
+limit = 100
+max_pages = 3          # per keyword per day
+
+[sources.gdelt]
+enabled = true
+min_interval = 6.0     # GDELT asks for at most one request every 5 seconds
+max_records = 250      # GDELT maximum per query
+
+[launches]
+reaction_days = 7            # days of reaction tracked per approved launch (launch day + 6)
+candidate_lookback_days = 14 # how far back the candidate suggester looks
+candidate_keep_days = 45     # candidates older than this drop out of candidates.json
+
+[spikes]
+baseline_days = 14     # days before the target day used as the baseline
+min_baseline_days = 5  # need at least this many baseline days to flag anything
+min_count = 10         # never flag a count below this
+ratio = 2.0            # count must be at least ratio x baseline mean ...
+z = 3.0                # ... and at least mean + z x standard deviation
+top_links = 5          # links listed per spike
 
 [paths]
 prompts = "prompts"
 schemas = "schemas"
 fake_responses = "prompts/fake"
+modules = "modules"
+approved_launches = "launches/approved.toml"
 data = "data"
-input = "data/input/items.jsonl"
-output = "data/output"
+raw = "data/raw"       # gitignored; uploaded as a GitHub Actions artifact instead
 evals = "evals/examples.jsonl"

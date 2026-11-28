@@ -1,6 +1,6 @@
 import os
 
-from app.config import load_config
+from tracker.config import load_config
 
 from conftest import REPO
 
@@ -14,15 +14,22 @@ def test_loads_repo_config():
     assert config.path("prompts") == REPO / "prompts"
 
 
-def test_app_config_env_and_relative_paths(project):
+def test_tracker_config_env_and_relative_paths(project):
     config = load_config()
     assert config.root == project
-    assert config.path("output") == project / "data" / "output"
+    assert config.path("raw") == project / "data" / "raw"
     assert config.batch_size == 2
 
 
-def test_app_provider_env_overrides(project, monkeypatch):
-    monkeypatch.setenv("APP_PROVIDER", "gemini")
+def test_repo_config_request_cap_is_below_free_tier():
+    config = load_config(REPO / "config.toml")
+    assert 0 < config.max_requests < 500  # Gemini 3.5 Flash-Lite free tier: 500 RPD
+    assert config.min_request_gap >= 60 / 15  # 15 RPM
+    assert config.batch_size == 50
+
+
+def test_tracker_provider_env_overrides(project, monkeypatch):
+    monkeypatch.setenv("TRACKER_PROVIDER", "gemini")
     assert load_config().provider == "gemini"
 
 

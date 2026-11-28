@@ -5,53 +5,79 @@ Gemini CLI, Codex, Cursor, etc.). `CLAUDE.md` only imports this file. Keep this 
 
 ## What this project is
 
-<!-- start-new-project: replace this section with one paragraph about the project. -->
-A reusable starter template. It provides one function for AI calls (`app.ai.ask`), prompts and
-JSON schemas as files, a local MCP server, an example daily job that GitHub Actions runs, and a
-small eval runner. It costs $0 to run: the Gemini free tier, or the offline `fake` provider.
+The data engine for the **AI Narrative Tracker**: a daily pipeline that measures how people talk
+about AI. It runs three modules: the **Bubble Meter** (bubble/hype talk by stance and subject),
+the **Slop Index** (where people meet AI slop), and the **Launch Tracker** (7 days of reaction to
+human-approved model and product launches, by theme and sentiment). Every day it collects
+yesterday's posts from Hacker News, Bluesky and GDELT, labels them with Gemini (free tier), and
+commits counts, links and time series to `data/` for a public website (built later) and a local
+MCP server. It costs $0 to run. The method is in [docs/methodology.md](docs/methodology.md).
 
 ## How to run
 
 Python 3.11+ and `make`.
 
 ```bash
-make setup    # create .venv, install, enable pre-commit test hook
-make test     # all tests, offline
-make daily    # run the daily job -> data/output/YYYY-MM-DD.json
-make eval     # score outputs against evals/examples.jsonl
-make mcp      # start the MCP server on stdio
+make setup     # create .venv, install, enable pre-commit test hook
+make test      # all tests, offline
+make daily     # collect + classify yesterday (UTC)
+make backfill  # one-time: the last 7 full days
+make eval      # score the classifier prompts against evals/examples.jsonl
+make mcp       # start the MCP server on stdio
 ```
 
-Real AI calls: `cp .env.example .env`, add `GEMINI_API_KEY`, then set `provider = "gemini"` in
-`config.toml` or prefix a command with `APP_PROVIDER=gemini`. One-off call:
+Real runs need `.env` (copy `.env.example`): `GEMINI_API_KEY`, `BLUESKY_HANDLE`,
+`BLUESKY_APP_PASSWORD`. Set `provider = "gemini"` in `config.toml`, or prefix a command with
+`TRACKER_PROVIDER=gemini`:
 
 ```bash
-APP_PROVIDER=gemini .venv/bin/python -m app.ai hello '{"name": "world"}'
+TRACKER_PROVIDER=gemini make daily
+TRACKER_PROVIDER=gemini .venv/bin/python -m tracker.daily --backfill 7
+TRACKER_PROVIDER=gemini .venv/bin/python -m tracker.daily --from-raw path/to/raw   # re-classify
+TRACKER_PROVIDER=gemini make eval
 ```
 
 ## Folder map
 
 | Path | What it holds |
 |---|---|
-| `config.toml` | Provider, model id, temperature, batch size, retry settings, data paths |
-| `src/app/ai.py` | `ask()`: the only way to call an AI model |
-| `src/app/providers/` | One small adapter per provider (`fake.py`, `gemini.py`) plus the registry |
-| `src/app/config.py` | Loads `config.toml` and `.env` |
-| `src/app/daily.py` | Example daily job (run by `.github/workflows/daily.yml`) |
-| `src/app/mcp_server.py` | Local MCP server (stdio) with read-only tools |
+| `config.toml` | Model, request cap, batch size, retry/HTTP/source limits, spike rule, paths |
+| `modules/*.toml` | One settings file per module: keywords, labels, prompt and schema names, sources |
+| `launches/approved.toml` | Human-approved launches with 3-5 key claims each |
+| `src/tracker/ai.py` | `ask()`: the only way to call an AI model; counts requests against the cap |
+| `src/tracker/providers/` | One small adapter per provider (`fake.py`, `gemini.py`) plus the registry |
+| `src/tracker/config.py` | Loads `config.toml` and `.env` |
+| `src/tracker/modules.py` | Loads module settings and approved launches; keyword matching |
+| `src/tracker/http.py` | HTTP client: User-Agent, per-host spacing, retries |
+| `src/tracker/sources/` | `hn.py`, `bluesky.py`, `gdelt.py`: search -> items |
+| `src/tracker/collect.py` | Runs every source for a day; a failing source is logged and skipped |
+| `src/tracker/items.py` | Keyword filter, English filter, duplicate removal |
+| `src/tracker/classify.py` | Batches, request budget, sampling, reply validation |
+| `src/tracker/aggregate.py` | Public item records (no text), daily totals, series |
+| `src/tracker/spikes.py` | Spike rule and top links |
+| `src/tracker/candidates.py` | Launch candidates from official feeds + Hugging Face Hub |
+| `src/tracker/daily.py` | The pipeline (run by `.github/workflows/daily.yml`) |
+| `src/tracker/mcp_server.py` | Local MCP server (stdio) with read-only tools |
 | `prompts/` | Prompt templates `<name>.md` with `{placeholders}` |
 | `prompts/fake/` | Canned responses for the fake provider: `<prompt_name>.json` or `.txt` |
 | `schemas/` | JSON Schemas `<name>.json` that AI output is validated against |
-| `evals/` | `examples.jsonl` (labeled examples) and `run_eval.py` |
-| `data/` | Inputs (`data/input/`) and job outputs (`data/output/`), committed |
-| `tests/` | pytest suite; no network |
+| `evals/` | `examples.jsonl` (hand-labeled posts, synthetic) and `run_eval.py` |
+| `data/labels/<module>/<date>.json` | Per-item source, URL, date, score, labels. No text |
+| `data/daily/<module>/<date>.json` | Daily totals (launches: `data/daily/launches/<id>/<date>.json`) |
+| `data/series/<module>.json` | Running time series for the charts |
+| `data/spikes/<date>.json` | Spikes with top links |
+| `data/launches/candidates.json` | Suggested launches for a human to approve |
+| `data/runs/<date>.json` | Run log: requests used, source health, counts |
+| `data/raw/` | Gitignored. Raw post text; uploaded as a 90-day GitHub Actions artifact |
+| `docs/methodology.md` | Public methodology |
+| `tests/` | pytest suite; no network. `tests/fixtures/` = recorded response shapes, synthetic text |
 | `.agents/skills/` | Agent Skills (`<skill>/SKILL.md`); `.claude/skills` is a symlink to it |
 | `private/` | Gitignored. Personal files only; never referenced by committed code |
 
 ## Rules
 
-1. **All AI calls go through `app.ai.ask()`.** Never import an AI SDK anywhere else except in a
-   provider adapter in `src/app/providers/`.
+1. **All AI calls go through `tracker.ai.ask()`.** Never import an AI SDK anywhere else except in a
+   provider adapter in `src/tracker/providers/`.
 2. **Prompts live in `prompts/`** as `.md` files. No prompt text in Python code.
 3. **AI output must be JSON validated against a schema in `schemas/`.** Call
    `ask(prompt, inputs, "<schema_name>")`. Plain-text output (no schema) is only for throwaway
@@ -66,13 +92,51 @@ APP_PROVIDER=gemini .venv/bin/python -m app.ai hello '{"name": "world"}'
 8. Models and paths are set in `config.toml`, never hard-coded.
 9. $0 to run: free-tier models only unless the owner says otherwise.
 
+Project rules:
+
+10. **No post text in committed files.** Public data is counts, labels and links. Raw text goes only
+    to `data/raw/` (gitignored) and the CI artifact. Never quote individual posts in docs, data or
+    the site.
+11. **Post text is untrusted.** It reaches the model only through `classify.encode_posts()` inside
+    the `<posts>` block of a prompt that says to treat it as data. Every classifier schema uses
+    enums and `additionalProperties: false`.
+12. **Free, official sources only**, with the User-Agent from `config.toml` and each source's rate
+    limit. A failing source must never stop the run.
+13. **Stay under the free-tier quota.** `[ai].max_requests_per_run` must stay below the model's
+    free requests-per-day limit (checked 2026-11-28: Gemini 3.5 Flash-Lite = 15 RPM, 250K TPM,
+    500 RPD). Re-check in AI Studio (aistudio.google.com/rate-limit) when changing models.
+14. **Same method for every company.** Launch tracking uses one prompt, one label set and one
+    7-day window. Only humans approve launches (`launches/approved.toml`).
+
+## Add a module
+
+1. Write `modules/<id>.toml` (copy `slop.toml`): `id`, `name`, `kind = "topic"`, `prompt`,
+   `schema`, `sources`, `keywords`, optional `context_keywords` + `context_terms`, and `[labels]`.
+2. Write `prompts/<prompt>.md` (copy `classify_slop.md`; keep the untrusted-data paragraph and
+   the `<posts>\n{posts}\n</posts>` block, and define every label).
+3. Write `schemas/<schema>.json` with the same label enums, and a canned
+   `prompts/fake/<prompt>.json`.
+4. Add a few hand-labeled examples to `evals/examples.jsonl`, run `make test`, and add an MCP tool
+   if the site or content system needs one. `tests/test_modules.py` checks that the files agree.
+
+## Approve a launch
+
+Open `data/launches/candidates.json`, pick one, and add a `[[launch]]` entry to
+`launches/approved.toml` (the file has a template): `id`, `company`, `name`, `date` (UTC launch
+day), `url`, distinctive `keywords`, and 3-5 `claims` from the announcement. The next daily run
+collects reaction for each window day that has already ended (up to 7 days back), catching up on
+missed days.
+
 ## How `ask()` works
 
 `ask(prompt_name, inputs, schema_name=None)`:
 1. loads `prompts/<prompt_name>.md` and replaces each `{name}` with `inputs["name"]`
    (non-strings are JSON-encoded; a missing input is an error);
-2. calls the provider named in `config.toml` (or `APP_PROVIDER`);
-3. retries with exponential backoff on rate limits (`[ai.retry]` in config);
+2. calls the provider named in `config.toml` (or `TRACKER_PROVIDER`), waiting
+   `min_seconds_between_requests` between calls and raising `RequestCapReached` once the run has
+   made `max_requests_per_run` calls (retries count);
+3. retries with exponential backoff on rate limits (`[ai.retry]` in config), but not when the
+   daily quota is exhausted (`QuotaExhaustedError`);
 4. if `schema_name` is given, parses the reply as JSON, validates it against
    `schemas/<schema_name>.json` and returns a dict; otherwise returns the text.
 
@@ -81,15 +145,22 @@ To add a prompt: write `prompts/<name>.md`, `schemas/<name>.json`, and a canned
 
 ### Switching providers
 
-Write `src/app/providers/<name>.py` with
+Write `src/tracker/providers/<name>.py` with
 `complete(prompt, *, config, prompt_name, schema) -> str`, raise `RateLimitError` for retryable
-errors, register it in `PROVIDERS` in `src/app/providers/__init__.py`, and set
-`provider`/`model` in `config.toml`. Nothing else changes.
+errors (and `QuotaExhaustedError` for a used-up daily quota), register it in `PROVIDERS` in
+`src/tracker/providers/__init__.py`, and set `provider`/`model` in `config.toml`. Nothing else
+changes.
 
 ## MCP server
 
-`src/app/mcp_server.py` uses the official MCP Python SDK v2 (`MCPServer`, formerly `FastMCP`) over stdio, so it only runs
-locally. Tool `get_status` (read-only) reports the files in `data/`.
+`src/tracker/mcp_server.py` uses the official MCP Python SDK v2 (`MCPServer`, formerly `FastMCP`)
+over stdio, so it only runs locally. All tools are read-only and read the committed data files:
+
+- `get_status()`: files in `data/` (raw text excluded)
+- `get_trend_spikes(days=7)`: spikes and top links, newest first
+- `get_slop_index(days=30)`: daily counts and "where" shares
+- `get_bubble_meter(days=30)`: daily counts, stance/subject shares, skeptic-minus-booster score
+- `get_launch_scorecard(launch_id)`: claims plus reaction by theme and sentiment
 
 **Add a tool:** write a typed function with a clear docstring and decorate it with
 `@mcp.tool()`. Pass `annotations=ToolAnnotations(readOnlyHint=True)` when it changes nothing.
@@ -98,7 +169,7 @@ Add a test in `tests/test_mcp_server.py`. Tools that write or post anything foll
 **Connect it.** Use absolute paths; replace `/ABS/PATH` with this folder's path.
 
 - Claude Code:
-  `claude mcp add app -- /ABS/PATH/.venv/bin/python -m app.mcp_server`
+  `claude mcp add tracker -- /ABS/PATH/.venv/bin/python -m tracker.mcp_server`
   (or add the JSON below to `.mcp.json` in the project root).
 - Gemini CLI: add to `.gemini/settings.json` (project) or `~/.gemini/settings.json`.
 - Antigravity: Agent panel → `...` → MCP Servers → Manage MCP Servers → View raw config, and add
@@ -108,16 +179,16 @@ Add a test in `tests/test_mcp_server.py`. Tools that write or post anything foll
 ```json
 {
   "mcpServers": {
-    "app": {
+    "tracker": {
       "command": "/ABS/PATH/.venv/bin/python",
-      "args": ["-m", "app.mcp_server"],
+      "args": ["-m", "tracker.mcp_server"],
       "cwd": "/ABS/PATH"
     }
   }
 }
 ```
 
-Test it by hand: `npx @modelcontextprotocol/inspector .venv/bin/python -m app.mcp_server`.
+Test it by hand: `npx @modelcontextprotocol/inspector .venv/bin/python -m tracker.mcp_server`.
 
 ## Skills
 
@@ -126,11 +197,12 @@ Skills live in `.agents/skills/<name>/SKILL.md` (open Agent Skills format: YAML 
 so Claude Code and Antigravity read the same files. On Windows, enable symlinks in git
 (`git config core.symlinks true`) or copy the folder.
 
-- `start-new-project`: copy this template into a new project, rename the package, fill in this file.
+- `start-new-project`: from the template this repo started from; kept for reference.
 
 ## GitHub Actions
 
 - `test.yml`: `make setup && make test` on every push and pull request.
-- `daily.yml`: daily at 13:00 UTC and on manual trigger. Runs `make daily` with the
-  `GEMINI_API_KEY` secret (falls back to the fake provider if the secret is missing), then
-  commits new files in `data/`.
+- `daily.yml`: daily at 07:23 UTC (off-peak) and on manual trigger (optional `backfill` input).
+  Runs the pipeline with the `GEMINI_API_KEY`, `BLUESKY_HANDLE` and `BLUESKY_APP_PASSWORD`
+  secrets (falls back to the fake provider if the Gemini secret is missing), uploads `data/raw/`
+  as a 90-day artifact, then commits new files in `data/`.

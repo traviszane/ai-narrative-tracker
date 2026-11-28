@@ -1,43 +1,57 @@
-# agent-project-template
+# AI Narrative Tracker
 
-A starter template for small AI projects that run for $0 and work in any coding agent.
+A daily pipeline that measures how people talk about AI, using free, official sources and the
+Gemini free tier. This repo is the data engine; the public website comes later.
 
-- **One function for AI:** `app.ai.ask(prompt_name, inputs, schema_name)` loads a prompt from
-  `prompts/`, calls Gemini (free tier) or an offline fake, retries on rate limits, and validates
-  JSON output against `schemas/`.
-- **Local MCP server** with an example read-only tool.
-- **Daily job** run by GitHub Actions that commits its output to `data/`.
-- **Evals:** labeled examples plus a scoring script.
-- **Agent-neutral:** instructions in `AGENTS.md`, skills in `.agents/skills/`.
+- **Bubble Meter:** talk of an AI bubble, AI winter, AGI and hype, labeled by stance (skeptic,
+  booster, analysis, joke) and subject (valuations, capex, jobs, capabilities).
+- **Slop Index:** where people run into AI slop: search, feeds, marketing, books and art, code,
+  customer support.
+- **Launch Tracker:** 7 days of reaction to approved launches from Anthropic, OpenAI, Google,
+  Apple, Meta, xAI, DeepSeek, Mistral and Qwen, by theme (price, speed, coding, refusals,
+  benchmarks, availability) and sentiment.
 
-## Quick start
+Sources: Hacker News (Algolia API), Bluesky (post search), GDELT (news). No X, Reddit or LinkedIn.
+We publish counts and links, never quotes from posts. See the
+[methodology](docs/methodology.md).
+
+## Data
+
+| File | What it is |
+|---|---|
+| `data/series/<module>.json` | Time series for the charts |
+| `data/daily/<module>/<date>.json` | Daily totals |
+| `data/labels/<module>/<date>.json` | Per-post source, link, date and labels (no text) |
+| `data/spikes/<date>.json` | Labels well above their 14-day baseline, with top links |
+| `data/launches/candidates.json` | Launches suggested for approval |
+
+Updated daily at about 07:23 UTC by GitHub Actions.
+
+## Run it
 
 ```bash
-git clone https://github.com/<you>/<new-project>.git && cd <new-project>
 make setup
 make test
-cp .env.example .env   # then paste your GEMINI_API_KEY into .env
-APP_PROVIDER=gemini make daily
+cp .env.example .env   # add GEMINI_API_KEY, BLUESKY_HANDLE, BLUESKY_APP_PASSWORD
+TRACKER_PROVIDER=gemini make daily
 ```
 
-Without a key, `make daily` uses the offline fake provider. Get a free key at
-https://aistudio.google.com/apikey.
+- Gemini key (free): https://aistudio.google.com/apikey
+- Bluesky app password: in Bluesky, Settings → Privacy and security → App passwords → Add App
+  Password.
 
-## Open this in any coding agent
+Without a Gemini key, `make daily` uses the offline fake provider.
 
-All agent instructions live in [AGENTS.md](AGENTS.md).
+## Approve a launch
 
-- **Claude Code:** open the folder (`claude` in it). `CLAUDE.md` imports `AGENTS.md`, and
-  `.claude/skills` points to `.agents/skills`.
-- **Google Antigravity:** open the folder as a workspace. It reads `AGENTS.md` and
-  `.agents/skills/`.
-- **Anything else** (Gemini CLI, Codex, Cursor, ...): open the folder, tell the agent to read
-  `AGENTS.md`, then run `make test`.
+Pick one from `data/launches/candidates.json` and add it to
+[`launches/approved.toml`](launches/approved.toml) with 3-5 key claims. The next run tracks its
+reaction.
 
-## Start a new project from this template
+## For coding agents
 
-See [.agents/skills/start-new-project/SKILL.md](.agents/skills/start-new-project/SKILL.md), or ask
-your agent to "start a new project from this template".
+All agent instructions live in [AGENTS.md](AGENTS.md). `CLAUDE.md` imports it, and
+`.claude/skills` points to `.agents/skills`.
 
 ## License
 

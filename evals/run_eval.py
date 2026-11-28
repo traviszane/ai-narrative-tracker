@@ -6,7 +6,7 @@ An example passes when every expected field equals the output's field
 (for string outputs, use {"expected": {"text": "..."}}).
 
 Run: make eval   or   python evals/run_eval.py [examples.jsonl] [--min-score 0.8]
-With the fake provider the score only checks plumbing; use APP_PROVIDER=gemini for a real eval.
+With the fake provider the score only checks plumbing; use TRACKER_PROVIDER=gemini for a real eval.
 """
 
 from __future__ import annotations
@@ -16,8 +16,8 @@ import json
 import sys
 from pathlib import Path
 
-from app.ai import ask
-from app.config import load_config
+from tracker.ai import ask
+from tracker.config import load_config
 
 
 def score_one(output: dict | str, expected: dict) -> bool:

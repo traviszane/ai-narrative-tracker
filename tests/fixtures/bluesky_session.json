@@ -1,0 +1,7 @@
+{
+ "did": "did:plc:me",
+ "handle": "me.bsky.social",
+ "accessJwt": "test-access-token",
+ "refreshJwt": "test-refresh",
+ "active": true
+}

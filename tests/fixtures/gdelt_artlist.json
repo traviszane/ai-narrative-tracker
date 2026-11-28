@@ -1,0 +1,34 @@
+{
+ "articles": [
+  {
+   "url": "https://news.example.com/2026/11/27/ai-bubble-warning?utm_source=feed",
+   "url_mobile": "",
+   "title": "Investors warn of AI bubble as chip stocks slide",
+   "seendate": "20261127T143000Z",
+   "socialimage": "",
+   "domain": "news.example.com",
+   "language": "English",
+   "sourcecountry": "United States"
+  },
+  {
+   "url": "https://www.news.example.com/2026/11/27/ai-bubble-warning",
+   "url_mobile": "",
+   "title": "Investors warn of AI bubble as chip stocks slide",
+   "seendate": "20261127T150000Z",
+   "socialimage": "",
+   "domain": "news.example.com",
+   "language": "English",
+   "sourcecountry": "United States"
+  },
+  {
+   "url": "https://other.example.org/ai-winter",
+   "url_mobile": "",
+   "title": "Is an AI winter coming?",
+   "seendate": "20261127T080000Z",
+   "socialimage": "",
+   "domain": "other.example.org",
+   "language": "English",
+   "sourcecountry": "United Kingdom"
+  }
+ ]
+}

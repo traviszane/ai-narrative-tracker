@@ -1,0 +1,16 @@
+# Slop Index: where are people running into low-quality AI-generated content?
+id = "slop"
+name = "Slop Index"
+kind = "topic"
+prompt = "classify_slop"
+schema = "classify_slop"
+sources = ["hn", "bluesky", "gdelt"]
+
+keywords = ["AI slop", "AI-generated", "AI generated", "slopified", "LLM slop"]
+
+# "slop" alone means many things; count it only in an AI context.
+context_keywords = ["slop"]
+context_terms = ["AI", "A.I.", "LLM", "LLMs", "ChatGPT", "Gemini", "Claude", "generated", "generative", "chatbot", "Midjourney", "Sora"]
+
+[labels]
+where = ["search", "feeds", "marketing", "books_and_art", "code", "customer_support", "other"]

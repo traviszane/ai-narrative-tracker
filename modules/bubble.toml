@@ -1,0 +1,20 @@
+# Bubble Meter: is AI talk skeptical or bullish, and about what?
+id = "bubble"
+name = "Bubble Meter"
+kind = "topic"                 # "topic" = tracked every day; "launches" = per approved launch
+prompt = "classify_bubble"     # prompts/<prompt>.md
+schema = "classify_bubble"     # schemas/<schema>.json
+sources = ["hn", "bluesky", "gdelt"]
+
+# Searched as-is. A post counts if it contains one of these (case-insensitive, whole words).
+keywords = ["AI bubble", "AI winter", "AGI", "AI hype", "AI valuations", "AI capex", "AI stocks"]
+
+# Too broad alone. Searched as "<term> AI", and a post counts only if it also mentions a
+# context term.
+context_keywords = ["overvalued", "bubble", "hype", "dot-com"]
+context_terms = ["AI", "A.I.", "LLM", "LLMs", "OpenAI", "Anthropic", "Nvidia", "ChatGPT", "Gemini", "Claude", "artificial intelligence"]
+
+# Label fields and their allowed values. Must match the enums in the schema.
+[labels]
+stance = ["skeptic", "booster", "analysis", "joke", "other"]
+subject = ["valuations", "capex", "jobs", "capabilities", "other"]

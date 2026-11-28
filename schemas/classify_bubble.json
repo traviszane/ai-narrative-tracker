@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "classify_bubble",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "labels"
+  ],
+  "properties": {
+    "labels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "i",
+          "stance",
+          "subject"
+        ],
+        "properties": {
+          "i": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "The post's i value"
+          },
+          "stance": {
+            "type": "string",
+            "enum": [
+              "skeptic",
+              "booster",
+              "analysis",
+              "joke",
+              "other"
+            ]
+          },
+          "subject": {
+            "type": "string",
+            "enum": [
+              "valuations",
+              "capex",
+              "jobs",
+              "capabilities",
+              "other"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -2,8 +2,15 @@ name: daily
 
 on:
   schedule:
-    - cron: "0 13 * * *" # 13:00 UTC every day
+    # 07:23 UTC: off-peak (not on the hour, when GitHub's scheduler is busiest), and after the
+    # UTC day being collected has fully ended.
+    - cron: "23 7 * * *"
   workflow_dispatch:
+    inputs:
+      backfill:
+        description: "Collect the last N full days instead of just yesterday (0 = normal run)"
+        required: false
+        default: "0"
 
 permissions:
   contents: write
@@ -15,6 +22,7 @@ concurrency:
 jobs:
   daily:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,12 +30,24 @@ jobs:
           python-version: "3.12"
       - run: make setup
       - run: make test
-      - name: Run daily job
+      - name: Run the pipeline
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
           # Real Gemini calls when the secret exists, otherwise the free offline fake provider.
-          APP_PROVIDER: ${{ secrets.GEMINI_API_KEY != '' && 'gemini' || 'fake' }}
-        run: make daily
+          TRACKER_PROVIDER: ${{ secrets.GEMINI_API_KEY != '' && 'gemini' || 'fake' }}
+          BACKFILL: ${{ inputs.backfill || '0' }}
+        run: .venv/bin/python -m tracker.daily --backfill "$BACKFILL"
+      # Raw text (for re-classification) is never committed; it is kept as an artifact for 90 days.
+      - name: Upload raw text
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-${{ github.run_id }}
+          path: data/raw/
+          retention-days: 90
+          if-no-files-found: ignore
       - name: Commit new data
         run: |
           git config user.name "github-actions[bot]"
@@ -35,7 +55,11 @@ jobs:
           git add data/
           if git diff --cached --quiet; then
             echo "No new data."
-          else
-            git commit -m "daily: $(date -u +%Y-%m-%d)"
-            git push
+            exit 0
           fi
+          git commit -m "daily: $(date -u +%Y-%m-%d)"
+          for attempt in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 10
+          done
+          exit 1

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "classify_slop",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "labels"
+  ],
+  "properties": {
+    "labels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "i",
+          "where"
+        ],
+        "properties": {
+          "i": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "The post's i value"
+          },
+          "where": {
+            "type": "string",
+            "enum": [
+              "search",
+              "feeds",
+              "marketing",
+              "books_and_art",
+              "code",
+              "customer_support",
+              "other"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+ "posts": [
+  {
+   "uri": "at://did:plc:test1/app.bsky.feed.post/3kpost1",
+   "cid": "bafy1",
+   "author": {
+    "did": "did:plc:test1",
+    "handle": "user1.bsky.social",
+    "displayName": "User 1",
+    "labels": []
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "createdAt": "2026-11-27T11:00:00.000Z",
+    "langs": [
+     "en"
+    ],
+    "text": "Every search result is AI slop now."
+   },
+   "replyCount": 0,
+   "repostCount": 1,
+   "likeCount": 10,
+   "quoteCount": 0,
+   "bookmarkCount": 0,
+   "indexedAt": "2026-11-27T11:00:01.000Z",
+   "labels": []
+  },
+  {
+   "uri": "at://did:plc:test2/app.bsky.feed.post/3kpost2",
+   "cid": "bafy2",
+   "author": {
+    "did": "did:plc:test2",
+    "handle": "user2.bsky.social",
+    "displayName": "User 2",
+    "labels": []
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "createdAt": "2026-11-27T12:00:00.000Z",
+    "langs": [
+     "es"
+    ],
+    "text": "La IA slop est\u00e1 en todas partes."
+   },
+   "replyCount": 0,
+   "repostCount": 1,
+   "likeCount": 2,
+   "quoteCount": 0,
+   "bookmarkCount": 0,
+   "indexedAt": "2026-11-27T12:00:01.000Z",
+   "labels": []
+  },
+  {
+   "uri": "at://did:plc:test3/app.bsky.feed.post/3kpost3",
+   "cid": "bafy3",
+   "author": {
+    "did": "did:plc:test3",
+    "handle": "user3.bsky.social",
+    "displayName": "User 3",
+    "labels": []
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "createdAt": "2026-11-27T13:00:00.000Z",
+    "langs": [
+     "en"
+    ],
+    "text": "AI slop in my feed again, and the slop is winning."
+   },
+   "replyCount": 0,
+   "repostCount": 1,
+   "likeCount": 5,
+   "quoteCount": 0,
+   "bookmarkCount": 0,
+   "indexedAt": "2026-11-27T13:00:01.000Z",
+   "labels": []
+  }
+ ],
+ "hitsTotal": 3
+}

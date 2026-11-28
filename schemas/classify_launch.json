@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "classify_launch",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "labels"
+  ],
+  "properties": {
+    "labels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "i",
+          "theme",
+          "sentiment"
+        ],
+        "properties": {
+          "i": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "The post's i value"
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "price",
+              "speed",
+              "coding",
+              "refusals",
+              "benchmarks",
+              "availability",
+              "other"
+            ]
+          },
+          "sentiment": {
+            "type": "string",
+            "enum": [
+              "positive",
+              "negative",
+              "mixed"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
