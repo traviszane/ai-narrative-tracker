@@ -12,9 +12,11 @@ model = "gemini-3.5-flash-lite"
 temperature = 0.0
 # Posts per classification request.
 batch_size = 50
-# Hard cap on model requests in one run (retries count). 200 leaves room for a backfill and a
-# scheduled run on the same day, plus manual testing, inside the 500 RPD free limit.
+# Hard caps on model requests (retries count). The daily cap covers the whole tracker: every
+# pipeline run and eval logged in data/runs/ on the same UTC day. 200/day stays well inside the
+# 500 RPD free limit, which is shared with other projects on the same Google Cloud project.
 max_requests_per_run = 200
+max_requests_per_day = 200
 # 5 s between requests = at most 12 RPM, under the 15 RPM limit.
 min_seconds_between_requests = 5.0
 # Long posts are cut to this many characters before classification (~150 tokens).
@@ -63,6 +65,11 @@ min_count = 10         # never flag a count below this
 ratio = 2.0            # count must be at least ratio x baseline mean ...
 z = 3.0                # ... and at least mean + z x standard deviation
 top_links = 5          # links listed per spike
+
+[reports]
+# A topic's shares are shown (site, MCP, reports) only with at least this many labeled
+# on-topic items in the period; otherwise "not enough data".
+min_labeled_items = 20
 
 [paths]
 prompts = "prompts"

@@ -15,6 +15,7 @@ from mcp.types import ToolAnnotations
 
 from .aggregate import read_json
 from .config import load_config
+from .mood import period as mood_period
 
 mcp = MCPServer("tracker")
 READ_ONLY = ToolAnnotations(readOnlyHint=True)
@@ -125,6 +126,42 @@ def get_launch_scorecard(launch_id: str) -> dict:
         "daily": [{"date": d["date"], "posts": _first(d.get("on_topic"), d.get("collected")),
                    "off_topic": d.get("off_topic", 0), "classified": d.get("classified")}
                   for d in entry.get("days", [])],
+    }
+
+
+@mcp.tool(annotations=READ_ONLY)
+def get_ai_mood(days: int = 7, topic: str | None = None) -> dict:
+    """AI Mood Index for the last `days` days: sentiment (positive, negative, neutral) and framing
+    (doom, utopia, economic, everyday, regulation_ethics) per topic, plus daily doom share,
+    utopia share and doom-vs-utopia balance ((doom - utopia) / total items). Optionally one
+    `topic` (e.g. "openai", "agi"). Shares are given only for topics with enough labeled items in
+    the period (otherwise "not enough data"). Company topics measure tracked conversation volume
+    and framing, never rankings or product quality."""
+    config = load_config()
+    series = read_json(config.path("data") / "series" / "mood.json", {"days": []}) or {"days": []}
+    rows = series.get("days", [])[-_days(days):]
+    min_labeled = config.min_labeled
+    known = sorted({t for d in rows for t in d.get("topics", {})})
+    if topic is not None and topic not in known:
+        return {"error": f"unknown topic {topic!r}", "known": known}
+    ids = [topic] if topic else known
+    daily = []
+    for d in rows:
+        row = {k: d.get(k) for k in ("date", "sample_size", "total_items", "doom_share",
+                                     "utopia_share", "doom_utopia_balance")}
+        if topic:
+            t = d.get("topics", {}).get(topic, {})
+            row.update({k: t.get(k) for k in ("labeled", "shares", "doom_share", "utopia_share",
+                                              "doom_utopia_balance", "enough_data")})
+            row["total_items"] = t.get("labeled")
+        daily.append(row)
+    return {
+        "days": len(rows),
+        "min_labeled": min_labeled,
+        "definitions": series.get("definitions", {}),
+        "note": "Company topics measure tracked conversation volume and framing, not rankings or quality.",
+        "topics": mood_period(rows, ids, min_labeled),
+        "daily": daily,
     }
 
 

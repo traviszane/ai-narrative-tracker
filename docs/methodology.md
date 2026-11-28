@@ -61,6 +61,11 @@ means adjusted gross income.
 - Label: **where** the slop shows up (search, feeds, marketing, books_and_art, code,
   customer_support, other)
 
+The Bubble Meter and Slop Index posts also get the two **mood labels** used by the AI Mood Index
+(sentiment and framing, defined below), in the same request, at no extra cost. These two are
+optional in the reply. If the model leaves one out, we use a neutral default (sentiment
+"neutral", framing "everyday") instead of discarding the batch.
+
 **Launch Tracker** ([`launches.toml`](../modules/launches.toml))
 - Covers Anthropic, OpenAI, Google, Apple, Meta, xAI, DeepSeek, Mistral and Qwen.
 - A person approves each launch in [`launches/approved.toml`](../launches/approved.toml) and
@@ -70,6 +75,58 @@ means adjusted gross income.
 - Labels: **theme** (price, speed, coding, refusals, benchmarks, availability, other) and
   **sentiment** (positive, negative, mixed).
 - The same keywords rules, sources, prompt, labels and 7-day window apply to every company.
+
+**AI Mood Index** ([`mood.toml`](../modules/mood.toml))
+- Measures the mood and framing of AI talk across ten topics: AI in general, AGI, AI startups,
+  data centers, AI and jobs, OpenAI, Anthropic, Google / Gemini, Meta AI, and xAI / Grok.
+- Each topic has its own keywords. Ambiguous names only count with a disambiguating term:
+  "Claude" needs an AI word nearby (not Claude Monet), "Gemini" needs Google or an AI word (not
+  the zodiac sign), "Llama" needs an AI word (not the animal), "Grok" needs xAI, Musk or an AI word
+  (not the verb), and "AGI" needs an AI word (not adjusted gross income).
+- Labels per item:
+  - **sentiment**: positive, negative or neutral
+  - **framing**: doom (existential risk, collapse), utopia (abundance, breakthroughs), economic
+    (jobs, money, a bubble), everyday (tools, products), or regulation_ethics
+- **Company topics measure tracked conversation, nothing else.** For OpenAI, Anthropic,
+  Google / Gemini, Meta AI and xAI / Grok, the numbers describe how the company is talked about
+  in what we collect. They are not rankings, and not scores of market position or product
+  quality.
+
+### Deterministic sampling
+
+Topics differ hugely in volume ("AI" alone is everywhere), so the Mood Index does not count
+everything. For each topic and day, it:
+
+1. collects from all three sources and keeps English keyword matches (the topic's pool);
+2. sorts the pool by item id and takes a random sample of a fixed size (40 by default), seeded by
+   the date and the topic. The same pool, date and topic always give the same sample;
+3. removes duplicates across topics by canonical id. An item sampled for two topics (say,
+   OpenAI and AI in general) is labeled once and counted in both.
+
+Every topic gets the same sample size on a given day, so topics are comparable within a day. If
+the daily request budget is short, the sample shrinks (down to 20 per topic). If that still
+doesn't fit, the newest days wait in a queue (`data/mood/queue.json`) and are processed first on
+the next run. Each day's file records the sample size it used. The sample is drawn from the
+first page of results for each query and source, so it leans toward the most recent posts of the
+day on Bluesky, and toward each API's own ordering elsewhere.
+
+### Daily doom and utopia metrics
+
+For each day, `total_items` is the number of unique, on-topic, labeled items across all topics.
+
+- **doom share** = doom-framed items / total_items
+- **utopia share** = utopia-framed items / total_items
+- **doom-vs-utopia balance** = (doom − utopia) / total_items: +1 if everything is doom, −1 if
+  everything is utopia, 0 when they are even.
+
+The same three numbers are reported per topic, over that topic's labeled items.
+
+### Minimum sample
+
+A topic's shares (sentiment, framing, doom and utopia) are shown only when it has at least **20**
+labeled on-topic items in the period being shown (`[reports] min_labeled_items` in
+`config.toml`). Otherwise it shows "not enough data", so three posts never become a headline like
+"100% negative about Anthropic". Raw counts are still published so anyone can check.
 
 ## How labeling works
 
@@ -88,10 +145,12 @@ means adjusted gross income.
    block, with characters escaped so a post cannot break out of it. The instructions tell the
    model to ignore anything in a post that looks like an instruction. The fixed labels limit
    what a post that tries this could do anyway.
-6. **Request cap.** Each run makes at most a fixed number of model requests (set in
-   `config.toml`, kept below the free-tier daily limit). On a very busy day, some posts may not
-   be labeled. We then label a random sample, spread across days and modules in proportion to
-   their size.
+6. **Request cap.** The whole tracker makes at most **200** model requests per UTC day, counted
+   across every run (scheduled, manual and evals) from the run logs in `data/runs/`. Each run
+   also has its own cap. If a busy day has more posts than the budget allows, the Bubble Meter
+   and Slop Index label a random sample, spread across days in proportion to their size. The
+   Mood Index shrinks its sample or queues days instead. Each run log reports the exact number
+   of requests used.
 
 Each daily file reports:
 - `collected`: posts that matched the keywords;
@@ -113,9 +172,21 @@ number is flagged as a spike when **all** of these hold:
 - it is at least **2×** the baseline mean;
 - it is at least the baseline mean plus **3** standard deviations.
 
-Each spike lists its top links, the highest-scoring on-topic posts behind it, in
+The spike rule covers the Bubble Meter and Slop Index. Each spike lists its top links, the
+highest-scoring on-topic posts behind it, in
 `data/spikes/<date>.json`.
 These settings are in the `[spikes]` section of `config.toml`.
+
+## Time windows
+
+Every day is a UTC calendar day (00:00 to 24:00). Each source decides which day a post falls on
+differently:
+
+- **Hacker News:** when the story or comment was posted (`created_at_i`).
+- **Bluesky:** the post's own timestamp (`createdAt`), searched with `since`/`until`. Bluesky
+  filters on its indexing time, so a few posts near midnight can land a day off.
+- **GDELT:** when GDELT first saw the article (`seendate`). That can be later than the
+  publication time.
 
 ## Limits
 

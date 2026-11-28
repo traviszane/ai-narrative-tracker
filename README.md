@@ -10,6 +10,9 @@ Gemini free tier. This repo is the data engine; the public website comes later.
 - **Launch Tracker:** 7 days of reaction to approved launches from Anthropic, OpenAI, Google,
   Apple, Meta, xAI, DeepSeek, Mistral and Qwen, by theme (price, speed, coding, refusals,
   benchmarks, availability) and sentiment.
+- **AI Mood Index:** sentiment and framing (doom, utopia, economic, everyday,
+  regulation/ethics) for ten topics, from AGI and data centers to individual AI companies, using
+  a fixed daily sample per topic. Company topics describe conversation, not rankings or quality.
 
 Sources: Hacker News (Algolia API), Bluesky (post search), GDELT (news). No X, Reddit or LinkedIn.
 We publish counts and links, never quotes from posts. See the
@@ -23,6 +26,7 @@ We publish counts and links, never quotes from posts. See the
 | `data/daily/<module>/<date>.json` | Daily totals |
 | `data/labels/<module>/<date>.json` | Per-post source, link, date and labels (no text) |
 | `data/spikes/<date>.json` | Labels well above their 14-day baseline, with top links |
+| `data/series/mood.json` | Mood Index per topic, plus daily doom share, utopia share and balance |
 | `data/launches/candidates.json` | Launches suggested for approval |
 
 Updated daily at about 07:23 UTC by GitHub Actions.

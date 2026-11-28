@@ -1,0 +1,117 @@
+# AI Mood Index: the mood and framing of public and media talk about AI, by topic.
+#
+# Each day, a fixed number of items per topic is sampled (deterministically, seeded by date and
+# topic) from Hacker News, Bluesky and GDELT, so topics stay comparable and inside the budget.
+# Company topics measure how much and how a company is talked about in what we track. They are
+# never rankings and never scores of market position or product quality.
+id = "mood"
+name = "AI Mood Index"
+kind = "mood"
+prompt = "classify_mood"
+schema = "classify_mood"
+sources = ["hn", "bluesky", "gdelt"]
+
+# Keywords live on each topic below.
+keywords = []
+context_keywords = []
+context_terms = []
+
+[labels]
+sentiment = ["positive", "negative", "neutral"]
+framing = ["doom", "utopia", "economic", "everyday", "regulation_ethics"]
+
+[sampling]
+per_topic_per_day = 40      # items sampled per topic per day
+min_per_topic_per_day = 20  # the sample shrinks to this before whole days are queued
+max_pages = 1               # result pages per query per source: enough to sample from
+
+# Topics. For each one:
+#   keywords          count on their own (whole words, case-insensitive)
+#   context_keywords  ambiguous names; count only with one of the context_terms
+#                     (searched as "<word> AI")
+#   gdelt_keywords    sent to GDELT, which can't be checked against the headline: must
+#                     contain "AI", "LLM" or "artificial intelligence" (or end in "AI", e.g. OpenAI)
+#   gdelt_names       distinctive names also sent to GDELT (never a common word)
+
+[[topics]]
+id = "ai_general"
+name = "AI in general"
+keywords = ["artificial intelligence", "generative AI", "AI"]
+gdelt_keywords = ["artificial intelligence", "generative AI"]
+
+[[topics]]
+id = "agi"
+name = "AGI"
+keywords = ["artificial general intelligence", "superintelligence"]
+# "AGI" also means adjusted gross income.
+context_keywords = ["AGI", "ASI"]
+context_terms = ["AI", "OpenAI", "Anthropic", "DeepMind", "LLM", "LLMs", "model", "models", "superintelligence", "intelligence"]
+gdelt_keywords = ["artificial general intelligence"]
+
+[[topics]]
+id = "ai_startups"
+name = "AI startups"
+keywords = ["AI startup", "AI startups", "AI unicorn", "AI unicorns", "AI funding round"]
+context_keywords = ["startup", "startups", "Series A", "Series B", "seed round", "YC"]
+context_terms = ["AI", "LLM", "LLMs", "generative", "agents", "AI-native"]
+gdelt_keywords = ["AI startup", "AI startups"]
+
+[[topics]]
+id = "data_centers"
+name = "Data centers"
+keywords = ["AI data center", "AI data centers", "AI datacenter", "AI datacenters", "AI infrastructure"]
+context_keywords = ["data center", "data centers", "datacenter", "datacenters", "hyperscaler", "hyperscalers"]
+context_terms = ["AI", "GPU", "GPUs", "Nvidia", "compute", "OpenAI", "Stargate", "training", "LLM"]
+gdelt_keywords = ["AI data center", "AI data centers", "AI infrastructure"]
+
+[[topics]]
+id = "ai_jobs"
+name = "AI and jobs"
+keywords = ["AI layoffs", "AI jobs", "AI unemployment", "jobs to AI", "replaced by AI"]
+context_keywords = ["layoffs", "laid off", "jobs", "hiring", "unemployment", "workers", "workforce"]
+context_terms = ["AI", "automation", "LLM", "LLMs", "ChatGPT", "agents", "artificial intelligence"]
+gdelt_keywords = ["AI layoffs", "AI jobs", "jobs to AI"]
+
+[[topics]]
+id = "openai"
+name = "OpenAI"
+keywords = ["OpenAI", "ChatGPT", "Sam Altman"]
+gdelt_keywords = ["OpenAI"]
+gdelt_names = ["ChatGPT"]
+
+[[topics]]
+id = "anthropic"
+name = "Anthropic"
+keywords = ["Anthropic", "Claude Code", "Dario Amodei"]
+# "Claude" is a common first name (and Monet).
+context_keywords = ["Claude"]
+context_terms = ["AI", "Anthropic", "LLM", "LLMs", "model", "chatbot", "Opus", "Sonnet", "Haiku", "agent", "agents"]
+gdelt_names = ["Anthropic"]
+
+[[topics]]
+id = "google_gemini"
+name = "Google / Gemini"
+keywords = ["Google DeepMind", "DeepMind", "Google Gemini", "Gemini app", "Gemini API"]
+# "Gemini" is also a zodiac sign, a crypto exchange and a NASA program.
+context_keywords = ["Gemini", "Google AI"]
+context_terms = ["Google", "AI", "model", "models", "LLM", "chatbot", "DeepMind", "Pro", "Flash"]
+gdelt_keywords = ["Google AI", "Gemini AI"]
+gdelt_names = ["Google DeepMind"]
+
+[[topics]]
+id = "meta_ai"
+name = "Meta AI"
+keywords = ["Meta AI", "Meta Superintelligence", "Llama model", "Llama models"]
+# "Llama" is also the animal.
+context_keywords = ["Llama", "Meta"]
+context_terms = ["AI", "model", "models", "LLM", "LLMs", "open-weight", "open weights", "superintelligence", "Zuckerberg"]
+gdelt_keywords = ["Meta AI"]
+
+[[topics]]
+id = "xai_grok"
+name = "xAI / Grok"
+keywords = ["xAI"]
+# "grok" is also an ordinary verb.
+context_keywords = ["Grok"]
+context_terms = ["xAI", "Musk", "AI", "chatbot", "model", "LLM"]
+gdelt_keywords = ["xAI", "Grok AI"]

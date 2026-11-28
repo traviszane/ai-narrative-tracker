@@ -23,10 +23,11 @@ class HackerNews:
         self.per_page = int(settings.get("hits_per_page", 100))
         self.max_pages = int(settings.get("max_pages", 5))
 
-    def search(self, queries: list[str], start: datetime, end: datetime) -> list[dict]:
+    def search(self, queries: list[str], start: datetime, end: datetime,
+               max_pages: int | None = None) -> list[dict]:
         items = []
         for query in queries:
-            for page in range(self.max_pages):
+            for page in range(max_pages or self.max_pages):
                 data = self.client.get_json(API, {
                     "query": query.replace('"', ""),
                     "tags": "(story,comment)",

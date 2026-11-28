@@ -1,0 +1,7 @@
+{
+  "kind": "eval",
+  "provider": "gemini",
+  "gemini_requests": 36,
+  "generated_at": "2026-11-28T23:00:00+00:00",
+  "note": "Recorded after the fact: prompt evals and spot checks run on 2026-11-28 before evals logged their own usage (14 + 2 + 3 + 17)."
+}

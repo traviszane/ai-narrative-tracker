@@ -18,7 +18,7 @@ class StubSource:
     def __init__(self, name, fail=False):
         self.name, self.fail, self.calls = name, fail, 0
 
-    def search(self, queries, start, end):
+    def search(self, queries, start, end, max_pages=None):
         self.calls += 1
         if self.fail:
             raise SourceError(f"{self.name}: HTTP 503")
@@ -61,7 +61,8 @@ def test_daily_run_writes_public_files_without_text(project, stubs, echo_provide
     assert totals["sources"] == {"hn": "ok", "bluesky": "ok", "gdelt": "down"}
 
     labels = json.loads((data / "labels" / "bubble" / f"{day}.json").read_text())
-    assert labels[0]["labels"] == {"stance": "skeptic", "subject": "valuations"}
+    assert labels[0]["labels"] == {"stance": "skeptic", "subject": "valuations", "sentiment": "positive",
+                                  "framing": "doom"}
     for path in (data / "labels").rglob("*.json"):
         assert "Thinking about" not in path.read_text()  # no post text in public files
     for folder in ("daily", "series", "spikes", "runs"):

@@ -6,9 +6,10 @@ Gemini CLI, Codex, Cursor, etc.). `CLAUDE.md` only imports this file. Keep this 
 ## What this project is
 
 The data engine for the **AI Narrative Tracker**: a daily pipeline that measures how people talk
-about AI. It runs three modules: the **Bubble Meter** (bubble/hype talk by stance and subject),
-the **Slop Index** (where people meet AI slop), and the **Launch Tracker** (7 days of reaction to
-human-approved model and product launches, by theme and sentiment). Every day it collects
+about AI. It runs four modules: the **Bubble Meter** (bubble/hype talk by stance and subject),
+the **Slop Index** (where people meet AI slop), the **Launch Tracker** (7 days of reaction to
+human-approved model and product launches, by theme and sentiment), and the **AI Mood Index**
+(sentiment and doom/utopia framing for ten topics, from a fixed daily sample per topic). Every day it collects
 yesterday's posts from Hacker News, Bluesky and GDELT, labels them with Gemini (free tier), and
 commits counts, links and time series to `data/` for a public website (built later) and a local
 MCP server. It costs $0 to run. The method is in [docs/methodology.md](docs/methodology.md).
@@ -22,6 +23,7 @@ make setup     # create .venv, install, enable pre-commit test hook
 make test      # all tests, offline
 make daily     # collect + classify yesterday (UTC)
 make backfill  # one-time: the last 7 full days
+.venv/bin/python -m tracker.daily --backfill 7 --only mood   # one module only
 make eval      # score the classifier prompts against evals/examples.jsonl
 make mcp       # start the MCP server on stdio
 ```
@@ -56,6 +58,8 @@ TRACKER_PROVIDER=gemini make eval
 | `src/tracker/aggregate.py` | Public item records (no text), daily totals, series |
 | `src/tracker/spikes.py` | Spike rule and top links |
 | `src/tracker/candidates.py` | Launch candidates from official feeds + Hugging Face Hub |
+| `src/tracker/mood.py` | Mood Index: topics, deterministic sampling, budget plan and queue, metrics |
+| `src/tracker/usage.py` | Daily Gemini budget across all runs (reads `data/runs/`) |
 | `src/tracker/daily.py` | The pipeline (run by `.github/workflows/daily.yml`) |
 | `src/tracker/mcp_server.py` | Local MCP server (stdio) with read-only tools |
 | `prompts/` | Prompt templates `<name>.md` with `{placeholders}` |
@@ -67,6 +71,8 @@ TRACKER_PROVIDER=gemini make eval
 | `data/series/<module>.json` | Running time series for the charts |
 | `data/spikes/<date>.json` | Spikes with top links |
 | `data/launches/candidates.json` | Suggested launches for a human to approve |
+| `data/series/mood.json` | Mood Index: per-day, per-topic counts and shares, doom/utopia metrics |
+| `data/mood/queue.json` | Mood days waiting for Gemini budget |
 | `data/runs/<date>-<HHMMSS>.json` | Run log (one per run): requests used, source health, counts, off-topic rate per source |
 | `data/raw/` | Gitignored. Raw post text; uploaded as a 90-day GitHub Actions artifact |
 | `docs/methodology.md` | Public methodology |
@@ -103,15 +109,22 @@ Project rules:
     excluded from totals, series and spikes (kept, flagged, in `data/labels/`).
 12. **Free, official sources only**, with the User-Agent from `config.toml` and each source's rate
     limit. A failing source must never stop the run.
-13. **Stay under the free-tier quota.** `[ai].max_requests_per_run` must stay below the model's
-    free requests-per-day limit (checked 2026-11-28: Gemini 3.5 Flash-Lite = 15 RPM, 250K TPM,
-    500 RPD). Re-check in AI Studio (aistudio.google.com/rate-limit) when changing models.
+13. **Stay under the free-tier quota.** The whole tracker makes at most `[ai].max_requests_per_day`
+    (200) requests per UTC day, counted from `data/runs/` logs. Anything that calls a real model
+    must write one (the pipeline and `evals/run_eval.py` do; use `usage.record()` for anything
+    new). The model's free limit, checked 2026-11-28, is Gemini 3.5 Flash-Lite = 15 RPM, 250K
+    TPM, 500 RPD. Re-check in AI Studio (aistudio.google.com/rate-limit) when changing models.
 14. **Same method for every company.** Launch tracking uses one prompt, one label set and one
     7-day window. Only humans approve launches (`launches/approved.toml`).
 15. **GDELT gets AI-specific phrases only** (`gdelt_keywords` in each module), because its matches
     can't be checked against the headline it returns. `modules.load_module()` refuses a GDELT
     keyword without "AI", "LLM" or "artificial intelligence" in it. GDELT requests stay at least
     5 s apart with backoff on 429.
+16. **Minimum sample.** Never show a topic's shares with fewer than `[reports] min_labeled_items`
+    (20) labeled items in the period: show "not enough data". `mood.period()` and
+    `mood.day_totals()` enforce it; the site must too.
+17. **Company topics are conversation, not scores.** Never present Mood Index company topics as
+    rankings or as market or product-quality scores.
 
 ## Add a module
 
@@ -168,6 +181,8 @@ over stdio, so it only runs locally. All tools are read-only and read the commit
 - `get_slop_index(days=30)`: daily counts and "where" shares
 - `get_bubble_meter(days=30)`: daily counts, stance/subject shares, skeptic-minus-booster score
 - `get_launch_scorecard(launch_id)`: claims plus reaction by theme and sentiment
+- `get_ai_mood(days=7, topic=None)`: Mood Index per topic over the period (with the
+  minimum-sample rule) plus daily doom share, utopia share and balance
 
 **Add a tool:** write a typed function with a clear docstring and decorate it with
 `@mcp.tool()`. Pass `annotations=ToolAnnotations(readOnlyHint=True)` when it changes nothing.

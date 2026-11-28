@@ -41,13 +41,14 @@ class Bluesky:
         self._token = session["accessJwt"]
         return self._token
 
-    def search(self, queries: list[str], start: datetime, end: datetime) -> list[dict]:
+    def search(self, queries: list[str], start: datetime, end: datetime,
+               max_pages: int | None = None) -> list[dict]:
         token = self._login()
         items = []
         for query in queries:
             q = f'"{query}"' if " " in query and not query.endswith(" AI") else query
             cursor = None
-            for _ in range(self.max_pages):
+            for _ in range(max_pages or self.max_pages):
                 params = {"q": q, "sort": "latest", "lang": "en", "since": iso(start),
                           "until": iso(end), "limit": self.limit}
                 if cursor:

@@ -38,6 +38,24 @@
               "customer_support",
               "other"
             ]
+          },
+          "sentiment": {
+            "type": "string",
+            "enum": [
+              "positive",
+              "negative",
+              "neutral"
+            ]
+          },
+          "framing": {
+            "type": "string",
+            "enum": [
+              "doom",
+              "utopia",
+              "economic",
+              "everyday",
+              "regulation_ethics"
+            ]
           }
         }
       }

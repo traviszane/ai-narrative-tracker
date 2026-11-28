@@ -16,14 +16,25 @@ import json
 import sys
 from pathlib import Path
 
+from tracker import ai, usage
 from tracker.ai import ask
 from tracker.config import load_config
 
 
 def score_one(output: dict | str, expected: dict) -> bool:
+    """Every expected field must match. For "labels" lists, each expected row is compared on the
+    fields it lists, so adding a new label (e.g. sentiment) doesn't break older examples."""
     if isinstance(output, str):
         output = {"text": output}
-    return all(output.get(k) == v for k, v in expected.items())
+    for key, want in expected.items():
+        got = output.get(key)
+        if key == "labels" and isinstance(want, list) and isinstance(got, list):
+            if len(got) != len(want) or any(
+                    any(g.get(f) != v for f, v in w.items()) for g, w in zip(got, want)):
+                return False
+        elif got != want:
+            return False
+    return True
 
 
 def run(path: Path) -> dict:
@@ -47,8 +58,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("examples", nargs="?", type=Path)
     parser.add_argument("--min-score", type=float, default=0.0)
     args = parser.parse_args(argv)
-    path = args.examples or load_config().path("evals")
+    config = load_config()
+    path = args.examples or config.path("evals")
+    limit = usage.run_limit(config)
+    ai.reset_requests()
+    ai.set_limit(limit)
     report = run(path)
+    if config.provider not in usage.OFFLINE_PROVIDERS and ai.requests_used():
+        usage.record(config, "eval", ai.requests_used(), {"score": report["score"]})
     for r in report["results"]:
         mark = "PASS" if r["passed"] else "FAIL"
         print(f"{mark} line {r['line']}: expected {r['expected']}")

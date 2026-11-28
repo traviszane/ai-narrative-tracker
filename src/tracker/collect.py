@@ -57,7 +57,7 @@ def day_window(day: date) -> tuple[datetime, datetime]:
 
 
 def collect_day(sources: dict, source_names: list[str], queries: list[str] | dict[str, list[str]],
-                day: date, health: SourceHealth) -> tuple[list[dict], dict[str, str]]:
+                day: date, health: SourceHealth, max_pages: int | None = None) -> tuple[list[dict], dict[str, str]]:
     """Return (items, per-source status for this day). `queries` is one list for every source,
     or {source: list} when sources get different queries (GDELT gets AI-specific phrases)."""
     start, end = day_window(day)
@@ -79,7 +79,7 @@ def collect_day(sources: dict, source_names: list[str], queries: list[str] | dic
             if name in health.down:
                 break
             try:
-                found = source.search(group, start, end)
+                found = source.search(group, start, end, max_pages=max_pages)
             except SourceError as exc:
                 log.warning("%s %s %s: %s", name, day, group[0] if len(group) == 1 else "(batch)", exc)
                 health.fail(name, str(exc))
@@ -99,6 +99,25 @@ def collect_day(sources: dict, source_names: list[str], queries: list[str] | dic
         else:
             status[name] = "down" if name in health.down else "error"
     return items, status
+
+
+STATUS_ORDER = ["ok", "partial", "error", "down", "disabled", "no_queries"]
+
+
+def merge_status(statuses: list[dict[str, str]]) -> dict[str, str]:
+    """One status per source over several collections (e.g. all topics of a day)."""
+    out: dict[str, str] = {}
+    for name in sorted({n for s in statuses for n in s}):
+        seen = {s[name] for s in statuses if name in s}
+        if len(seen) == 1:
+            out[name] = seen.pop()
+        elif seen <= {"no_queries", "ok"}:
+            out[name] = "ok"
+        elif "ok" in seen or "partial" in seen:
+            out[name] = "partial"
+        else:
+            out[name] = max(seen, key=STATUS_ORDER.index)
+    return out
 
 
 def _parse(value: str) -> datetime:

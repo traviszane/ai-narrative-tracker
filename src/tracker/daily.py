@@ -19,12 +19,12 @@ import logging
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from . import ai
+from . import ai, mood, usage
 from .aggregate import (build_launch_series, build_series, day_totals, public_item, read_json,
                         write_json)
 from .candidates import update_candidates
 from .classify import Group, classify_groups
-from .collect import SourceHealth, collect_day
+from .collect import SourceHealth, collect_day, merge_status
 from .config import Config, load_config
 from .http import HttpClient
 from .items import clean
@@ -42,7 +42,9 @@ def target_days(today: date, backfill: int = 0) -> list[date]:
 
 
 def run(today: date | None = None, *, backfill: int = 0, from_raw: Path | None = None,
-        candidates: bool = True, sources: dict | None = None, client: HttpClient | None = None) -> dict:
+        candidates: bool = True, sources: dict | None = None, client: HttpClient | None = None,
+        only: set[str] | None = None) -> dict:
+    """Run the pipeline. `only` limits it to some module ids (e.g. {"mood"} for a mood backfill)."""
     config = load_config()
     today = today or datetime.now(timezone.utc).date()
     days = target_days(today, backfill)
@@ -50,6 +52,8 @@ def run(today: date | None = None, *, backfill: int = 0, from_raw: Path | None =
     launches = load_launches(config)
     english_only = bool(config.section("collect").get("english_only", True))
     ai.reset_requests()
+    used_before = usage.used_on(config, usage.utc_today())
+    ai.set_limit(usage.run_limit(config))
     health = SourceHealth()
     if from_raw is None:
         client = client or HttpClient(config)
@@ -73,8 +77,11 @@ def run(today: date | None = None, *, backfill: int = 0, from_raw: Path | None =
 
     meta_status: dict[str, dict] = {}
 
+    def wanted(module_id: str) -> bool:
+        return only is None or module_id in only
+
     for module in modules.values():
-        if module.kind != "topic":
+        if module.kind != "topic" or not wanted(module.id):
             continue
         for day in days:
             rel = f"{module.id}/{day.isoformat()}.jsonl"
@@ -84,7 +91,7 @@ def run(today: date | None = None, *, backfill: int = 0, from_raw: Path | None =
             meta[key] = {"module": module, "day": day, "rel": rel, "launch": None}
 
     launch_module = next((m for m in modules.values() if m.kind == "launches"), None)
-    if launch_module and launches:
+    if launch_module and launches and wanted(launch_module.id):
         for launch, day in launch_days(config, launches, today, days, data):
             rel = f"launches/{launch.id}/{day.isoformat()}.jsonl"
             items = gather(launch_module, launch.matches, launch.first_match, launch.keywords, day, rel)
@@ -127,8 +134,14 @@ def run(today: date | None = None, *, backfill: int = 0, from_raw: Path | None =
     for day in days:
         spike_files.append(write_spikes(config, modules, series, day, data))
 
+    mood_info = None
+    mood_module = next((m for m in modules.values() if m.kind == "mood"), None)
+    if mood_module and wanted(mood_module.id):
+        mood_info = run_mood(config, mood_module, days, data, raw_root, from_raw, sources, health,
+                             english_only)
+
     candidate_info = None
-    if candidates and from_raw is None and launch_module:
+    if candidates and from_raw is None and launch_module and wanted(launch_module.id):
         try:
             payload = update_candidates(config, client, launch_module, launches, today)
             candidate_info = {"count": len(payload["candidates"]), "errors": payload["errors"]}
@@ -143,6 +156,8 @@ def run(today: date | None = None, *, backfill: int = 0, from_raw: Path | None =
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "gemini_requests": ai.requests_used(),
         "request_cap": config.max_requests,
+        "daily_cap": config.max_requests_per_day,
+        "used_today_before_run": used_before,
         "classification": {"batches_ok": stats.batches_ok, "batches_failed": stats.batches_failed,
                            "stopped": stats.stopped, "errors": stats.errors[:20]},
         "sources": health.summary(),
@@ -151,13 +166,89 @@ def run(today: date | None = None, *, backfill: int = 0, from_raw: Path | None =
                     "off_topic": sum(1 for i in g.items if i.get("off_topic")),
                     "by_source": _by_source(g.items)} for g in groups],
         "off_topic_rate": off_topic_rates(groups),
-        "kept_previous": kept_previous,
+        "kept_previous": kept_previous + (mood_info or {}).get("kept_previous", []),
         "spikes": [str(p.relative_to(data)) for p in spike_files],
+        "mood": mood_info,
         "candidates": candidate_info,
     }
     stamp = datetime.now(timezone.utc).strftime("%H%M%S")
     write_json(data / "runs" / f"{today.isoformat()}-{stamp}.json", summary)  # one file per run
     return summary
+
+
+def run_mood(config: Config, module: Module, days: list[date], data: Path, raw_root: Path,
+             from_raw: Path | None, sources: dict | None, health: SourceHealth,
+             english_only: bool) -> dict:
+    """AI Mood Index for `days` plus any queued days, inside what is left of the budget."""
+    topics = mood.load_topics(module)
+    names = {t.id: t.name for t in topics}
+    settings = mood.sampling(module)
+    min_labeled = config.min_labeled
+    queue = mood.read_queue(data)
+    todo = sorted(set(days) | (set() if from_raw else set(queue)))
+    left = ai.remaining(config)
+    budget = None if left is None else max(left - max(1, left // 10), 0)  # head-room for retries
+    p = mood.plan(todo, budget, len(topics), config.batch_size, settings["per_topic"],
+                  settings["min_per_topic"])
+    if p.queued:
+        log.warning("mood: budget allows %d of %d days (sample %d per topic); queued %s",
+                    len(p.days), len(todo), p.sample_size, [d.isoformat() for d in p.queued])
+    before = ai.requests_used()
+
+    groups, info = [], {}
+    for day in p.days:
+        rel = Path("mood") / f"{day.isoformat()}.jsonl"
+        if from_raw is not None:
+            unique = _read_jsonl(raw_root / rel)
+            side = read_json((raw_root / rel).with_suffix(".meta.json"), {}) or {}
+            pools, counts, status = side.get("pools", {}), side.get("sampled", {}), {"raw": "from_raw"}
+            size = side.get("sample_size", p.sample_size)
+        else:
+            samples, pools, statuses = {}, {}, []
+            for topic in topics:
+                found, st = collect_day(sources, module.sources, topic.queries_by_source(module.sources),
+                                        day, health, max_pages=settings["max_pages"])
+                items = clean(found, topic.matches, english_only=english_only)
+                for item in items:
+                    item["focus"] = topic.first_match(" ".join(item["text"].split()))
+                pools[topic.id] = len(items)
+                samples[topic.id] = mood.sample_topic(items, p.sample_size, day, topic.id)
+                statuses.append(st)
+            unique = mood.merge_topics(samples)
+            counts = {t: len(v) for t, v in samples.items()}
+            status, size = merge_status(statuses), p.sample_size
+            _write_jsonl(raw_root / rel, unique)
+            write_json((raw_root / rel).with_suffix(".meta.json"),
+                       {"pools": pools, "sampled": counts, "sample_size": size})
+        for item in unique:
+            item["topic_names"] = [names.get(t, t) for t in item.get("topics", [])]
+        groups.append(Group(module=module, key=f"mood/{day.isoformat()}", items=unique))
+        info[day] = (unique, pools, counts, status, size)
+
+    stats = classify_groups(groups, config)
+    kept, rows = [], []
+    for day, (unique, pools, counts, status, size) in info.items():
+        totals = mood.day_totals(topics, unique, pools, counts, day=day, sample_size=size,
+                                 sources=status, min_labeled=min_labeled)
+        path = data / "daily" / "mood" / f"{day.isoformat()}.json"
+        previous = read_json(path)
+        if previous and degraded(status, previous.get("sources") or {}):
+            log.warning("mood/%s: keeping the earlier file; fewer working sources %s", day, status)
+            kept.append(f"mood/{day.isoformat()}")
+            continue
+        public = [{**public_item(i), "topics": i.get("topics", [])} for i in unique]
+        write_json(data / "labels" / "mood" / f"{day.isoformat()}.json", public)
+        write_json(path, totals)
+        rows.append({k: totals[k] for k in ("date", "sample_size", "total_items", "doom_share",
+                                             "utopia_share", "doom_utopia_balance")})
+
+    write_json(data / "series" / "mood.json", mood.build_series(data / "daily" / "mood", min_labeled))
+    done = set(p.days)
+    pending = [d for d in queue if d not in done] + p.queued
+    mood.write_queue(data, pending)
+    return {"sample_size": p.sample_size, "days": rows, "queued": sorted({d.isoformat() for d in pending}),
+            "requests": ai.requests_used() - before, "batches_failed": stats.batches_failed,
+            "stopped": stats.stopped, "kept_previous": kept}
 
 
 def degraded(new: dict[str, str], old: dict[str, str]) -> bool:
@@ -253,23 +344,33 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--from-raw", type=Path, metavar="DIR",
                         help="re-classify raw files from DIR (e.g. a downloaded artifact) instead of collecting")
     parser.add_argument("--no-candidates", action="store_true", help="skip the launch candidate suggester")
+    parser.add_argument("--only", metavar="IDS", help="comma-separated module ids to run (e.g. mood)")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    only = {m.strip() for m in args.only.split(",")} if args.only else None
     summary = run(args.date, backfill=args.backfill, from_raw=args.from_raw,
-                  candidates=not args.no_candidates)
+                  candidates=not args.no_candidates, only=only)
     print(format_summary(summary))
     return 0
 
 
 def format_summary(s: dict) -> str:
     lines = [f"Run {s['run_date']} ({s['provider']}): days {s['days'][0]}..{s['days'][-1]}",
-             f"Model requests: {s['gemini_requests']} / cap {s['request_cap']}"]
+             f"Model requests: {s['gemini_requests']} this run (run cap {s['request_cap']}; "
+             f"{s.get('used_today_before_run', 0)} already used today of the daily cap {s.get('daily_cap')})"]
     if s.get("kept_previous"):
         lines.append(f"Kept earlier files (fewer working sources this run): {', '.join(s['kept_previous'])}")
     if s["classification"]["stopped"]:
         lines.append(f"Classification stopped early: {s['classification']['stopped']}")
     for name, info in s["sources"].items():
         lines.append(f"Source {name}: {info['status']} ({info['ok_queries']} ok, {info['error_count']} errors)")
+    if m := s.get("mood"):
+        lines.append(f"Mood: {m['requests']} requests, sample {m['sample_size']} per topic per day"
+                     + (f", queued {', '.join(m['queued'])}" if m["queued"] else ""))
+        for d in m["days"]:
+            fmt = lambda v: "n/a" if v is None else f"{v:.1%}"  # noqa: E731
+            lines.append(f"  mood/{d['date']}: {d['total_items']} items, doom {fmt(d['doom_share'])}, "
+                         f"utopia {fmt(d['utopia_share'])}, balance {d['doom_utopia_balance']}")
     for name, row in s.get("off_topic_rate", {}).items():
         lines.append(f"Off-topic {name}: {row['off_topic']}/{row['labeled']} = {row['rate']:.1%}")
     for g in s["groups"]:

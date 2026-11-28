@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "classify_mood",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "labels"
+  ],
+  "properties": {
+    "labels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "i",
+          "off_topic",
+          "sentiment",
+          "framing"
+        ],
+        "properties": {
+          "i": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "The post's i value"
+          },
+          "off_topic": {
+            "type": "boolean",
+            "description": "true if the post is not about AI or not about its topics"
+          },
+          "sentiment": {
+            "type": "string",
+            "enum": [
+              "positive",
+              "negative",
+              "neutral"
+            ]
+          },
+          "framing": {
+            "type": "string",
+            "enum": [
+              "doom",
+              "utopia",
+              "economic",
+              "everyday",
+              "regulation_ethics"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

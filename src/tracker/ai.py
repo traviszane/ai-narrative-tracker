@@ -3,8 +3,9 @@
     ask("classify_bubble", {"posts": [...]}, "classify_bubble")  -> dict validated against the schema
     ask("hello", {"name": "world"})                               -> str
 
-Every provider call (including retries) counts toward [ai].max_requests_per_run. When the cap is
-reached, ask() raises RequestCapReached instead of calling the provider.
+Every provider call (including retries) counts toward the run's limit: [ai].max_requests_per_run,
+or a lower limit set with set_limit() (the pipeline sets what is left of the daily cap). When the
+limit is reached, ask() raises RequestCapReached instead of calling the provider.
 
 Run from the command line:  python -m tracker.ai <prompt_name> '<json inputs>' [schema_name]
 """
@@ -35,6 +36,7 @@ class _Counter:
     def __init__(self) -> None:
         self.used = 0
         self.last_call: float | None = None
+        self.limit: int | None = None  # set_limit(); None = use [ai].max_requests_per_run
 
 
 _counter = _Counter()
@@ -49,6 +51,24 @@ def reset_requests() -> None:
     """Start a new run's request count (the daily pipeline calls this once per run)."""
     _counter.used = 0
     _counter.last_call = None
+    _counter.limit = None
+
+
+def set_limit(limit: int | None) -> None:
+    """Most requests this run may make (0 = none at all; None = [ai].max_requests_per_run)."""
+    _counter.limit = limit
+
+
+def remaining(config: Config) -> int | None:
+    """Requests left in this run, or None if unlimited."""
+    cap = _cap(config)
+    return None if cap is None else max(cap - _counter.used, 0)
+
+
+def _cap(config: Config) -> int | None:
+    if _counter.limit is not None:
+        return _counter.limit
+    return config.max_requests or None
 
 
 def ask(prompt_name: str, inputs: dict, schema_name: str | None = None) -> dict | str:
@@ -88,9 +108,9 @@ def _fill(template: str, inputs: dict) -> str:
 
 
 def _counted_call(call, config: Config) -> str:
-    cap = config.max_requests
-    if cap and _counter.used >= cap:
-        raise RequestCapReached(f"Request cap reached ({cap} per run, [ai].max_requests_per_run)")
+    cap = _cap(config)
+    if cap is not None and _counter.used >= cap:
+        raise RequestCapReached(f"Request limit reached ({cap} for this run: per-run or daily cap)")
     gap = config.min_request_gap
     if gap and _counter.last_call is not None:
         wait = gap - (_clock() - _counter.last_call)

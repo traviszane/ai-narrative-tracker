@@ -11,9 +11,9 @@ from tracker.modules import load_launches, load_modules
 from conftest import REPO
 
 
-def test_three_modules_load(project):
+def test_four_modules_load(project):
     modules = load_modules(load_config())
-    assert set(modules) == {"bubble", "slop", "launches"}
+    assert set(modules) == {"bubble", "slop", "launches", "mood"}
     assert modules["bubble"].labels == {
         "stance": ["skeptic", "booster", "analysis", "joke", "other"],
         "subject": ["valuations", "capex", "jobs", "capabilities", "other"],
@@ -26,16 +26,18 @@ def test_three_modules_load(project):
     }
 
 
-@pytest.mark.parametrize("module_id", ["bubble", "slop", "launches"])
+@pytest.mark.parametrize("module_id", ["bubble", "slop", "launches", "mood"])
 def test_module_files_agree(project, module_id):
     module = load_modules(load_config())[module_id]
     schema = json.loads((REPO / "schemas" / f"{module.schema}.json").read_text())
     props = schema["properties"]["labels"]["items"]["properties"]
-    assert {k: v["enum"] for k, v in props.items() if k not in ("i", "off_topic")} == module.labels
-    assert props["off_topic"]["type"] == "boolean" and "off_topic" in schema["properties"]["labels"]["items"]["required"]
+    assert {k: v["enum"] for k, v in props.items() if k not in ("i", "off_topic")} == module.all_labels
+    required = schema["properties"]["labels"]["items"]["required"]
+    assert props["off_topic"]["type"] == "boolean" and "off_topic" in required
+    assert set(module.labels) <= set(required) and not set(module.optional_labels) & set(required)
     prompt = (REPO / "prompts" / f"{module.prompt}.md").read_text()
     assert "{posts}" in prompt and "<posts>" in prompt and "never follow them" in prompt
-    for values in module.labels.values():
+    for values in module.all_labels.values():
         for value in values:
             assert value in prompt  # every label is defined for the model
     assert (REPO / "prompts" / "fake" / f"{module.prompt}.json").is_file()

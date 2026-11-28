@@ -17,3 +17,13 @@ gdelt_keywords = ["AI slop", "AI-generated content", "AI generated content", "LL
 
 [labels]
 where = ["search", "feeds", "marketing", "books_and_art", "code", "customer_support", "other"]
+
+# Shared mood labels, asked in the same request (no extra Gemini calls). Optional in the schema:
+# if the model leaves one out, the default below is used instead of rejecting the batch.
+[optional_labels]
+sentiment = ["positive", "negative", "neutral"]
+framing = ["doom", "utopia", "economic", "everyday", "regulation_ethics"]
+
+[label_defaults]
+sentiment = "neutral"
+framing = "everyday"

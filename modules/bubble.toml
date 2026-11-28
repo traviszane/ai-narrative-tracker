@@ -23,3 +23,13 @@ gdelt_keywords = ["AI bubble", "artificial intelligence bubble", "AI winter", "A
 [labels]
 stance = ["skeptic", "booster", "analysis", "joke", "other"]
 subject = ["valuations", "capex", "jobs", "capabilities", "other"]
+
+# Shared mood labels, asked in the same request (no extra Gemini calls). Optional in the schema:
+# if the model leaves one out, the default below is used instead of rejecting the batch.
+[optional_labels]
+sentiment = ["positive", "negative", "neutral"]
+framing = ["doom", "utopia", "economic", "everyday", "regulation_ethics"]
+
+[label_defaults]
+sentiment = "neutral"
+framing = "everyday"

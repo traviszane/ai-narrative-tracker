@@ -54,6 +54,16 @@ class Config:
         return int(self.ai.get("max_requests_per_run", 0))
 
     @property
+    def max_requests_per_day(self) -> int:
+        """Most model requests the whole tracker may make in one UTC day (0 = no cap)."""
+        return int(self.ai.get("max_requests_per_day", 0))
+
+    @property
+    def min_labeled(self) -> int:
+        """Fewest labeled items a topic needs before its shares are shown."""
+        return int(self.section("reports").get("min_labeled_items", 20))
+
+    @property
     def min_request_gap(self) -> float:
         return float(self.ai.get("min_seconds_between_requests", 0.0))
 

@@ -33,7 +33,14 @@ class Module:
     context_terms: list[str]
     labels: dict[str, list[str]]
     gdelt_keywords: list[str] = field(default_factory=list)
+    optional_labels: dict[str, list[str]] = field(default_factory=dict)
+    label_defaults: dict[str, str] = field(default_factory=dict)
     settings: dict[str, Any] = field(default_factory=dict, compare=False, repr=False)
+
+    @property
+    def all_labels(self) -> dict[str, list[str]]:
+        """Required labels, then optional ones (counted the same way in the outputs)."""
+        return {**self.labels, **self.optional_labels}
 
     @property
     def queries(self) -> list[str]:
@@ -90,7 +97,7 @@ def first_match(text: str, terms: list[str]) -> int | None:
     return min(hits) if hits else None
 
 
-AI_PHRASE = re.compile(r"(?<![\w])(AI|LLMs?|artificial intelligence)(?![\w])", re.IGNORECASE)
+AI_PHRASE = re.compile(r"(?<![\w])(AI|LLMs?|artificial (general )?intelligence)(?![\w])", re.IGNORECASE)
 
 
 def load_module(path: Path) -> Module:
@@ -101,6 +108,11 @@ def load_module(path: Path) -> Module:
         raise ValueError(f"{path.name}: [labels] is empty")
     if "off_topic" in labels:
         raise ValueError(f"{path.name}: 'off_topic' is built in; don't list it under [labels]")
+    optional = {k: list(v) for k, v in raw.get("optional_labels", {}).items()}
+    defaults = dict(raw.get("label_defaults", {}))
+    for name, values in optional.items():
+        if defaults.get(name) not in values:
+            raise ValueError(f"{path.name}: optional label {name!r} needs a default from {values}")
     gdelt = list(raw.get("gdelt_keywords", []))
     generic = [k for k in gdelt if not AI_PHRASE.search(k)]
     if generic:
@@ -117,6 +129,8 @@ def load_module(path: Path) -> Module:
         context_terms=list(raw.get("context_terms", [])),
         labels=labels,
         gdelt_keywords=gdelt,
+        optional_labels=optional,
+        label_defaults=defaults,
         settings=raw,
     )
 

@@ -58,8 +58,13 @@ def excerpt(text: str, offset: int | None, max_chars: int) -> str:
 def encode_posts(items: list[dict], max_chars: int) -> str:
     """JSON list of {"i", "text"}; < and > become \\u003c / \\u003e so text can't close the tag.
     Uses item["focus"] (the keyword offset set by the pipeline) to pick the excerpt."""
-    posts = [{"i": n, "text": excerpt(item.get("text", ""), item.get("focus"), max_chars)}
-             for n, item in enumerate(items)]
+    posts = []
+    for n, item in enumerate(items):
+        post = {"i": n}
+        if item.get("topic_names"):  # mood items: the topics the post was collected for
+            post["topics"] = item["topic_names"]
+        post["text"] = excerpt(item.get("text", ""), item.get("focus"), max_chars)
+        posts.append(post)
     return json.dumps(posts, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e")
 
 
@@ -106,8 +111,9 @@ def classify_groups(groups: list[Group], config: Config) -> ClassifyStats:
         for item in g.items:
             item["labels"] = None
             item["off_topic"] = None
-    remaining = max(config.max_requests - ai.requests_used(), 0) if config.max_requests else 10**9
-    reserve = max(1, remaining // 10) if config.max_requests else 0  # head-room for retries
+    left = ai.remaining(config)
+    remaining = 10**9 if left is None else left
+    reserve = 0 if left is None else min(max(1, remaining // 10), remaining)  # head-room for retries
     alloc = plan(groups, max(remaining - reserve, 0), config.batch_size)
 
     work = []
@@ -168,6 +174,8 @@ def parse_labels(reply: dict, module: Module, count: int) -> list[dict | None]:
             continue
         value = {f: row.get(f) for f in module.labels}
         if all(value[f] in allowed for f, allowed in module.labels.items()):
+            for f, allowed in module.optional_labels.items():  # safe default if missing
+                value[f] = row[f] if row.get(f) in allowed else module.label_defaults[f]
             out[n] = {"off_topic": row["off_topic"], "labels": value}
     return out
 

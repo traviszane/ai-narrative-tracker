@@ -40,10 +40,12 @@ def day_totals(module: Module, items: list[dict], *, day: str, sampled: int,
     unchecked = len(items) - len(checked)
     on_topic = len(checked) - len(off) + round(unchecked * (1 - off_rate))
 
-    labels = {f: {v: 0 for v in values} for f, values in module.labels.items()}
+    fields = module.all_labels
+    labels = {f: {v: 0 for v in values} for f, values in fields.items()}
     for row in labeled:
-        for f in module.labels:
-            labels[f][row[f]] += 1
+        for f in fields:
+            if row.get(f) in labels[f]:  # older items may lack optional labels
+                labels[f][row[f]] += 1
     n = len(labeled)
     shares = {f: {v: (c / n if n else 0.0) for v, c in counts.items()} for f, counts in labels.items()}
     estimated = {f: {v: round(s * on_topic) for v, s in vals.items()} for f, vals in shares.items()}

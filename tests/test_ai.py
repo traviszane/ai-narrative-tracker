@@ -38,7 +38,8 @@ def test_fake_provider_text(project):
 
 def test_fake_provider_json_validated(project):
     result = ai.ask("classify_bubble", {"posts": "[]"}, "classify_bubble")
-    assert result["labels"][0] == {"i": 0, "off_topic": False, "stance": "skeptic", "subject": "valuations"}
+    assert result["labels"][0] == {"i": 0, "off_topic": False, "stance": "skeptic", "subject": "valuations",
+                                 "sentiment": "positive", "framing": "doom"}
 
 
 def test_unknown_provider(project, monkeypatch):

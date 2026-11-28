@@ -31,7 +31,8 @@ class Gdelt:
         self.retry = {"max_retries": int(settings.get("max_retries", 3)),
                       "retry_delay": float(settings.get("retry_delay", 15.0))}
 
-    def search(self, queries: list[str], start: datetime, end: datetime) -> list[dict]:
+    def search(self, queries: list[str], start: datetime, end: datetime,
+               max_pages: int | None = None) -> list[dict]:  # one page per query: max_pages unused
         if not queries:
             return []
         # GDELT rejects unquoted dashes ("AI-generated") and needs quotes around phrases.

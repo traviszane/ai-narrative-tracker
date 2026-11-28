@@ -3,7 +3,9 @@
     {
       "i": 0,
       "off_topic": false,
-      "where": "search"
+      "where": "search",
+      "sentiment": "positive",
+      "framing": "doom"
     },
     {
       "i": 1,
