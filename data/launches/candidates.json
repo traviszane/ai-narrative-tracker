@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28T22:35:23+00:00",
+  "updated": "2026-11-28T22:39:44+00:00",
   "how_to_approve": "Copy a candidate into launches/approved.toml with 3-5 key claims.",
   "candidates": [
     {
@@ -131,6 +131,24 @@
     },
     {
       "first_seen": "2026-11-28",
+      "company": "Google",
+      "title": "Introducing Gemini 4 Neon",
+      "url": "https://deepmind.google/blog/introducing-gemini-4-neon/",
+      "date": "2026-11-18",
+      "source": "rss",
+      "approved": false
+    },
+    {
+      "first_seen": "2026-11-28",
+      "company": "Google",
+      "title": "Genie 4 is now available",
+      "url": "https://deepmind.google/blog/genie-4-is-now-available/",
+      "date": "2026-11-18",
+      "source": "rss",
+      "approved": false
+    },
+    {
+      "first_seen": "2026-11-28",
       "company": "OpenAI",
       "title": "Introducing OpenAI for Chile",
       "url": "https://openai.com/index/introducing-openai-for-chile",
@@ -213,9 +231,7 @@
       "approved": false
     }
   ],
-  "errors": {
-    "https://deepmind.google/blog/rss.xml": "not well-formed (invalid token): line 1, column 0"
-  },
+  "errors": {},
   "html_seen": {
     "https://www.anthropic.com/news": [
       "https://www.anthropic.com/news/2026-us-midterms",

@@ -1,6 +1,6 @@
 {
   "module": "bubble",
-  "updated": "2026-11-28T22:35:09+00:00",
+  "updated": "2026-11-28T22:39:34+00:00",
   "days": [
     {
       "date": "2026-11-21",
@@ -362,61 +362,59 @@
     },
     {
       "date": "2026-11-27",
-      "collected": 345,
-      "off_topic": 16,
-      "on_topic": 329,
-      "classified": 329,
+      "collected": 24,
+      "off_topic": 1,
+      "on_topic": 23,
+      "classified": 23,
       "by_source": {
-        "bluesky": 293,
-        "gdelt": 12,
-        "hn": 24
+        "hn": 23
       },
       "labels": {
         "stance": {
-          "skeptic": 200,
-          "booster": 33,
-          "analysis": 72,
-          "joke": 19,
-          "other": 5
+          "skeptic": 14,
+          "booster": 2,
+          "analysis": 7,
+          "joke": 0,
+          "other": 0
         },
         "subject": {
-          "valuations": 181,
-          "capex": 47,
-          "jobs": 17,
-          "capabilities": 63,
-          "other": 21
+          "valuations": 8,
+          "capex": 3,
+          "jobs": 0,
+          "capabilities": 12,
+          "other": 0
         }
       },
       "shares": {
         "stance": {
-          "skeptic": 0.6079,
-          "booster": 0.1003,
-          "analysis": 0.2188,
-          "joke": 0.0578,
-          "other": 0.0152
+          "skeptic": 0.6087,
+          "booster": 0.087,
+          "analysis": 0.3043,
+          "joke": 0.0,
+          "other": 0.0
         },
         "subject": {
-          "valuations": 0.5502,
-          "capex": 0.1429,
-          "jobs": 0.0517,
-          "capabilities": 0.1915,
-          "other": 0.0638
+          "valuations": 0.3478,
+          "capex": 0.1304,
+          "jobs": 0.0,
+          "capabilities": 0.5217,
+          "other": 0.0
         }
       },
       "estimated": {
         "stance": {
-          "skeptic": 200,
-          "booster": 33,
-          "analysis": 72,
-          "joke": 19,
-          "other": 5
+          "skeptic": 14,
+          "booster": 2,
+          "analysis": 7,
+          "joke": 0,
+          "other": 0
         },
         "subject": {
-          "valuations": 181,
-          "capex": 47,
-          "jobs": 17,
-          "capabilities": 63,
-          "other": 21
+          "valuations": 8,
+          "capex": 3,
+          "jobs": 0,
+          "capabilities": 12,
+          "other": 0
         }
       }
     }
