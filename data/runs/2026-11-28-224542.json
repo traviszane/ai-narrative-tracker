@@ -1,0 +1,88 @@
+{
+  "run_date": "2026-11-28",
+  "days": [
+    "2026-11-27"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-11-28T22:45:42+00:00",
+  "gemini_requests": 3,
+  "request_cap": 200,
+  "classification": {
+    "batches_ok": 3,
+    "batches_failed": 0,
+    "stopped": null,
+    "errors": []
+  },
+  "sources": {
+    "bluesky": {
+      "status": "down",
+      "ok_queries": 0,
+      "errors": [
+        "bsky.social: HTTP 401 (AuthenticationRequired: Invalid identifier or password)",
+        "bsky.social: HTTP 401 (AuthenticationRequired: Invalid identifier or password)",
+        "bsky.social: HTTP 401 (AuthenticationRequired: Invalid identifier or password)"
+      ],
+      "error_count": 3
+    },
+    "gdelt": {
+      "status": "partial",
+      "ok_queries": 1,
+      "errors": [
+        "api.gdeltproject.org: HTTP 429"
+      ],
+      "error_count": 1
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 17,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [
+    {
+      "key": "bubble/2026-11-27",
+      "collected": 24,
+      "sampled": 24,
+      "classified": 24,
+      "off_topic": 1,
+      "by_source": {
+        "hn": 24
+      }
+    },
+    {
+      "key": "slop/2026-11-27",
+      "collected": 66,
+      "sampled": 66,
+      "classified": 66,
+      "off_topic": 6,
+      "by_source": {
+        "gdelt": 21,
+        "hn": 45
+      }
+    }
+  ],
+  "off_topic_rate": {
+    "gdelt": {
+      "labeled": 21,
+      "off_topic": 6,
+      "rate": 0.2857
+    },
+    "hn": {
+      "labeled": 69,
+      "off_topic": 1,
+      "rate": 0.0145
+    }
+  },
+  "kept_previous": [
+    "bubble/2026-11-27",
+    "slop/2026-11-27"
+  ],
+  "spikes": [
+    "spikes/2026-11-27.json"
+  ],
+  "candidates": {
+    "count": 25,
+    "errors": {}
+  }
+}
