@@ -11,6 +11,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import zlib
 from typing import Any
 
 from .config import Config
@@ -89,6 +90,7 @@ class HttpClient:
             raw = resp.read(MAX_BYTES + 1)
             if len(raw) > MAX_BYTES:
                 raise SourceError(f"{_host(url)}: response too large")
+            raw = _gunzip(raw, url)  # some servers gzip even when not asked (deepmind.google)
             charset = resp.headers.get_content_charset() or "utf-8"
             return raw.decode(charset, errors="replace")
 
@@ -104,6 +106,16 @@ class HttpClient:
     def _done(self, url: str) -> None:
         """Spacing counts from the end of a request, so slow responses don't shorten the gap."""
         self._last[_host(url)] = self.clock()
+
+
+def _gunzip(raw: bytes, url: str) -> bytes:
+    if not raw.startswith(b"\x1f\x8b"):
+        return raw
+    decoder = zlib.decompressobj(wbits=16 + zlib.MAX_WBITS)
+    out = decoder.decompress(raw, MAX_BYTES + 1)
+    if len(out) > MAX_BYTES:
+        raise SourceError(f"{_host(url)}: response too large")
+    return out
 
 
 def _retry_after(exc: urllib.error.HTTPError) -> float:

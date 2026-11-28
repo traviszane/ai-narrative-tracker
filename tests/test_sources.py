@@ -181,3 +181,10 @@ def test_source_is_skipped_after_repeated_failures(project):
 def test_day_window_is_utc():
     assert day_window(DAY) == (datetime(2026, 11, 27, tzinfo=timezone.utc),
                                datetime(2026, 11, 28, tzinfo=timezone.utc))
+
+
+def test_gzipped_body_is_decompressed():
+    import gzip
+    from tracker.http import _gunzip
+    assert _gunzip(gzip.compress(b"<rss/>"), "https://x") == b"<rss/>"
+    assert _gunzip(b"<rss/>", "https://x") == b"<rss/>"
