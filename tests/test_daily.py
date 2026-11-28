@@ -76,7 +76,7 @@ def test_daily_run_writes_public_files_without_text(project, stubs, echo_provide
     assert json.loads((data / "spikes" / f"{day}.json").read_text())["spikes"] == []
     assert summary["gemini_requests"] == echo_provider["calls"] > 0
     assert summary["sources"]["gdelt"]["status"] == "down"
-    assert (data / "runs" / "2026-11-28.json").is_file()
+    assert len(list((data / "runs").glob("2026-11-28-*.json"))) == 1
 
 
 def test_backfill_collects_each_day(project, stubs, echo_provider):
@@ -188,3 +188,22 @@ def test_off_topic_rate_per_source_and_exclusion(project, stubs, echo_provider):
     labels = json.loads((project / "data" / "labels" / "bubble" / "2026-11-27.json").read_text())
     assert sum(1 for i in labels if i["off_topic"]) == 2  # kept for audit, flagged
     assert "Off-topic hn: 1/" in daily.format_summary(summary)
+
+
+def test_degraded_rerun_keeps_the_earlier_day(project, stubs, echo_provider):
+    stubs["gdelt"].fail = False
+    run(stubs)  # all three sources work
+    path = project / "data" / "daily" / "bubble" / "2026-11-27.json"
+    before = json.loads(path.read_text())
+    assert before["sources"] == {"hn": "ok", "bluesky": "ok", "gdelt": "ok"}
+    stubs["bluesky"].fail = True
+    summary = run(stubs)  # same day again, Bluesky down
+    assert json.loads(path.read_text()) == before
+    assert "bubble/2026-11-27" in summary["kept_previous"]
+    assert "Kept earlier files" in daily.format_summary(summary)
+
+
+def test_degraded_rule():
+    assert daily.degraded({"hn": "ok", "bluesky": "down"}, {"hn": "ok", "bluesky": "ok"})
+    assert not daily.degraded({"hn": "ok", "bluesky": "ok"}, {"hn": "ok", "bluesky": "down"})
+    assert not daily.degraded({"raw": "from_raw"}, {"hn": "ok"})

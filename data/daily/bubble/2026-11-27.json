@@ -1,108 +1,111 @@
 {
   "module": "bubble",
   "date": "2026-11-27",
-  "collected": 24,
-  "off_topic": 1,
-  "on_topic": 23,
-  "sampled": 24,
-  "classified": 23,
+  "collected": 345,
+  "off_topic": 16,
+  "on_topic": 329,
+  "sampled": 345,
+  "classified": 329,
   "by_source": {
-    "hn": 23
+    "bluesky": 293,
+    "gdelt": 12,
+    "hn": 24
   },
   "off_topic_by_source": {
-    "hn": 1
+    "bluesky": 8,
+    "gdelt": 8
   },
   "labels": {
     "stance": {
-      "skeptic": 14,
-      "booster": 2,
-      "analysis": 7,
-      "joke": 0,
-      "other": 0
+      "skeptic": 200,
+      "booster": 33,
+      "analysis": 72,
+      "joke": 19,
+      "other": 5
     },
     "subject": {
-      "valuations": 8,
-      "capex": 3,
-      "jobs": 0,
-      "capabilities": 12,
-      "other": 0
+      "valuations": 181,
+      "capex": 47,
+      "jobs": 17,
+      "capabilities": 63,
+      "other": 21
     }
   },
   "shares": {
     "stance": {
-      "skeptic": 0.6087,
-      "booster": 0.087,
-      "analysis": 0.3043,
-      "joke": 0.0,
-      "other": 0.0
+      "skeptic": 0.6079,
+      "booster": 0.1003,
+      "analysis": 0.2188,
+      "joke": 0.0578,
+      "other": 0.0152
     },
     "subject": {
-      "valuations": 0.3478,
-      "capex": 0.1304,
-      "jobs": 0.0,
-      "capabilities": 0.5217,
-      "other": 0.0
+      "valuations": 0.5502,
+      "capex": 0.1429,
+      "jobs": 0.0517,
+      "capabilities": 0.1915,
+      "other": 0.0638
     }
   },
   "estimated": {
     "stance": {
-      "skeptic": 14,
-      "booster": 2,
-      "analysis": 7,
-      "joke": 0,
-      "other": 0
+      "skeptic": 200,
+      "booster": 33,
+      "analysis": 72,
+      "joke": 19,
+      "other": 5
     },
     "subject": {
-      "valuations": 8,
-      "capex": 3,
-      "jobs": 0,
-      "capabilities": 12,
-      "other": 0
+      "valuations": 181,
+      "capex": 47,
+      "jobs": 17,
+      "capabilities": 63,
+      "other": 21
     }
   },
   "sources": {
     "hn": "ok",
-    "bluesky": "down",
-    "gdelt": "error"
+    "bluesky": "ok",
+    "gdelt": "ok"
   },
   "matrix": {
     "rows": "stance",
     "columns": "subject",
     "counts": {
       "skeptic": {
-        "valuations": 7,
-        "capex": 3,
-        "jobs": 0,
-        "capabilities": 4,
-        "other": 0
+        "valuations": 113,
+        "capex": 36,
+        "jobs": 17,
+        "capabilities": 25,
+        "other": 9
       },
       "booster": {
-        "valuations": 0,
-        "capex": 0,
+        "valuations": 19,
+        "capex": 4,
         "jobs": 0,
-        "capabilities": 2,
+        "capabilities": 10,
         "other": 0
       },
       "analysis": {
-        "valuations": 1,
-        "capex": 0,
+        "valuations": 41,
+        "capex": 7,
         "jobs": 0,
-        "capabilities": 6,
-        "other": 0
+        "capabilities": 19,
+        "other": 5
       },
       "joke": {
-        "valuations": 0,
+        "valuations": 8,
         "capex": 0,
         "jobs": 0,
-        "capabilities": 0,
-        "other": 0
+        "capabilities": 5,
+        "other": 6
       },
       "other": {
         "valuations": 0,
         "capex": 0,
         "jobs": 0,
-        "capabilities": 0,
-        "other": 0
+        "capabilities": 4,
+        "other": 1
       }
     }
   }

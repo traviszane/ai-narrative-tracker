@@ -188,3 +188,15 @@ def test_gzipped_body_is_decompressed():
     from tracker.http import _gunzip
     assert _gunzip(gzip.compress(b"<rss/>"), "https://x") == b"<rss/>"
     assert _gunzip(b"<rss/>", "https://x") == b"<rss/>"
+
+
+def test_api_error_message_is_kept(project):
+    import io
+
+    def refuse(url):
+        body = io.BytesIO(b'{"error": "AuthenticationRequired", "message": "Invalid identifier or password"}')
+        raise urllib.error.HTTPError(url, 401, "Unauthorized", {}, body)
+
+    client = RecordedClient([("bsky.social", refuse)])
+    with pytest.raises(SourceError, match="HTTP 401 \\(AuthenticationRequired: Invalid identifier or password\\)"):
+        client.post_json("https://bsky.social/xrpc/com.atproto.server.createSession", {})

@@ -95,12 +95,18 @@ def run(today: date | None = None, *, backfill: int = 0, from_raw: Path | None =
 
     stats = classify_groups(groups, config)
 
-    written = []
+    written, kept_previous = [], []
     for group in groups:
         m = meta[group.key]
         module, day, launch = m["module"], m["day"], m["launch"]
         status = meta_status.get(m["rel"], {"raw": "from_raw"})
         sub = f"{module.id}/{launch.id}" if launch else module.id
+        previous = read_json(data / "daily" / sub / f"{day.isoformat()}.json")
+        if previous and degraded(status, previous.get("sources") or {}):
+            log.warning("%s: keeping the earlier file; this run had fewer working sources %s",
+                        group.key, status)
+            kept_previous.append(group.key)
+            continue
         public = [public_item(i) for i in group.items]
         write_json(data / "labels" / sub / f"{day.isoformat()}.json", public)
         extra = {"launch": launch.id, "launch_day": (day - launch.date).days} if launch else None
@@ -145,11 +151,21 @@ def run(today: date | None = None, *, backfill: int = 0, from_raw: Path | None =
                     "off_topic": sum(1 for i in g.items if i.get("off_topic")),
                     "by_source": _by_source(g.items)} for g in groups],
         "off_topic_rate": off_topic_rates(groups),
+        "kept_previous": kept_previous,
         "spikes": [str(p.relative_to(data)) for p in spike_files],
         "candidates": candidate_info,
     }
-    write_json(data / "runs" / f"{today.isoformat()}.json", summary)
+    stamp = datetime.now(timezone.utc).strftime("%H%M%S")
+    write_json(data / "runs" / f"{today.isoformat()}-{stamp}.json", summary)  # one file per run
     return summary
+
+
+def degraded(new: dict[str, str], old: dict[str, str]) -> bool:
+    """True if a source that worked for this day before failed now (a re-classification from
+    raw files, status {"raw": "from_raw"}, is never degraded)."""
+    if "raw" in new:
+        return False
+    return any(state == "ok" and new.get(name) != "ok" for name, state in old.items())
 
 
 def launch_days(config: Config, launches: dict[str, Launch], today: date, days: list[date],
@@ -248,6 +264,8 @@ def main(argv: list[str] | None = None) -> int:
 def format_summary(s: dict) -> str:
     lines = [f"Run {s['run_date']} ({s['provider']}): days {s['days'][0]}..{s['days'][-1]}",
              f"Model requests: {s['gemini_requests']} / cap {s['request_cap']}"]
+    if s.get("kept_previous"):
+        lines.append(f"Kept earlier files (fewer working sources this run): {', '.join(s['kept_previous'])}")
     if s["classification"]["stopped"]:
         lines.append(f"Classification stopped early: {s['classification']['stopped']}")
     for name, info in s["sources"].items():

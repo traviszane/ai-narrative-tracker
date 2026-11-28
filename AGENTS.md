@@ -67,7 +67,7 @@ TRACKER_PROVIDER=gemini make eval
 | `data/series/<module>.json` | Running time series for the charts |
 | `data/spikes/<date>.json` | Spikes with top links |
 | `data/launches/candidates.json` | Suggested launches for a human to approve |
-| `data/runs/<date>.json` | Run log: requests used, source health, counts, off-topic rate per source |
+| `data/runs/<date>-<HHMMSS>.json` | Run log (one per run): requests used, source health, counts, off-topic rate per source |
 | `data/raw/` | Gitignored. Raw post text; uploaded as a 90-day GitHub Actions artifact |
 | `docs/methodology.md` | Public methodology |
 | `tests/` | pytest suite; no network. `tests/fixtures/` = recorded response shapes, synthetic text |

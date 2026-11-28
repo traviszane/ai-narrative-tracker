@@ -30,7 +30,7 @@ Each run collects the previous full UTC day (00:00 to 24:00). Every request carr
 naming this project and respects each source's published rate limit. GDELT gets at most one request every 5 seconds
 (we use 6), counted from the end of the previous request, and after an HTTP 429 we wait 15, 30,
 then 60 seconds, or longer if the server asks. If a source fails, the run continues with the others and records the failure in
-that day's totals (`sources`) and the run log (`data/runs/`).
+that day's totals (`sources`) and the run log (`data/runs/`, one file per run).
 
 ## Modules and keywords
 

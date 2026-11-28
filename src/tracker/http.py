@@ -74,7 +74,7 @@ class HttpClient:
                 self._done(url)
                 retryable = exc.code == 429 or exc.code >= 500
                 if not retryable or attempt >= retries:
-                    raise SourceError(f"{_host(url)}: HTTP {exc.code}") from exc
+                    raise SourceError(f"{_host(url)}: HTTP {exc.code}{_error_detail(exc)}") from exc
                 delay = max(delay, _retry_after(exc))
             except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
                 self._done(url)
@@ -116,6 +116,19 @@ def _gunzip(raw: bytes, url: str) -> bytes:
     if len(out) > MAX_BYTES:
         raise SourceError(f"{_host(url)}: response too large")
     return out
+
+
+def _error_detail(exc: urllib.error.HTTPError) -> str:
+    """The API's own error code/message (e.g. Bluesky's {"error": ..., "message": ...})."""
+    try:
+        body = exc.read(2000).decode("utf-8", errors="replace") if exc.fp else ""
+        data = json.loads(body)
+    except (ValueError, OSError, AttributeError):
+        return ""
+    if not isinstance(data, dict):
+        return ""
+    parts = [str(data[k])[:200] for k in ("error", "message") if data.get(k)]
+    return f" ({': '.join(parts)})" if parts else ""
 
 
 def _retry_after(exc: urllib.error.HTTPError) -> float:
