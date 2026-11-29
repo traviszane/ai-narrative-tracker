@@ -58,26 +58,33 @@ push to `main`.
 
 ## Write this week's briefing
 
-1. Create a file in `briefings/` named with today's date: `briefings/2026-11-30.md`.
-2. Start it with a `#` title line. That line becomes the page title and the headline on the share
-   image. Then write the briefing in plain Markdown:
+**Every Monday at 10:00 UTC an AI draft arrives as a pull request** assigned to you, so GitHub
+notifies you by email and in the GitHub mobile app. (Make sure notifications are on: GitHub →
+Settings → Notifications → "Participating, @mentions and custom" → Email and/or GitHub Mobile.)
 
-   ```markdown
-   # Data centers took the worst of AI's mood this week
+1. Open the pull request ("Briefing draft: YYYY-MM-DD"). Its description lists any numbers
+   that don't match the week's data, plus the facts the draft was written from.
+2. Edit the draft: **Files changed** → **⋯** → **Edit file** (or check out the branch locally).
+   Make it yours, and delete the `<!-- AI draft ... -->` line. Read it for meaning as well as
+   numbers: the automatic check can't tell whether a number is attached to the right thing.
+3. **Merge** to publish. The site rebuilds in about two minutes: the newest briefing shows at
+   `/briefing/`, it gets its own page (`/briefing/YYYY-MM-DD/`) and share image, and older
+   ones move to the archive.
+4. Not this week? Close the pull request. Nothing is published.
 
-   Negative talk about AI data centers reached 59% of posts...
-   ```
+The draft is written by Gemini (1 request, inside the daily cap) from the public numbers only,
+following `prompts/draft_briefing.md` (your voice, banned AI phrasing, exact numbers, no quotes
+from posts, companies never ranked). To get a draft now: **Actions → briefing → Run workflow**.
+Monthly instead of weekly: in `.github/workflows/briefing.yml` set the cron to `0 10 1 * *` and
+`days` to 30.
 
-3. Preview it (optional): `make serve`, then open http://localhost:8766/briefing/.
-4. Publish: commit and push.
+**Writing one yourself:** create `briefings/YYYY-MM-DD.md` (today's date), start it with a
+`#` title line (it becomes the page title and the share-image headline), write in Markdown,
+preview with `make serve`, then commit and push:
 
-   ```bash
-   git add briefings/2026-11-30.md && git commit -m "Briefing: 2026-11-30" && git push
-   ```
-
-   The site rebuilds in about two minutes. The newest briefing shows at `/briefing/`, every
-   briefing gets its own page (`/briefing/2026-11-30/`) and a share image, and older ones are
-   listed in the archive.
+```bash
+git add briefings/2026-11-30.md && git commit -m "Briefing: 2026-11-30" && git push
+```
 
 Counts and links only: don't quote individual posts in a briefing, the same rule as the rest of
 the site.

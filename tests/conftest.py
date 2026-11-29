@@ -129,3 +129,12 @@ def echo_provider(monkeypatch):
     monkeypatch.setitem(PROVIDERS, "echo", complete)
     monkeypatch.setenv("TRACKER_PROVIDER", "echo")
     return state
+
+
+@pytest.fixture(autouse=True)
+def _fresh_request_counter():
+    """Each test starts with a clean request count and no run limit."""
+    from tracker import ai
+    ai.reset_requests()
+    yield
+    ai.reset_requests()

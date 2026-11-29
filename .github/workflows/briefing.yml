@@ -1,0 +1,66 @@
+name: briefing
+
+# Every Monday, Gemini drafts this week's Eyes on AI briefing from the site's public numbers and
+# opens a pull request assigned to Travis. GitHub notifies him (email and the mobile app). He edits
+# the draft in the PR and merges it to publish; closing the PR skips the week.
+# Monthly instead? Change the cron to "0 10 1 * *" and DAYS to 30.
+on:
+  schedule:
+    - cron: "0 10 * * 1" # Mondays 10:00 UTC, after the 07:23 daily run
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Period length in days (7 = weekly, 30 = monthly)"
+        required: false
+        default: "7"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: briefing
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    env:
+      DAYS: ${{ inputs.days || '7' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: make setup
+      - name: Draft the briefing
+        id: draft
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TRACKER_PROVIDER: gemini
+        run: |
+          DATE=$(date -u +%Y-%m-%d)
+          echo "date=$DATE" >> "$GITHUB_OUTPUT"
+          if gh pr list --state open --head "briefing/$DATE" --json number -q '.[0].number' | grep -q .; then
+            echo "A draft for $DATE is already open."; echo "skip=1" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          .venv/bin/python -m tracker.briefing --days "$DAYS" --pr-body pr-body.md
+      - name: Record Gemini usage on main
+        if: steps.draft.outputs.skip != '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/runs/
+          git diff --cached --quiet || { git commit -m "briefing: usage log $(date -u +%Y-%m-%d)"; git pull --rebase && git push; }
+      - name: Open the pull request
+        if: steps.draft.outputs.skip != '1'
+        run: |
+          DATE=${{ steps.draft.outputs.date }}
+          git switch -c "briefing/$DATE"
+          git add "briefings/$DATE.md"
+          git commit -m "Briefing draft: $DATE"
+          git push -u origin "briefing/$DATE"
+          gh pr create --base main --head "briefing/$DATE" \
+            --title "Briefing draft: $DATE (edit, then merge to publish)" \
+            --body-file pr-body.md --assignee "${{ github.repository_owner }}"

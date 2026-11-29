@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "draft_briefing",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "body"],
+  "properties": {
+    "title": {"type": "string", "minLength": 10, "maxLength": 120, "description": "Headline: one sentence with one number from the facts"},
+    "body": {"type": "string", "minLength": 200, "maxLength": 6000, "description": "The briefing in Markdown, 300-500 words, no title line"}
+  }
+}

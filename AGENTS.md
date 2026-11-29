@@ -81,7 +81,8 @@ TRACKER_PROVIDER=gemini make eval
 | `src/tracker/web/` | Website build: `build.py` (pages), `findings.py` (headline sentences), `charts.py` (SVG), `og.py` (share images) |
 | `site/design-tokens.json` | Shared colors, fonts, sizes, spacing (matched to traviszane.com); the build generates `tokens.css` |
 | `site/templates/`, `site/static/`, `site/fonts/`, `site/content/about.md` | Page templates, CSS and theme toggle, self-hosted OFL fonts, About text |
-| `briefings/YYYY-MM-DD.md` | Weekly briefings, written by the owner; `#` title on the first line |
+| `briefings/YYYY-MM-DD.md` | Weekly briefings; `#` title on the first line. Drafted by AI, edited and merged by the owner |
+| `src/tracker/briefing.py` | Briefing drafter: public facts → one `ask("draft_briefing")` → draft file + PR description, with number and link checks |
 | `_site/` | Gitignored build output |
 | `tests/` | pytest suite; no network. `tests/fixtures/` = recorded response shapes, synthetic text |
 | `.agents/skills/` | Agent Skills (`<skill>/SKILL.md`); `.claude/skills` is a symlink to it |
@@ -239,10 +240,16 @@ so Claude Code and Antigravity read the same files. On Windows, enable symlinks 
   (fixed order, conversation-not-quality note).
 - No tracking scripts: the only script is `site/static/theme.js` (light/dark toggle).
 - Share images are always light (`og.py`).
+- The theme switch matches traviszane.com's control (moon/sun, glowing accent on the selected
+  one), without its "Slot" labels.
+- Briefing drafts use only `briefing.collect_facts()` (public numbers, pre-formatted) and must
+  pass through a pull request the owner edits; flagged numbers and links are listed in the PR.
 
 ## GitHub Actions
 
 - `test.yml`: `make setup && make test` on every push and pull request.
+- `briefing.yml`: Mondays 10:00 UTC (and by hand): drafts the briefing and opens a pull request
+  assigned to the owner. Merging publishes; closing skips. Never merge it automatically (rule 6).
 - `pages.yml`: builds and deploys the website after each `daily` run, on push to `main`, and by
   hand.
 - `daily.yml`: daily at 07:23 UTC (off-peak) and on manual trigger (optional `backfill` input).

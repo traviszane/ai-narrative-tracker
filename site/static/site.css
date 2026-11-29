@@ -26,15 +26,34 @@ h3{font-weight:700;font-size:var(--size-lg)}
 
 /* Header */
 .site-header{padding:var(--space-5) 0 var(--space-4)}
-.site-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-4)}
+.site-header .wrap{display:flex;flex-direction:column;gap:var(--space-4)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4)}
 .site-nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:var(--space-2);margin:0;padding:0}
 .site-nav a{display:block;font-size:var(--size-sm);font-weight:500;color:var(--foreground);text-decoration:none;
   padding:6px 12px;border-radius:var(--radius-pill);background:var(--soft)}
 .site-nav a:hover{background:var(--accent-soft)}
 .site-nav a[aria-current=page]{background:var(--foreground);color:var(--background)}
-.theme-toggle{font:700 var(--size-xs) var(--font-mono);text-transform:uppercase;letter-spacing:.1em;
-  background:none;border:1px solid var(--rule);color:var(--muted);border-radius:var(--radius-pill);padding:6px 12px;cursor:pointer}
-.theme-toggle:hover{color:var(--foreground);border-color:var(--foreground)}
+/* Theme switch: matches the "Slot 01 / Slot 02" control on traviszane.com */
+.theme-switch{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid var(--rule);border-radius:4px;
+  background:color-mix(in oklab,var(--surface) 70%,transparent);font-family:var(--font-mono);flex:none;
+  box-shadow:2px 2px 0 color-mix(in oklab,var(--foreground) 8%,transparent)}
+.theme-switch button{position:relative;display:flex;align-items:center;padding:8px 10px;
+  border:1px solid transparent;border-radius:2px;background:none;color:var(--muted);font:inherit;cursor:pointer;
+  opacity:.4;transition:opacity .15s,background-color .15s}
+.theme-switch button:hover{opacity:.9}
+.theme-switch .mode{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:800;letter-spacing:.18em;
+  text-transform:uppercase;line-height:1;color:var(--muted)}
+.theme-switch svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;
+  transition:color .15s,filter .15s}
+.theme-switch .bar{display:none;position:absolute;left:10px;right:10px;bottom:-2px;height:2px;background:var(--accent)}
+.theme-switch button[aria-pressed=true]{opacity:1;cursor:default;background:var(--background);border-color:var(--rule);
+  box-shadow:0 1px 3px rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1)}
+.theme-switch button[aria-pressed=true] .mode{color:var(--foreground)}
+/* The selected icon glows in the accent, like the status dot on traviszane.com:
+   the moon in ember when dark is on, the sun in purple when light is on. */
+.theme-switch button[aria-pressed=true] svg{color:var(--accent);
+  filter:drop-shadow(0 0 4px color-mix(in oklab,var(--accent) 80%,transparent))}
+.theme-switch button[aria-pressed=true] .bar{display:block}
 
 /* Feature (headline finding) */
 .feature{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius-md);padding:var(--space-6);margin:var(--space-2) 0 var(--space-7)}
@@ -129,11 +148,15 @@ td{font-variant-numeric:tabular-nums}
 @media (max-width:560px){
   .feature{padding:var(--space-4);margin-bottom:var(--space-6)}
   .site-header .wrap{gap:var(--space-3)}
-  .theme-toggle{order:2}
-  .site-nav{order:3;width:calc(100% + 2 * var(--layout-gutter));margin:0 calc(-1 * var(--layout-gutter))}
+  .site-nav{width:calc(100% + 2 * var(--layout-gutter));margin:0 calc(-1 * var(--layout-gutter))}
   .site-nav ul{flex-wrap:nowrap;overflow-x:auto;padding:2px var(--layout-gutter) 6px;scrollbar-width:none}
   .site-nav ul::-webkit-scrollbar{display:none}
   .site-nav li{flex:none}
   .site-nav a{padding:5px 10px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:400px){
+  .logo{font-size:23px}
+  .theme-switch button{padding:7px 8px}
+  .theme-switch .bar{left:8px;right:8px}
+}
