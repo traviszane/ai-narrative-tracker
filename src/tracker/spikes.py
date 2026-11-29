@@ -21,6 +21,8 @@ def metrics(day: dict) -> dict[tuple[str, str], int]:
     on_topic = day.get("on_topic")
     out = {("total", "all"): int(on_topic if on_topic is not None else day.get("collected") or 0)}
     for field, counts in (day.get("estimated") or {}).items():
+        if not any(counts.values()):
+            continue  # a field with no labels that day was not measured
         for label, count in counts.items():
             out[(field, label)] = int(count)
     return out
@@ -45,7 +47,11 @@ def detect(series_days: list[dict], target: date, settings: dict) -> tuple[list[
 
     spikes = []
     for key, count in metrics(today).items():
-        values = [h.get(key, 0) for h in history]
+        # Only days that measured this label count as baseline (a label added later, like
+        # sentiment, must not read as a jump from zero).
+        values = [h[key] for h in history if key in h]
+        if len(values) < min_days:
+            continue
         mean = statistics.fmean(values)
         stdev = statistics.pstdev(values)
         if count >= min_count and count >= ratio * mean and count >= mean + z * stdev:

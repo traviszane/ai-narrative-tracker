@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block main %}
+<header class="page-head">
+  <p class="kicker">AI Mood Index{% if when %} · {{ when }}{% endif %}</p>
+  <h1>How people talk about AI: the mood and the framing</h1>
+  <p class="lede">Every day we sample the same number of posts and headlines for each of ten AI topics on Hacker News, Bluesky and in the news. A language model labels each one's sentiment and framing.</p>
+</header>
+{% if empty %}
+<p class="empty">The AI Mood Index has no data yet. Check back after the next daily run.</p>
+{% else %}
+<section class="block" aria-labelledby="framing">
+  <p class="kicker">Framing</p>
+  <h2 id="framing">{{ framing_title }}</h2>
+  <p class="small">Share of {{ "{:,}".format(week.total) }} sampled posts this week by framing: doom, utopia, economic, everyday, and regulation &amp; ethics. Doom is highlighted.</p>
+  {{ framing_chart | safe }}
+</section>
+<section class="block" aria-labelledby="balance">
+  <p class="kicker">Doom vs. utopia</p>
+  <h2 id="balance">{{ bal_title }}</h2>
+  <p class="small">Daily balance = (doom posts − utopia posts) ÷ all posts. Above the line, doom framing outweighs utopia framing.</p>
+  {{ bal_chart | safe }}
+</section>
+<section class="block" aria-labelledby="sentiment">
+  <p class="kicker">Sentiment</p>
+  <h2 id="sentiment">{{ sent_title }}</h2>
+  <p class="small">Share of posts by sentiment. Negative is highlighted.</p>
+  {{ sent_chart | safe }}
+</section>
+<section class="block" aria-labelledby="topics">
+  <p class="kicker">By topic · {{ when }}</p>
+  <h2 id="topics">How each topic is talked about this week</h2>
+  <p class="callout">Topics are listed in a fixed order. For companies, these numbers describe the conversation we track: how a company is talked about. They are not rankings, and not scores of market position or product quality. Topics with fewer than {{ min_labeled }} labeled posts show “not enough data”.</p>
+  <ul class="legend" aria-hidden="true"><li class="accent">Negative</li><li>Neutral</li><li class="strong">Positive</li></ul>
+  <div class="topics">
+  {% for t in topics %}
+    <div class="topic">
+      <h3>{{ t.name }} <small>{{ t.labeled }} posts</small></h3>
+      {% if t.enough %}
+        {{ t.chart | safe }}
+        <p class="stats"><span>Negative <b>{{ pct(t.negative) }}</b></span><span>Positive <b>{{ pct(t.positive) }}</b></span><span>Doom <b>{{ pct(t.doom) }}</b></span><span>Utopia <b>{{ pct(t.utopia) }}</b></span><span>Main framing <b>{{ framing_names[t.top_framing] }}</b></span></p>
+      {% else %}
+        <p class="nodata">Not enough data: {{ t.labeled }} labeled post{{ 's' if t.labeled != 1 }} this week, {{ min_labeled }} needed.</p>
+      {% endif %}
+    </div>
+  {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

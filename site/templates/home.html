@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block main %}
+<article class="feature" aria-labelledby="headline">
+  <p class="kicker">{{ headline.kicker }}</p>
+  <h1 id="headline">{{ headline.sentence }}</h1>
+  {% if headline.detail %}<p class="lede">{{ headline.detail }}</p>{% endif %}
+  {% if feature %}
+  <ul class="legend" aria-hidden="true"><li class="accent">Doom framing</li><li>Utopia framing</li></ul>
+  {{ feature | safe }}
+  {% endif %}
+</article>
+
+<div class="grid two">
+{% for c in cards %}
+  <section class="module" aria-labelledby="card-{{ loop.index }}">
+    <p class="kicker">{{ c.module }}</p>
+    <h2 id="card-{{ loop.index }}">{{ c.title }}</h2>
+    {{ c.chart | safe }}
+    {% if c.note %}<p class="note">{{ c.note }}</p>{% endif %}
+    <a class="more" href="{{ c.href }}">{{ c.module }} →</a>
+  </section>
+{% endfor %}
+</div>
+
+<section class="block spikes" aria-labelledby="spikes">
+  <p class="kicker">Latest spikes · last 14 days</p>
+  {% if spikes %}
+  <h2 id="spikes">{{ spikes|length }} label{{ 's' if spikes|length != 1 }} ran well above {{ 'their' if spikes|length != 1 else 'its' }} 14-day baseline</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Date</th><th scope="col">Module</th><th scope="col">What spiked</th><th scope="col">Count vs. usual</th><th scope="col">Top links</th></tr></thead>
+    <tbody>
+    {% for s in spikes %}
+      <tr><td>{{ short(s.date) }}</td><td>{{ s.module }}</td><td>{{ s.what }}</td>
+      <td>{{ s.count }} vs. {{ s.baseline }}{% if s.ratio %} (×{{ s.ratio }}){% endif %}</td>
+      <td class="links">{% for l in s.links %}<a href="{{ l.url }}" rel="nofollow noopener">{{ l.source }}{% if l.score %} · {{ l.score }}{% endif %}</a>{% endfor %}</td></tr>
+    {% endfor %}
+    </tbody></table></div>
+  {% else %}
+  <h2 id="spikes">No spikes in the last 14 days</h2>
+  <p class="small">A spike is a label at least twice its 14-day average and well outside its usual range. It needs 5 days of history first. <a href="/methodology/#spike-rule">How spikes work</a></p>
+  {% endif %}
+</section>
+{% endblock %}

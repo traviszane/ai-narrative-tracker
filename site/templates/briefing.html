@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block main %}
+{% if briefing %}
+<article class="prose" aria-labelledby="bt">
+  <header class="page-head">
+    <p class="kicker">Weekly briefing · <time datetime="{{ briefing.date }}">{{ short(briefing.date) }}, {{ briefing.date[:4] }}</time> · by {{ author.name }}</p>
+    <h1 id="bt">{{ briefing.title }}</h1>
+  </header>
+  {{ briefing.html | safe }}
+</article>
+{% else %}
+<header class="page-head"><p class="kicker">Weekly briefing</p><h1>The first briefing is on its way</h1>
+<p class="lede">Each week, {{ author.name }} writes a short read on what moved in how people talk about AI.</p></header>
+{% endif %}
+{% if archive|length > (1 if briefing else 0) %}
+<section class="block" aria-labelledby="arch">
+  <h2 id="arch">All briefings</h2>
+  <ul class="archive">
+  {% for b in archive %}<li><time datetime="{{ b.date }}">{{ short(b.date) }}, {{ b.date[:4] }}</time><a href="{{ b.url }}">{{ b.title }}</a></li>{% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

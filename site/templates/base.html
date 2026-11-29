@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% set full_title = (title ~ " · " ~ site_name) if title else (site_name ~ " · How people talk about AI, measured daily") %}
+<title>{{ full_title }}</title>
+<meta name="description" content="{{ description or 'Daily measurements of how people talk about AI: mood, bubble talk, AI slop and launch reactions.' }}">
+<link rel="canonical" href="{{ base_url }}{{ path }}">
+<meta name="author" content="{{ author.name }}">
+<meta property="og:site_name" content="{{ site_name }}">
+<meta property="og:type" content="{{ 'article' if briefing and not is_index else 'website' }}">
+<meta property="og:title" content="{{ title or site_name }}">
+<meta property="og:description" content="{{ description or '' }}">
+<meta property="og:url" content="{{ base_url }}{{ path }}">
+<meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ site_name }}: {{ description or title or '' }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@travontheweb">
+<meta name="theme-color" content="#fafafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f101c" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/fonts/Inter.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/theme.js"></script>
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="{{ site_name }}, home">Eyes on <b>AI</b></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+      {% for href, label in nav %}
+        <li><a href="{{ href }}"{% if path.startswith(href) %} aria-current="page"{% endif %}>{{ label }}</a></li>
+      {% endfor %}
+      </ul>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme">◐ <span>Theme</span></button>
+  </div>
+</header>
+<main id="main" class="wrap">
+{% block main %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>{{ site_name }}</strong> by <a href="{{ author.site }}">{{ author.name }}</a>. We publish counts and links, never quotes from individual posts.</p>
+    <p><a href="/methodology/">Methodology</a> · <a href="{{ repo_url }}">Source and data</a> · <a href="/about/">About</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block main %}
+<article class="prose">
+  <header class="page-head"><p class="kicker">{{ site_name }}</p><h1>{{ title }}</h1></header>
+  {{ body | safe }}
+</article>
+{% endblock %}

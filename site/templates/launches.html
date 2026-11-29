@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block main %}
+<header class="page-head">
+  <p class="kicker">Launch Tracker</p>
+  <h1>What AI companies claimed, and how people reacted</h1>
+  <p class="lede">Each tracked launch shows the company's key claims next to 7 days of public reaction, labeled by theme and sentiment. A person picks which launches to track; the method is the same for every company.</p>
+</header>
+{% if not launches %}
+<p class="empty">No launches are tracked yet. Scorecards appear here once a launch is approved.</p>
+{% endif %}
+{% for l in launches %}
+<article class="launch" aria-labelledby="l-{{ l.id }}">
+  <p class="kicker">{{ l.company }} · launched {{ short(l.date) }} · {{ l.days_tracked }} of 7 days tracked</p>
+  <h2 id="l-{{ l.id }}">{{ l.name }}</h2>
+  <div class="cols">
+    <div>
+      <h3>What {{ l.company }} claimed</h3>
+      <ol>{% for c in l.claims %}<li>{{ c }}</li>{% endfor %}</ol>
+      {% if l.url %}<p class="small"><a href="{{ l.url }}">Read the announcement</a></p>{% endif %}
+    </div>
+    <div>
+      <h3>{{ l.title }}</h3>
+      <p class="small">{{ l.total }} labeled reactions: {{ l.pos }} positive, {{ l.neg }} negative, the rest mixed.</p>
+      <ul class="legend" aria-hidden="true"><li class="accent">Positive</li><li>Mixed</li><li class="strong">Negative</li></ul>
+      {{ l.chart | safe }}
+    </div>
+  </div>
+</article>
+{% endfor %}
+{% endblock %}

@@ -11,8 +11,9 @@ the **Slop Index** (where people meet AI slop), the **Launch Tracker** (7 days o
 human-approved model and product launches, by theme and sentiment), and the **AI Mood Index**
 (sentiment and doom/utopia framing for ten topics, from a fixed daily sample per topic). Every day it collects
 yesterday's posts from Hacker News, Bluesky and GDELT, labels them with Gemini (free tier), and
-commits counts, links and time series to `data/` for a public website (built later) and a local
-MCP server. It costs $0 to run. The method is in [docs/methodology.md](docs/methodology.md).
+commits counts, links and time series to `data/`. The public website, **Eyes on AI**
+(https://eyesonai.traviszane.com), is built from those files by `src/tracker/web/` and deployed
+to GitHub Pages. A local MCP server reads the same files. It costs $0 to run. The method is in [docs/methodology.md](docs/methodology.md).
 
 ## How to run
 
@@ -26,6 +27,7 @@ make backfill  # one-time: the last 7 full days
 .venv/bin/python -m tracker.daily --backfill 7 --only mood   # one module only
 make eval      # score the classifier prompts against evals/examples.jsonl
 make mcp       # start the MCP server on stdio
+make site      # build the website into _site/ (make serve: build + preview on :8766)
 ```
 
 Real runs need `.env` (copy `.env.example`): `GEMINI_API_KEY`, `BLUESKY_HANDLE`,
@@ -75,7 +77,12 @@ TRACKER_PROVIDER=gemini make eval
 | `data/mood/queue.json` | Mood days waiting for Gemini budget |
 | `data/runs/<date>-<HHMMSS>.json` | Run log (one per run): requests used, source health, counts, off-topic rate per source |
 | `data/raw/` | Gitignored. Raw post text; uploaded as a 90-day GitHub Actions artifact |
-| `docs/methodology.md` | Public methodology |
+| `docs/methodology.md` | Public methodology (also rendered on the site) |
+| `src/tracker/web/` | Website build: `build.py` (pages), `findings.py` (headline sentences), `charts.py` (SVG), `og.py` (share images) |
+| `site/design-tokens.json` | Shared colors, fonts, sizes, spacing (matched to traviszane.com); the build generates `tokens.css` |
+| `site/templates/`, `site/static/`, `site/fonts/`, `site/content/about.md` | Page templates, CSS and theme toggle, self-hosted OFL fonts, About text |
+| `briefings/YYYY-MM-DD.md` | Weekly briefings, written by the owner; `#` title on the first line |
+| `_site/` | Gitignored build output |
 | `tests/` | pytest suite; no network. `tests/fixtures/` = recorded response shapes, synthetic text |
 | `.agents/skills/` | Agent Skills (`<skill>/SKILL.md`); `.claude/skills` is a symlink to it |
 | `private/` | Gitignored. Personal files only; never referenced by committed code |
@@ -221,9 +228,23 @@ so Claude Code and Antigravity read the same files. On Windows, enable symlinks 
 
 - `start-new-project`: from the template this repo started from; kept for reference.
 
+## Website rules
+
+- Every chart title states its finding as a sentence with its number (`findings.py`).
+- One accent color per chart, everything else grey; charts are drawn twice (wide/narrow) so labels
+  stay readable on phones, and each has a "Show the data" table.
+- Never show post text: pages use series, spikes (whitelisted fields) and launch files only.
+  `tests/test_site.py` plants text in the inputs and checks it never reaches the output.
+- Mood topics under the minimum sample show "not enough data"; company topics are never ranked
+  (fixed order, conversation-not-quality note).
+- No tracking scripts: the only script is `site/static/theme.js` (light/dark toggle).
+- Share images are always light (`og.py`).
+
 ## GitHub Actions
 
 - `test.yml`: `make setup && make test` on every push and pull request.
+- `pages.yml`: builds and deploys the website after each `daily` run, on push to `main`, and by
+  hand.
 - `daily.yml`: daily at 07:23 UTC (off-peak) and on manual trigger (optional `backfill` input).
   Runs the pipeline with the `GEMINI_API_KEY`, `BLUESKY_HANDLE` and `BLUESKY_APP_PASSWORD`
   secrets (falls back to the fake provider if the Gemini secret is missing), uploads `data/raw/`

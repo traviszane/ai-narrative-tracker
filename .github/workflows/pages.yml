@@ -1,0 +1,49 @@
+name: pages
+
+# Builds the Eyes on AI website and deploys it to GitHub Pages (eyesonai.traviszane.com).
+# Runs after every nightly data run (its data commit is pushed with GITHUB_TOKEN, which does not
+# trigger push workflows, hence workflow_run), on every push to main, and by hand.
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: [daily]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main # after a daily run, build from the commit that holds the new data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: make setup
+      - run: make test
+      - run: make site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

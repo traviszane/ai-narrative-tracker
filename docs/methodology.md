@@ -1,6 +1,6 @@
 # Methodology
 
-The AI Narrative Tracker measures how people talk about AI in public, every day, with one
+Eyes on AI (built on the AI Narrative Tracker engine) measures how people talk about AI in public, every day, with one
 method applied the same way to every company and every topic. This page explains what we
 collect, how it is labeled, what counts as a spike, and what the numbers can and cannot tell you.
 

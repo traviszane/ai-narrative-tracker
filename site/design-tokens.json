@@ -1,0 +1,64 @@
+{
+  "$description": "Travis Zane design tokens (matched to traviszane.com, 2026-11-29). One source of truth: the Eyes on AI build turns these into CSS custom properties (tokens.css), and the share-image renderer reads them directly. Reuse this file in other projects.",
+  "color": {
+    "light": {
+      "background": "#fafafc",
+      "surface": "#ffffff",
+      "foreground": "#131019",
+      "muted": "#434148",
+      "subtle": "#6b6876",
+      "soft": "#ede8f7",
+      "rule": "#d9d2e6",
+      "accent": "#7a31ca",
+      "accent-strong": "#420a76",
+      "accent-soft": "#ddcffa",
+      "chart-grey": "#b9b5c3",
+      "chart-grey-strong": "#8d899a",
+      "positive": "#008a22",
+      "negative": "#df2321"
+    },
+    "dark": {
+      "background": "#0f101c",
+      "surface": "#181927",
+      "foreground": "#eeebe2",
+      "muted": "#aeb0be",
+      "subtle": "#8d8fa3",
+      "soft": "#232230",
+      "rule": "#31313f",
+      "accent": "#eba941",
+      "accent-strong": "#e7cb80",
+      "accent-soft": "#3a2f1d",
+      "chart-grey": "#4b4d63",
+      "chart-grey-strong": "#6d6f89",
+      "positive": "#57cb60",
+      "negative": "#ff5448"
+    }
+  },
+  "font": {
+    "display": {"family": "Anton", "fallback": "Impact, 'Arial Narrow', sans-serif", "file": "Anton-Regular.ttf", "style": "italic uppercase"},
+    "body": {"family": "Inter", "fallback": "system-ui, -apple-system, 'Segoe UI', sans-serif", "file": "Inter.ttf"},
+    "mono": {"family": "JetBrains Mono", "fallback": "ui-monospace, Menlo, monospace", "file": "JetBrainsMono.ttf"}
+  },
+  "size": {
+    "xs": "12px",
+    "sm": "14px",
+    "base": "17px",
+    "lg": "19px",
+    "xl": "22px",
+    "2xl": "28px",
+    "3xl": "clamp(28px, 4.4vw, 44px)",
+    "display": "clamp(40px, 7vw, 72px)"
+  },
+  "space": {
+    "1": "4px",
+    "2": "8px",
+    "3": "12px",
+    "4": "16px",
+    "5": "24px",
+    "6": "32px",
+    "7": "48px",
+    "8": "72px"
+  },
+  "radius": {"sm": "6px", "md": "10px", "pill": "999px"},
+  "layout": {"max-width": "1040px", "text-width": "68ch", "gutter": "20px"}
+}

@@ -14,6 +14,10 @@ dependencies = [
     "mcp>=2",
     # Already installed by `mcp`; listed because tracker.ai imports it directly.
     "jsonschema",
+    # Website build (python -m tracker.web.build)
+    "jinja2",
+    "markdown",
+    "pillow",
 ]
 
 [project.optional-dependencies]

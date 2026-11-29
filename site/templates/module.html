@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block main %}
+<header class="page-head">
+  <p class="kicker">{{ kicker or title }}</p>
+  <h1>{{ title }}</h1>
+  <p class="lede">{{ description }}</p>
+</header>
+{% if empty %}
+<p class="empty">No data yet. Check back after the next daily run.</p>
+{% else %}
+{% for heading, chart, note in sections %}
+<section class="block" aria-labelledby="s{{ loop.index }}">
+  <h2 id="s{{ loop.index }}">{{ heading }}</h2>
+  <p class="small">{{ note }}</p>
+  {{ chart | safe }}
+</section>
+{% endfor %}
+{% endif %}
+{% endblock %}

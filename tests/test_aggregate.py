@@ -147,3 +147,12 @@ def test_top_links_by_score_for_the_spiking_label():
     assert [link["score"] for link in links] == [50, 5]
     assert set(links[0]) == {"url", "source", "score"}
     assert len(top_links(items, "total", "all", 10)) == 4
+
+
+def test_new_label_without_history_is_not_a_spike():
+    rows = series_rows([20] * 7 + [20])
+    rows[-1]["estimated"]["framing"] = {"everyday": 500, "doom": 30}  # first day with framing
+    for r in rows[:-1]:
+        r["estimated"]["framing"] = {"everyday": 0, "doom": 0}  # older days: not measured
+    spikes, _ = detect(rows, date(2026, 11, 8), SETTINGS)
+    assert not [s for s in spikes if s["field"] == "framing"]

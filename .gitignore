@@ -24,3 +24,6 @@ dist/
 
 # Raw collected text: never committed (uploaded as a GitHub Actions artifact instead)
 data/raw/
+
+# Built website (deployed by .github/workflows/pages.yml)
+_site/
