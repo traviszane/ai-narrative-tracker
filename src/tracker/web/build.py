@@ -57,7 +57,7 @@ class Site:
     def write(self, url_path: str, template: str, **ctx) -> None:
         ctx.setdefault("path", url_path)
         ctx.setdefault("og_image", f"{BASE_URL}/og/home.png")
-        html = self.env.get_template(template).render(**ctx)
+        html = external_links_new_tab(self.env.get_template(template).render(**ctx))
         target = self.out / url_path.strip("/") / "index.html" if url_path.endswith("/") else self.out / url_path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(html)
@@ -340,6 +340,30 @@ class Site:
             target = data_out / "spikes" / path.name
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(json.dumps(clean, indent=2) + "\n")
+
+
+_ANCHOR = re.compile(r"<a\b([^>]*)>", re.IGNORECASE)
+
+
+def external_links_new_tab(html: str) -> str:
+    """Links that leave the site open in a new tab (with rel=noopener), so readers keep their
+    place. Links between Eyes on AI pages stay in the same tab."""
+    def fix(m: re.Match) -> str:
+        attrs = m.group(1)
+        href = re.search(r'href="([^"]*)"', attrs)
+        if not href or not re.match(r"https?://", href.group(1)) or href.group(1).startswith(BASE_URL):
+            return m.group(0)
+        if "target=" not in attrs:
+            attrs += ' target="_blank"'
+        rel = re.search(r'rel="([^"]*)"', attrs)
+        if rel:
+            words = rel.group(1).split()
+            if "noopener" not in words:
+                attrs = attrs.replace(rel.group(0), f'rel="{" ".join(words + ["noopener"])}"')
+        else:
+            attrs += ' rel="noopener"'
+        return f"<a{attrs}>"
+    return _ANCHOR.sub(fix, html)
 
 
 def tokens_css(tokens: dict) -> str:

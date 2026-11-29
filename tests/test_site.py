@@ -170,3 +170,18 @@ def test_charts_are_accessible():
     svg = charts.line([charts.Series("Doom", [0.1, 0.2], True)], ["a", "b"], label="Doom rose to 20%")
     assert 'role="img" aria-label="Doom rose to 20%"' in svg and "Show the data" in svg
     assert 'class="wide"' in svg and 'class="narrow"' in svg
+
+
+def test_external_links_open_in_a_new_tab(project, repo, tmp_path):
+    import re
+    (repo / "briefings" / "2026-11-30.md").write_text("# T\n\nSee [HN](https://news.ycombinator.com) and [mood](/mood/).\n")
+    out = build(repo, REPO / "data", tmp_path)
+    anchors = [a for p in out.rglob("*.html") for a in re.findall(r"<a\b[^>]*>", p.read_text())]
+    external = [a for a in anchors if re.search(r'href="https?://', a) and "eyesonai.traviszane.com" not in a]
+    internal = [a for a in anchors if re.search(r'href="/', a)]
+    assert external and internal
+    assert all('target="_blank"' in a and "noopener" in a for a in external)
+    assert not any("target=" in a for a in internal)
+    home = (out / "index.html").read_text()
+    assert re.search(r'<p class="byline">By <a href="https://traviszane.com" target="_blank" rel="noopener">Travis Zane'
+                     r'<span aria-hidden="true">&nbsp;↗</span></a></p>', home)
