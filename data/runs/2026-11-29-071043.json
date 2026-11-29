@@ -1,0 +1,127 @@
+{
+  "run_date": "2026-11-29",
+  "days": [
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-11-29T07:10:43+00:00",
+  "gemini_requests": 59,
+  "request_cap": 200,
+  "daily_cap": 200,
+  "used_today_before_run": 0,
+  "classification": {
+    "batches_ok": 0,
+    "batches_failed": 0,
+    "stopped": null,
+    "errors": []
+  },
+  "sources": {
+    "bluesky": {
+      "status": "ok",
+      "ok_queries": 441,
+      "errors": [],
+      "error_count": 0
+    },
+    "gdelt": {
+      "status": "down",
+      "ok_queries": 1,
+      "errors": [
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429"
+      ],
+      "error_count": 3
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 441,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [],
+  "off_topic_rate": {},
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-11-22.json",
+    "spikes/2026-11-23.json",
+    "spikes/2026-11-24.json",
+    "spikes/2026-11-25.json",
+    "spikes/2026-11-26.json",
+    "spikes/2026-11-27.json",
+    "spikes/2026-11-28.json"
+  ],
+  "mood": {
+    "sample_size": 40,
+    "days": [
+      {
+        "date": "2026-11-22",
+        "sample_size": 40,
+        "total_items": 381,
+        "doom_share": 0.0892,
+        "utopia_share": 0.0472,
+        "doom_utopia_balance": 0.042
+      },
+      {
+        "date": "2026-11-23",
+        "sample_size": 40,
+        "total_items": 396,
+        "doom_share": 0.101,
+        "utopia_share": 0.0581,
+        "doom_utopia_balance": 0.0429
+      },
+      {
+        "date": "2026-11-24",
+        "sample_size": 40,
+        "total_items": 393,
+        "doom_share": 0.0814,
+        "utopia_share": 0.0509,
+        "doom_utopia_balance": 0.0305
+      },
+      {
+        "date": "2026-11-25",
+        "sample_size": 40,
+        "total_items": 397,
+        "doom_share": 0.068,
+        "utopia_share": 0.0554,
+        "doom_utopia_balance": 0.0126
+      },
+      {
+        "date": "2026-11-26",
+        "sample_size": 40,
+        "total_items": 388,
+        "doom_share": 0.0515,
+        "utopia_share": 0.0438,
+        "doom_utopia_balance": 0.0077
+      },
+      {
+        "date": "2026-11-27",
+        "sample_size": 40,
+        "total_items": 397,
+        "doom_share": 0.0806,
+        "utopia_share": 0.0579,
+        "doom_utopia_balance": 0.0227
+      },
+      {
+        "date": "2026-11-28",
+        "sample_size": 40,
+        "total_items": 392,
+        "doom_share": 0.0714,
+        "utopia_share": 0.0434,
+        "doom_utopia_balance": 0.0281
+      }
+    ],
+    "queued": [],
+    "requests": 59,
+    "batches_failed": 0,
+    "stopped": null,
+    "kept_previous": []
+  },
+  "candidates": null
+}
