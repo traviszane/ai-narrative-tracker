@@ -1,0 +1,111 @@
+{
+  "run_date": "2026-11-29",
+  "days": [
+    "2026-11-28"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-11-29T16:44:05+00:00",
+  "gemini_requests": 30,
+  "request_cap": 200,
+  "daily_cap": 200,
+  "used_today_before_run": 0,
+  "classification": {
+    "batches_ok": 22,
+    "batches_failed": 0,
+    "stopped": null,
+    "errors": []
+  },
+  "sources": {
+    "bluesky": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    },
+    "gdelt": {
+      "status": "partial",
+      "ok_queries": 9,
+      "errors": [
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429"
+      ],
+      "error_count": 3
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [
+    {
+      "key": "bubble/2026-11-28",
+      "collected": 391,
+      "sampled": 391,
+      "classified": 391,
+      "off_topic": 23,
+      "by_source": {
+        "bluesky": 325,
+        "gdelt": 31,
+        "hn": 35
+      }
+    },
+    {
+      "key": "slop/2026-11-28",
+      "collected": 664,
+      "sampled": 664,
+      "classified": 664,
+      "off_topic": 12,
+      "by_source": {
+        "bluesky": 557,
+        "gdelt": 21,
+        "hn": 86
+      }
+    }
+  ],
+  "off_topic_rate": {
+    "bluesky": {
+      "labeled": 882,
+      "off_topic": 7,
+      "rate": 0.0079
+    },
+    "gdelt": {
+      "labeled": 52,
+      "off_topic": 28,
+      "rate": 0.5385
+    },
+    "hn": {
+      "labeled": 121,
+      "off_topic": 0,
+      "rate": 0.0
+    }
+  },
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-11-28.json"
+  ],
+  "mood": {
+    "sample_size": 40,
+    "days": [
+      {
+        "date": "2026-11-28",
+        "sample_size": 40,
+        "total_items": 377,
+        "doom_share": 0.0822,
+        "utopia_share": 0.0557,
+        "doom_utopia_balance": 0.0265
+      }
+    ],
+    "queued": [],
+    "requests": 8,
+    "batches_failed": 0,
+    "stopped": null,
+    "kept_previous": []
+  },
+  "candidates": {
+    "count": 25,
+    "errors": {}
+  }
+}
