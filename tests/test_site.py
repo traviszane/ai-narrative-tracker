@@ -182,6 +182,4 @@ def test_external_links_open_in_a_new_tab(project, repo, tmp_path):
     assert external and internal
     assert all('target="_blank"' in a and "noopener" in a for a in external)
     assert not any("target=" in a for a in internal)
-    home = (out / "index.html").read_text()
-    assert re.search(r'<p class="byline">By <a href="https://traviszane.com" target="_blank" rel="noopener">Travis Zane'
-                     r'<span aria-hidden="true">&nbsp;↗</span></a></p>', home)
+    assert 'href="https://traviszane.com" target="_blank" rel="noopener"' in (out / "index.html").read_text()  # footer credit
