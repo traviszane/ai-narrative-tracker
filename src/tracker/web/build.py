@@ -312,6 +312,8 @@ class Site:
         for f in (self.site_dir / "static").iterdir():
             shutil.copy(f, self.out / "assets" / f.name)
         shutil.copytree(self.site_dir / "fonts", self.out / "fonts")
+        for icon in ("favicon.ico", "apple-touch-icon.png"):  # same mark as traviszane.com
+            shutil.copy(self.site_dir / icon, self.out / icon)
 
     def extras(self) -> None:
         (self.out / "CNAME").write_text(DOMAIN + "\n")

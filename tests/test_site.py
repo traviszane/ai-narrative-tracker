@@ -48,6 +48,8 @@ def test_builds_with_real_data(project, repo, tmp_path):
     assert 'property="og:image" content="https://eyesonai.traviszane.com/og/home.png"' in home
     assert "Doom" in home and "<svg" in home
     assert (out / "CNAME").read_text().strip() == "eyesonai.traviszane.com"
+    assert Image.open(out / "favicon.ico").size == (256, 256) and '<link rel="icon" href="/favicon.ico"' in home
+    assert Image.open(out / "apple-touch-icon.png").size == (180, 180)
     assert "https://eyesonai.traviszane.com/mood/" in (out / "sitemap.xml").read_text()
     assert (out / "assets" / "tokens.css").read_text().count("--accent:") == 3  # light, dark x2
     assert home.count("<script") == 1 and '<script src="/assets/theme.js">' in home  # no trackers
