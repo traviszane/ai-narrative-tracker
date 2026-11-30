@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-29",
+  "rule": {
+    "baseline_days": 14,
+    "min_baseline_days": 5,
+    "min_count": 10,
+    "ratio": 2.0,
+    "z": 3.0
+  },
+  "checked": {
+    "bubble": {
+      "baseline_days": 8,
+      "enough_history": true
+    },
+    "slop": {
+      "baseline_days": 8,
+      "enough_history": true
+    }
+  },
+  "spikes": [
+    {
+      "field": "stance",
+      "label": "other",
+      "count": 15,
+      "baseline_mean": 2.88,
+      "baseline_stdev": 1.69,
+      "ratio": 5.22,
+      "module": "bubble",
+      "links": [
+        {
+          "url": "https://bsky.app/profile/sedlexsky.bsky.social/post/3n3i2jnep3223",
+          "source": "bluesky",
+          "score": 3
+        },
+        {
+          "url": "https://bsky.app/profile/sedlexsky.bsky.social/post/3n3i2ma6aa223",
+          "source": "bluesky",
+          "score": 2
+        },
+        {
+          "url": "https://bsky.app/profile/sedlexsky.bsky.social/post/3n3hwwz5fh22t",
+          "source": "bluesky",
+          "score": 1
+        },
+        {
+          "url": "https://bsky.app/profile/sedlexsky.bsky.social/post/3n3i2o6qqck23",
+          "source": "bluesky",
+          "score": 0
+        },
+        {
+          "url": "https://bsky.app/profile/sedlexsky.bsky.social/post/3n3hzuogpz223",
+          "source": "bluesky",
+          "score": 0
+        }
+      ]
+    }
+  ]
+}

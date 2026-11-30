@@ -1,0 +1,111 @@
+{
+  "run_date": "2026-11-30",
+  "days": [
+    "2026-11-29"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-11-30T20:47:55+00:00",
+  "gemini_requests": 27,
+  "request_cap": 200,
+  "daily_cap": 200,
+  "used_today_before_run": 0,
+  "classification": {
+    "batches_ok": 19,
+    "batches_failed": 0,
+    "stopped": null,
+    "errors": []
+  },
+  "sources": {
+    "bluesky": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    },
+    "gdelt": {
+      "status": "partial",
+      "ok_queries": 9,
+      "errors": [
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429"
+      ],
+      "error_count": 3
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [
+    {
+      "key": "bubble/2026-11-29",
+      "collected": 342,
+      "sampled": 342,
+      "classified": 342,
+      "off_topic": 34,
+      "by_source": {
+        "bluesky": 271,
+        "gdelt": 49,
+        "hn": 22
+      }
+    },
+    {
+      "key": "slop/2026-11-29",
+      "collected": 591,
+      "sampled": 591,
+      "classified": 591,
+      "off_topic": 13,
+      "by_source": {
+        "bluesky": 529,
+        "gdelt": 14,
+        "hn": 48
+      }
+    }
+  ],
+  "off_topic_rate": {
+    "bluesky": {
+      "labeled": 800,
+      "off_topic": 13,
+      "rate": 0.0163
+    },
+    "gdelt": {
+      "labeled": 63,
+      "off_topic": 34,
+      "rate": 0.5397
+    },
+    "hn": {
+      "labeled": 70,
+      "off_topic": 0,
+      "rate": 0.0
+    }
+  },
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-11-29.json"
+  ],
+  "mood": {
+    "sample_size": 40,
+    "days": [
+      {
+        "date": "2026-11-29",
+        "sample_size": 40,
+        "total_items": 369,
+        "doom_share": 0.0678,
+        "utopia_share": 0.0678,
+        "doom_utopia_balance": 0.0
+      }
+    ],
+    "queued": [],
+    "requests": 8,
+    "batches_failed": 0,
+    "stopped": null,
+    "kept_previous": []
+  },
+  "candidates": {
+    "count": 29,
+    "errors": {}
+  }
+}

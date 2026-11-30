@@ -1,7 +1,34 @@
 {
-  "updated": "2026-11-29T16:44:05+00:00",
+  "updated": "2026-11-30T20:47:55+00:00",
   "how_to_approve": "Copy a candidate into launches/approved.toml with 3-5 key claims.",
   "candidates": [
+    {
+      "first_seen": "2026-11-30",
+      "company": "Mistral",
+      "title": "Introducing Mistral Multimodal Embed",
+      "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+      "date": "2026-11-30",
+      "source": "rss",
+      "approved": false
+    },
+    {
+      "first_seen": "2026-11-30",
+      "company": "Meta",
+      "title": "‘KING’ Shah Rukh Khan at House of Instagram: Storytelling Lessons, Creative Risk-taking, and a New Song Release",
+      "url": "https://about.fb.com/news/2026/11/king-shah-rukh-khan-at-house-of-instagram-storytelling-lessons-creative-risk-taking-and-a-new-song-release/",
+      "date": "2026-11-30",
+      "source": "rss",
+      "approved": false
+    },
+    {
+      "first_seen": "2026-11-30",
+      "company": "Google",
+      "title": "We're rolling out a new model training control for Search Services History.",
+      "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
+      "date": "2026-11-30",
+      "source": "rss",
+      "approved": false
+    },
     {
       "first_seen": "2026-11-28",
       "company": "Meta",
@@ -121,6 +148,16 @@
       "approved": false
     },
     {
+      "first_seen": "2026-11-30",
+      "company": "Mistral",
+      "title": "mistralai/Mistral-Multimodal-Embed-1B",
+      "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
+      "date": "2026-11-18",
+      "source": "hf",
+      "likes": 82,
+      "approved": false
+    },
+    {
       "first_seen": "2026-11-28",
       "company": "Google",
       "title": "The Gemini app is now available on lower-memory Android devices.",
@@ -218,7 +255,7 @@
       "url": "https://huggingface.co/apple/FastFrames-L",
       "date": "2026-11-16",
       "source": "hf",
-      "likes": 712,
+      "likes": 715,
       "approved": false
     },
     {
