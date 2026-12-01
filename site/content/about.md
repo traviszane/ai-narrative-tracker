@@ -1,5 +1,5 @@
 Eyes on AI is a data project by **Travis Zane**: a marketer, writer and creator who has spent his
-career connecting people and telling stories for brands and readers.
+career crafting stories that bring technology closer to the people who use it.
 
 AI is the loudest story of the decade, and most of what we "know" about how people feel about it
 comes from whoever shouts loudest. Eyes on AI tries to measure it instead. Every day, it counts
