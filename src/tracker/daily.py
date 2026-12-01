@@ -1,12 +1,12 @@
 """The daily pipeline. Run: python -m tracker.daily [--backfill 7]   (or: make daily)
 
 1. Collect yesterday (UTC) for each topic module, or the last N full days with --backfill N.
-   Approved launches get launch day + 6 days of reaction, catching up on missed days.
 2. Keep keyword matches in English, remove duplicates (by id or URL).
 3. Classify in batches through ask(), inside [ai].max_requests_per_run.
 4. Write public files (no post text): data/labels/, data/daily/, data/series/.
 5. Write raw text (for re-classification) to data/raw/ — gitignored, uploaded as a CI artifact.
-6. Write data/spikes/<date>.json and refresh data/launches/candidates.json.
+6. Write data/spikes/<date>.json.
+7. Launches: find new AI announcements, summarize them and read the reaction (launches.py).
 
 Re-classify saved raw text without collecting again: --from-raw <folder with the raw files>.
 """
@@ -19,16 +19,14 @@ import logging
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from . import ai, mood, usage
-from .aggregate import (build_launch_series, build_series, day_totals, public_item, read_json,
-                        write_json)
-from .candidates import update_candidates
+from . import ai, launches, mood, usage
+from .aggregate import build_series, day_totals, public_item, read_json, write_json
 from .classify import Group, classify_groups
 from .collect import SourceHealth, collect_day, merge_status
 from .config import Config, load_config
 from .http import HttpClient
 from .items import clean
-from .modules import Launch, Module, load_launches, load_modules
+from .modules import Module, load_modules
 from .sources import build_sources
 from .spikes import detect, top_links
 
@@ -42,14 +40,13 @@ def target_days(today: date, backfill: int = 0) -> list[date]:
 
 
 def run(today: date | None = None, *, backfill: int = 0, from_raw: Path | None = None,
-        candidates: bool = True, sources: dict | None = None, client: HttpClient | None = None,
+        find_launches: bool = True, sources: dict | None = None, client: HttpClient | None = None,
         only: set[str] | None = None) -> dict:
     """Run the pipeline. `only` limits it to some module ids (e.g. {"mood"} for a mood backfill)."""
     config = load_config()
     today = today or datetime.now(timezone.utc).date()
     days = target_days(today, backfill)
     modules = load_modules(config)
-    launches = load_launches(config)
     english_only = bool(config.section("collect").get("english_only", True))
     ai.reset_requests()
     used_before = usage.used_on(config, usage.utc_today())
@@ -88,26 +85,16 @@ def run(today: date | None = None, *, backfill: int = 0, from_raw: Path | None =
             items = gather(module, module.matches, module.first_match, module.queries_by_source(), day, rel)
             key = f"{module.id}/{day.isoformat()}"
             groups.append(Group(module=module, key=key, items=items))
-            meta[key] = {"module": module, "day": day, "rel": rel, "launch": None}
-
-    launch_module = next((m for m in modules.values() if m.kind == "launches"), None)
-    if launch_module and launches and wanted(launch_module.id):
-        for launch, day in launch_days(config, launches, today, days, data):
-            rel = f"launches/{launch.id}/{day.isoformat()}.jsonl"
-            items = gather(launch_module, launch.matches, launch.first_match, launch.keywords, day, rel)
-            key = f"launches/{launch.id}/{day.isoformat()}"
-            groups.append(Group(module=launch_module, key=key, items=items,
-                                context={"launch": f"{launch.name} ({launch.company})"}))
-            meta[key] = {"module": launch_module, "day": day, "rel": rel, "launch": launch}
+            meta[key] = {"module": module, "day": day, "rel": rel}
 
     stats = classify_groups(groups, config)
 
     written, kept_previous = [], []
     for group in groups:
         m = meta[group.key]
-        module, day, launch = m["module"], m["day"], m["launch"]
+        module, day = m["module"], m["day"]
         status = meta_status.get(m["rel"], {"raw": "from_raw"})
-        sub = f"{module.id}/{launch.id}" if launch else module.id
+        sub = module.id
         previous = read_json(data / "daily" / sub / f"{day.isoformat()}.json")
         if previous and degraded(status, previous.get("sources") or {}):
             log.warning("%s: keeping the earlier file; this run had fewer working sources %s",
@@ -116,9 +103,8 @@ def run(today: date | None = None, *, backfill: int = 0, from_raw: Path | None =
             continue
         public = [public_item(i) for i in group.items]
         write_json(data / "labels" / sub / f"{day.isoformat()}.json", public)
-        extra = {"launch": launch.id, "launch_day": (day - launch.date).days} if launch else None
         totals = day_totals(module, group.items, day=day.isoformat(), sampled=group.sampled,
-                            sources=status, extra=extra)
+                            sources=status)
         written.append(write_json(data / "daily" / sub / f"{day.isoformat()}.json", totals))
 
     series = {}
@@ -126,9 +112,6 @@ def run(today: date | None = None, *, backfill: int = 0, from_raw: Path | None =
         if module.kind == "topic":
             series[module.id] = build_series(data / "daily" / module.id, module.id)
             write_json(data / "series" / f"{module.id}.json", series[module.id])
-    if launch_module:
-        write_json(data / "series" / "launches.json",
-                   build_launch_series(data / "daily" / "launches", launches))
 
     spike_files = []
     for day in days:
@@ -140,14 +123,16 @@ def run(today: date | None = None, *, backfill: int = 0, from_raw: Path | None =
         mood_info = run_mood(config, mood_module, days, data, raw_root, from_raw, sources, health,
                              english_only)
 
-    candidate_info = None
-    if candidates and from_raw is None and launch_module and wanted(launch_module.id):
+    launch_info = None
+    if find_launches and from_raw is None and wanted("launches"):
+        before = ai.requests_used()
         try:
-            payload = update_candidates(config, client, launch_module, launches, today)
-            candidate_info = {"count": len(payload["candidates"]), "errors": payload["errors"]}
-        except Exception as exc:  # candidates are a side job; never fail the run for them
-            log.exception("candidates failed")
-            candidate_info = {"error": str(exc)}
+            launch_info = launches.run(config, client, sources, today, lookback=backfill or None,
+                                       raw_root=raw_root, english_only=english_only)
+        except Exception as exc:  # a side job; never fail the run for it
+            log.exception("launches failed")
+            launch_info = {"error": str(exc)}
+        launch_info["requests"] = ai.requests_used() - before
 
     summary = {
         "run_date": today.isoformat(),
@@ -169,7 +154,7 @@ def run(today: date | None = None, *, backfill: int = 0, from_raw: Path | None =
         "kept_previous": kept_previous + (mood_info or {}).get("kept_previous", []),
         "spikes": [str(p.relative_to(data)) for p in spike_files],
         "mood": mood_info,
-        "candidates": candidate_info,
+        "launches": launch_info,
     }
     stamp = datetime.now(timezone.utc).strftime("%H%M%S")
     write_json(data / "runs" / f"{today.isoformat()}-{stamp}.json", summary)  # one file per run
@@ -259,24 +244,6 @@ def degraded(new: dict[str, str], old: dict[str, str]) -> bool:
     return any(state == "ok" and new.get(name) != "ok" for name, state in old.items())
 
 
-def launch_days(config: Config, launches: dict[str, Launch], today: date, days: list[date],
-                data: Path) -> list[tuple[Launch, date]]:
-    """Reaction days to collect: inside each launch's window, already over, at most 7 days back,
-    and either part of this run or never collected yet (catch-up after a late approval)."""
-    window_days = int(config.section("launches").get("reaction_days", 7))
-    oldest = today - timedelta(days=7)
-    wanted = set(days)
-    out = []
-    for launch in launches.values():
-        for day in launch.window(window_days):
-            if not oldest <= day < today:
-                continue
-            done = (data / "daily" / "launches" / launch.id / f"{day.isoformat()}.json").is_file()
-            if day in wanted or not done:
-                out.append((launch, day))
-    return out
-
-
 def write_spikes(config: Config, modules: dict[str, Module], series: dict[str, dict], day: date,
                  data: Path) -> Path:
     settings = config.section("spikes")
@@ -343,13 +310,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--date", type=date.fromisoformat, help="pretend today is this UTC date")
     parser.add_argument("--from-raw", type=Path, metavar="DIR",
                         help="re-classify raw files from DIR (e.g. a downloaded artifact) instead of collecting")
-    parser.add_argument("--no-candidates", action="store_true", help="skip the launch candidate suggester")
+    parser.add_argument("--no-launches", action="store_true", help="skip the Launches step")
     parser.add_argument("--only", metavar="IDS", help="comma-separated module ids to run (e.g. mood)")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     only = {m.strip() for m in args.only.split(",")} if args.only else None
     summary = run(args.date, backfill=args.backfill, from_raw=args.from_raw,
-                  candidates=not args.no_candidates, only=only)
+                  find_launches=not args.no_launches, only=only)
     print(format_summary(summary))
     return 0
 
@@ -371,6 +338,12 @@ def format_summary(s: dict) -> str:
             fmt = lambda v: "n/a" if v is None else f"{v:.1%}"  # noqa: E731
             lines.append(f"  mood/{d['date']}: {d['total_items']} items, doom {fmt(d['doom_share'])}, "
                          f"utopia {fmt(d['utopia_share'])}, balance {d['doom_utopia_balance']}")
+    if (lc := s.get("launches")) and "error" not in lc:
+        lines.append(f"Launches: {lc['candidates']} new candidates, {len(lc['changed'])} announcements new or updated, "
+                     f"{lc['listed']} listed, analyzed {', '.join(lc['analyzed']) or 'none'}, {lc['requests']} requests"
+                     + (f"; stopped: {lc['stopped']}" if lc.get("stopped") else ""))
+    elif lc:
+        lines.append(f"Launches failed: {lc['error']}")
     for name, row in s.get("off_topic_rate", {}).items():
         lines.append(f"Off-topic {name}: {row['off_topic']}/{row['labeled']} = {row['rate']:.1%}")
     for g in s["groups"]:

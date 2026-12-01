@@ -3,9 +3,12 @@
   "title": "draft_briefing",
   "type": "object",
   "additionalProperties": false,
-  "required": ["title", "body"],
+  "required": ["headline", "synthesis", "takeaway", "signal_id", "signal_text"],
   "properties": {
-    "title": {"type": "string", "minLength": 10, "maxLength": 120, "description": "Headline: one sentence with one number from the facts"},
-    "body": {"type": "string", "minLength": 200, "maxLength": 6000, "description": "The briefing in Markdown, 300-500 words, no title line"}
+    "headline": {"type": "string", "minLength": 10, "maxLength": 120, "description": "One sentence naming the week's tension or diagnosis"},
+    "synthesis": {"type": "string", "minLength": 200, "maxLength": 4000, "description": "2-3 paragraphs connecting the pages into one story"},
+    "takeaway": {"type": "string", "minLength": 40, "maxLength": 900, "description": "2-3 sentences: what this means for AI teams"},
+    "signal_id": {"type": ["string", "null"], "maxLength": 80, "description": "id from signal_candidates, or null"},
+    "signal_text": {"type": "string", "maxLength": 900, "description": "2-3 sentences on the pick, or empty"}
   }
 }

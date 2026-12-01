@@ -2,9 +2,9 @@
 
 from datetime import date, timedelta
 
-from tracker.aggregate import build_launch_series, build_series, day_totals, public_item, write_json
+from tracker.aggregate import build_series, day_totals, public_item, write_json
 from tracker.config import load_config
-from tracker.modules import Launch, load_modules
+from tracker.modules import load_modules
 from tracker.spikes import detect, top_links
 
 SETTINGS = {"baseline_days": 14, "min_baseline_days": 5, "min_count": 10, "ratio": 2.0, "z": 3.0}
@@ -72,24 +72,6 @@ def test_build_series_orders_days(project):
     assert "extra" not in series["days"][0]
 
 
-def test_launch_series_sums_the_matrix(project):
-    launches_mod = load_modules(load_config())["launches"]
-    launch = Launch("ex-1", "ExampleCo", "Ex 1", date(2026, 11, 20), "https://e", ["Ex 1"], ["a", "b", "c"])
-    folder = project / "data" / "daily" / "launches"
-    for n, rows in enumerate([[("price", "negative"), ("coding", "positive")], [("price", "negative")]]):
-        items = [{"id": f"{n}{k}", "source": "hn", "off_topic": False, "labels": {"theme": t, "sentiment": s}}
-                 for k, (t, s) in enumerate(rows)]
-        day = f"2026-11-2{n}"
-        write_json(folder / "ex-1" / f"{day}.json",
-                   day_totals(launches_mod, items, day=day, sampled=len(items), sources={}))
-    series = build_launch_series(folder, {"ex-1": launch})
-    totals = series["launches"]["ex-1"]["totals"]
-    assert totals["collected"] == 3
-    assert totals["matrix"]["counts"]["price"]["negative"] == 2
-    assert series["launches"]["ex-1"]["claims"] == ["a", "b", "c"]
-
-
-# --- spikes -----------------------------------------------------------------
 
 def series_rows(counts: list[int], skeptic: list[int] | None = None, start=date(2026, 11, 1)):
     rows = []

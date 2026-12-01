@@ -1,8 +1,5 @@
 """Modules are settings files in modules/*.toml. A new tracker = a new settings file plus its
 prompt (prompts/<prompt>.md), schema (schemas/<schema>.json) and canned fake response.
-
-Approved launches (launches/approved.toml) are loaded here too: each one becomes a "target"
-of the launches module with its own keywords.
 """
 
 from __future__ import annotations
@@ -10,7 +7,6 @@ from __future__ import annotations
 import re
 import tomllib
 from dataclasses import dataclass, field
-from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -24,7 +20,7 @@ CONTEXT_SUFFIX = " AI"  # context keywords are searched as "<word> AI"
 class Module:
     id: str
     name: str
-    kind: str  # "topic" or "launches"
+    kind: str  # "topic" or "mood"
     prompt: str
     schema: str
     sources: list[str]
@@ -56,26 +52,6 @@ class Module:
 
     def first_match(self, text: str) -> int | None:
         return first_match(text, [*self.keywords, *self.context_keywords])
-
-
-@dataclass(frozen=True)
-class Launch:
-    id: str
-    company: str
-    name: str
-    date: date
-    url: str
-    keywords: list[str]
-    claims: list[str]
-
-    def window(self, days: int) -> list[date]:
-        return [self.date + timedelta(days=n) for n in range(days)]
-
-    def matches(self, text: str) -> bool:
-        return matches(text, self.keywords, [], [])
-
-    def first_match(self, text: str) -> int | None:
-        return first_match(text, self.keywords)
 
 
 def _pattern(term: str) -> re.Pattern:
@@ -144,33 +120,3 @@ def load_modules(config: Config) -> dict[str, Module]:
             raise ValueError(f"Duplicate module id {module.id!r}")
         modules[module.id] = module
     return modules
-
-
-def load_launches(config: Config) -> dict[str, Launch]:
-    path = config.path("approved_launches")
-    if not path.is_file():
-        return {}
-    with path.open("rb") as f:
-        raw = tomllib.load(f)
-    launches = {}
-    for entry in raw.get("launch", []):
-        launch_id = entry["id"]
-        if not _ID.match(launch_id) or launch_id in launches:
-            raise ValueError(f"approved.toml: bad or duplicate id {launch_id!r}")
-        day = entry["date"]
-        if not isinstance(day, date):
-            day = date.fromisoformat(str(day))
-        claims = list(entry.get("claims", []))
-        if not 3 <= len(claims) <= 5:
-            raise ValueError(f"approved.toml: {launch_id} needs 3-5 claims, has {len(claims)}")
-        keywords = list(entry.get("keywords") or [entry["name"]])
-        launches[launch_id] = Launch(
-            id=launch_id,
-            company=entry["company"],
-            name=entry["name"],
-            date=day,
-            url=entry.get("url", ""),
-            keywords=keywords,
-            claims=claims,
-        )
-    return launches

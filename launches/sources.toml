@@ -1,0 +1,159 @@
+# Launches page: where AI announcements are found. No approval step: Gemini triages the
+# candidates, and an announcement is listed once it has enough Hacker News attention.
+# Read by src/tracker/launches.py. Free, official sources only (rule 12): HN Algolia API,
+# Bluesky (for reaction), and the companies' own feeds and pages.
+
+# Never fetched (rule 5); links to them can still be listed.
+no_fetch_domains = ["x.com", "twitter.com", "reddit.com", "linkedin.com", "facebook.com",
+                    "instagram.com", "threads.net", "threads.com"]
+
+# Corrections: ids (from data/launches/launches.json) of entries the triage got wrong, for
+# example two unrelated stories grouped together. They stay in the file but are not listed.
+hide = [
+  "openai-gpt-6-2-astra-historical-mystery-solution",  # a blogger's experiment grouped with OpenAI's Astra post (2026-12-01)
+]
+
+[discovery]
+# Hacker News stories (Algolia, sorted by relevance) matching any of these terms, posted in the
+# lookback window. Company names first, then general AI terms for emerging companies.
+hn_queries = [
+  "OpenAI", "ChatGPT", "GPT", "Codex", "Anthropic", "Claude", "Google", "Gemini", "DeepMind",
+  "Gemma", "Meta", "Llama", "Apple Intelligence", "Microsoft", "Copilot", "Nvidia", "Amazon",
+  "AWS", "xAI", "Grok", "DeepSeek", "Mistral", "Qwen", "Alibaba", "Moonshot", "Kimi", "MiniMax",
+  "GLM", "Hugging Face", "Cohere", "Perplexity", "Cursor", "AI", "LLM", "model", "agent",
+  "agents", "open-weight", "open source", "MCP", "API",
+]
+# A story counts as a candidate with at least this many points, or official_min_points when it
+# links to an official company domain below.
+min_points = 60
+official_min_points = 15
+# An announcement is listed only if its Hacker News stories have this many points in total.
+min_attention_points = 40
+# Days of stories to look at on a normal daily run (a backfill looks at its own N days).
+lookback_days = 3
+
+[reaction]
+days = 7                 # reaction window: announcement day + 6
+first_after_days = 1     # first analysis once the announcement is this many days old
+final_after_days = 7     # final analysis (the window is over)
+max_posts = 120          # posts sent to Gemini per analysis (deterministic sample)
+max_comments_per_thread = 300
+bluesky_pages = 2        # pages of Bluesky search per keyword
+page_chars = 6000        # characters of the announcement page sent to Gemini
+
+# Official domains per company: stories linking here need fewer points, and the triage is told
+# which company a domain belongs to. An entry with a slash (github.com/openai) matches that path. Feed types: "rss" (RSS/Atom) or "html" (an official news
+# page; links whose path contains link_pattern are taken as posts).
+[[companies]]
+name = "Anthropic"
+domains = ["anthropic.com", "claude.ai", "claude.com", "github.com/anthropics"]
+feeds = [
+  { type = "html", url = "https://www.anthropic.com/news", link_pattern = "/news/" },
+]
+
+[[companies]]
+name = "OpenAI"
+domains = ["openai.com", "chatgpt.com", "github.com/openai"]
+feeds = [
+  { type = "rss", url = "https://openai.com/news/rss.xml" },
+]
+
+[[companies]]
+name = "Google"
+domains = ["blog.google", "deepmind.google", "research.google", "developers.googleblog.com", "workspaceupdates.googleblog.com", "ai.google.dev", "cloud.google.com", "github.com/google-research", "github.com/google-deepmind", "github.com/google-gemini", "github.com/googleworkspace"]
+feeds = [
+  { type = "rss", url = "https://blog.google/technology/ai/rss/" },
+  { type = "rss", url = "https://deepmind.google/blog/rss.xml" },
+]
+
+[[companies]]
+name = "Apple"
+domains = ["apple.com", "machinelearning.apple.com"]
+feeds = [
+  { type = "rss", url = "https://machinelearning.apple.com/rss.xml" },
+  { type = "rss", url = "https://www.apple.com/newsroom/rss-feed.rss" },
+]
+
+[[companies]]
+name = "Meta"
+domains = ["about.fb.com", "ai.meta.com", "llama.com", "github.com/facebookresearch", "github.com/meta-llama"]
+feeds = [
+  { type = "rss", url = "https://about.fb.com/news/feed/" },
+]
+
+[[companies]]
+name = "xAI"
+domains = ["x.ai"]
+# x.ai/news blocks automated requests (HTTP 403, checked 2026-11-28): found through Hacker News only.
+feeds = []
+
+[[companies]]
+name = "DeepSeek"
+domains = ["deepseek.com", "api-docs.deepseek.com", "github.com/deepseek-ai"]
+feeds = [
+  { type = "html", url = "https://api-docs.deepseek.com/", link_pattern = "/news/" },
+]
+
+[[companies]]
+name = "Mistral"
+domains = ["mistral.ai", "github.com/mistralai"]
+feeds = [
+  { type = "rss", url = "https://mistral.ai/news/rss" },
+]
+
+[[companies]]
+name = "Qwen"
+domains = ["qwenlm.github.io", "qwen.ai", "github.com/QwenLM"]
+feeds = [
+  { type = "rss", url = "https://qwenlm.github.io/blog/index.xml" },
+]
+
+[[companies]]
+name = "Microsoft"
+domains = ["microsoft.com", "blogs.microsoft.com", "news.microsoft.com", "azure.microsoft.com"]
+feeds = []
+
+[[companies]]
+name = "Nvidia"
+domains = ["nvidia.com", "nvidianews.nvidia.com", "developer.nvidia.com", "blogs.nvidia.com"]
+feeds = []
+
+[[companies]]
+name = "Amazon"
+domains = ["aboutamazon.com", "aws.amazon.com"]
+feeds = []
+
+[[companies]]
+name = "Z.ai"
+domains = ["z.ai"]
+feeds = []
+
+[[companies]]
+name = "Moonshot AI"
+domains = ["moonshot.ai", "kimi.com"]
+feeds = []
+
+[[companies]]
+name = "MiniMax"
+domains = ["minimax.io"]
+feeds = []
+
+[[companies]]
+name = "Hugging Face"
+domains = ["huggingface.co"]
+feeds = []
+
+[[companies]]
+name = "Cohere"
+domains = ["cohere.com"]
+feeds = []
+
+[[companies]]
+name = "Perplexity"
+domains = ["perplexity.ai"]
+feeds = []
+
+[[companies]]
+name = "Cursor"
+domains = ["cursor.com"]
+feeds = []

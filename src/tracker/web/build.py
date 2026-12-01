@@ -2,7 +2,7 @@
 
 Run: python -m tracker.web.build [--out _site]   (or: make site)
 
-Reads only public engine outputs (data/series, data/spikes, data/launches), the methodology,
+Reads only public engine outputs (data/series, data/spikes, data/launches/launches.json), the methodology,
 briefings/*.md and site/. Raw post text (data/raw) is never read, and per-post label files are
 used only for links, so no post text can reach a page.
 """
@@ -13,13 +13,14 @@ import argparse
 import json
 import re
 import shutil
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import markdown
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from ..config import load_config
+from ..launches import listed
 from ..mood import period as mood_period
 from . import charts, findings, og
 from .charts import Series, pct
@@ -50,7 +51,8 @@ class Site:
         self.mood = load(data / "series" / "mood.json", {}) or {}
         self.bubble = load(data / "series" / "bubble.json", {}) or {}
         self.slop = load(data / "series" / "slop.json", {}) or {}
-        self.launches = (load(data / "series" / "launches.json", {}) or {}).get("launches", {})
+        self.launches = (load(data / "launches" / "launches.json", {}) or {}).get("launches", {})
+        self.today = datetime.now(timezone.utc).date()
         self.pages: list[str] = []
 
     # ---------------------------------------------------------------- output helpers
@@ -134,14 +136,17 @@ class Site:
                 "note": f"{wk['posts']:,} posts this week"}
 
     def launch_card(self) -> dict:
-        n = len(self.launches)
-        if not n:
-            return {"href": "/launches/", "module": "Launch Tracker", "title": "No launches tracked yet",
-                    "chart": "", "note": "Approved launches get a 7-day scorecard."}
-        latest = max(self.launches.values(), key=lambda l: l["date"])
-        return {"href": "/launches/", "module": "Launch Tracker",
-                "title": f"{n} launch{'es' if n != 1 else ''} tracked; latest: {latest['name']}",
-                "chart": "", "note": "Claims vs. 7 days of reaction"}
+        week = self.recent_launches(7)
+        if not week:
+            return {"href": "/launches/", "module": "Launches", "title": "No major AI announcements this week",
+                    "chart": "", "note": "Announcements with real discussion on Hacker News"}
+        top = max(week, key=lambda r: r.get("attention", 0))
+        a = top.get("analysis") or {}
+        mood = f" ({a['verdict'].lower()} reaction)" if a.get("verdict") else ""
+        return {"href": "/launches/", "module": "Launches",
+                "title": f"{len(week)} AI announcement{'s' if len(week) != 1 else ''} this week; most discussed: "
+                         f"{top['company']}'s {top['name']}{mood}",
+                "chart": "", "note": "What was announced, and how people reacted"}
 
     def recent_spikes(self, days: int = 14) -> list[dict]:
         out = []
@@ -245,24 +250,16 @@ class Site:
                     (bars_title, bar_chart, f"{wk['labeled']:,} labeled posts. “Other” covers several places or none named.")]
         self.write("/slop/", "module.html", empty=False, kicker=f.kicker, sections=sections, **ctx)
 
-    def launches_page(self) -> None:
-        cards = []
-        for lid, l in sorted(self.launches.items(), key=lambda kv: kv[1]["date"], reverse=True):
-            totals = l.get("totals", {})
-            matrix = (totals.get("matrix") or {}).get("counts", {})
-            rows = [(t.capitalize(), c) for t, c in sorted(matrix.items(), key=lambda kv: -sum(kv[1].values())) if sum(c.values())]
-            pos = sum(c.get("positive", 0) for _, c in rows)
-            neg = sum(c.get("negative", 0) for _, c in rows)
-            total = sum(sum(c.values()) for _, c in rows)
-            top_theme = rows[0][0] if rows else None
-            title = (f"{top_theme} dominated reaction to {l['name']}: {sum(rows[0][1].values()) / total:.0%} of labeled posts"
-                     if rows else f"No labeled reaction to {l['name']} yet")
-            chart = charts.stacked(rows, ["positive", "mixed", "negative"], label=title, accent="positive",
-                                   strong="negative") if rows else ""
-            cards.append({"id": lid, **l, "title": title, "chart": chart, "pos": pos, "neg": neg, "total": total,
-                          "days_tracked": len(l.get("days", []))})
-        self.write("/launches/", "launches.html", title="Launch Tracker", launches=cards,
-                   description="Each approved AI launch: the company's key claims next to 7 days of public reaction.")
+    def recent_launches(self, days: int) -> list[dict]:
+        since = (self.today - timedelta(days=days)).isoformat()
+        return listed(self.launches, since)
+
+    def launches_page(self, days: int = 30) -> None:
+        cards = [launch_view(r, self.today, self.min_labeled) for r in self.recent_launches(days)]
+        self.write("/launches/", "launches.html", title="Launches", launches=cards, days=days,
+                   min_labeled=self.min_labeled,
+                   description="Recent announcements from AI companies, big and small: what they were, "
+                               "what they mean, and how people reacted.")
 
     def briefings(self) -> None:
         folder = self.repo / "briefings"
@@ -405,6 +402,37 @@ def _first_paragraph(text: str) -> str:
         if block and not block.startswith("#"):
             return re.sub(r"[*_`>\[\]]|\(http[^)]*\)", "", block)[:200]
     return ""
+
+
+KIND_NAMES = {"model": "New model", "product": "New product", "feature": "New feature",
+              "open_source": "Open-source release", "pricing_policy": "Pricing and policy",
+              "research": "Research", "other": "Announcement"}
+
+
+def launch_view(r: dict, today: date, min_labeled: int) -> dict:
+    """Everything the Launches page shows for one announcement (no post text exists in `r`)."""
+    a = r.get("analysis") or {}
+    official = (r.get("official") or {}).get("url")
+    hn = [m for m in r.get("members", []) if m.get("source") == "hn"]
+    coverage = next((m["url"] for m in sorted(hn, key=lambda m: -(m.get("points") or 0))
+                     if m.get("url") and m["url"] != m.get("hn_url")), None)
+    age = (today - date.fromisoformat(r["date"])).days
+    counts = a.get("counts") or {}
+    labeled = a.get("labeled", 0)
+    view = {"id": r["id"], "company": r["company"], "name": r["name"], "date": r["date"],
+            "kind": KIND_NAMES.get(r.get("kind"), "Announcement"), "summary": r.get("summary"),
+            "link": official or coverage, "link_label": "Read the announcement" if official else "Read the coverage",
+            "conversations": [{**c, "label": SOURCE_NAMES.get(c["source"], c["source"])} for c in r.get("conversations", [])],
+            "status": a.get("status"), "labeled": labeled, "verdict": a.get("verdict"),
+            "reaction": a.get("reaction_summary"), "enough": bool(a.get("shares")), "counts": counts,
+            "window": a.get("window"), "age": age, "chart": ""}
+    if view["enough"]:
+        view["shares"] = {k: v for k, v in (a.get("shares") or {}).items()}
+        view["chart"] = charts.stacked([("Reaction", counts)], ["positive", "mixed", "negative"],
+                                       label=f"Reaction to {r['name']}: {counts.get('positive', 0)} positive, "
+                                             f"{counts.get('negative', 0)} negative, {counts.get('mixed', 0)} neutral or mixed",
+                                       accent="positive", strong="negative", compact=True)
+    return view
 
 
 def build(out: Path | None = None, data: Path | None = None, repo: Path | None = None) -> Path:

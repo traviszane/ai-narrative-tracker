@@ -22,9 +22,10 @@ We use free, official APIs only. We do not collect from X, Reddit or LinkedIn by
 | Bluesky | Public posts | `app.bsky.feed.searchPosts`, signed in with an app password, newest first, `lang=en` |
 | GDELT | News articles worldwide | [DOC 2.0 API](https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/), `artlist` mode, English-language sources |
 
-For launch candidates only, we also read the companies' official blogs and RSS feeds and the
-[Hugging Face Hub](https://huggingface.co/docs/hub/api) API. Candidates are suggestions; a person
-approves every tracked launch.
+For the Launches page we also read the companies' official blogs and RSS feeds, Hacker News
+story listings (Algolia `search`, by points), and the announcement pages themselves, so that
+summaries rest on what the company said. We never fetch pages on X, Reddit, LinkedIn or other
+social networks; a staff post there can still be linked.
 
 Each run collects the previous full UTC day (00:00 to 24:00). Every request carries a User-Agent
 naming this project and respects each source's published rate limit. GDELT gets at most one request every 5 seconds
@@ -66,15 +67,7 @@ The Bubble Meter and Slop Index posts also get the two **mood labels** used by t
 optional in the reply. If the model leaves one out, we use a neutral default (sentiment
 "neutral", framing "everyday") instead of discarding the batch.
 
-**Launch Tracker** ([`launches.toml`](../modules/launches.toml))
-- Covers Anthropic, OpenAI, Google, Apple, Meta, xAI, DeepSeek, Mistral and Qwen.
-- A person approves each launch in [`launches/approved.toml`](../launches/approved.toml) and
-  records 3-5 key claims from the announcement. The keywords are the launch's own names (for
-  example "GPT-6"), chosen to be distinctive.
-- Reaction is tracked for 7 days: launch day plus 6.
-- Labels: **theme** (price, speed, coding, refusals, benchmarks, availability, other) and
-  **sentiment** (positive, negative, mixed).
-- The same keywords rules, sources, prompt, labels and 7-day window apply to every company.
+**Launches** (see [Launches](#launches) below)
 
 **AI Mood Index** ([`mood.toml`](../modules/mood.toml))
 - Measures the mood and framing of AI talk across ten topics: AI in general, AGI, AI startups,
@@ -188,6 +181,38 @@ differently:
 - **GDELT:** when GDELT first saw the article (`seendate`). That can be later than the
   publication time.
 
+## Launches
+
+The Launches page lists recent announcements from AI companies, major and emerging: new models,
+products and features, open-source releases, changes to pricing, limits or terms, and research
+the company published. No person picks them. Settings: [`launches/sources.toml`](../launches/sources.toml).
+
+1. **Find.** Each day we look at Hacker News stories from the last three days that match AI
+   terms and company names and have at least 60 points (15 when they link to a company's own
+   site), plus new posts on the companies' official feeds.
+2. **Sort.** Gemini reads the titles and groups them: the company's post, coverage of it and
+   discussion threads become one announcement, and everything else (opinion, personal
+   experiments, rumors, business news) is left out. Each candidate is asked about once.
+3. **List.** An announcement appears once its Hacker News threads have 40 points in total. Its
+   date is the date of the company's own post, or of the first story about it.
+4. **Summarize and read the reaction.** One day after the announcement, Gemini gets the text of
+   the announcement page and a sample of up to 120 reactions: comments in its Hacker News
+   threads and Bluesky posts that use its distinctive names, from the announcement day on. It
+   writes a 2-3 sentence summary of what was announced and what it means, labels each reaction
+   **positive**, **negative** or **mixed** (both, neutral, or a plain question), and writes one or
+   two sentences on what people focused on. After 7 days it does this once more for the whole
+   window ("final").
+5. **Verdict.** Most comments are neutral discussion, so the verdict compares only the posts that
+   take a side: "Mostly positive" when at least 65% of them are positive, "Mostly negative" at
+   35% or less, "Split" between 45% and 55%, "Leaning" otherwise, and "Mostly neutral" when
+   fewer than 10 take a side. With fewer than 20 labeled reactions we show no shares, verdict or
+   reaction summary.
+
+We never quote posts: a summary that repeats twelve or more words of any post in a row (other
+than words from the announcement itself) is thrown away. The "main conversations" are links to
+the biggest Hacker News threads and the most-liked Bluesky posts, with their points and comment
+counts.
+
 ## Limits
 
 - **English only.** Non-English posts are dropped. Bluesky and GDELT tag the language; for Hacker
@@ -206,5 +231,7 @@ differently:
   across many posts, not judgments about any one post.
 - **Short history.** Spikes need at least 5 earlier days, so the first days after launch have
   none.
-- **Launch approval is a human choice.** Which launches are tracked, and their key claims, are
-  chosen by a person. The measurement after that is identical for every company.
+- **Launches depend on Hacker News attention.** An announcement is listed only when its Hacker
+  News threads reach 40 points, so launches that matter to people who don't use Hacker News
+  can be missed, and the reaction leans toward its technical audience (plus Bluesky). The
+  summaries and the grouping are Gemini's and can be wrong.

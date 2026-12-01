@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "triage_launches",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "announcements",
+    "not_announcements"
+  ],
+  "properties": {
+    "announcements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ref",
+          "company",
+          "name",
+          "kind",
+          "member_ids",
+          "official_id",
+          "keywords"
+        ],
+        "properties": {
+          "ref": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "company": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "model",
+              "product",
+              "feature",
+              "open_source",
+              "pricing_policy",
+              "research",
+              "other"
+            ]
+          },
+          "member_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "maxLength": 300
+            }
+          },
+          "official_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 300
+          },
+          "keywords": {
+            "type": "array",
+            "maxItems": 6,
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 40
+            }
+          }
+        }
+      }
+    },
+    "not_announcements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "reason"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "opinion",
+              "personal_use",
+              "rumor",
+              "business",
+              "not_ai",
+              "other"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

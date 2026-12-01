@@ -40,7 +40,7 @@ def stubs():
 
 
 def run(stubs, **kw):
-    return daily.run(TODAY, sources=stubs, candidates=False, **kw)
+    return daily.run(TODAY, sources=stubs, find_launches=False, **kw)
 
 
 def test_target_days():
@@ -115,45 +115,6 @@ def test_spikes_file_lists_top_links(project, stubs, echo_provider):
     assert 0 < len(top["links"]) <= 3 and top["links"][0]["url"].startswith("https://")
 
 
-def test_approved_launch_gets_seven_days_with_catch_up(project, stubs, echo_provider):
-    (project / "launches" / "approved.toml").write_text('''
-[[launch]]
-id = "ex-7"
-company = "ExampleCo"
-name = "Example-7"
-date = 2026-11-24
-url = "https://example.com/ex-7"
-keywords = ["Example-7"]
-claims = ["Cheaper", "Faster", "Better at code"]
-''')
-    run(stubs)
-    folder = project / "data" / "daily" / "launches" / "ex-7"
-    assert sorted(p.stem for p in folder.glob("*.json")) == ["2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27"]
-    day0 = json.loads((folder / "2026-11-24.json").read_text())
-    assert day0["launch_day"] == 0 and day0["collected"] == 2
-    assert day0["matrix"]["counts"]["price"]["positive"] == 2
-    series = json.loads((project / "data" / "series" / "launches.json").read_text())
-    assert series["launches"]["ex-7"]["totals"]["collected"] == 8
-
-    # Next day: only the new day is collected; already-done days are not repeated.
-    stubs["hn"].calls = 0
-    daily.run(date(2026, 11, 29), sources=stubs, candidates=False)
-    assert (folder / "2026-11-28.json").is_file()
-    assert len(list(folder.glob("*.json"))) == 5
-
-
-def test_launch_window_ends_after_seven_days(project, stubs, echo_provider):
-    (project / "launches" / "approved.toml").write_text('''
-[[launch]]
-id = "old"
-company = "ExampleCo"
-name = "Old Model"
-date = 2026-11-01
-keywords = ["Old Model"]
-claims = ["a", "b", "c"]
-''')
-    run(stubs)
-    assert not (project / "data" / "daily" / "launches" / "old").exists()
 
 
 def test_reclassify_from_raw(project, stubs, echo_provider):
@@ -169,7 +130,7 @@ def test_reclassify_from_raw(project, stubs, echo_provider):
 
 def test_main_prints_summary(project, monkeypatch, capsys, echo_provider):
     monkeypatch.setattr(daily, "build_sources", lambda config, client: {"hn": StubSource("hn")})
-    assert daily.main(["--date", "2026-11-28", "--no-candidates"]) == 0
+    assert daily.main(["--date", "2026-11-28", "--no-launches"]) == 0
     out = capsys.readouterr().out
     assert "Model requests:" in out and "bubble/2026-11-27" in out
 

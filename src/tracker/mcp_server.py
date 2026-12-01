@@ -8,13 +8,14 @@ docstring (the docstring is what the agent sees). Mark it read-only if it change
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 
 from .aggregate import read_json
 from .config import load_config
+from .launches import listed, read_state
 from .mood import period as mood_period
 
 mcp = MCPServer("tracker")
@@ -93,40 +94,30 @@ def get_bubble_meter(days: int = 30) -> dict:
 
 
 @mcp.tool(annotations=READ_ONLY)
-def get_launch_scorecard(launch_id: str) -> dict:
-    """Scorecard for one approved launch: its key claims, then 7 days of reaction by theme
-    (price, speed, coding, refusals, benchmarks, availability, other) and sentiment
-    (positive, negative, mixed). Lists known launch ids if `launch_id` is unknown."""
-    data = load_config().path("data")
-    series = read_json(data / "series" / "launches.json", {"launches": {}}) or {"launches": {}}
-    launches = series.get("launches", {})
-    if launch_id not in launches:
-        return {"error": f"unknown launch_id {launch_id!r}", "known": sorted(launches)}
-    entry = launches[launch_id]
-    totals = entry.get("totals", {})
-    matrix = (totals.get("matrix") or {}).get("counts", {})
-    themes = {}
-    for theme, row in matrix.items():
-        n = sum(row.values())
-        themes[theme] = {"posts": n, **row,
-                         "net": round((row.get("positive", 0) - row.get("negative", 0)) / n, 3) if n else None}
-    return {
-        "launch_id": launch_id,
-        "name": entry.get("name"),
-        "company": entry.get("company"),
-        "date": entry.get("date"),
-        "url": entry.get("url"),
-        "claims": entry.get("claims", []),
-        "days_tracked": len(entry.get("days", [])),
-        "collected": totals.get("collected", 0),
-        "off_topic": totals.get("off_topic", 0),
-        "posts": _first(totals.get("on_topic"), totals.get("collected", 0)),
-        "classified": totals.get("classified", 0),
-        "themes": themes,
-        "daily": [{"date": d["date"], "posts": _first(d.get("on_topic"), d.get("collected")),
-                   "off_topic": d.get("off_topic", 0), "classified": d.get("classified")}
-                  for d in entry.get("days", [])],
-    }
+def get_launches(days: int = 30, company: str | None = None) -> dict:
+    """Recent AI announcements and launches (newest first): date, company, name, kind, link,
+    Gemini's short summary, and the public reaction: sentiment counts (positive, negative,
+    mixed), shares and a verdict when at least the minimum sample was labeled, a one-line read of
+    the reaction, and links to the main conversations. Optional `company` filter (e.g. "OpenAI")."""
+    config = load_config()
+    since = (datetime.now(timezone.utc).date() - timedelta(days=max(days, 1))).isoformat()
+    rows = [r for r in listed(read_state(config), since)
+            if company is None or r["company"].lower() == company.lower()]
+    out = []
+    for r in rows:
+        a = r.get("analysis") or {}
+        out.append({
+            "date": r["date"], "company": r["company"], "name": r["name"], "kind": r["kind"],
+            "url": (r.get("official") or {}).get("url") or (r["members"][0]["url"] if r["members"] else None),
+            "official": bool(r.get("official")), "summary": r.get("summary"),
+            "reaction": {"status": a.get("status"), "analyzed": a.get("analyzed"), "labeled": a.get("labeled", 0),
+                         "counts": a.get("counts"), "shares": a.get("shares"), "verdict": a.get("verdict"),
+                         "summary": a.get("reaction_summary"),
+                         "note": None if a.get("shares") else f"not enough data (under {config.min_labeled} labeled posts)"},
+            "conversations": r.get("conversations", []),
+            "hn_points": r.get("attention", 0),
+        })
+    return {"days": days, "company": company, "launches": out}
 
 
 @mcp.tool(annotations=READ_ONLY)

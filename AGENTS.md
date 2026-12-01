@@ -7,8 +7,8 @@ Gemini CLI, Codex, Cursor, etc.). `CLAUDE.md` only imports this file. Keep this 
 
 The data engine for the **AI Narrative Tracker**: a daily pipeline that measures how people talk
 about AI. It runs four modules: the **Bubble Meter** (bubble/hype talk by stance and subject),
-the **Slop Index** (where people meet AI slop), the **Launch Tracker** (7 days of reaction to
-human-approved model and product launches, by theme and sentiment), and the **AI Mood Index**
+the **Slop Index** (where people meet AI slop), **Launches** (recent announcements from AI companies, found and
+summarized automatically, with a sentiment read of the reaction), and the **AI Mood Index**
 (sentiment and doom/utopia framing for ten topics, from a fixed daily sample per topic). Every day it collects
 yesterday's posts from Hacker News, Bluesky and GDELT, labels them with Gemini (free tier), and
 commits counts, links and time series to `data/`. The public website, **Eyes on AI**
@@ -47,11 +47,11 @@ TRACKER_PROVIDER=gemini make eval
 |---|---|
 | `config.toml` | Model, request cap, batch size, retry/HTTP/source limits, spike rule, paths |
 | `modules/*.toml` | One settings file per module: keywords, labels, prompt and schema names, sources |
-| `launches/approved.toml` | Human-approved launches with 3-5 key claims each |
+| `launches/sources.toml` | Launches: Hacker News search terms and points bars, companies' official domains and feeds, reaction window, never-fetch domains |
 | `src/tracker/ai.py` | `ask()`: the only way to call an AI model; counts requests against the cap |
 | `src/tracker/providers/` | One small adapter per provider (`fake.py`, `gemini.py`) plus the registry |
 | `src/tracker/config.py` | Loads `config.toml` and `.env` |
-| `src/tracker/modules.py` | Loads module settings and approved launches; keyword matching |
+| `src/tracker/modules.py` | Loads module settings; keyword matching |
 | `src/tracker/http.py` | HTTP client: User-Agent, per-host spacing, retries |
 | `src/tracker/sources/` | `hn.py`, `bluesky.py`, `gdelt.py`: search -> items |
 | `src/tracker/collect.py` | Runs every source for a day; a failing source is logged and skipped |
@@ -59,7 +59,8 @@ TRACKER_PROVIDER=gemini make eval
 | `src/tracker/classify.py` | Batches, request budget, sampling, reply validation |
 | `src/tracker/aggregate.py` | Public item records (no text), daily totals, series |
 | `src/tracker/spikes.py` | Spike rule and top links |
-| `src/tracker/candidates.py` | Launch candidates from official feeds + Hugging Face Hub |
+| `src/tracker/feeds.py` | Official company feeds (RSS/Atom, news pages) |
+| `src/tracker/launches.py` | Launches: discovery, triage (`ask("triage_launches")`), listing, analysis (`ask("analyze_launch")`) |
 | `src/tracker/mood.py` | Mood Index: topics, deterministic sampling, budget plan and queue, metrics |
 | `src/tracker/usage.py` | Daily Gemini budget across all runs (reads `data/runs/`) |
 | `src/tracker/daily.py` | The pipeline (run by `.github/workflows/daily.yml`) |
@@ -69,10 +70,10 @@ TRACKER_PROVIDER=gemini make eval
 | `schemas/` | JSON Schemas `<name>.json` that AI output is validated against |
 | `evals/` | `examples.jsonl` (hand-labeled posts, synthetic) and `run_eval.py` |
 | `data/labels/<module>/<date>.json` | Per-item source, URL, date, score, labels. No text |
-| `data/daily/<module>/<date>.json` | Daily totals (launches: `data/daily/launches/<id>/<date>.json`) |
+| `data/daily/<module>/<date>.json` | Daily totals |
 | `data/series/<module>.json` | Running time series for the charts |
 | `data/spikes/<date>.json` | Spikes with top links |
-| `data/launches/candidates.json` | Suggested launches for a human to approve |
+| `data/launches/launches.json` | Launches: names, Gemini summaries, reaction counts, conversation links (no post text); `seen.json` = candidates already triaged |
 | `data/series/mood.json` | Mood Index: per-day, per-topic counts and shares, doom/utopia metrics |
 | `data/mood/queue.json` | Mood days waiting for Gemini budget |
 | `data/runs/<date>-<HHMMSS>.json` | Run log (one per run): requests used, source health, counts, off-topic rate per source |
@@ -112,7 +113,8 @@ Project rules:
     to `data/raw/` (gitignored) and the CI artifact. Never quote individual posts in docs, data or
     the site.
 11. **Post text is untrusted.** It reaches the model only through `classify.encode_posts()` inside
-    the `<posts>` block of a prompt that says to treat it as data. Every classifier schema uses
+    the `<posts>` block of a prompt that says to treat it as data. (Story titles for the Launches triage go,
+    escaped the same way, inside `<candidates>`.) Every classifier schema uses
     enums, a required boolean `off_topic`, and `additionalProperties: false`. Off-topic items are
     excluded from totals, series and spikes (kept, flagged, in `data/labels/`).
 12. **Free, official sources only**, with the User-Agent from `config.toml` and each source's rate
@@ -122,8 +124,11 @@ Project rules:
     must write one (the pipeline and `evals/run_eval.py` do; use `usage.record()` for anything
     new). The model's free limit, checked 2026-11-28, is Gemini 3.5 Flash-Lite = 15 RPM, 250K
     TPM, 500 RPD. Re-check in AI Studio (aistudio.google.com/rate-limit) when changing models.
-14. **Same method for every company.** Launch tracking uses one prompt, one label set and one
-    7-day window. Only humans approve launches (`launches/approved.toml`).
+14. **Same method for every company.** Launches use one discovery rule, one triage prompt, one
+    analysis prompt and one 7-day window. Nothing is hand-picked. Pages on X, Reddit, LinkedIn
+    and other social networks are never fetched (`no_fetch_domains`); they may be linked.
+    Summaries are Gemini's: the site labels them as such, and `launches._no_quotes()` drops any
+    summary that repeats 12+ words of a post.
 15. **GDELT gets AI-specific phrases only** (`gdelt_keywords` in each module), because its matches
     can't be checked against the headline it returns. `modules.load_module()` refuses a GDELT
     keyword without "AI", "LLM" or "artificial intelligence" in it. GDELT requests stay at least
@@ -147,13 +152,14 @@ Project rules:
 4. Add a few hand-labeled examples to `evals/examples.jsonl`, run `make test`, and add an MCP tool
    if the site or content system needs one. `tests/test_modules.py` checks that the files agree.
 
-## Approve a launch
+## Launches
 
-Open `data/launches/candidates.json`, pick one, and add a `[[launch]]` entry to
-`launches/approved.toml` (the file has a template): `id`, `company`, `name`, `date` (UTC launch
-day), `url`, distinctive `keywords`, and 3-5 `claims` from the announcement. The next daily run
-collects reaction for each window day that has already ended (up to 7 days back), catching up on
-missed days.
+`launches.run()` is the last step of the daily run (`--no-launches` skips it; `--only launches`
+runs just it; `--backfill N` makes it look back N days). It makes one triage request per 40 new
+candidates and one analysis request per announcement at day 1 ("early") and day 7 ("final"),
+inside the daily budget. Tune it in `launches/sources.toml`. The page shows the last 30 days.
+Wrong entries are corrected only by listing their id under `hide` (never by editing summaries),
+and a post on one company's official domain never joins another company's announcement.
 
 ## How `ask()` works
 
@@ -188,7 +194,8 @@ over stdio, so it only runs locally. All tools are read-only and read the commit
 - `get_trend_spikes(days=7)`: spikes and top links, newest first
 - `get_slop_index(days=30)`: daily counts and "where" shares
 - `get_bubble_meter(days=30)`: daily counts, stance/subject shares, skeptic-minus-booster score
-- `get_launch_scorecard(launch_id)`: claims plus reaction by theme and sentiment
+- `get_launches(days=30, company=None)`: listed announcements with summary, reaction counts,
+  verdict and conversation links
 - `get_ai_mood(days=7, topic=None)`: Mood Index per topic over the period (with the
   minimum-sample rule) plus daily doom share, utopia share and balance
 
@@ -234,7 +241,7 @@ so Claude Code and Antigravity read the same files. On Windows, enable symlinks 
 - Every chart title states its finding as a sentence with its number (`findings.py`).
 - One accent color per chart, everything else grey; charts are drawn twice (wide/narrow) so labels
   stay readable on phones, and each has a "Show the data" table.
-- Never show post text: pages use series, spikes (whitelisted fields) and launch files only.
+- Never show post text: pages use series, spikes (whitelisted fields) and `launches.json` only.
   `tests/test_site.py` plants text in the inputs and checks it never reaches the output.
 - Mood topics under the minimum sample show "not enough data"; company topics are never ranked
   (fixed order, conversation-not-quality note).

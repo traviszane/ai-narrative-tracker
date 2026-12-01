@@ -148,7 +148,7 @@ def test_period_adds_days_before_applying_the_minimum():
 
 def test_mood_run_writes_files(project, stubs, echo_provider):
     echo_provider["rules"] = [("ChatGPT", {"sentiment": "negative", "framing": "doom"})]
-    summary = daily.run(TODAY, sources=stubs, candidates=False, only={"mood"})
+    summary = daily.run(TODAY, sources=stubs, find_launches=False, only={"mood"})
     data = project / "data"
     totals = json.loads((data / "daily" / "mood" / "2026-11-27.json").read_text())
     assert totals["sample_size"] == 40 and totals["total_items"] > 0
@@ -172,7 +172,7 @@ def test_prompt_lists_topic_names(project, stubs, monkeypatch, echo_provider):
         return original(prompt, **kw)
 
     monkeypatch.setitem(__import__("tracker.providers", fromlist=["PROVIDERS"]).PROVIDERS, "echo", spy)
-    daily.run(TODAY, sources=stubs, candidates=False, only={"mood"})
+    daily.run(TODAY, sources=stubs, find_launches=False, only={"mood"})
     assert any('"topics": ["OpenAI"]' in p for p in seen)
 
 
@@ -199,7 +199,7 @@ def test_cap_queues_mood_days_and_next_run_catches_up(project, stubs, monkeypatc
     cfg = project / "config.toml"
     cfg.write_text(cfg.read_text().replace("max_requests_per_run = 0", "max_requests_per_run = 200\nmax_requests_per_day = 9"))
     monkeypatch.setattr(usage, "utc_today", lambda: TODAY)
-    summary = daily.run(TODAY, backfill=7, sources=stubs, candidates=False, only={"mood"})
+    summary = daily.run(TODAY, backfill=7, sources=stubs, find_launches=False, only={"mood"})
     m = summary["mood"]
     assert summary["gemini_requests"] <= 9 and m["sample_size"] == 20
     assert len(m["days"]) == 2 and len(m["queued"]) == 5
@@ -210,7 +210,7 @@ def test_cap_queues_mood_days_and_next_run_catches_up(project, stubs, monkeypatc
     tomorrow = date(2026, 11, 29)
     monkeypatch.setattr(usage, "utc_today", lambda: tomorrow)
     cfg.write_text(cfg.read_text().replace("max_requests_per_day = 9", "max_requests_per_day = 200"))
-    nxt = daily.run(tomorrow, sources=stubs, candidates=False, only={"mood"})["mood"]
+    nxt = daily.run(tomorrow, sources=stubs, find_launches=False, only={"mood"})["mood"]
     assert nxt["queued"] == [] and nxt["sample_size"] == 40
     assert [d["date"] for d in nxt["days"]] == [f"2026-11-{d}" for d in (23, 24, 25, 26, 27, 28)]
     files = sorted(p.stem for p in (project / "data" / "daily" / "mood").glob("*.json"))
@@ -225,7 +225,7 @@ def test_zero_budget_queues_everything_without_calls(project, stubs, monkeypatch
     (project / "data" / "runs").mkdir(parents=True)
     (project / "data" / "runs" / "x.json").write_text(json.dumps(
         {"provider": "gemini", "gemini_requests": 5, "generated_at": "2026-11-28T00:10:00+00:00"}))
-    summary = daily.run(TODAY, sources=stubs, candidates=False, only={"mood"})
+    summary = daily.run(TODAY, sources=stubs, find_launches=False, only={"mood"})
     assert echo_provider["calls"] == 0 and summary["mood"]["queued"] == ["2026-11-27"]
     assert stubs["hn"].calls == 0  # nothing collected for a queued day
 
@@ -249,7 +249,7 @@ def test_eval_logs_its_usage(project, monkeypatch, echo_provider, tmp_path):
 
 @pytest.fixture
 def mood_data(project, stubs, echo_provider):
-    daily.run(TODAY, backfill=2, sources=stubs, candidates=False, only={"mood"})
+    daily.run(TODAY, backfill=2, sources=stubs, find_launches=False, only={"mood"})
     return project
 
 

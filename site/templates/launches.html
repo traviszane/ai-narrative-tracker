@@ -1,28 +1,43 @@
 {% extends "base.html" %}
 {% block main %}
 <header class="page-head">
-  <p class="kicker">Launch Tracker</p>
-  <h1>What AI companies claimed, and how people reacted</h1>
-  <p class="lede">Each tracked launch shows the company's key claims next to 7 days of public reaction, labeled by theme and sentiment. A person picks which launches to track; the method is the same for every company.</p>
+  <p class="kicker">Launches · last {{ days }} days</p>
+  <h1>What AI companies announced, and how people took it</h1>
+  <p class="lede">New models, products, policy changes and research from AI companies, big and small. Each one gets a short summary of what it was and what it means, then a read on the public reaction from Hacker News comments and Bluesky posts.</p>
+  <p class="small">Found and summarized automatically: an announcement is listed once its Hacker News threads pass 40 points. Summaries and sentiment labels are written by Gemini and can be wrong. <a href="/methodology/#launches">How this works</a></p>
 </header>
 {% if not launches %}
-<p class="empty">No launches are tracked yet. Scorecards appear here once a launch is approved.</p>
+<p class="empty">No announcements with enough discussion in the last {{ days }} days.</p>
 {% endif %}
 {% for l in launches %}
 <article class="launch" aria-labelledby="l-{{ l.id }}">
-  <p class="kicker">{{ l.company }} · launched {{ short(l.date) }} · {{ l.days_tracked }} of 7 days tracked</p>
+  <p class="kicker"><time datetime="{{ l.date }}">{{ short(l.date) }}</time> · {{ l.company }} · {{ l.kind }}</p>
   <h2 id="l-{{ l.id }}">{{ l.name }}</h2>
   <div class="cols">
     <div>
-      <h3>What {{ l.company }} claimed</h3>
-      <ol>{% for c in l.claims %}<li>{{ c }}</li>{% endfor %}</ol>
-      {% if l.url %}<p class="small"><a href="{{ l.url }}">Read the announcement</a></p>{% endif %}
+      <h3>What happened</h3>
+      {% if l.summary %}<p>{{ l.summary }}</p>{% elif l.status %}<p class="small">No summary this time: the announcement page couldn't be read as text.</p>{% else %}<p class="small">Summary coming with the next update.</p>{% endif %}
+      {% if l.link %}<p class="small"><a href="{{ l.link }}" rel="noopener">{{ l.link_label }} ↗</a></p>{% endif %}
     </div>
     <div>
-      <h3>{{ l.title }}</h3>
-      <p class="small">{{ l.total }} labeled reactions: {{ l.pos }} positive, {{ l.neg }} negative, the rest mixed.</p>
-      <ul class="legend" aria-hidden="true"><li class="accent">Positive</li><li>Mixed</li><li class="strong">Negative</li></ul>
+      <h3>How people reacted{% if l.verdict and l.enough %}: <span class="hl">{{ l.verdict }}</span>{% endif %}</h3>
+      {% if l.enough %}
+      {% if l.reaction %}<p>{{ l.reaction }}</p>{% endif %}
+      <ul class="legend" aria-hidden="true"><li class="accent">Positive</li><li>Neutral or mixed</li><li class="strong">Negative</li></ul>
       {{ l.chart | safe }}
+      <p class="small">{{ l.labeled }} posts labeled: {{ l.counts.positive }} positive, {{ l.counts.negative }} negative, {{ l.counts.mixed }} neutral or mixed.
+        {% if l.status == "final" %}Full 7-day window.{% else %}Early read; the final one comes after day 7.{% endif %}</p>
+      {% elif l.status %}
+      <p class="nodata">Not enough discussion to call it yet: {{ l.labeled }} labeled post{{ 's' if l.labeled != 1 }} (we need {{ min_labeled }}).</p>
+      {% else %}
+      <p class="nodata">Reaction is read after the first full day.</p>
+      {% endif %}
+      {% if l.conversations %}
+      <h4 class="kicker convo-head">Main conversations</h4>
+      <ul class="convos">
+        {% for c in l.conversations %}<li><a href="{{ c.url }}" rel="nofollow noopener">{{ c.label }}</a> <span class="small">· {{ c.points }} {{ 'points' if c.source == 'hn' else 'likes and reposts' }}{% if c.comments %} · {{ c.comments }} comments{% endif %}</span></li>{% endfor %}
+      </ul>
+      {% endif %}
     </div>
   </div>
 </article>

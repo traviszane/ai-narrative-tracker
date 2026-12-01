@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "analyze_launch",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["summary", "reaction_summary", "labels"],
+  "properties": {
+    "summary": {"type": "string", "minLength": 1, "maxLength": 700},
+    "reaction_summary": {"type": "string", "maxLength": 500},
+    "labels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["i", "off_topic", "sentiment"],
+        "properties": {
+          "i": {"type": "integer", "minimum": 0, "description": "The post's i value"},
+          "off_topic": {"type": "boolean", "description": "true if the post is not about this announcement"},
+          "sentiment": {"type": "string", "enum": ["positive", "negative", "mixed"]}
+        }
+      }
+    }
+  }
+}

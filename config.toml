@@ -53,11 +53,6 @@ max_records = 250      # GDELT maximum per query
 max_retries = 3        # on HTTP 429/5xx: wait 15 s, 30 s, 60 s (or longer if Retry-After says so)
 retry_delay = 15.0
 
-[launches]
-reaction_days = 7            # days of reaction tracked per approved launch (launch day + 6)
-candidate_lookback_days = 14 # how far back the candidate suggester looks
-candidate_keep_days = 45     # candidates older than this drop out of candidates.json
-
 [spikes]
 baseline_days = 14     # days before the target day used as the baseline
 min_baseline_days = 5  # need at least this many baseline days to flag anything
@@ -76,7 +71,7 @@ prompts = "prompts"
 schemas = "schemas"
 fake_responses = "prompts/fake"
 modules = "modules"
-approved_launches = "launches/approved.toml"
+launch_sources = "launches/sources.toml"  # Launches page: discovery and reaction settings
 data = "data"
 raw = "data/raw"       # gitignored; uploaded as a GitHub Actions artifact instead
 evals = "evals/examples.jsonl"

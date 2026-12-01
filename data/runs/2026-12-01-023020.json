@@ -1,0 +1,88 @@
+{
+  "run_date": "2026-12-01",
+  "days": [
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-12-01T02:30:20+00:00",
+  "gemini_requests": 25,
+  "request_cap": 200,
+  "daily_cap": 200,
+  "used_today_before_run": 12,
+  "classification": {
+    "batches_ok": 0,
+    "batches_failed": 0,
+    "stopped": null,
+    "errors": []
+  },
+  "sources": {},
+  "groups": [],
+  "off_topic_rate": {},
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-11-23.json",
+    "spikes/2026-11-24.json",
+    "spikes/2026-11-25.json",
+    "spikes/2026-11-26.json",
+    "spikes/2026-11-27.json",
+    "spikes/2026-11-28.json",
+    "spikes/2026-11-29.json",
+    "spikes/2026-11-30.json"
+  ],
+  "mood": null,
+  "launches": {
+    "errors": {},
+    "candidates": 282,
+    "stories": 449,
+    "feed_posts": 27,
+    "triage": {
+      "requests": 8,
+      "failed": 0,
+      "stopped": null
+    },
+    "changed": [
+      "anthropic-claude-artifacts-as-desktop-apps",
+      "anthropic-galactic-quasi-polynomial-quantum-algorithms",
+      "anthropic-mythos-in-govcloud-for-cyberdefenders",
+      "anthropic-theoretical-cryptanalysis-breakthrough",
+      "anthropic-vp-equals-vnp-over-every-field",
+      "apple-news-content-in-siri-ai-responses",
+      "google-cogentic-papers-on-integer-factorization",
+      "google-deepcrossattention-model-speedup",
+      "google-faster-quantum-algorithms-with-agents",
+      "google-mass-spec-skills-for-google-antigravity",
+      "meta-muse-personal-ai-agent-in-the-uk",
+      "mistral-mistral-multimodal-embed-model",
+      "openai-gpt-6-2-astra-historical-mystery-solution",
+      "openai-gpt-6-2-usage-limits-and-speed-changes",
+      "openai-gpt-6-protein-design-capabilities",
+      "openai-shirudo-open-source-runtime",
+      "z-ai-glm-5-4-generalized-coding-loop-transformer"
+    ],
+    "listed": 11,
+    "analyzed": [
+      "anthropic-theoretical-cryptanalysis-breakthrough (early)",
+      "z-ai-glm-5-4-generalized-coding-loop-transformer (final)",
+      "openai-gpt-6-2-usage-limits-and-speed-changes (early)",
+      "openai-gpt-6-2-astra-historical-mystery-solution (final)",
+      "google-cogentic-papers-on-integer-factorization (early)",
+      "google-deepcrossattention-model-speedup (early)",
+      "anthropic-vp-equals-vnp-over-every-field (final)",
+      "openai-gpt-6-protein-design-capabilities (final)",
+      "anthropic-galactic-quasi-polynomial-quantum-algorithms (early)",
+      "openai-shirudo-open-source-runtime (final)"
+    ],
+    "analysis_failed": [
+      "anthropic-mythos-in-govcloud-for-cyberdefenders"
+    ],
+    "stopped": null,
+    "requests": 25
+  }
+}

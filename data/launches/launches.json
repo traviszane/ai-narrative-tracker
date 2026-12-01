@@ -1,0 +1,1518 @@
+{
+  "updated": "2026-12-01T03:34:24+00:00",
+  "launches": {
+    "openai-future-control-statement": {
+      "id": "openai-future-control-statement",
+      "company": "OpenAI",
+      "name": "Future control statement",
+      "kind": "other",
+      "keywords": [
+        "People must remain in control"
+      ],
+      "members": [
+        {
+          "id": "hn:50704063",
+          "source": "hn",
+          "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+          "hn_url": "https://news.ycombinator.com/item?id=50704063",
+          "date": "2026-11-30",
+          "points": 158,
+          "comments": 247
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+        "date": "2026-11-30"
+      },
+      "found": "2026-12-01",
+      "summary": "OpenAI published a statement emphasizing that artificial intelligence should maximize human empowerment and ensure humanity maintains control of the future. The announcement proposes two core principles: establishing evolving limits on how intelligent superintelligence can become relative to humans, and requiring safety safeguards to be met before passing capability thresholds.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-01",
+        "window": [
+          "2026-11-30",
+          "2026-11-30"
+        ],
+        "collected": 167,
+        "sent": 120,
+        "labeled": 120,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 4,
+          "hn": 116
+        },
+        "counts": {
+          "positive": 14,
+          "negative": 47,
+          "mixed": 59
+        },
+        "shares": {
+          "positive": 0.1167,
+          "negative": 0.3917,
+          "mixed": 0.4917
+        },
+        "verdict": "Mostly negative",
+        "reaction_summary": "Commenters expressed deep skepticism about the motives behind the announcement, viewing it as a strategy to secure market dominance and lobbying advantage rather than a genuine safety measure. Many debated whether current power structures would allow ordinary people to retain control over advanced technology.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-11-30",
+      "attention": 158,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50704063",
+          "points": 158,
+          "comments": 247
+        }
+      ],
+      "page": "https://openai.com/index/people-must-remain-in-control-of-the-future/"
+    },
+    "netflix-glownet-production-grade-hdr": {
+      "id": "netflix-glownet-production-grade-hdr",
+      "company": "Netflix",
+      "name": "GlowNet production-grade HDR",
+      "kind": "feature",
+      "keywords": [
+        "GlowNet"
+      ],
+      "members": [
+        {
+          "id": "hn:50704184",
+          "source": "hn",
+          "url": "https://netflixtechblog.com/how-netflix-turns-low-fidelity-media-into-production-grade-hdr-with-glownet-a13b8b1ae8da",
+          "hn_url": "https://news.ycombinator.com/item?id=50704184",
+          "date": "2026-11-30",
+          "points": 131,
+          "comments": 101
+        }
+      ],
+      "official": {
+        "url": "https://netflixtechblog.com/how-netflix-turns-low-fidelity-media-into-production-grade-hdr-with-glownet-a13b8b1ae8da",
+        "date": "2026-11-30"
+      },
+      "found": "2026-12-01",
+      "summary": "Netflix announced GlowNet, an internal image and video enhancement model that converts low-fidelity, display-referred SDR media into uncompressed, high-fidelity, scene-referred HDR data. The system cleans up compression artifacts, increases bit depth, expands color gamut and dynamic range, and upscales resolution to 4K to help artists integrate older or generative footage into professional ACES pipelines.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-01",
+        "window": [
+          "2026-11-30",
+          "2026-11-30"
+        ],
+        "collected": 87,
+        "sent": 87,
+        "labeled": 86,
+        "off_topic": 1,
+        "by_source": {
+          "bluesky": 2,
+          "hn": 84
+        },
+        "counts": {
+          "positive": 15,
+          "negative": 17,
+          "mixed": 54
+        },
+        "shares": {
+          "positive": 0.1744,
+          "negative": 0.1977,
+          "mixed": 0.6279
+        },
+        "verdict": "Split",
+        "reaction_summary": "Commenters discussed the balance between modernizing older media and preserving original artistic intent and nostalgia, with some expressing frustration over closed-weight proprietary models and potential artificial hallucinations in video restoration.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-11-30",
+      "attention": 130,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50704184",
+          "points": 131,
+          "comments": 101
+        }
+      ],
+      "page": "https://netflixtechblog.com/how-netflix-turns-low-fidelity-media-into-production-grade-hdr-with-glownet-a13b8b1ae8da"
+    },
+    "mistral-mistral-multimodal-embed": {
+      "id": "mistral-mistral-multimodal-embed",
+      "company": "Mistral",
+      "name": "Mistral Multimodal Embed",
+      "kind": "model",
+      "keywords": [
+        "Mistral Multimodal Embed"
+      ],
+      "members": [
+        {
+          "id": "feed:https://mistral.ai/news/mistral-multimodal-embed",
+          "source": "feed",
+          "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+          "hn_url": null,
+          "date": "2026-11-30",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+        "date": "2026-11-30"
+      },
+      "found": "2026-12-01",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-11-30",
+      "attention": 0,
+      "listed": false
+    },
+    "google-model-training-control-for-search-services-history": {
+      "id": "google-model-training-control-for-search-services-history",
+      "company": "Google",
+      "name": "Model training control for Search Services History",
+      "kind": "pricing_policy",
+      "keywords": [
+        "Search Services History"
+      ],
+      "members": [
+        {
+          "id": "feed:https://blog.google/products-and-platforms/products/search/search-services-history-controls",
+          "source": "feed",
+          "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
+          "hn_url": null,
+          "date": "2026-11-30",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
+        "date": "2026-11-30"
+      },
+      "found": "2026-12-01",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-11-30",
+      "attention": 0,
+      "listed": false
+    },
+    "apple-news-partnerships-in-siri-ai-responses": {
+      "id": "apple-news-partnerships-in-siri-ai-responses",
+      "company": "Apple",
+      "name": "News partnerships in Siri AI responses",
+      "kind": "feature",
+      "keywords": [
+        "Siri",
+        "news content"
+      ],
+      "members": [
+        {
+          "id": "feed:https://apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses",
+          "source": "feed",
+          "url": "https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/",
+          "hn_url": null,
+          "date": "2026-11-30",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/",
+        "date": "2026-11-30"
+      },
+      "found": "2026-12-01",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-11-30",
+      "attention": 0,
+      "listed": false
+    },
+    "anthropic-mythos-for-us-public-sector-cyberdefenders-in-govc": {
+      "id": "anthropic-mythos-for-us-public-sector-cyberdefenders-in-govc",
+      "company": "Anthropic",
+      "name": "Mythos for US public sector cyberdefenders in GovCloud",
+      "kind": "product",
+      "keywords": [
+        "Mythos",
+        "GovCloud"
+      ],
+      "members": [
+        {
+          "id": "hn:50701430",
+          "source": "hn",
+          "url": "https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud",
+          "hn_url": "https://news.ycombinator.com/item?id=50701430",
+          "date": "2026-11-30",
+          "points": 143,
+          "comments": 48
+        }
+      ],
+      "official": {
+        "url": "https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud",
+        "date": "2026-11-30"
+      },
+      "found": "2026-12-01",
+      "summary": "Anthropic has made its Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 models available for cyber defense to verified U.S. public sector security teams through Amazon Bedrock in AWS GovCloud (US). This marks the first time Mythos is accessible in GovCloud, allowing approved organizations to handle ITAR-compliant workloads. Eligible agencies must apply through the Cyber Verification Program to use these models for identifying and fixing software vulnerabilities.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-01",
+        "window": [
+          "2026-11-30",
+          "2026-11-30"
+        ],
+        "collected": 100,
+        "sent": 100,
+        "labeled": 68,
+        "off_topic": 32,
+        "by_source": {
+          "bluesky": 26,
+          "hn": 42
+        },
+        "counts": {
+          "positive": 10,
+          "negative": 20,
+          "mixed": 38
+        },
+        "shares": {
+          "positive": 0.1471,
+          "negative": 0.2941,
+          "mixed": 0.5588
+        },
+        "verdict": "Mostly negative",
+        "reaction_summary": "Commenters expressed a mix of skepticism, frustration over recent security controversies and hype surrounding model capabilities, and practical discussions about API pricing, verification hurdles, and vulnerability remediation capacity.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-11-30",
+      "attention": 143,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50701430",
+          "points": 143,
+          "comments": 48
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/dustinvolz.bsky.social/post/3n3kbk2ongs2k",
+          "points": 14
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/coolhand.bsky.social/post/3n3kgl26bhk2d",
+          "points": 13
+        }
+      ],
+      "page": "https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud"
+    },
+    "anthropic-galactic-quasi-polynomial-quantum-algorithms-for-l": {
+      "id": "anthropic-galactic-quasi-polynomial-quantum-algorithms-for-l",
+      "company": "Anthropic",
+      "name": "Galactic quasi-polynomial quantum algorithms for lattices",
+      "kind": "research",
+      "keywords": [
+        "quantum algorithms",
+        "lattice"
+      ],
+      "members": [
+        {
+          "id": "hn:50707904",
+          "source": "hn",
+          "url": "https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf",
+          "hn_url": "https://news.ycombinator.com/item?id=50707904",
+          "date": "2026-11-30",
+          "points": 180,
+          "comments": 72
+        }
+      ],
+      "official": {
+        "url": "https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf",
+        "date": "2026-11-30"
+      },
+      "found": "2026-12-01",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-11-30",
+      "attention": 180,
+      "listed": true
+    },
+    "openai-euclidean-geometry-in-tensor-asymptotic-spectrum": {
+      "id": "openai-euclidean-geometry-in-tensor-asymptotic-spectrum",
+      "company": "OpenAI",
+      "name": "Euclidean geometry in tensor asymptotic spectrum",
+      "kind": "research",
+      "keywords": [
+        "Euclidean geometry tensors"
+      ],
+      "members": [
+        {
+          "id": "hn:50670088",
+          "source": "hn",
+          "url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+          "hn_url": "https://news.ycombinator.com/item?id=50670088",
+          "date": "2026-11-27",
+          "points": 43,
+          "comments": 8
+        }
+      ],
+      "official": {
+        "url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+        "date": "2026-11-27"
+      },
+      "found": "2026-12-01",
+      "summary": "OpenAI released a research paper introducing a technical result involving Euclidean geometry in the asymptotic spectrum of tensors. The findings apply to several complex open problems in mathematics and theoretical computer science.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-01",
+        "window": [
+          "2026-11-27",
+          "2026-11-30"
+        ],
+        "collected": 8,
+        "sent": 8,
+        "labeled": 8,
+        "off_topic": 0,
+        "by_source": {
+          "hn": 8
+        },
+        "counts": {
+          "positive": 2,
+          "negative": 0,
+          "mixed": 6
+        },
+        "shares": null,
+        "verdict": null,
+        "reaction_summary": null,
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-11-27",
+      "attention": 43,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50670088",
+          "points": 43,
+          "comments": 8
+        }
+      ],
+      "page": null
+    },
+    "kimi-kimi-for-science": {
+      "id": "kimi-kimi-for-science",
+      "company": "Kimi",
+      "name": "Kimi for Science",
+      "kind": "product",
+      "keywords": [
+        "Kimi for Science"
+      ],
+      "members": [
+        {
+          "id": "hn:50665920",
+          "source": "hn",
+          "url": "https://www.kimi.ai/news/kimi-for-science-program",
+          "hn_url": "https://news.ycombinator.com/item?id=50665920",
+          "date": "2026-11-27",
+          "points": 190,
+          "comments": 164
+        }
+      ],
+      "official": {
+        "url": "https://www.kimi.ai/news/kimi-for-science-program",
+        "date": "2026-11-27"
+      },
+      "found": "2026-12-01",
+      "summary": "Moonshot AI announced Kimi for Science, a program that offers selected research teams up to $20,000 in API credits for natural sciences and engineering work. The initiative aims to help researchers tackle complex problems by providing technical resources and model access. Applications for the first cohort close on December 8.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-01",
+        "window": [
+          "2026-11-27",
+          "2026-11-30"
+        ],
+        "collected": 170,
+        "sent": 120,
+        "labeled": 120,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 5,
+          "hn": 115
+        },
+        "counts": {
+          "positive": 16,
+          "negative": 18,
+          "mixed": 86
+        },
+        "shares": {
+          "positive": 0.1333,
+          "negative": 0.15,
+          "mixed": 0.7167
+        },
+        "verdict": "Split",
+        "reaction_summary": "Commenters debated the practical value of the offered credits and the broader implications of sharing research data with an artificial intelligence laboratory. While some participants viewed the initiative as a helpful resource for accelerating scientific progress, others raised questions regarding data privacy, geopolitical concerns, and intellectual property.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-11-27",
+      "attention": 190,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50665920",
+          "points": 190,
+          "comments": 164
+        }
+      ],
+      "page": "https://www.kimi.ai/news/kimi-for-science-program"
+    },
+    "google-deepcrossattention-architecture": {
+      "id": "google-deepcrossattention-architecture",
+      "company": "Google",
+      "name": "DeepCrossAttention architecture",
+      "kind": "research",
+      "keywords": [
+        "DeepCrossAttention"
+      ],
+      "members": [
+        {
+          "id": "hn:50672565",
+          "source": "hn",
+          "url": "https://research.google/blog/supercharging-transformer-residual-connections/",
+          "hn_url": "https://news.ycombinator.com/item?id=50672565",
+          "date": "2026-11-27",
+          "points": 630,
+          "comments": 220
+        }
+      ],
+      "official": {
+        "url": "https://research.google/blog/supercharging-transformer-residual-connections/",
+        "date": "2026-11-27"
+      },
+      "found": "2026-12-01",
+      "summary": "Google Research announced DeepCrossAttention (DCA), an architectural enhancement for transformer networks that replaces traditional residual connections with dynamic, layer-wise routing and depth-wise cross-attention. This mechanism allows models to dynamically select and combine features from previous layers, overcoming information dilution and achieving comparable quality up to three times faster with minimal parameter overhead. For practitioners, this means models can be trained significantly faster or scaled down in depth while maintaining performance.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-01",
+        "window": [
+          "2026-11-27",
+          "2026-11-30"
+        ],
+        "collected": 235,
+        "sent": 120,
+        "labeled": 38,
+        "off_topic": 82,
+        "by_source": {
+          "bluesky": 8,
+          "hn": 30
+        },
+        "counts": {
+          "positive": 14,
+          "negative": 4,
+          "mixed": 20
+        },
+        "shares": {
+          "positive": 0.3684,
+          "negative": 0.1053,
+          "mixed": 0.5263
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "Commenters focused heavily on the architectural mechanics of the new approach, discussing its potential for speeding up training and its relationship to other recent developments. While many expressed excitement and curiosity about these technical efficiency gains, others debated publication timelines or drifted into discussions about unrelated chatbot products.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-11-27",
+      "attention": 630,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50672565",
+          "points": 630,
+          "comments": 220
+        }
+      ],
+      "page": "https://research.google/blog/supercharging-transformer-residual-connections/"
+    },
+    "openai-gpt-6-2-usage-and-limits-adjustment": {
+      "id": "openai-gpt-6-2-usage-and-limits-adjustment",
+      "company": "OpenAI",
+      "name": "GPT-6.2 usage and limits adjustment",
+      "kind": "pricing_policy",
+      "keywords": [
+        "GPT-6.2",
+        "Astra",
+        "Sol"
+      ],
+      "members": [
+        {
+          "id": "hn:50651117",
+          "source": "hn",
+          "url": "https://twitter.com/thsottiaux/status/2125784147889393806",
+          "hn_url": "https://news.ycombinator.com/item?id=50651117",
+          "date": "2026-11-26",
+          "points": 516,
+          "comments": 278
+        }
+      ],
+      "official": null,
+      "found": "2026-12-01",
+      "summary": "OpenAI announced that a billing bug at the launch of GPT-6.2 incorrectly discounted usage for the Astra and Sol models, meaning users were getting more usage than intended. Now that the bug is fixed, the same workload will exhaust subscription limits 40% faster on Astra and 25% faster on Sol. As an apology, the company is providing one banked reset to all Go, Plus, Pro, and Business subscribers, and past usage will not be back-billed.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-01",
+        "window": [
+          "2026-11-26",
+          "2026-11-30"
+        ],
+        "collected": 710,
+        "sent": 120,
+        "labeled": 98,
+        "off_topic": 22,
+        "by_source": {
+          "bluesky": 47,
+          "hn": 51
+        },
+        "counts": {
+          "positive": 15,
+          "negative": 30,
+          "mixed": 53
+        },
+        "shares": {
+          "positive": 0.1531,
+          "negative": 0.3061,
+          "mixed": 0.5408
+        },
+        "verdict": "Mostly negative",
+        "reaction_summary": "People expressed frustration and skepticism over the sudden reduction in token allowances and perceived lack of transparency. Many users felt disappointed by the tighter limits and began comparing the value of their subscriptions with competing services.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-11-26",
+      "attention": 516,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50651117",
+          "points": 516,
+          "comments": 278
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/jdp.extropian.net/post/3n3hrqdxhsk2f",
+          "points": 324
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/rotatingcars.bsky.social/post/3n3jmgmq7vc24",
+          "points": 78
+        }
+      ],
+      "page": "https://twitter.com/thsottiaux/status/2125784147889393806"
+    },
+    "openai-polynomial-hirsch-conjecture-paper": {
+      "id": "openai-polynomial-hirsch-conjecture-paper",
+      "company": "OpenAI",
+      "name": "Polynomial Hirsch conjecture paper",
+      "kind": "research",
+      "keywords": [
+        "Hirsch conjecture"
+      ],
+      "members": [
+        {
+          "id": "hn:50644980",
+          "source": "hn",
+          "url": "https://github.com/openai/math/blob/main/preprints/Superpolynomial-graph-diameter-of-simple-polytopes-November-24-2026/paper.pdf",
+          "hn_url": "https://news.ycombinator.com/item?id=50644980",
+          "date": "2026-11-25",
+          "points": 180,
+          "comments": 49
+        }
+      ],
+      "official": {
+        "url": "https://github.com/openai/math/blob/main/preprints/Superpolynomial-graph-diameter-of-simple-polytopes-November-24-2026/paper.pdf",
+        "date": "2026-11-25"
+      },
+      "found": "2026-12-01",
+      "summary": "OpenAI released a preprint demonstrating that the polynomial Hirsch conjecture is false by establishing the existence of a superpolynomial graph diameter for simple polytopes. This result affects optimization theory by ruling out polynomial-time worst-case bounds for standard simplex algorithms in linear programming.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-01",
+        "window": [
+          "2026-11-25",
+          "2026-11-30"
+        ],
+        "collected": 68,
+        "sent": 68,
+        "labeled": 68,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 19,
+          "hn": 49
+        },
+        "counts": {
+          "positive": 19,
+          "negative": 5,
+          "mixed": 44
+        },
+        "shares": {
+          "positive": 0.2794,
+          "negative": 0.0735,
+          "mixed": 0.6471
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "People expressed excitement and awe regarding the resolution of a major mathematical problem, discussing its theoretical implications and how advanced models contribute to complex research. Others debated the ethics of training systems on prior human publications.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-11-25",
+      "attention": 180,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50644980",
+          "points": 180,
+          "comments": 49
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/sophie.huiberts.me/post/3n34xssw7es2y",
+          "points": 65
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/sophie.huiberts.me/post/3n34z555qok2s",
+          "points": 50
+        }
+      ],
+      "page": null
+    },
+    "openai-matrix-multiplication-exponent-research": {
+      "id": "openai-matrix-multiplication-exponent-research",
+      "company": "OpenAI",
+      "name": "Matrix multiplication exponent research",
+      "kind": "research",
+      "keywords": [
+        "matrix multiplication exponent"
+      ],
+      "members": [
+        {
+          "id": "hn:50637220",
+          "source": "hn",
+          "url": "https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf",
+          "hn_url": "https://news.ycombinator.com/item?id=50637220",
+          "date": "2026-11-25",
+          "points": 1076,
+          "comments": 300
+        }
+      ],
+      "official": {
+        "url": "https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf",
+        "date": "2026-11-25"
+      },
+      "found": "2026-12-01",
+      "summary": "OpenAI published a preprint stating that the matrix multiplication exponent is exactly nine fourths, represented as nine over four. This theoretical result establishes exact lower and upper bounds for computational efficiency in matrix multiplication.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-01",
+        "window": [
+          "2026-11-25",
+          "2026-11-30"
+        ],
+        "collected": 332,
+        "sent": 120,
+        "labeled": 102,
+        "off_topic": 18,
+        "by_source": {
+          "bluesky": 7,
+          "hn": 95
+        },
+        "counts": {
+          "positive": 21,
+          "negative": 16,
+          "mixed": 65
+        },
+        "shares": {
+          "positive": 0.2059,
+          "negative": 0.1569,
+          "mixed": 0.6373
+        },
+        "verdict": "Leaning positive",
+        "reaction_summary": "Commenters expressed a mix of awe, skepticism, and existential concern regarding the role of AI in theoretical mathematics. Many discussed the technical implications of complexity bounds and asymptotic limits, while others debated whether such foundational proofs offer practical utility or primarily serve as benchmarks.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-11-25",
+      "attention": 1076,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50637220",
+          "points": 1076,
+          "comments": 300
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/ccanonne.github.io/post/3n33xvmrco225",
+          "points": 23
+        }
+      ],
+      "page": null
+    },
+    "google-cogentic-papers-on-integer-factorization": {
+      "id": "google-cogentic-papers-on-integer-factorization",
+      "company": "Google",
+      "name": "Cogentic papers on integer factorization",
+      "kind": "research",
+      "keywords": [
+        "Cogentic"
+      ],
+      "members": [
+        {
+          "id": "hn:50642086",
+          "source": "hn",
+          "url": "https://github.com/google-research/google-research/tree/master/cogentic_research_papers",
+          "hn_url": "https://news.ycombinator.com/item?id=50642086",
+          "date": "2026-11-25",
+          "points": 515,
+          "comments": 300
+        }
+      ],
+      "official": {
+        "url": "https://github.com/google-research/google-research/tree/master/cogentic_research_papers",
+        "date": "2026-11-25"
+      },
+      "found": "2026-12-01",
+      "summary": "Google released research papers produced by its Cogentic system covering multiple mathematical domains, including integer factorization and discrete logarithms. The announcement details theoretical algorithmic advancements developed through automated multi-agent prompting.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-01",
+        "window": [
+          "2026-11-25",
+          "2026-11-30"
+        ],
+        "collected": 327,
+        "sent": 120,
+        "labeled": 119,
+        "off_topic": 1,
+        "by_source": {
+          "bluesky": 7,
+          "hn": 112
+        },
+        "counts": {
+          "positive": 18,
+          "negative": 28,
+          "mixed": 73
+        },
+        "shares": {
+          "positive": 0.1513,
+          "negative": 0.2353,
+          "mixed": 0.6134
+        },
+        "verdict": "Leaning negative",
+        "reaction_summary": "Commenters expressed a mix of awe and concern over the rapid capability scaling of automated research systems, with many debating the potential implications for encryption security and the future of academic institutions.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-11-25",
+      "attention": 515,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50642086",
+          "points": 515,
+          "comments": 300
+        }
+      ],
+      "page": "https://github.com/google-research/google-research/tree/master/cogentic_research_papers"
+    },
+    "anthropic-messages-api-migrated-to-rust": {
+      "id": "anthropic-messages-api-migrated-to-rust",
+      "company": "Anthropic",
+      "name": "Messages API migrated to Rust",
+      "kind": "feature",
+      "keywords": [
+        "Messages API",
+        "Rust migration"
+      ],
+      "members": [
+        {
+          "id": "hn:50646357",
+          "source": "hn",
+          "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+          "hn_url": "https://news.ycombinator.com/item?id=50646357",
+          "date": "2026-11-25",
+          "points": 37,
+          "comments": 11
+        }
+      ],
+      "official": {
+        "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+        "date": "2026-11-25"
+      },
+      "found": "2026-12-01",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-11-25",
+      "attention": 37,
+      "listed": false
+    },
+    "openai-vp-versus-vnp-theorem-proof": {
+      "id": "openai-vp-versus-vnp-theorem-proof",
+      "company": "OpenAI",
+      "name": "VP versus VNP theorem proof",
+      "kind": "research",
+      "keywords": [
+        "VP ≠ VNP",
+        "VP versus VNP",
+        "VP != VNP",
+        "algebraic complexity"
+      ],
+      "members": [
+        {
+          "id": "hn:50632756",
+          "source": "hn",
+          "url": "https://github.com/openai/math/tree/main/preprints/VP-and-VNP-are-different-November-23-2026",
+          "hn_url": "https://news.ycombinator.com/item?id=50632756",
+          "date": "2026-11-24",
+          "points": 100,
+          "comments": 88
+        }
+      ],
+      "official": {
+        "url": "https://github.com/openai/math/tree/main/preprints/VP-and-VNP-are-different-November-23-2026",
+        "date": "2026-11-24"
+      },
+      "found": "2026-12-01",
+      "summary": "OpenAI announced a mathematical proof separating VP and VNP across every field, supported by a formal verification in Lean. The result provides border arithmetic circuit size lower bounds for explicit VNP families and transfers to the directed Hamiltonian cycle polynomial and the permanent. It offers a formal, computer-checked resolution to a key algebraic complexity problem.",
+      "analysis": null,
+      "date": "2026-11-24",
+      "attention": 100,
+      "listed": true,
+      "conversations": [],
+      "page": "https://github.com/openai/math/tree/main/preprints/VP-and-VNP-are-different-November-23-2026"
+    },
+    "openai-gpt-6-intrinsic-protein-design-capabilities": {
+      "id": "openai-gpt-6-intrinsic-protein-design-capabilities",
+      "company": "OpenAI",
+      "name": "GPT-6 intrinsic protein-design capabilities",
+      "kind": "research",
+      "keywords": [
+        "GPT-6 protein-design"
+      ],
+      "members": [
+        {
+          "id": "hn:50634658",
+          "source": "hn",
+          "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/",
+          "hn_url": "https://news.ycombinator.com/item?id=50634658",
+          "date": "2026-11-24",
+          "points": 358,
+          "comments": 97
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/",
+        "date": "2026-11-24"
+      },
+      "found": "2026-12-01",
+      "summary": "OpenAI announced that its GPT-6 family of models demonstrates intrinsic protein-design capabilities, enabling them to generate new protein shapes and amino acid sequences using reasoning and coding tools without relying on specialized biology models. In laboratory tests with a partner, proteins designed by GPT-6.2 showed evidence of binding across multiple targets. This development allows researchers to guide protein designs through natural language prompts ranging from atomic bonds to overall structural shapes.",
+      "analysis": {
+        "status": "final",
+        "analyzed": "2026-12-01",
+        "window": [
+          "2026-11-24",
+          "2026-11-30"
+        ],
+        "collected": 97,
+        "sent": 97,
+        "labeled": 95,
+        "off_topic": 2,
+        "by_source": {
+          "hn": 95
+        },
+        "counts": {
+          "positive": 18,
+          "negative": 16,
+          "mixed": 61
+        },
+        "shares": {
+          "positive": 0.1895,
+          "negative": 0.1684,
+          "mixed": 0.6421
+        },
+        "verdict": "Split",
+        "reaction_summary": "Many commenters debated whether the protein generation should be considered intrinsic since the models rely on code generation and auxiliary specialized tools. Others expressed skepticism toward the company's marketing claims, while some were impressed by the integration of language models into scientific workflows.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-11-24",
+      "attention": 358,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50634658",
+          "points": 358,
+          "comments": 97
+        }
+      ],
+      "page": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/"
+    },
+    "openai-gpt-6-2-astra-historical-mystery-solution": {
+      "id": "openai-gpt-6-2-astra-historical-mystery-solution",
+      "company": "OpenAI",
+      "name": "GPT-6.2 Astra historical mystery solution",
+      "kind": "research",
+      "keywords": [
+        "GPT-6.2 Astra",
+        "Astra",
+        "distant planets"
+      ],
+      "members": [
+        {
+          "id": "hn:50643158",
+          "source": "hn",
+          "url": "https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical",
+          "hn_url": "https://news.ycombinator.com/item?id=50643158",
+          "date": "2026-11-25",
+          "points": 551,
+          "comments": 300
+        },
+        {
+          "id": "hn:50667744",
+          "source": "hn",
+          "url": "https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical",
+          "hn_url": "https://news.ycombinator.com/item?id=50667744",
+          "date": "2026-11-27",
+          "points": 171,
+          "comments": 1
+        },
+        {
+          "id": "feed:https://openai.com/index/searching-for-distant-planets-with-astra",
+          "source": "feed",
+          "url": "https://openai.com/index/searching-for-distant-planets-with-astra",
+          "hn_url": null,
+          "date": "2026-11-24",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/searching-for-distant-planets-with-astra",
+        "date": "2026-11-24"
+      },
+      "found": "2026-12-01",
+      "summary": "OpenAI announced GPT-6.2 Astra, a model that successfully solved a historical mystery by identifying the creator of an anonymous 1808 sketchbook in 22 minutes using archival data. For users, this capability demonstrates advanced automated research and information synthesis across vast text sources. However, users also experienced unexpected rate limit adjustments following a billing correction.",
+      "analysis": {
+        "status": "final",
+        "analyzed": "2026-12-01",
+        "window": [
+          "2026-11-24",
+          "2026-11-30"
+        ],
+        "collected": 569,
+        "sent": 120,
+        "labeled": 98,
+        "off_topic": 22,
+        "by_source": {
+          "bluesky": 45,
+          "hn": 53
+        },
+        "counts": {
+          "positive": 29,
+          "negative": 19,
+          "mixed": 50
+        },
+        "shares": {
+          "positive": 0.2959,
+          "negative": 0.1939,
+          "mixed": 0.5102
+        },
+        "verdict": "Leaning positive",
+        "reaction_summary": "People expressed excitement and amazement over the model's advanced reasoning and archival puzzle-solving abilities, while others voiced frustration regarding subscription token limits and sudden pricing adjustments.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-11-24",
+      "attention": 722,
+      "listed": false,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50643158",
+          "points": 551,
+          "comments": 300
+        },
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50667744",
+          "points": 171,
+          "comments": 1
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/maxkennerly.bsky.social/post/3n3krhtxlc22z",
+          "points": 51
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/thsottiaux-bot.eurosky.social/post/3n36o6dafvf2h",
+          "points": 15
+        }
+      ],
+      "page": "https://openai.com/index/searching-for-distant-planets-with-astra"
+    },
+    "meta-muse-uk-availability": {
+      "id": "meta-muse-uk-availability",
+      "company": "Meta",
+      "name": "Muse UK availability",
+      "kind": "product",
+      "keywords": [
+        "Muse"
+      ],
+      "members": [
+        {
+          "id": "feed:https://about.fb.com/news/2026/11/introducing-muse-in-the-uk-a-personal-ai-agent-you-control",
+          "source": "feed",
+          "url": "https://about.fb.com/news/2026/11/introducing-muse-in-the-uk-a-personal-ai-agent-you-control/",
+          "hn_url": null,
+          "date": "2026-11-24",
+          "points": 0,
+          "comments": 0
+        },
+        {
+          "id": "feed:https://about.fb.com/news/2026/11/muse-now-available-in-the-uk-muse-does-the-work-you-stay-in-control",
+          "source": "feed",
+          "url": "https://about.fb.com/news/2026/11/muse-now-available-in-the-uk-muse-does-the-work-you-stay-in-control/",
+          "hn_url": null,
+          "date": "2026-11-24",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://about.fb.com/news/2026/11/introducing-muse-in-the-uk-a-personal-ai-agent-you-control/",
+        "date": "2026-11-24"
+      },
+      "found": "2026-12-01",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-11-24",
+      "attention": 0,
+      "listed": false
+    },
+    "google-mass-spec-skills-for-google-antigravity": {
+      "id": "google-mass-spec-skills-for-google-antigravity",
+      "company": "Google",
+      "name": "Mass Spec Skills for Google Antigravity",
+      "kind": "research",
+      "keywords": [
+        "Google Antigravity",
+        "Mass Spec Skills"
+      ],
+      "members": [
+        {
+          "id": "feed:https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity",
+          "source": "feed",
+          "url": "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/",
+          "hn_url": null,
+          "date": "2026-11-24",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/",
+        "date": "2026-11-24"
+      },
+      "found": "2026-12-01",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-11-24",
+      "attention": 0,
+      "listed": false
+    },
+    "anthropic-claude-artifacts-as-desktop-apps": {
+      "id": "anthropic-claude-artifacts-as-desktop-apps",
+      "company": "Anthropic",
+      "name": "Claude artifacts as desktop apps",
+      "kind": "feature",
+      "keywords": [
+        "Claude artifacts",
+        "desktop apps"
+      ],
+      "members": [
+        {
+          "id": "hn:50634369",
+          "source": "hn",
+          "url": "https://claude.com/resources/articles/install-as-app",
+          "hn_url": "https://news.ycombinator.com/item?id=50634369",
+          "date": "2026-11-24",
+          "points": 31,
+          "comments": 3
+        }
+      ],
+      "official": {
+        "url": "https://claude.com/resources/articles/install-as-app",
+        "date": "2026-11-24"
+      },
+      "found": "2026-12-01",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-11-24",
+      "attention": 31,
+      "listed": false
+    },
+    "z-ai-glm-5-4-loop-transformer": {
+      "id": "z-ai-glm-5-4-loop-transformer",
+      "company": "Z.ai",
+      "name": "GLM-5.4 loop transformer",
+      "kind": "model",
+      "keywords": [
+        "GLM-5.4"
+      ],
+      "members": [
+        {
+          "id": "hn:50609685",
+          "source": "hn",
+          "url": "https://z.ai/blog/glm-5.4",
+          "hn_url": "https://news.ycombinator.com/item?id=50609685",
+          "date": "2026-11-23",
+          "points": 1189,
+          "comments": 300
+        }
+      ],
+      "official": {
+        "url": "https://z.ai/blog/glm-5.4",
+        "date": "2026-11-23"
+      },
+      "found": "2026-12-01",
+      "summary": null,
+      "analysis": {
+        "status": "final",
+        "analyzed": "2026-12-01",
+        "window": [
+          "2026-11-23",
+          "2026-11-29"
+        ],
+        "collected": 421,
+        "sent": 120,
+        "labeled": 120,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 34,
+          "hn": 86
+        },
+        "counts": {
+          "positive": 27,
+          "negative": 20,
+          "mixed": 73
+        },
+        "shares": {
+          "positive": 0.225,
+          "negative": 0.1667,
+          "mixed": 0.6083
+        },
+        "verdict": "Leaning positive",
+        "reaction_summary": "People discussed the technical implications of the loop transformer architecture and shared mixed experiences regarding performance, reasoning depth, and access limitations. Many were critical of the lack of initial benchmarks and closed weights, while others praised the model's efficiency and transparency.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-11-23",
+      "attention": 1189,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50609685",
+          "points": 1189,
+          "comments": 300
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/hydroxide.dev/post/3n2xcbc7z4s2m",
+          "points": 19
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/alphaxiv.org/post/3n33ddogurs2x",
+          "points": 15
+        }
+      ],
+      "page": null
+    },
+    "openai-shirudo-open-source-linux-shielding-runtime": {
+      "id": "openai-shirudo-open-source-linux-shielding-runtime",
+      "company": "OpenAI",
+      "name": "Shirudo open-source Linux shielding runtime",
+      "kind": "open_source",
+      "keywords": [
+        "Shirudo"
+      ],
+      "members": [
+        {
+          "id": "hn:50619630",
+          "source": "hn",
+          "url": "https://openai.com/index/introducing-shirudo/",
+          "hn_url": "https://news.ycombinator.com/item?id=50619630",
+          "date": "2026-11-23",
+          "points": 90,
+          "comments": 29
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/introducing-shirudo/",
+        "date": "2026-11-23"
+      },
+      "found": "2026-12-01",
+      "summary": "OpenAI and Cisco announced Shirudo, an open-source Linux runtime designed to help security teams protect running systems while preparing and testing permanent patches. The tool uses eBPF technology and AI-generated controls to block known vulnerabilities without requiring system restarts. It aims to reduce the risk window between vulnerability disclosure and final patch deployment.",
+      "analysis": {
+        "status": "final",
+        "analyzed": "2026-12-01",
+        "window": [
+          "2026-11-23",
+          "2026-11-29"
+        ],
+        "collected": 176,
+        "sent": 120,
+        "labeled": 119,
+        "off_topic": 1,
+        "by_source": {
+          "bluesky": 102,
+          "hn": 17
+        },
+        "counts": {
+          "positive": 10,
+          "negative": 5,
+          "mixed": 104
+        },
+        "shares": {
+          "positive": 0.084,
+          "negative": 0.042,
+          "mixed": 0.8739
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "Commenters discussed the potential of virtual patching and runtime security tools, while expressing technical concerns about production readiness, strict hardware requirements, and the implications of allowing automated systems to modify kernel-level code.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-11-23",
+      "attention": 90,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50619630",
+          "points": 90,
+          "comments": 29
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/timkellogg.me/post/3n2z7g74nys2s",
+          "points": 21
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/lizrice.com/post/3n2z4mjeg622g",
+          "points": 10
+        }
+      ],
+      "page": "https://openai.com/index/introducing-shirudo/"
+    },
+    "google-finding-faster-quantum-algorithms-with-agents": {
+      "id": "google-finding-faster-quantum-algorithms-with-agents",
+      "company": "Google",
+      "name": "Finding faster quantum algorithms with agents",
+      "kind": "research",
+      "keywords": [
+        "formal verification"
+      ],
+      "members": [
+        {
+          "id": "feed:https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification",
+          "source": "feed",
+          "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+          "hn_url": null,
+          "date": "2026-11-23",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+        "date": "2026-11-23"
+      },
+      "found": "2026-12-01",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-11-23",
+      "attention": 0,
+      "listed": false
+    },
+    "anthropic-vp-vnp-formal-proof": {
+      "id": "anthropic-vp-vnp-formal-proof",
+      "company": "Anthropic",
+      "name": "VP ≠ VNP formal proof",
+      "kind": "research",
+      "keywords": [
+        "VP ≠ VNP",
+        "VNP"
+      ],
+      "members": [
+        {
+          "id": "hn:50620102",
+          "source": "hn",
+          "url": "https://github.com/anthropics/formal-math/tree/main/vp-vnp",
+          "hn_url": "https://news.ycombinator.com/item?id=50620102",
+          "date": "2026-11-23",
+          "points": 369,
+          "comments": 300
+        },
+        {
+          "id": "hn:50620252",
+          "source": "hn",
+          "url": "https://github.com/anthropics/formal-math/blob/11b6c7e3c927df2658f513b6b68ea7f8929c62c5/vp-vnp/paper.pdf",
+          "hn_url": "https://news.ycombinator.com/item?id=50620252",
+          "date": "2026-11-23",
+          "points": 26,
+          "comments": 2
+        },
+        {
+          "id": "hn:50624929",
+          "source": "hn",
+          "url": "https://github.com/anthropics/formal-math/blob/vp-vnp/vp-vnp/paper.pdf",
+          "hn_url": "https://news.ycombinator.com/item?id=50624929",
+          "date": "2026-11-24",
+          "points": 25,
+          "comments": 9
+        }
+      ],
+      "official": {
+        "url": "https://github.com/anthropics/formal-math/tree/main/vp-vnp",
+        "date": "2026-11-23"
+      },
+      "found": "2026-12-01",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-11-23",
+      "attention": 420,
+      "listed": true
+    },
+    "anthropic-claude-ship-release": {
+      "id": "anthropic-claude-ship-release",
+      "company": "Anthropic",
+      "name": "Claude Ship release",
+      "kind": "product",
+      "keywords": [
+        "Claude Ship"
+      ],
+      "members": [
+        {
+          "id": "hn:50618513",
+          "source": "hn",
+          "url": "https://claude.com/resources/articles/introducing-claude-ship",
+          "hn_url": "https://news.ycombinator.com/item?id=50618513",
+          "date": "2026-11-23",
+          "points": 92,
+          "comments": 37
+        }
+      ],
+      "official": {
+        "url": "https://claude.com/resources/articles/introducing-claude-ship",
+        "date": "2026-11-23"
+      },
+      "found": "2026-12-01",
+      "summary": "Anthropic announced Claude Ship in beta, a suite of tools designed to automate the post-pull-request workflow on GitHub. The system combines code reviews, automated fixes for failing tests, and policy-based approvals to help teams merge code faster. Organizations can set custom repository policies to allow the AI to sign off on routine changes while keeping human oversight for critical updates.",
+      "analysis": {
+        "status": "final",
+        "analyzed": "2026-12-01",
+        "window": [
+          "2026-11-23",
+          "2026-11-29"
+        ],
+        "collected": 208,
+        "sent": 120,
+        "labeled": 120,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 97,
+          "hn": 23
+        },
+        "counts": {
+          "positive": 52,
+          "negative": 7,
+          "mixed": 61
+        },
+        "shares": {
+          "positive": 0.4333,
+          "negative": 0.0583,
+          "mixed": 0.5083
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "Many commenters discussed how automating code reviews and approvals shifts the main engineering bottleneck from waiting on humans to verifying agent decisions. While some welcomed the productivity boost, others expressed caution about granting autonomous systems the authority to merge code directly into production.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-11-23",
+      "attention": 92,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50618513",
+          "points": 92,
+          "comments": 37
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/anthropicai.xmirror.bot/post/3n33r6fhwrk2x",
+          "points": 8
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/alternativeto.net/post/3n352sctniq2k",
+          "points": 6
+        }
+      ],
+      "page": "https://claude.com/resources/articles/introducing-claude-ship"
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "run_date": "2026-12-01",
+  "days": [
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-12-01T02:50:13+00:00",
+  "gemini_requests": 49,
+  "request_cap": 200,
+  "daily_cap": 200,
+  "used_today_before_run": 67,
+  "classification": {
+    "batches_ok": 0,
+    "batches_failed": 0,
+    "stopped": null,
+    "errors": []
+  },
+  "sources": {},
+  "groups": [],
+  "off_topic_rate": {},
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-11-23.json",
+    "spikes/2026-11-24.json",
+    "spikes/2026-11-25.json",
+    "spikes/2026-11-26.json",
+    "spikes/2026-11-27.json",
+    "spikes/2026-11-28.json",
+    "spikes/2026-11-29.json",
+    "spikes/2026-11-30.json"
+  ],
+  "mood": null,
+  "launches": {
+    "errors": {},
+    "candidates": 284,
+    "stories": 450,
+    "feed_posts": 27,
+    "triage": {
+      "requests": 9,
+      "failed": 1,
+      "stopped": null
+    },
+    "changed": [
+      "anthropic-claude-artifacts-as-desktop-apps",
+      "anthropic-claude-ship-release",
+      "anthropic-galactic-quasi-polynomial-quantum-algorithms-for-l",
+      "anthropic-messages-api-migrated-to-rust",
+      "anthropic-mythos-for-us-public-sector-cyberdefenders-in-govc",
+      "apple-news-partnerships-in-siri-ai-responses",
+      "google-cogentic-papers-on-integer-factorization",
+      "google-deepcrossattention-architecture",
+      "google-finding-faster-quantum-algorithms-with-agents",
+      "google-mass-spec-skills-for-google-antigravity",
+      "google-model-training-control-for-search-services-history",
+      "kimi-kimi-for-science",
+      "meta-muse-uk-availability",
+      "mistral-mistral-multimodal-embed",
+      "netflix-glownet-production-grade-hdr",
+      "openai-euclidean-geometry-in-tensor-asymptotic-spectrum",
+      "openai-future-control-statement",
+      "openai-gpt-6-2-astra-historical-mystery-solution",
+      "openai-gpt-6-2-usage-and-limits-adjustment",
+      "openai-gpt-6-intrinsic-protein-design-capabilities",
+      "openai-matrix-multiplication-exponent-research",
+      "openai-polynomial-hirsch-conjecture-paper",
+      "openai-shirudo-open-source-linux-shielding-runtime",
+      "openai-vp-versus-vnp-theorem-proof",
+      "z-ai-glm-5-4-loop-transformer"
+    ],
+    "listed": 17,
+    "analyzed": [
+      "z-ai-glm-5-4-loop-transformer (final)",
+      "openai-matrix-multiplication-exponent-research (early)",
+      "openai-gpt-6-2-astra-historical-mystery-solution (final)",
+      "google-deepcrossattention-architecture (early)",
+      "openai-vp-versus-vnp-theorem-proof (final)",
+      "openai-gpt-6-2-usage-and-limits-adjustment (early)",
+      "google-cogentic-papers-on-integer-factorization (early)",
+      "openai-gpt-6-intrinsic-protein-design-capabilities (final)",
+      "kimi-kimi-for-science (early)",
+      "openai-polynomial-hirsch-conjecture-paper (early)",
+      "openai-future-control-statement (early)",
+      "anthropic-mythos-for-us-public-sector-cyberdefenders-in-govc (early)",
+      "netflix-glownet-production-grade-hdr (early)",
+      "anthropic-claude-ship-release (final)",
+      "openai-shirudo-open-source-linux-shielding-runtime (final)",
+      "openai-euclidean-geometry-in-tensor-asymptotic-spectrum (early)"
+    ],
+    "analysis_failed": [
+      "anthropic-galactic-quasi-polynomial-quantum-algorithms-for-l"
+    ],
+    "stopped": null,
+    "requests": 49
+  }
+}

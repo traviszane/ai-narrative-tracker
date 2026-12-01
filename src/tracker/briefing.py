@@ -4,8 +4,9 @@ Run: python -m tracker.briefing [--date YYYY-MM-DD] [--days 7] [--facts-only]
 
 1. Collect the period's facts from the public data files only (series and spikes: counts, shares,
    labels; never post text), with every number pre-formatted.
-2. One ask() call ("draft_briefing"): a title and a Markdown body in Travis's voice, using only
-   those numbers.
+2. One ask() call ("draft_briefing"): headline, synthesis, takeaway and a Signal of the Week pick,
+   written as a strategist's analysis, using only those numbers. The code assembles the four
+   parts under fixed headings; with no pick it leaves TASTEMAKER_PLACEHOLDER for Travis.
 3. Check every number in the draft against the facts. Anything that doesn't match is listed for
    review, never silently published.
 4. Write briefings/<date>.md (marked as an AI draft) and a PR description. The weekly workflow
@@ -23,6 +24,7 @@ from pathlib import Path
 
 from . import ai, usage
 from .aggregate import read_json
+from . import launches
 from .config import Config, load_config
 from .mood import period as mood_period
 from .web import findings
@@ -30,6 +32,8 @@ from .web.findings import FRAMING_NAMES, WHERE_NAMES
 
 SITE = "https://eyesonai.traviszane.com"
 DRAFT_MARK = "<!-- AI draft: edit before merging. Delete this line when it reads like you. -->"
+TASTEMAKER_PLACEHOLDER = "<!-- TASTEMAKER PICK: Add 1 high-craft AI launch, campaign, or tool from this week -->"
+POSITIVE_VERDICTS = ("Mostly positive", "Leaning positive")
 
 
 def _p(v: float | None, digits: int = 1) -> str | None:
@@ -100,11 +104,13 @@ def collect_facts(config: Config, end: date, days: int = 7) -> dict:
         facts["slop"] = {"posts": f"{sum((r.get('on_topic') or r.get('collected') or 0) for r in rows):,}",
                          "where_shares": {WHERE_NAMES[k]: _p(c / m) for k, c in where.items()}}
 
-    launches = (read_json(data / "series" / "launches.json", {}) or {}).get("launches", {})
-    facts["launches"] = [{"name": l["name"], "company": l["company"], "date": l["date"], "claims": l["claims"],
-                          "reactions_labeled": (l.get("totals") or {}).get("classified", 0)}
-                         for l in launches.values() if start.isoformat() <= l["date"] <= end.isoformat()
-                         or any(start.isoformat() <= d["date"] <= end.isoformat() for d in l.get("days", []))]
+    rows = [r for r in launches.listed(launches.read_state(config), start.isoformat())
+            if r["date"] <= end.isoformat()]
+    facts["launches"] = [_launch_fact(r) for r in rows[:12]]
+    good = [r for r in rows if (r.get("analysis") or {}).get("verdict") in POSITIVE_VERDICTS
+            and (r.get("analysis") or {}).get("shares")]
+    good.sort(key=lambda r: -r["analysis"]["shares"]["positive"])
+    facts["signal_candidates"] = [{"id": r["id"], **_launch_fact(r)} for r in good[:2]]
 
     spikes = []
     for path in sorted((data / "spikes").glob("*.json")) if (data / "spikes").is_dir() else []:
@@ -114,6 +120,57 @@ def collect_facts(config: Config, end: date, days: int = 7) -> dict:
                                "count": s["count"], "usual": s["baseline_mean"]})
     facts["spikes"] = spikes
     return facts
+
+
+def _launch_fact(r: dict) -> dict:
+    a = r.get("analysis") or {}
+    counts = a.get("counts") or {}
+    return {"company": r["company"], "name": r["name"], "date": findings.short(r["date"]),
+            "kind": r.get("kind"), "summary": r.get("summary"),
+            "hacker_news_points": f"{r.get('attention', 0):,}",
+            "reaction": ({"verdict": a["verdict"], "posts_labeled": a["labeled"],
+                          "positive": counts.get("positive"), "negative": counts.get("negative"),
+                          "neutral_or_mixed": counts.get("mixed"),
+                          "summary": a.get("reaction_summary")} if a.get("shares") else "not enough data yet")}
+
+
+def signal_link(facts: dict, launch_id: str, config: Config) -> str | None:
+    rec = launches.read_state(config).get(launch_id) or {}
+    if (rec.get("official") or {}).get("url"):
+        return rec["official"]["url"]
+    hn = sorted((m for m in rec.get("members", []) if m.get("source") == "hn"), key=lambda m: -(m.get("points") or 0))
+    return next((m["url"] for m in hn if m.get("url") and m["url"] != m.get("hn_url")), None)
+
+
+BANNED = ["delve", "tapestry", "testament", "navigate", "landscape", "realm", "journey", "embark",
+          "unlock", "unleash", "elevate", "empower", "foster", "resonate", "leverage", "seamless",
+          "robust", "vibrant", "nuanced", "multifaceted", "profound", "transformative", "pivotal",
+          "crucial", "game-changer", "game changer", "paradigm", "synergy", "fast-paced",
+          "in a world where", "in an era of", "proving that", "showing that", "speaks volumes",
+          "a reminder that", "more than just", "not just", "at the end of the day", "ultimately",
+          "let's dive", "here's the thing", "buckle up", "honestly", "truly", "deeply", "incredibly"]
+_NOT_X = re.compile(r"\b(it'?s|this is)( not|n'?t) (just )?[^.]{1,60}[,;—-]+ (it'?s|but)\b", re.I)
+_SPELLED = re.compile(r"\b(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b"
+                      r"(?= (to|of|out|percent|times)\b)", re.I)
+
+
+def style_issues(text: str) -> list[str]:
+    """Banned phrases, "it's not X, it's Y", and spelled-out numbers, for the PR checklist."""
+    low = text.lower()
+    hits = [f'"{w}"' for w in BANNED if re.search(r"(?<![a-z])" + re.escape(w) + r"(?![a-z])", low)]
+    hits += [f'"{m.group(0)}"' for m in _NOT_X.finditer(text)]
+    hits += [f'"{m.group(0)}" (use digits)' for m in _SPELLED.finditer(text)]
+    return hits
+
+
+def tidy_numbers(text: str) -> str:
+    """"38.9 percent" -> "38.9%", "nine to one" -> "9 to 1"."""
+    text = re.sub(r"(\d(?:[\d,]*\d)?(?:\.\d+)?) percent\b", r"\1%", text)
+    return re.sub(r"\b(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve) to one\b",
+                  lambda m: f"{_WORDS[m.group(1).lower()]} to 1", text, flags=re.I)
+
+
+_WORDS = {w: n for n, w in enumerate("two three four five six seven eight nine ten eleven twelve".split(), 2)}
 
 
 NUMBER = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?%?|\d+(?:\.\d+)?%?")
@@ -135,10 +192,10 @@ def unverified_numbers(text: str, facts: dict) -> list[str]:
     return sorted(set(out))
 
 
-def fix_links(text: str, facts: dict) -> tuple[str, list[str]]:
+def fix_links(text: str, facts: dict, extra: list[str] | None = None) -> tuple[str, list[str]]:
     """Every link must be one of the site's own (facts["links"]). A link to the same page on a
     misspelled host is corrected; anything else is flagged."""
-    allowed = set(facts["links"].values())
+    allowed = set(facts["links"].values()) | set(extra or [])
     by_path = {re.sub(r"^https?://[^/]+", "", u) or "/": u for u in allowed}
     flagged = []
 
@@ -159,15 +216,31 @@ def draft(config: Config, facts: dict) -> dict:
                                      "period": facts["period"]["label"]}, "draft_briefing")
 
 
-def write_draft(folder: Path, day: date, result: dict) -> Path:
+def assemble(result: dict, facts: dict, config: Config) -> tuple[str, str]:
+    """(title, Markdown body) from the four parts. The signal must be one of the candidates;
+    otherwise the placeholder goes in for Travis's own pick."""
+    def clean(text: str) -> str:
+        return re.sub(r"^#+\s+.*\n+", "", text.strip())  # headings are ours
+    ids = {c["id"]: c for c in facts.get("signal_candidates", [])}
+    pick = ids.get(result.get("signal_id") or "")
+    if pick and result.get("signal_text", "").strip():
+        link = signal_link(facts, pick["id"], config)
+        name = f"[{pick['name']}]({link})" if link else pick["name"]
+        signal = f"**{pick['company']}: {name}.** {clean(result['signal_text'])}"
+    else:
+        signal = TASTEMAKER_PLACEHOLDER
+    body = (f"{clean(result['synthesis'])}\n\n## What this means for AI teams\n\n{clean(result['takeaway'])}"
+            f"\n\n## Signal of the week\n\n{signal}")
+    return tidy_numbers(result["headline"].strip()), tidy_numbers(body)
+
+
+def write_draft(folder: Path, day: date, title: str, body: str) -> Path:
     path = folder / f"{day.isoformat()}.md"
-    body = result["body"].strip()
-    body = re.sub(r"^#\s+.*\n+", "", body)  # the title line is ours
-    path.write_text(f"# {result['title'].strip()}\n\n{DRAFT_MARK}\n\n{body}\n")
+    path.write_text(f"# {title}\n\n{DRAFT_MARK}\n\n{body}\n")
     return path
 
 
-def pr_body(path: Path, facts: dict, flagged: list[str], requests: int) -> str:
+def pr_body(path: Path, facts: dict, flagged: list[str], requests: int, style: list[str] | None = None) -> str:
     lines = [f"Draft of this week's briefing ({facts['period']['label']}), written by Gemini from the "
              f"site's public numbers. **Nothing is published until you merge.**", "",
              "**To publish:** edit `" + path.as_posix() + "` (on GitHub: Files changed → ⋯ → Edit file), "
@@ -178,6 +251,10 @@ def pr_body(path: Path, facts: dict, flagged: list[str], requests: int) -> str:
                   + ", ".join(f"`{f}`" for f in flagged), ""]
     else:
         lines += ["Every number in the draft matches the week's facts.", ""]
+    if style:
+        lines += ["**Rewrite these (banned phrasing):** " + ", ".join(style), ""]
+    lines += ["**Signal of the week:** if the draft has the `TASTEMAKER PICK` placeholder, replace it "
+              "with your own pick (a well-made AI launch, campaign or tool) or delete the section.", ""]
     lines += ["Still read it for meaning: the check can't tell whether a number is attached to the "
               "right thing (e.g. a share of all posts described as a share of skeptics).", ""]
     lines += [f"Gemini requests used: {requests}.", "",
@@ -220,12 +297,16 @@ def main(argv: list[str] | None = None) -> int:
     finally:
         if config.provider not in usage.OFFLINE_PROVIDERS and ai.requests_used():
             usage.record(config, "briefing", ai.requests_used())
-    result["body"], bad_links = fix_links(result["body"], facts)
-    path = write_draft(folder, today, result)
-    flagged = unverified_numbers(result["title"] + "\n" + result["body"], facts) + bad_links
+    title, body = assemble(result, facts, config)
+    picks = [u for c in facts.get("signal_candidates", []) if (u := signal_link(facts, c["id"], config))]
+    body, bad_links = fix_links(body, facts, picks)
+    path = write_draft(folder, today, title, body)
+    flagged = unverified_numbers(title + "\n" + body, facts) + bad_links
+    style = style_issues(title + "\n" + body)
     if args.pr_body:
-        args.pr_body.write_text(pr_body(path.relative_to(config.root), facts, flagged, ai.requests_used()))
-    print(f"Wrote {path}" + (f" (check numbers: {', '.join(flagged)})" if flagged else ""))
+        args.pr_body.write_text(pr_body(path.relative_to(config.root), facts, flagged, ai.requests_used(), style))
+    print(f"Wrote {path}" + (f" (check numbers: {', '.join(flagged)})" if flagged else "")
+          + (f" (style: {', '.join(style)})" if style else ""))
     return 0
 
 

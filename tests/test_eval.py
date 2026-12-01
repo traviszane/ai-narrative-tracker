@@ -37,4 +37,4 @@ def test_eval_runner_scores_examples(project, tmp_path):
 
 def test_repo_examples_cover_every_module():
     rows = [json.loads(line) for line in (REPO / "evals" / "examples.jsonl").read_text().splitlines()]
-    assert {r["prompt"] for r in rows} == {"classify_bubble", "classify_slop", "classify_launch", "classify_mood"}
+    assert {r["prompt"] for r in rows} == {"classify_bubble", "classify_slop", "classify_mood"}

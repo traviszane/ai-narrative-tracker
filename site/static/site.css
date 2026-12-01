@@ -126,6 +126,13 @@ td{font-variant-numeric:tabular-nums}
 @media (min-width:760px){.launch .cols{grid-template-columns:1fr 1.3fr}}
 .launch ol{margin:var(--space-2) 0 0;padding-left:1.2em}
 .launch li{margin:0 0 var(--space-2)}
+.launch h2{margin:var(--space-2) 0 var(--space-4)}
+.launch h3{font-size:var(--size-base);margin:0 0 var(--space-2)}
+.launch p{margin:0 0 var(--space-3)}
+.launch .legend{margin-top:var(--space-2)}
+.launch .convo-head{margin:var(--space-4) 0 var(--space-2)}
+.launch .convos{list-style:none;padding:0;margin:0}
+.launch .convos li{margin:0 0 var(--space-1)}
 
 /* Prose (briefings, methodology, about) */
 .prose{max-width:var(--layout-text-width)}

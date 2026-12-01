@@ -61,7 +61,7 @@ prompts = "{REPO / 'prompts'}"
 schemas = "{REPO / 'schemas'}"
 fake_responses = "{REPO / 'prompts' / 'fake'}"
 modules = "{REPO / 'modules'}"
-approved_launches = "launches/approved.toml"
+launch_sources = "{REPO / 'launches' / 'sources.toml'}"
 data = "data"
 raw = "data/raw"
 evals = "{REPO / 'evals' / 'examples.jsonl'}"
@@ -77,7 +77,6 @@ def project(tmp_path, monkeypatch):
     config = write_config(tmp_path)
     monkeypatch.setenv("TRACKER_CONFIG", str(config))
     (tmp_path / "data").mkdir()
-    (tmp_path / "launches").mkdir()
     return tmp_path
 
 

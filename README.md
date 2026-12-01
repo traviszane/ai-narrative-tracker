@@ -8,9 +8,10 @@ by Travis Zane.
   booster, analysis, joke) and subject (valuations, capex, jobs, capabilities).
 - **Slop Index:** where people run into AI slop: search, feeds, marketing, books and art, code,
   customer support.
-- **Launch Tracker:** 7 days of reaction to approved launches from Anthropic, OpenAI, Google,
-  Apple, Meta, xAI, DeepSeek, Mistral and Qwen, by theme (price, speed, coding, refusals,
-  benchmarks, availability) and sentiment.
+- **Launches:** recent announcements from AI companies, big and small, found automatically on
+  Hacker News and the companies' own feeds. Each gets a short Gemini summary, a sentiment read of
+  the Hacker News comments and Bluesky posts about it (early after one day, final after seven),
+  and links to the main conversations.
 - **AI Mood Index:** sentiment and framing (doom, utopia, economic, everyday,
   regulation/ethics) for ten topics, from AGI and data centers to individual AI companies, using
   a fixed daily sample per topic. Company topics describe conversation, not rankings or quality.
@@ -29,7 +30,7 @@ We publish counts and links, never quotes from posts. See the
 | `data/spikes/<date>.json` | Labels well above their 14-day baseline, with top links |
 | `data/series/mood.json` | Mood Index per topic, plus daily doom share, utopia share and balance |
 | `briefings/YYYY-MM-DD.md` | Weekly briefings (written by hand) |
-| `data/launches/candidates.json` | Launches suggested for approval |
+| `data/launches/launches.json` | Launches: announcements, summaries, reaction counts and conversation links (no post text) |
 
 Updated daily at about 07:23 UTC by GitHub Actions.
 
@@ -89,11 +90,14 @@ git add briefings/2026-11-30.md && git commit -m "Briefing: 2026-11-30" && git p
 Counts and links only: don't quote individual posts in a briefing, the same rule as the rest of
 the site.
 
-## Approve a launch
+## Launches
 
-Pick one from `data/launches/candidates.json` and add it to
-[`launches/approved.toml`](launches/approved.toml) with 3-5 key claims. The next run tracks its
-reaction.
+No approval step: the daily run finds, groups and summarizes announcements on its own. To change
+what it looks at, edit [`launches/sources.toml`](launches/sources.toml): the Hacker News search
+terms and points bars, the companies' official domains and feeds, and the reaction window.
+Summaries are written by Gemini and can be wrong; the page says so.
+If the triage gets one wrong (say, two unrelated stories grouped together), add its id from
+`data/launches/launches.json` to `hide` in that file and it drops off the page.
 
 ## For coding agents
 

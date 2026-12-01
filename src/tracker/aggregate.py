@@ -22,7 +22,7 @@ def public_item(item: dict) -> dict:
 
 def day_totals(module: Module, items: list[dict], *, day: str, sampled: int,
                sources: dict[str, str], extra: dict | None = None) -> dict:
-    """Counts for one module (or one launch) on one day. Off-topic posts are left out.
+    """Counts for one module on one day. Off-topic posts are left out.
 
     collected  = items that matched the keywords after clean-up (before the off-topic check)
     off_topic  = items Gemini marked as not about AI
@@ -100,42 +100,6 @@ def build_series(daily_dir: Path, module_id: str) -> dict:
         "updated": _now(),
         "days": [{k: d.get(k) for k in SERIES_FIELDS} for d in days],
     }
-
-
-def build_launch_series(daily_dir: Path, launches: dict) -> dict:
-    """data/series/launches.json: one entry per approved launch with daily rows and totals."""
-    out = {}
-    for launch_id, launch in sorted(launches.items()):
-        days = [read_json(p) for p in sorted((daily_dir / launch_id).glob("*.json"))]
-        out[launch_id] = {
-            "name": launch.name,
-            "company": launch.company,
-            "date": launch.date.isoformat(),
-            "url": launch.url,
-            "claims": launch.claims,
-            "days": [{k: d.get(k) for k in (*SERIES_FIELDS, "matrix")} for d in days],
-            "totals": _sum_days(days),
-        }
-    return {"module": "launches", "updated": _now(), "launches": out}
-
-
-def _sum_days(days: list[dict]) -> dict:
-    total = {"collected": 0, "off_topic": 0, "on_topic": 0, "classified": 0, "labels": {}, "matrix": None}
-    for d in days:
-        for key in ("collected", "off_topic", "on_topic", "classified"):
-            total[key] += d.get(key, 0)
-        for f, counts in d.get("labels", {}).items():
-            dest = total["labels"].setdefault(f, {})
-            for v, c in counts.items():
-                dest[v] = dest.get(v, 0) + c
-        if m := d.get("matrix"):
-            if total["matrix"] is None:
-                total["matrix"] = {"rows": m["rows"], "columns": m["columns"],
-                                   "counts": {a: dict.fromkeys(row, 0) for a, row in m["counts"].items()}}
-            for a, row in m["counts"].items():
-                for b, c in row.items():
-                    total["matrix"]["counts"][a][b] += c
-    return total
 
 
 def _now() -> str:
