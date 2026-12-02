@@ -1,0 +1,492 @@
+{
+  "module": "mood",
+  "date": "2026-12-01",
+  "sample_size": 40,
+  "unique_items": 392,
+  "total_items": 382,
+  "off_topic": 10,
+  "doom_share": 0.0969,
+  "utopia_share": 0.0445,
+  "doom_utopia_balance": 0.0524,
+  "counts": {
+    "sentiment": {
+      "positive": 69,
+      "negative": 131,
+      "neutral": 182
+    },
+    "framing": {
+      "doom": 37,
+      "utopia": 17,
+      "economic": 126,
+      "everyday": 114,
+      "regulation_ethics": 88
+    }
+  },
+  "shares": {
+    "sentiment": {
+      "positive": 0.1806,
+      "negative": 0.3429,
+      "neutral": 0.4764
+    },
+    "framing": {
+      "doom": 0.0969,
+      "utopia": 0.0445,
+      "economic": 0.3298,
+      "everyday": 0.2984,
+      "regulation_ethics": 0.2304
+    }
+  },
+  "min_labeled": 20,
+  "topics": {
+    "ai_general": {
+      "name": "AI in general",
+      "pool": 587,
+      "sampled": 40,
+      "off_topic": 4,
+      "unlabeled": 0,
+      "by_source": {
+        "bluesky": 17,
+        "gdelt": 11,
+        "hn": 8
+      },
+      "labeled": 36,
+      "counts": {
+        "sentiment": {
+          "positive": 5,
+          "negative": 13,
+          "neutral": 18
+        },
+        "framing": {
+          "doom": 4,
+          "utopia": 2,
+          "economic": 7,
+          "everyday": 14,
+          "regulation_ethics": 9
+        }
+      },
+      "enough_data": true,
+      "shares": {
+        "sentiment": {
+          "positive": 0.1389,
+          "negative": 0.3611,
+          "neutral": 0.5
+        },
+        "framing": {
+          "doom": 0.1111,
+          "utopia": 0.0556,
+          "economic": 0.1944,
+          "everyday": 0.3889,
+          "regulation_ethics": 0.25
+        }
+      },
+      "doom_share": 0.1111,
+      "utopia_share": 0.0556,
+      "doom_utopia_balance": 0.0556
+    },
+    "agi": {
+      "name": "AGI",
+      "pool": 118,
+      "sampled": 40,
+      "off_topic": 0,
+      "unlabeled": 0,
+      "by_source": {
+        "bluesky": 21,
+        "hn": 19
+      },
+      "labeled": 40,
+      "counts": {
+        "sentiment": {
+          "positive": 2,
+          "negative": 19,
+          "neutral": 19
+        },
+        "framing": {
+          "doom": 24,
+          "utopia": 2,
+          "economic": 5,
+          "everyday": 1,
+          "regulation_ethics": 8
+        }
+      },
+      "enough_data": true,
+      "shares": {
+        "sentiment": {
+          "positive": 0.05,
+          "negative": 0.475,
+          "neutral": 0.475
+        },
+        "framing": {
+          "doom": 0.6,
+          "utopia": 0.05,
+          "economic": 0.125,
+          "everyday": 0.025,
+          "regulation_ethics": 0.2
+        }
+      },
+      "doom_share": 0.6,
+      "utopia_share": 0.05,
+      "doom_utopia_balance": 0.55
+    },
+    "ai_startups": {
+      "name": "AI startups",
+      "pool": 162,
+      "sampled": 40,
+      "off_topic": 0,
+      "unlabeled": 0,
+      "by_source": {
+        "bluesky": 24,
+        "hn": 16
+      },
+      "labeled": 40,
+      "counts": {
+        "sentiment": {
+          "positive": 12,
+          "negative": 3,
+          "neutral": 25
+        },
+        "framing": {
+          "doom": 0,
+          "utopia": 2,
+          "economic": 29,
+          "everyday": 8,
+          "regulation_ethics": 1
+        }
+      },
+      "enough_data": true,
+      "shares": {
+        "sentiment": {
+          "positive": 0.3,
+          "negative": 0.075,
+          "neutral": 0.625
+        },
+        "framing": {
+          "doom": 0.0,
+          "utopia": 0.05,
+          "economic": 0.725,
+          "everyday": 0.2,
+          "regulation_ethics": 0.025
+        }
+      },
+      "doom_share": 0.0,
+      "utopia_share": 0.05,
+      "doom_utopia_balance": -0.05
+    },
+    "data_centers": {
+      "name": "Data centers",
+      "pool": 387,
+      "sampled": 40,
+      "off_topic": 0,
+      "unlabeled": 0,
+      "by_source": {
+        "bluesky": 37,
+        "gdelt": 2,
+        "hn": 1
+      },
+      "labeled": 40,
+      "counts": {
+        "sentiment": {
+          "positive": 4,
+          "negative": 22,
+          "neutral": 14
+        },
+        "framing": {
+          "doom": 1,
+          "utopia": 1,
+          "economic": 21,
+          "everyday": 3,
+          "regulation_ethics": 14
+        }
+      },
+      "enough_data": true,
+      "shares": {
+        "sentiment": {
+          "positive": 0.1,
+          "negative": 0.55,
+          "neutral": 0.35
+        },
+        "framing": {
+          "doom": 0.025,
+          "utopia": 0.025,
+          "economic": 0.525,
+          "everyday": 0.075,
+          "regulation_ethics": 0.35
+        }
+      },
+      "doom_share": 0.025,
+      "utopia_share": 0.025,
+      "doom_utopia_balance": 0.0
+    },
+    "ai_jobs": {
+      "name": "AI and jobs",
+      "pool": 398,
+      "sampled": 40,
+      "off_topic": 0,
+      "unlabeled": 0,
+      "by_source": {
+        "bluesky": 30,
+        "hn": 10
+      },
+      "labeled": 40,
+      "counts": {
+        "sentiment": {
+          "positive": 3,
+          "negative": 21,
+          "neutral": 16
+        },
+        "framing": {
+          "doom": 2,
+          "utopia": 0,
+          "economic": 29,
+          "everyday": 5,
+          "regulation_ethics": 4
+        }
+      },
+      "enough_data": true,
+      "shares": {
+        "sentiment": {
+          "positive": 0.075,
+          "negative": 0.525,
+          "neutral": 0.4
+        },
+        "framing": {
+          "doom": 0.05,
+          "utopia": 0.0,
+          "economic": 0.725,
+          "everyday": 0.125,
+          "regulation_ethics": 0.1
+        }
+      },
+      "doom_share": 0.05,
+      "utopia_share": 0.0,
+      "doom_utopia_balance": 0.05
+    },
+    "openai": {
+      "name": "OpenAI",
+      "pool": 470,
+      "sampled": 40,
+      "off_topic": 2,
+      "unlabeled": 0,
+      "by_source": {
+        "bluesky": 18,
+        "gdelt": 4,
+        "hn": 16
+      },
+      "labeled": 38,
+      "counts": {
+        "sentiment": {
+          "positive": 8,
+          "negative": 13,
+          "neutral": 17
+        },
+        "framing": {
+          "doom": 2,
+          "utopia": 0,
+          "economic": 9,
+          "everyday": 17,
+          "regulation_ethics": 10
+        }
+      },
+      "enough_data": true,
+      "shares": {
+        "sentiment": {
+          "positive": 0.2105,
+          "negative": 0.3421,
+          "neutral": 0.4474
+        },
+        "framing": {
+          "doom": 0.0526,
+          "utopia": 0.0,
+          "economic": 0.2368,
+          "everyday": 0.4474,
+          "regulation_ethics": 0.2632
+        }
+      },
+      "doom_share": 0.0526,
+      "utopia_share": 0.0,
+      "doom_utopia_balance": 0.0526
+    },
+    "anthropic": {
+      "name": "Anthropic",
+      "pool": 633,
+      "sampled": 40,
+      "off_topic": 0,
+      "unlabeled": 0,
+      "by_source": {
+        "bluesky": 18,
+        "gdelt": 8,
+        "hn": 14
+      },
+      "labeled": 40,
+      "counts": {
+        "sentiment": {
+          "positive": 10,
+          "negative": 11,
+          "neutral": 19
+        },
+        "framing": {
+          "doom": 0,
+          "utopia": 1,
+          "economic": 10,
+          "everyday": 12,
+          "regulation_ethics": 17
+        }
+      },
+      "enough_data": true,
+      "shares": {
+        "sentiment": {
+          "positive": 0.25,
+          "negative": 0.275,
+          "neutral": 0.475
+        },
+        "framing": {
+          "doom": 0.0,
+          "utopia": 0.025,
+          "economic": 0.25,
+          "everyday": 0.3,
+          "regulation_ethics": 0.425
+        }
+      },
+      "doom_share": 0.0,
+      "utopia_share": 0.025,
+      "doom_utopia_balance": -0.025
+    },
+    "google_gemini": {
+      "name": "Google / Gemini",
+      "pool": 181,
+      "sampled": 40,
+      "off_topic": 0,
+      "unlabeled": 0,
+      "by_source": {
+        "bluesky": 28,
+        "hn": 12
+      },
+      "labeled": 40,
+      "counts": {
+        "sentiment": {
+          "positive": 15,
+          "negative": 6,
+          "neutral": 19
+        },
+        "framing": {
+          "doom": 1,
+          "utopia": 8,
+          "economic": 6,
+          "everyday": 20,
+          "regulation_ethics": 5
+        }
+      },
+      "enough_data": true,
+      "shares": {
+        "sentiment": {
+          "positive": 0.375,
+          "negative": 0.15,
+          "neutral": 0.475
+        },
+        "framing": {
+          "doom": 0.025,
+          "utopia": 0.2,
+          "economic": 0.15,
+          "everyday": 0.5,
+          "regulation_ethics": 0.125
+        }
+      },
+      "doom_share": 0.025,
+      "utopia_share": 0.2,
+      "doom_utopia_balance": -0.175
+    },
+    "meta_ai": {
+      "name": "Meta AI",
+      "pool": 116,
+      "sampled": 40,
+      "off_topic": 4,
+      "unlabeled": 0,
+      "by_source": {
+        "bluesky": 29,
+        "hn": 7
+      },
+      "labeled": 36,
+      "counts": {
+        "sentiment": {
+          "positive": 5,
+          "negative": 15,
+          "neutral": 16
+        },
+        "framing": {
+          "doom": 2,
+          "utopia": 1,
+          "economic": 6,
+          "everyday": 16,
+          "regulation_ethics": 11
+        }
+      },
+      "enough_data": true,
+      "shares": {
+        "sentiment": {
+          "positive": 0.1389,
+          "negative": 0.4167,
+          "neutral": 0.4444
+        },
+        "framing": {
+          "doom": 0.0556,
+          "utopia": 0.0278,
+          "economic": 0.1667,
+          "everyday": 0.4444,
+          "regulation_ethics": 0.3056
+        }
+      },
+      "doom_share": 0.0556,
+      "utopia_share": 0.0278,
+      "doom_utopia_balance": 0.0278
+    },
+    "xai_grok": {
+      "name": "xAI / Grok",
+      "pool": 119,
+      "sampled": 40,
+      "off_topic": 0,
+      "unlabeled": 0,
+      "by_source": {
+        "bluesky": 36,
+        "gdelt": 2,
+        "hn": 2
+      },
+      "labeled": 40,
+      "counts": {
+        "sentiment": {
+          "positive": 6,
+          "negative": 10,
+          "neutral": 24
+        },
+        "framing": {
+          "doom": 1,
+          "utopia": 0,
+          "economic": 8,
+          "everyday": 20,
+          "regulation_ethics": 11
+        }
+      },
+      "enough_data": true,
+      "shares": {
+        "sentiment": {
+          "positive": 0.15,
+          "negative": 0.25,
+          "neutral": 0.6
+        },
+        "framing": {
+          "doom": 0.025,
+          "utopia": 0.0,
+          "economic": 0.2,
+          "everyday": 0.5,
+          "regulation_ethics": 0.275
+        }
+      },
+      "doom_share": 0.025,
+      "utopia_share": 0.0,
+      "doom_utopia_balance": 0.025
+    }
+  },
+  "sources": {
+    "bluesky": "ok",
+    "gdelt": "partial",
+    "hn": "ok"
+  }
+}

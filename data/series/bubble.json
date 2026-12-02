@@ -1,6 +1,6 @@
 {
   "module": "bubble",
-  "updated": "2026-12-01T02:41:52+00:00",
+  "updated": "2026-12-02T04:49:19+00:00",
   "days": [
     {
       "date": "2026-11-21",
@@ -609,6 +609,101 @@
           "economic": 200,
           "everyday": 39,
           "regulation_ethics": 30
+        }
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "collected": 468,
+      "off_topic": 8,
+      "on_topic": 460,
+      "classified": 460,
+      "by_source": {
+        "bluesky": 423,
+        "hn": 37
+      },
+      "labels": {
+        "stance": {
+          "skeptic": 296,
+          "booster": 35,
+          "analysis": 96,
+          "joke": 29,
+          "other": 4
+        },
+        "subject": {
+          "valuations": 226,
+          "capex": 55,
+          "jobs": 18,
+          "capabilities": 141,
+          "other": 20
+        },
+        "sentiment": {
+          "positive": 49,
+          "negative": 281,
+          "neutral": 130
+        },
+        "framing": {
+          "doom": 26,
+          "utopia": 12,
+          "economic": 333,
+          "everyday": 60,
+          "regulation_ethics": 29
+        }
+      },
+      "shares": {
+        "stance": {
+          "skeptic": 0.6435,
+          "booster": 0.0761,
+          "analysis": 0.2087,
+          "joke": 0.063,
+          "other": 0.0087
+        },
+        "subject": {
+          "valuations": 0.4913,
+          "capex": 0.1196,
+          "jobs": 0.0391,
+          "capabilities": 0.3065,
+          "other": 0.0435
+        },
+        "sentiment": {
+          "positive": 0.1065,
+          "negative": 0.6109,
+          "neutral": 0.2826
+        },
+        "framing": {
+          "doom": 0.0565,
+          "utopia": 0.0261,
+          "economic": 0.7239,
+          "everyday": 0.1304,
+          "regulation_ethics": 0.063
+        }
+      },
+      "estimated": {
+        "stance": {
+          "skeptic": 296,
+          "booster": 35,
+          "analysis": 96,
+          "joke": 29,
+          "other": 4
+        },
+        "subject": {
+          "valuations": 226,
+          "capex": 55,
+          "jobs": 18,
+          "capabilities": 141,
+          "other": 20
+        },
+        "sentiment": {
+          "positive": 49,
+          "negative": 281,
+          "neutral": 130
+        },
+        "framing": {
+          "doom": 26,
+          "utopia": 12,
+          "economic": 333,
+          "everyday": 60,
+          "regulation_ethics": 29
         }
       }
     }

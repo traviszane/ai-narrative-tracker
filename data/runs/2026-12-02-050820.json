@@ -1,0 +1,139 @@
+{
+  "run_date": "2026-12-02",
+  "days": [
+    "2026-12-01"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-12-02T05:08:20+00:00",
+  "gemini_requests": 43,
+  "request_cap": 200,
+  "daily_cap": 200,
+  "used_today_before_run": 0,
+  "classification": {
+    "batches_ok": 23,
+    "batches_failed": 0,
+    "stopped": null,
+    "errors": []
+  },
+  "sources": {
+    "bluesky": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    },
+    "gdelt": {
+      "status": "partial",
+      "ok_queries": 9,
+      "errors": [
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429"
+      ],
+      "error_count": 3
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [
+    {
+      "key": "bubble/2026-12-01",
+      "collected": 468,
+      "sampled": 468,
+      "classified": 468,
+      "off_topic": 8,
+      "by_source": {
+        "bluesky": 431,
+        "hn": 37
+      }
+    },
+    {
+      "key": "slop/2026-12-01",
+      "collected": 614,
+      "sampled": 614,
+      "classified": 614,
+      "off_topic": 1,
+      "by_source": {
+        "bluesky": 527,
+        "gdelt": 2,
+        "hn": 85
+      }
+    }
+  ],
+  "off_topic_rate": {
+    "bluesky": {
+      "labeled": 958,
+      "off_topic": 9,
+      "rate": 0.0094
+    },
+    "gdelt": {
+      "labeled": 2,
+      "off_topic": 0,
+      "rate": 0.0
+    },
+    "hn": {
+      "labeled": 122,
+      "off_topic": 0,
+      "rate": 0.0
+    }
+  },
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-12-01.json"
+  ],
+  "mood": {
+    "sample_size": 40,
+    "days": [
+      {
+        "date": "2026-12-01",
+        "sample_size": 40,
+        "total_items": 382,
+        "doom_share": 0.0969,
+        "utopia_share": 0.0445,
+        "doom_utopia_balance": 0.0524
+      }
+    ],
+    "queued": [],
+    "requests": 8,
+    "batches_failed": 0,
+    "stopped": null,
+    "kept_previous": []
+  },
+  "launches": {
+    "errors": {},
+    "candidates": 45,
+    "stories": 199,
+    "feed_posts": 16,
+    "triage": {
+      "requests": 3,
+      "failed": 0,
+      "stopped": null
+    },
+    "changed": [
+      "amazon-amazon-ergo-open-weights-model-release",
+      "cloudflare-clairic-and-clairic-flash-open-weight-release",
+      "google-cellgemma-cancer-research-response-predictor",
+      "google-scientific-data-curation-with-google-antigravity",
+      "mistral-voxtral-transcribe-3-tech-deep-dive"
+    ],
+    "listed": 20,
+    "analyzed": [
+      "amazon-amazon-ergo-open-weights-model-release (early)",
+      "openai-matrix-multiplication-exponent-research (final)",
+      "google-cogentic-papers-on-integer-factorization (final)",
+      "anthropic-vp-vnp-formal-proof (final)",
+      "anthropic-galactic-quasi-polynomial-quantum-algorithms-for-l (early)",
+      "cloudflare-clairic-and-clairic-flash-open-weight-release (early)",
+      "google-cellgemma-cancer-research-response-predictor (early)",
+      "openai-polynomial-hirsch-conjecture-paper (final)",
+      "openai-vp-versus-vnp-theorem-proof (final)"
+    ],
+    "analysis_failed": [],
+    "stopped": null,
+    "requests": 12
+  }
+}

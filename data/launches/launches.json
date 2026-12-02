@@ -1,6 +1,328 @@
 {
-  "updated": "2026-12-01T03:34:24+00:00",
+  "updated": "2026-12-02T05:08:20+00:00",
   "launches": {
+    "mistral-voxtral-transcribe-3-tech-deep-dive": {
+      "id": "mistral-voxtral-transcribe-3-tech-deep-dive",
+      "company": "Mistral",
+      "name": "Voxtral Transcribe 3 tech deep dive",
+      "kind": "research",
+      "keywords": [
+        "Voxtral Transcribe 3"
+      ],
+      "members": [
+        {
+          "id": "feed:https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive",
+          "source": "feed",
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+          "hn_url": null,
+          "date": "2026-12-01",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+        "date": "2026-12-01"
+      },
+      "found": "2026-12-02",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-01",
+      "attention": 0,
+      "listed": false
+    },
+    "google-scientific-data-curation-with-google-antigravity": {
+      "id": "google-scientific-data-curation-with-google-antigravity",
+      "company": "Google",
+      "name": "Scientific data curation with Google Antigravity",
+      "kind": "feature",
+      "keywords": [
+        "Google Antigravity",
+        "citation verification"
+      ],
+      "members": [
+        {
+          "id": "feed:https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity",
+          "source": "feed",
+          "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+          "hn_url": null,
+          "date": "2026-12-01",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+        "date": "2026-12-01"
+      },
+      "found": "2026-12-02",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-01",
+      "attention": 0,
+      "listed": false
+    },
+    "google-cellgemma-cancer-research-response-predictor": {
+      "id": "google-cellgemma-cancer-research-response-predictor",
+      "company": "Google",
+      "name": "CellGemma cancer research response predictor",
+      "kind": "model",
+      "keywords": [
+        "CellGemma"
+      ],
+      "members": [
+        {
+          "id": "hn:50717614",
+          "source": "hn",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+          "hn_url": "https://news.ycombinator.com/item?id=50717614",
+          "date": "2026-12-01",
+          "points": 213,
+          "comments": 54
+        },
+        {
+          "id": "feed:https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research",
+          "source": "feed",
+          "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+          "hn_url": null,
+          "date": "2026-12-01",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+        "date": "2026-12-01"
+      },
+      "found": "2026-12-02",
+      "summary": "Google DeepMind has introduced CellGemma, an open foundation model built on Gemma 4 E4B designed to predict how human cells respond to candidate treatments. By modeling cellular reactions to drugs, CRISPR perturbations, and other interventions, the lightweight model allows researchers to virtually screen thousands of targets on a single workstation GPU. Together with academic partners, the team used the model to identify candidate drugs that successfully sensitized resistant tumor cells in lab tests.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-02",
+        "window": [
+          "2026-12-01",
+          "2026-12-01"
+        ],
+        "collected": 81,
+        "sent": 81,
+        "labeled": 81,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 39,
+          "hn": 42
+        },
+        "counts": {
+          "positive": 20,
+          "negative": 11,
+          "mixed": 50
+        },
+        "shares": {
+          "positive": 0.2469,
+          "negative": 0.1358,
+          "mixed": 0.6173
+        },
+        "verdict": "Leaning positive",
+        "reaction_summary": "Commenters generally expressed enthusiasm and optimism regarding the release of a specialized, openly available model focused on scientific and medical applications rather than general commercial hype. Discussions also included broader debates about the societal direction of artificial intelligence, comparing different industry incentives and weighing medical advancements against existential concerns.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-01",
+      "attention": 213,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50717614",
+          "points": 213,
+          "comments": 54
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/newsfromgoogle.bsky.social/post/3n3mro3alys2k",
+          "points": 101
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/newsfromgoogle.bsky.social/post/3n3mro3e2e22k",
+          "points": 21
+        }
+      ],
+      "page": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/"
+    },
+    "cloudflare-clairic-and-clairic-flash-open-weight-release": {
+      "id": "cloudflare-clairic-and-clairic-flash-open-weight-release",
+      "company": "Cloudflare",
+      "name": "Clairic and Clairic-flash open-weight release",
+      "kind": "open_source",
+      "keywords": [
+        "Clairic",
+        "Clairic-flash"
+      ],
+      "members": [
+        {
+          "id": "hn:50710269",
+          "source": "hn",
+          "url": "https://blog.cloudflare.com/open-clairic/",
+          "hn_url": "https://news.ycombinator.com/item?id=50710269",
+          "date": "2026-12-01",
+          "points": 304,
+          "comments": 61
+        }
+      ],
+      "official": {
+        "url": "https://blog.cloudflare.com/open-clairic/",
+        "date": "2026-12-01"
+      },
+      "found": "2026-12-02",
+      "summary": "Cloudflare has released open-weight versions of Clairic and Clairic-flash, which are specialized models designed for high-speed structured data extraction from documents, PDFs, and images. The updated architecture improves accuracy and handles complex formatting like tables and multi-page documents while maintaining fast response times. These models are available on Hugging Face and hosted on Workers AI.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-02",
+        "window": [
+          "2026-12-01",
+          "2026-12-01"
+        ],
+        "collected": 67,
+        "sent": 67,
+        "labeled": 64,
+        "off_topic": 3,
+        "by_source": {
+          "bluesky": 7,
+          "hn": 57
+        },
+        "counts": {
+          "positive": 24,
+          "negative": 5,
+          "mixed": 35
+        },
+        "shares": {
+          "positive": 0.375,
+          "negative": 0.0781,
+          "mixed": 0.5469
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "Users expressed enthusiasm for accessible open-weight document extraction tools, while also discussing self-hosting hardware requirements, alternative pipelines, and criticizing the company's use of buzzwords in marketing.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-01",
+      "attention": 304,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50710269",
+          "points": 304,
+          "comments": 61
+        }
+      ],
+      "page": "https://blog.cloudflare.com/open-clairic/"
+    },
+    "amazon-amazon-ergo-open-weights-model-release": {
+      "id": "amazon-amazon-ergo-open-weights-model-release",
+      "company": "Amazon",
+      "name": "Amazon Ergo open-weights model release",
+      "kind": "open_source",
+      "keywords": [
+        "Ergo",
+        "Amazon Ergo"
+      ],
+      "members": [
+        {
+          "id": "hn:50718402",
+          "source": "hn",
+          "url": "https://www.aboutamazon.com/amazon-ergo",
+          "hn_url": "https://news.ycombinator.com/item?id=50718402",
+          "date": "2026-12-01",
+          "points": 1196,
+          "comments": 300
+        },
+        {
+          "id": "hn:50718410",
+          "source": "hn",
+          "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
+          "hn_url": "https://news.ycombinator.com/item?id=50718410",
+          "date": "2026-12-01",
+          "points": 176,
+          "comments": 4
+        },
+        {
+          "id": "hn:50718441",
+          "source": "hn",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/",
+          "hn_url": "https://news.ycombinator.com/item?id=50718441",
+          "date": "2026-12-01",
+          "points": 26,
+          "comments": 2
+        }
+      ],
+      "official": {
+        "url": "https://www.aboutamazon.com/amazon-ergo",
+        "date": "2026-12-01"
+      },
+      "found": "2026-12-02",
+      "summary": "Amazon introduced Ergo, a new open-weights agentic reasoning model designed for enterprise and software development tasks. The model features 1.1 trillion total parameters with 55 billion active parameters per token, ranking strongly among U.S. open-weights models on coding benchmarks. Users can run Ergo on their own hardware or access it through Amazon Bedrock.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-02",
+        "window": [
+          "2026-12-01",
+          "2026-12-01"
+        ],
+        "collected": 435,
+        "sent": 120,
+        "labeled": 97,
+        "off_topic": 23,
+        "by_source": {
+          "bluesky": 24,
+          "hn": 73
+        },
+        "counts": {
+          "positive": 32,
+          "negative": 11,
+          "mixed": 54
+        },
+        "shares": {
+          "positive": 0.3299,
+          "negative": 0.1134,
+          "mixed": 0.5567
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "People discussed the model's architecture, benchmark performance, and its strategic implications for the open-weights AI ecosystem. Many expressed surprise and excitement over Amazon's unexpected entry into open models, while others debated licensing terms and hardware requirements.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-01",
+      "attention": 1398,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50718402",
+          "points": 1196,
+          "comments": 300
+        },
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50718410",
+          "points": 176,
+          "comments": 4
+        },
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50718441",
+          "points": 26,
+          "comments": 2
+        }
+      ],
+      "page": "https://www.aboutamazon.com/amazon-ergo"
+    },
     "openai-future-control-statement": {
       "id": "openai-future-control-statement",
       "company": "OpenAI",
@@ -16,8 +338,8 @@
           "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
           "hn_url": "https://news.ycombinator.com/item?id=50704063",
           "date": "2026-11-30",
-          "points": 158,
-          "comments": 247
+          "points": 308,
+          "comments": 479
         }
       ],
       "official": {
@@ -59,7 +381,7 @@
         }
       },
       "date": "2026-11-30",
-      "attention": 158,
+      "attention": 308,
       "listed": true,
       "conversations": [
         {
@@ -86,8 +408,8 @@
           "url": "https://netflixtechblog.com/how-netflix-turns-low-fidelity-media-into-production-grade-hdr-with-glownet-a13b8b1ae8da",
           "hn_url": "https://news.ycombinator.com/item?id=50704184",
           "date": "2026-11-30",
-          "points": 131,
-          "comments": 101
+          "points": 227,
+          "comments": 181
         }
       ],
       "official": {
@@ -129,7 +451,7 @@
         }
       },
       "date": "2026-11-30",
-      "attention": 130,
+      "attention": 227,
       "listed": true,
       "conversations": [
         {
@@ -248,8 +570,8 @@
           "url": "https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud",
           "hn_url": "https://news.ycombinator.com/item?id=50701430",
           "date": "2026-11-30",
-          "points": 143,
-          "comments": 48
+          "points": 166,
+          "comments": 72
         }
       ],
       "official": {
@@ -291,7 +613,7 @@
         }
       },
       "date": "2026-11-30",
-      "attention": 143,
+      "attention": 166,
       "listed": true,
       "conversations": [
         {
@@ -329,8 +651,8 @@
           "url": "https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf",
           "hn_url": "https://news.ycombinator.com/item?id=50707904",
           "date": "2026-11-30",
-          "points": 180,
-          "comments": 72
+          "points": 311,
+          "comments": 162
         }
       ],
       "official": {
@@ -338,11 +660,61 @@
         "date": "2026-11-30"
       },
       "found": "2026-12-01",
-      "summary": null,
-      "analysis": null,
+      "summary": "Anthropic released research detailing a theoretical quantum algorithm targeting lattice-based cryptography standards like ML-KEM and ML-DSA. Experts confirmed that while the math presents an interesting academic challenge, executing the attack requires computational resources far beyond current or near-future capabilities and poses no immediate threat to digital security.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-02",
+        "window": [
+          "2026-11-30",
+          "2026-12-01"
+        ],
+        "collected": 383,
+        "sent": 120,
+        "labeled": 109,
+        "off_topic": 11,
+        "by_source": {
+          "bluesky": 67,
+          "hn": 42
+        },
+        "counts": {
+          "positive": 33,
+          "negative": 14,
+          "mixed": 62
+        },
+        "shares": {
+          "positive": 0.3028,
+          "negative": 0.1284,
+          "mixed": 0.5688
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "Commentators expressed a mix of amusement at the dramatic hype surrounding the paper and relief that the findings remain purely theoretical. Many focused on explaining the astronomical computational scale required for the attack to reassure the public that current encryption and digital assets are entirely safe.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
       "date": "2026-11-30",
-      "attention": 180,
-      "listed": true
+      "attention": 311,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50707904",
+          "points": 311,
+          "comments": 162
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/grapheneos.org/post/3n3jy45q6yc2z",
+          "points": 66
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/ritchietorres.bsky.social/post/3n3mc53tfbk2d",
+          "points": 21
+        }
+      ],
+      "page": null
     },
     "openai-euclidean-geometry-in-tensor-asymptotic-spectrum": {
       "id": "openai-euclidean-geometry-in-tensor-asymptotic-spectrum",
@@ -652,13 +1024,13 @@
         "date": "2026-11-25"
       },
       "found": "2026-12-01",
-      "summary": "OpenAI released a preprint demonstrating that the polynomial Hirsch conjecture is false by establishing the existence of a superpolynomial graph diameter for simple polytopes. This result affects optimization theory by ruling out polynomial-time worst-case bounds for standard simplex algorithms in linear programming.",
+      "summary": "OpenAI announced a mathematical preprint proving that the polynomial Hirsch conjecture is false by demonstrating a super-polynomial graph diameter for simple polytopes. This result means that certain simplex algorithms for linear programming cannot achieve polynomial-time worst-case complexity.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-01",
+        "status": "final",
+        "analyzed": "2026-12-02",
         "window": [
           "2026-11-25",
-          "2026-11-30"
+          "2026-12-01"
         ],
         "collected": 68,
         "sent": 68,
@@ -669,17 +1041,17 @@
           "hn": 49
         },
         "counts": {
-          "positive": 19,
-          "negative": 5,
-          "mixed": 44
+          "positive": 15,
+          "negative": 4,
+          "mixed": 49
         },
         "shares": {
-          "positive": 0.2794,
-          "negative": 0.0735,
-          "mixed": 0.6471
+          "positive": 0.2206,
+          "negative": 0.0588,
+          "mixed": 0.7206
         },
         "verdict": "Mostly positive",
-        "reaction_summary": "People expressed excitement and awe regarding the resolution of a major mathematical problem, discussing its theoretical implications and how advanced models contribute to complex research. Others debated the ethics of training systems on prior human publications.",
+        "reaction_summary": "Commenters expressed excitement, awe, and debate over the significance of solving a major open math problem using AI. Discussions also focused on the broader implications for complexity theory, optimization, and concerns regarding attribution and training data.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
@@ -723,7 +1095,7 @@
           "url": "https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf",
           "hn_url": "https://news.ycombinator.com/item?id=50637220",
           "date": "2026-11-25",
-          "points": 1076,
+          "points": 1078,
           "comments": 300
         }
       ],
@@ -732,53 +1104,58 @@
         "date": "2026-11-25"
       },
       "found": "2026-12-01",
-      "summary": "OpenAI published a preprint stating that the matrix multiplication exponent is exactly nine fourths, represented as nine over four. This theoretical result establishes exact lower and upper bounds for computational efficiency in matrix multiplication.",
+      "summary": "OpenAI published research regarding the matrix multiplication exponent, establishing a new bound of nine-fourths. This finding helps clarify theoretical limits in computational complexity, though practical applications depend on whether efficient algorithms can be derived from the result.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-01",
+        "status": "final",
+        "analyzed": "2026-12-02",
         "window": [
           "2026-11-25",
-          "2026-11-30"
+          "2026-12-01"
         ],
         "collected": 332,
         "sent": 120,
-        "labeled": 102,
-        "off_topic": 18,
+        "labeled": 120,
+        "off_topic": 0,
         "by_source": {
-          "bluesky": 7,
-          "hn": 95
+          "bluesky": 15,
+          "hn": 105
         },
         "counts": {
-          "positive": 21,
+          "positive": 20,
           "negative": 16,
-          "mixed": 65
+          "mixed": 84
         },
         "shares": {
-          "positive": 0.2059,
-          "negative": 0.1569,
-          "mixed": 0.6373
+          "positive": 0.1667,
+          "negative": 0.1333,
+          "mixed": 0.7
         },
         "verdict": "Leaning positive",
-        "reaction_summary": "Commenters expressed a mix of awe, skepticism, and existential concern regarding the role of AI in theoretical mathematics. Many discussed the technical implications of complexity bounds and asymptotic limits, while others debated whether such foundational proofs offer practical utility or primarily serve as benchmarks.",
+        "reaction_summary": "Commenters expressed a mix of awe and skepticism regarding the rapid pace of mathematical proofs produced by AI systems. Many debated whether these abstract theoretical breakthroughs translate into practical utility or merely serve as high-profile marketing spectacles.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-11-25",
-      "attention": 1076,
+      "attention": 1078,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50637220",
-          "points": 1076,
+          "points": 1078,
           "comments": 300
         },
         {
           "source": "bluesky",
           "url": "https://bsky.app/profile/ccanonne.github.io/post/3n33xvmrco225",
           "points": 23
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/alphaxiv.org/post/3n344g3z5s22o",
+          "points": 18
         }
       ],
       "page": null
@@ -807,34 +1184,34 @@
         "date": "2026-11-25"
       },
       "found": "2026-12-01",
-      "summary": "Google released research papers produced by its Cogentic system covering multiple mathematical domains, including integer factorization and discrete logarithms. The announcement details theoretical algorithmic advancements developed through automated multi-agent prompting.",
+      "summary": "Google released a set of research papers produced by its Cogentic AI system, which operates on Gemini 4 without human input after the initial prompt. The publication includes findings on integer factorization, discrete logarithms, and bimatrix games. For users and researchers, it demonstrates the capability of automated systems to generate complex mathematical proofs and theoretical bounds.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-01",
+        "status": "final",
+        "analyzed": "2026-12-02",
         "window": [
           "2026-11-25",
-          "2026-11-30"
+          "2026-12-01"
         ],
         "collected": 327,
         "sent": 120,
-        "labeled": 119,
-        "off_topic": 1,
+        "labeled": 118,
+        "off_topic": 2,
         "by_source": {
           "bluesky": 7,
-          "hn": 112
+          "hn": 111
         },
         "counts": {
-          "positive": 18,
-          "negative": 28,
-          "mixed": 73
+          "positive": 20,
+          "negative": 21,
+          "mixed": 77
         },
         "shares": {
-          "positive": 0.1513,
-          "negative": 0.2353,
-          "mixed": 0.6134
+          "positive": 0.1695,
+          "negative": 0.178,
+          "mixed": 0.6525
         },
-        "verdict": "Leaning negative",
-        "reaction_summary": "Commenters expressed a mix of awe and concern over the rapid capability scaling of automated research systems, with many debating the potential implications for encryption security and the future of academic institutions.",
+        "verdict": "Split",
+        "reaction_summary": "Commenters expressed widespread amazement and some concern over automated mathematical discovery, debating the implications for cryptography, the future of academic research, and the nature of intelligence. Many discussed the distinction between theoretical bounds and practical applications.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
@@ -849,6 +1226,11 @@
           "url": "https://news.ycombinator.com/item?id=50642086",
           "points": 515,
           "comments": 300
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/robinkothari.bsky.social/post/3n35mryrau223",
+          "points": 11
         }
       ],
       "page": "https://github.com/google-research/google-research/tree/master/cogentic_research_papers"
@@ -911,12 +1293,60 @@
         "date": "2026-11-24"
       },
       "found": "2026-12-01",
-      "summary": "OpenAI announced a mathematical proof separating VP and VNP across every field, supported by a formal verification in Lean. The result provides border arithmetic circuit size lower bounds for explicit VNP families and transfers to the directed Hamiltonian cycle polynomial and the permanent. It offers a formal, computer-checked resolution to a key algebraic complexity problem.",
-      "analysis": null,
+      "summary": "OpenAI and Anthropic released preprints containing proofs that the complexity classes VP and VNP are distinct, resolving Valiant's long-standing algebraic conjecture using machine-checked formalizations. For researchers, these manuscripts provide formal verification of arithmetic circuit lower bounds across every field and for specific polynomials like the permanent. While this marks a major milestone in algebraic complexity, the results do not alter practical cryptography or determine whether P equals NP.",
+      "analysis": {
+        "status": "final",
+        "analyzed": "2026-12-02",
+        "window": [
+          "2026-11-24",
+          "2026-11-30"
+        ],
+        "collected": 162,
+        "sent": 120,
+        "labeled": 120,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 58,
+          "hn": 62
+        },
+        "counts": {
+          "positive": 29,
+          "negative": 17,
+          "mixed": 74
+        },
+        "shares": {
+          "positive": 0.2417,
+          "negative": 0.1417,
+          "mixed": 0.6167
+        },
+        "verdict": "Leaning positive",
+        "reaction_summary": "Commentators expressed excitement over the rapid succession of AI-generated mathematical breakthroughs from major labs, while discussing the race for priority and questioning how machine-checked proofs will impact human mathematicians and traditional peer review.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
       "date": "2026-11-24",
       "attention": 100,
       "listed": true,
-      "conversations": [],
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50632756",
+          "points": 100,
+          "comments": 88
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/pwnallthethings.bsky.social/post/3n3hvw25ssk2m",
+          "points": 30
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/joycelaurie.bsky.social/post/3n2znjttf722n",
+          "points": 24
+        }
+      ],
       "page": "https://github.com/openai/math/tree/main/preprints/VP-and-VNP-are-different-November-23-2026"
     },
     "openai-gpt-6-intrinsic-protein-design-capabilities": {
@@ -1428,11 +1858,73 @@
         "date": "2026-11-23"
       },
       "found": "2026-12-01",
-      "summary": null,
-      "analysis": null,
+      "summary": "Anthropic researchers released a formal proof generated by an internal Claude model showing that VP is a proper subset of VNP over every field. The repository includes the paper and a Lean 4 formalization, though it has not been checked by human mathematicians and does not resolve the broader P versus NP problem. This serves as an unmaintained research artifact exploring algebraic complexity theory.",
+      "analysis": {
+        "status": "final",
+        "analyzed": "2026-12-02",
+        "window": [
+          "2026-11-23",
+          "2026-11-29"
+        ],
+        "collected": 470,
+        "sent": 120,
+        "labeled": 118,
+        "off_topic": 2,
+        "by_source": {
+          "bluesky": 43,
+          "hn": 75
+        },
+        "counts": {
+          "positive": 26,
+          "negative": 20,
+          "mixed": 72
+        },
+        "shares": {
+          "positive": 0.2203,
+          "negative": 0.1695,
+          "mixed": 0.6102
+        },
+        "verdict": "Leaning positive",
+        "reaction_summary": "Commentators expressed widespread amazement and philosophical concern regarding the rapid acceleration of artificial intelligence in advanced mathematics. Many focused heavily on the implications for human mathematicians, the validity of machine-generated proofs, and the broader context of recent computational breakthroughs.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
       "date": "2026-11-23",
       "attention": 420,
-      "listed": true
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50620102",
+          "points": 369,
+          "comments": 300
+        },
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50620252",
+          "points": 26,
+          "comments": 2
+        },
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50624929",
+          "points": 25,
+          "comments": 9
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/pekka.bsky.social/post/3n2z7lr3lck2z",
+          "points": 32
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/tenzhiyang.com/post/3n2zlsivzbk2g",
+          "points": 18
+        }
+      ],
+      "page": "https://github.com/anthropics/formal-math/tree/main/vp-vnp"
     },
     "anthropic-claude-ship-release": {
       "id": "anthropic-claude-ship-release",
