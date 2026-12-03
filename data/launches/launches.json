@@ -1,6 +1,270 @@
 {
-  "updated": "2026-12-02T05:08:20+00:00",
+  "updated": "2026-12-03T09:44:08+00:00",
   "launches": {
+    "anthropic-joint-statement-on-transition-to-post-quantum-cryp": {
+      "id": "anthropic-joint-statement-on-transition-to-post-quantum-cryp",
+      "company": "Anthropic",
+      "name": "Joint statement on transition to post-quantum cryptography",
+      "kind": "research",
+      "keywords": [
+        "post-quantum cryptography"
+      ],
+      "members": [
+        {
+          "id": "feed:https://anthropic.com/news/joint-statement-post-quantum-cryptography",
+          "source": "feed",
+          "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+          "hn_url": null,
+          "date": "2026-12-03",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+        "date": "2026-12-03"
+      },
+      "found": "2026-12-03",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-03",
+      "attention": 0,
+      "listed": false
+    },
+    "openai-openai-and-salesforce-partnership-expansion": {
+      "id": "openai-openai-and-salesforce-partnership-expansion",
+      "company": "OpenAI",
+      "name": "OpenAI and Salesforce partnership expansion",
+      "kind": "product",
+      "keywords": [
+        "Salesforce",
+        "ChatGPT"
+      ],
+      "members": [
+        {
+          "id": "feed:https://openai.com/index/expanding-our-salesforce-partnership",
+          "source": "feed",
+          "url": "https://openai.com/index/expanding-our-salesforce-partnership",
+          "hn_url": null,
+          "date": "2026-12-02",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/expanding-our-salesforce-partnership",
+        "date": "2026-12-02"
+      },
+      "found": "2026-12-03",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-02",
+      "attention": 0,
+      "listed": false
+    },
+    "openai-joint-statement-on-transition-to-post-quantum-cryptog": {
+      "id": "openai-joint-statement-on-transition-to-post-quantum-cryptog",
+      "company": "OpenAI",
+      "name": "Joint statement on transition to post-quantum cryptography",
+      "kind": "research",
+      "keywords": [
+        "post-quantum cryptography"
+      ],
+      "members": [
+        {
+          "id": "feed:https://openai.com/index/joint-statement-post-quantum-cryptography",
+          "source": "feed",
+          "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
+          "hn_url": null,
+          "date": "2026-12-02",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
+        "date": "2026-12-02"
+      },
+      "found": "2026-12-03",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-02",
+      "attention": 0,
+      "listed": false
+    },
+    "openai-bringing-dots-to-more-people-in-chatgpt": {
+      "id": "openai-bringing-dots-to-more-people-in-chatgpt",
+      "company": "OpenAI",
+      "name": "Bringing dots to more people in ChatGPT",
+      "kind": "feature",
+      "keywords": [
+        "dots",
+        "ChatGPT"
+      ],
+      "members": [
+        {
+          "id": "feed:https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+          "source": "feed",
+          "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+          "hn_url": null,
+          "date": "2026-12-02",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+        "date": "2026-12-02"
+      },
+      "found": "2026-12-03",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-02",
+      "attention": 0,
+      "listed": false
+    },
+    "mistral-keyrings-and-textorca-watermarking-and-detection-too": {
+      "id": "mistral-keyrings-and-textorca-watermarking-and-detection-too",
+      "company": "Mistral",
+      "name": "Keyrings and TextOrca watermarking and detection tools",
+      "kind": "feature",
+      "keywords": [
+        "Keyrings",
+        "TextOrca"
+      ],
+      "members": [
+        {
+          "id": "feed:https://mistral.ai/news/keyrings-textorca-watermark",
+          "source": "feed",
+          "url": "https://mistral.ai/news/keyrings-textorca-watermark/",
+          "hn_url": null,
+          "date": "2026-12-02",
+          "points": 0,
+          "comments": 0
+        },
+        {
+          "id": "feed:https://mistral.ai/news/content-authenticity",
+          "source": "feed",
+          "url": "https://mistral.ai/news/content-authenticity/",
+          "hn_url": null,
+          "date": "2026-12-02",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://mistral.ai/news/keyrings-textorca-watermark/",
+        "date": "2026-12-02"
+      },
+      "found": "2026-12-03",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-02",
+      "attention": 0,
+      "listed": false
+    },
+    "mistral-glm-5-4-availability-on-mistral-cloud": {
+      "id": "mistral-glm-5-4-availability-on-mistral-cloud",
+      "company": "Mistral",
+      "name": "GLM-5.4 availability on Mistral Cloud",
+      "kind": "model",
+      "keywords": [
+        "GLM-5.4",
+        "Mistral Cloud"
+      ],
+      "members": [
+        {
+          "id": "feed:https://mistral.ai/news/glm-5-4",
+          "source": "feed",
+          "url": "https://mistral.ai/news/glm-5-4/",
+          "hn_url": null,
+          "date": "2026-12-02",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://mistral.ai/news/glm-5-4/",
+        "date": "2026-12-02"
+      },
+      "found": "2026-12-03",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-02",
+      "attention": 0,
+      "listed": false
+    },
+    "google-gemini-4-live-and-gemini-4-live-translate": {
+      "id": "google-gemini-4-live-and-gemini-4-live-translate",
+      "company": "Google",
+      "name": "Gemini 4 Live and Gemini 4 Live Translate",
+      "kind": "product",
+      "keywords": [
+        "Gemini 4 Live",
+        "Gemini 4 Live Translate"
+      ],
+      "members": [
+        {
+          "id": "hn:50732125",
+          "source": "hn",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+          "hn_url": "https://news.ycombinator.com/item?id=50732125",
+          "date": "2026-12-02",
+          "points": 127,
+          "comments": 23
+        }
+      ],
+      "official": {
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+        "date": "2026-12-02"
+      },
+      "found": "2026-12-03",
+      "summary": "Google announced Gemini 4 Live and Gemini 4 Live Translate, which are new real-time audio and speech translation models designed for faster and more natural voice interactions. These models reduce audio latency and improve reasoning capabilities across multiple languages and devices. Users can access the updates through the Gemini app, Google Translate, Google AI Studio, and upcoming intelligent eyewear.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-03",
+        "window": [
+          "2026-12-02",
+          "2026-12-02"
+        ],
+        "collected": 67,
+        "sent": 67,
+        "labeled": 66,
+        "off_topic": 1,
+        "by_source": {
+          "bluesky": 46,
+          "hn": 20
+        },
+        "counts": {
+          "positive": 36,
+          "negative": 9,
+          "mixed": 21
+        },
+        "shares": {
+          "positive": 0.5455,
+          "negative": 0.1364,
+          "mixed": 0.3182
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "People primarily discussed the announced performance improvements, speed benchmarks, and developer features, with many sharing news links and official details. Some users also expressed skepticism or shared mixed personal experiences regarding voice assistant reliability and competition.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-02",
+      "attention": 127,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50732125",
+          "points": 127,
+          "comments": 23
+        }
+      ],
+      "page": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+    },
     "mistral-voxtral-transcribe-3-tech-deep-dive": {
       "id": "mistral-voxtral-transcribe-3-tech-deep-dive",
       "company": "Mistral",
@@ -77,8 +341,8 @@
           "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
           "hn_url": "https://news.ycombinator.com/item?id=50717614",
           "date": "2026-12-01",
-          "points": 213,
-          "comments": 54
+          "points": 303,
+          "comments": 81
         },
         {
           "id": "feed:https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research",
@@ -88,6 +352,15 @@
           "date": "2026-12-01",
           "points": 0,
           "comments": 0
+        },
+        {
+          "id": "hn:50726701",
+          "source": "hn",
+          "url": "https://deepmind.google/models/gemma/cellgemma/",
+          "hn_url": "https://news.ycombinator.com/item?id=50726701",
+          "date": "2026-12-02",
+          "points": 574,
+          "comments": 113
         }
       ],
       "official": {
@@ -129,7 +402,7 @@
         }
       },
       "date": "2026-12-01",
-      "attention": 213,
+      "attention": 877,
       "listed": true,
       "conversations": [
         {
@@ -167,8 +440,8 @@
           "url": "https://blog.cloudflare.com/open-clairic/",
           "hn_url": "https://news.ycombinator.com/item?id=50710269",
           "date": "2026-12-01",
-          "points": 304,
-          "comments": 61
+          "points": 320,
+          "comments": 62
         }
       ],
       "official": {
@@ -210,7 +483,7 @@
         }
       },
       "date": "2026-12-01",
-      "attention": 304,
+      "attention": 320,
       "listed": true,
       "conversations": [
         {
@@ -238,8 +511,8 @@
           "url": "https://www.aboutamazon.com/amazon-ergo",
           "hn_url": "https://news.ycombinator.com/item?id=50718402",
           "date": "2026-12-01",
-          "points": 1196,
-          "comments": 300
+          "points": 1793,
+          "comments": 701
         },
         {
           "id": "hn:50718410",
@@ -247,7 +520,7 @@
           "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
           "hn_url": "https://news.ycombinator.com/item?id=50718410",
           "date": "2026-12-01",
-          "points": 176,
+          "points": 177,
           "comments": 4
         },
         {
@@ -299,7 +572,7 @@
         }
       },
       "date": "2026-12-01",
-      "attention": 1398,
+      "attention": 1996,
       "listed": true,
       "conversations": [
         {
@@ -338,8 +611,8 @@
           "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
           "hn_url": "https://news.ycombinator.com/item?id=50704063",
           "date": "2026-11-30",
-          "points": 308,
-          "comments": 479
+          "points": 311,
+          "comments": 494
         }
       ],
       "official": {
@@ -381,7 +654,7 @@
         }
       },
       "date": "2026-11-30",
-      "attention": 308,
+      "attention": 311,
       "listed": true,
       "conversations": [
         {
@@ -408,8 +681,8 @@
           "url": "https://netflixtechblog.com/how-netflix-turns-low-fidelity-media-into-production-grade-hdr-with-glownet-a13b8b1ae8da",
           "hn_url": "https://news.ycombinator.com/item?id=50704184",
           "date": "2026-11-30",
-          "points": 227,
-          "comments": 181
+          "points": 231,
+          "comments": 185
         }
       ],
       "official": {
@@ -451,7 +724,7 @@
         }
       },
       "date": "2026-11-30",
-      "attention": 227,
+      "attention": 231,
       "listed": true,
       "conversations": [
         {
@@ -554,6 +827,37 @@
       "attention": 0,
       "listed": false
     },
+    "apple-efficiency-of-structured-pruning-in-small-language-mod": {
+      "id": "apple-efficiency-of-structured-pruning-in-small-language-mod",
+      "company": "Apple",
+      "name": "Efficiency of Structured Pruning in Small Language Model Pretraining",
+      "kind": "research",
+      "keywords": [
+        "structured pruning",
+        "Small Language Model"
+      ],
+      "members": [
+        {
+          "id": "feed:https://machinelearning.apple.com/research/efficiency-structured-pruning",
+          "source": "feed",
+          "url": "https://machinelearning.apple.com/research/efficiency-structured-pruning",
+          "hn_url": null,
+          "date": "2026-11-30",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://machinelearning.apple.com/research/efficiency-structured-pruning",
+        "date": "2026-11-30"
+      },
+      "found": "2026-12-03",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-11-30",
+      "attention": 0,
+      "listed": false
+    },
     "anthropic-mythos-for-us-public-sector-cyberdefenders-in-govc": {
       "id": "anthropic-mythos-for-us-public-sector-cyberdefenders-in-govc",
       "company": "Anthropic",
@@ -570,7 +874,7 @@
           "url": "https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud",
           "hn_url": "https://news.ycombinator.com/item?id=50701430",
           "date": "2026-11-30",
-          "points": 166,
+          "points": 169,
           "comments": 72
         }
       ],
@@ -613,7 +917,7 @@
         }
       },
       "date": "2026-11-30",
-      "attention": 166,
+      "attention": 169,
       "listed": true,
       "conversations": [
         {
@@ -651,8 +955,8 @@
           "url": "https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf",
           "hn_url": "https://news.ycombinator.com/item?id=50707904",
           "date": "2026-11-30",
-          "points": 311,
-          "comments": 162
+          "points": 313,
+          "comments": 163
         }
       ],
       "official": {
@@ -694,7 +998,7 @@
         }
       },
       "date": "2026-11-30",
-      "attention": 311,
+      "attention": 313,
       "listed": true,
       "conversations": [
         {
@@ -944,34 +1248,34 @@
       ],
       "official": null,
       "found": "2026-12-01",
-      "summary": "OpenAI announced that a billing bug at the launch of GPT-6.2 incorrectly discounted usage for the Astra and Sol models, meaning users were getting more usage than intended. Now that the bug is fixed, the same workload will exhaust subscription limits 40% faster on Astra and 25% faster on Sol. As an apology, the company is providing one banked reset to all Go, Plus, Pro, and Business subscribers, and past usage will not be back-billed.",
+      "summary": "OpenAI announced adjustments to GPT-6.2 usage and limits, addressing a past miscount that had undercounted consumption. Users will now experience faster depletion of their plan allowances, though a one-time reset is being offered.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-01",
+        "status": "final",
+        "analyzed": "2026-12-03",
         "window": [
           "2026-11-26",
-          "2026-11-30"
+          "2026-12-02"
         ],
-        "collected": 710,
+        "collected": 660,
         "sent": 120,
-        "labeled": 98,
-        "off_topic": 22,
+        "labeled": 90,
+        "off_topic": 30,
         "by_source": {
-          "bluesky": 47,
+          "bluesky": 39,
           "hn": 51
         },
         "counts": {
-          "positive": 15,
-          "negative": 30,
-          "mixed": 53
+          "positive": 39,
+          "negative": 21,
+          "mixed": 30
         },
         "shares": {
-          "positive": 0.1531,
-          "negative": 0.3061,
-          "mixed": 0.5408
+          "positive": 0.4333,
+          "negative": 0.2333,
+          "mixed": 0.3333
         },
-        "verdict": "Mostly negative",
-        "reaction_summary": "People expressed frustration and skepticism over the sudden reduction in token allowances and perceived lack of transparency. Many users felt disappointed by the tighter limits and began comparing the value of their subscriptions with competing services.",
+        "verdict": "Mostly positive",
+        "reaction_summary": "Users expressed frustration and suspicion regarding the sudden reduction in effective usage limits and the timing of the announcement. Many discussed how the changes impact their workflows compared to competing AI platforms.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
@@ -989,16 +1293,16 @@
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/jdp.extropian.net/post/3n3hrqdxhsk2f",
-          "points": 324
+          "url": "https://bsky.app/profile/josiahmortimer.bsky.social/post/3n3kcmk5cts2f",
+          "points": 40
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/rotatingcars.bsky.social/post/3n3jmgmq7vc24",
-          "points": 78
+          "url": "https://bsky.app/profile/jauntywunderkind.bsky.social/post/3n3pdgfpjo22n",
+          "points": 5
         }
       ],
-      "page": "https://twitter.com/thsottiaux/status/2125784147889393806"
+      "page": null
     },
     "openai-polynomial-hirsch-conjecture-paper": {
       "id": "openai-polynomial-hirsch-conjecture-paper",
@@ -1791,7 +2095,8 @@
       "name": "Finding faster quantum algorithms with agents",
       "kind": "research",
       "keywords": [
-        "formal verification"
+        "formal verification",
+        "quantum algorithms"
       ],
       "members": [
         {
@@ -1802,6 +2107,15 @@
           "date": "2026-11-23",
           "points": 0,
           "comments": 0
+        },
+        {
+          "id": "hn:50731215",
+          "source": "hn",
+          "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+          "hn_url": "https://news.ycombinator.com/item?id=50731215",
+          "date": "2026-12-02",
+          "points": 132,
+          "comments": 24
         }
       ],
       "official": {
@@ -1809,11 +2123,60 @@
         "date": "2026-11-23"
       },
       "found": "2026-12-01",
-      "summary": null,
-      "analysis": null,
+      "summary": "Google researchers used teams of Gemini agents to optimize quantum algorithms for applications like fusion energy and drug design, significantly reducing computational resource requirements. To ensure accuracy despite being unable to test these complex circuits on current hardware, the team verified every result mathematically using the Lean theorem prover. The underlying libraries and verified solutions have also been made publicly available on GitHub.",
+      "analysis": {
+        "status": "final",
+        "analyzed": "2026-12-03",
+        "window": [
+          "2026-11-23",
+          "2026-11-29"
+        ],
+        "collected": 116,
+        "sent": 116,
+        "labeled": 83,
+        "off_topic": 33,
+        "by_source": {
+          "bluesky": 83
+        },
+        "counts": {
+          "positive": 53,
+          "negative": 3,
+          "mixed": 27
+        },
+        "shares": {
+          "positive": 0.6386,
+          "negative": 0.0361,
+          "mixed": 0.3253
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "Commentators expressed strong enthusiasm for combining autonomous exploration with rigorous mathematical proof, viewing the intersection of agentic search and automated verification as a major step forward for reliability. Many focused on how this approach bridges the gap between AI generation and error-free execution across complex scientific domains.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
       "date": "2026-11-23",
-      "attention": 0,
-      "listed": false
+      "attention": 132,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50731215",
+          "points": 132,
+          "comments": 24
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/fasterthanli.me/post/3n34odmjw622j",
+          "points": 40
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/colin-fraser.net/post/3n3cmazafps26",
+          "points": 26
+        }
+      ],
+      "page": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/"
     },
     "anthropic-vp-vnp-formal-proof": {
       "id": "anthropic-vp-vnp-formal-proof",

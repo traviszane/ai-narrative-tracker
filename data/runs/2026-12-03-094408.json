@@ -1,0 +1,142 @@
+{
+  "run_date": "2026-12-03",
+  "days": [
+    "2026-12-02"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-12-03T09:44:08+00:00",
+  "gemini_requests": 70,
+  "request_cap": 200,
+  "daily_cap": 200,
+  "used_today_before_run": 0,
+  "classification": {
+    "batches_ok": 21,
+    "batches_failed": 1,
+    "stopped": null,
+    "errors": [
+      "slop/2026-12-02: rate limited after retries"
+    ]
+  },
+  "sources": {
+    "bluesky": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    },
+    "gdelt": {
+      "status": "partial",
+      "ok_queries": 7,
+      "errors": [
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429"
+      ],
+      "error_count": 5
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [
+    {
+      "key": "bubble/2026-12-02",
+      "collected": 421,
+      "sampled": 421,
+      "classified": 421,
+      "off_topic": 29,
+      "by_source": {
+        "bluesky": 336,
+        "gdelt": 38,
+        "hn": 47
+      }
+    },
+    {
+      "key": "slop/2026-12-02",
+      "collected": 644,
+      "sampled": 644,
+      "classified": 594,
+      "off_topic": 1,
+      "by_source": {
+        "bluesky": 523,
+        "hn": 121
+      }
+    }
+  ],
+  "off_topic_rate": {
+    "bluesky": {
+      "labeled": 809,
+      "off_topic": 14,
+      "rate": 0.0173
+    },
+    "gdelt": {
+      "labeled": 38,
+      "off_topic": 14,
+      "rate": 0.3684
+    },
+    "hn": {
+      "labeled": 168,
+      "off_topic": 2,
+      "rate": 0.0119
+    }
+  },
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-12-02.json"
+  ],
+  "mood": {
+    "sample_size": 40,
+    "days": [
+      {
+        "date": "2026-12-02",
+        "sample_size": 40,
+        "total_items": 386,
+        "doom_share": 0.0907,
+        "utopia_share": 0.0389,
+        "doom_utopia_balance": 0.0518
+      }
+    ],
+    "queued": [],
+    "requests": 19,
+    "batches_failed": 0,
+    "stopped": null,
+    "kept_previous": []
+  },
+  "launches": {
+    "errors": {},
+    "candidates": 56,
+    "stories": 199,
+    "feed_posts": 29,
+    "triage": {
+      "requests": 3,
+      "failed": 0,
+      "stopped": null
+    },
+    "changed": [
+      "anthropic-joint-statement-on-transition-to-post-quantum-cryp",
+      "apple-efficiency-of-structured-pruning-in-small-language-mod",
+      "google-cellgemma-cancer-research-response-predictor",
+      "google-finding-faster-quantum-algorithms-with-agents",
+      "google-gemini-4-live-and-gemini-4-live-translate",
+      "mistral-glm-5-4-availability-on-mistral-cloud",
+      "mistral-keyrings-and-textorca-watermarking-and-detection-too",
+      "openai-bringing-dots-to-more-people-in-chatgpt",
+      "openai-joint-statement-on-transition-to-post-quantum-cryptog",
+      "openai-openai-and-salesforce-partnership-expansion"
+    ],
+    "listed": 22,
+    "analyzed": [
+      "openai-gpt-6-2-usage-and-limits-adjustment (final)",
+      "google-finding-faster-quantum-algorithms-with-agents (final)",
+      "google-gemini-4-live-and-gemini-4-live-translate (early)"
+    ],
+    "analysis_failed": [],
+    "stopped": null,
+    "requests": 10
+  }
+}
