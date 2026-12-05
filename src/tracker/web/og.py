@@ -49,8 +49,15 @@ def render(path: Path, *, headline: str, kicker: str, series: list[tuple[str, li
 
     # Top bar: name, kicker
     logo = _font(fonts, tokens["font"]["display"]["file"], 64)
-    d.text((64, 52), "EYES ON", font=logo, fill=c["foreground"])
-    d.text((64 + d.textlength("EYES ON ", font=logo), 52), "AI", font=logo, fill=c["accent"])
+    # the site's eye icon sits in front of the name, like the favicon
+    eye_png = site_dir / "og-eye.png"
+    x = 64
+    if eye_png.is_file():
+        eye = Image.open(eye_png).convert("RGBA").resize((84, 84), Image.LANCZOS)
+        img.paste(eye, (64, 46), eye)
+        x = 64 + 84 + 22
+    d.text((x, 52), "EYES ON", font=logo, fill=c["foreground"])
+    d.text((x + d.textlength("EYES ON ", font=logo), 52), "AI", font=logo, fill=c["accent"])
     mono = _font(fonts, tokens["font"]["mono"]["file"], 22, "Bold")
     d.text((66, 140), kicker.upper(), font=mono, fill=c["muted"])
 
