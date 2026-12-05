@@ -1,13 +1,565 @@
 {
-  "updated": "2026-12-03T09:44:08+00:00",
+  "updated": "2026-12-05T16:58:00+00:00",
   "launches": {
+    "apple-core-joint-contextual-representations-research": {
+      "id": "apple-core-joint-contextual-representations-research",
+      "company": "Apple",
+      "name": "CoRe joint contextual representations research",
+      "kind": "research",
+      "keywords": [
+        "CoRe"
+      ],
+      "members": [
+        {
+          "id": "feed:https://machinelearning.apple.com/research/core-contextual-representations",
+          "source": "feed",
+          "url": "https://machinelearning.apple.com/research/core-contextual-representations",
+          "hn_url": null,
+          "date": "2026-12-05",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://machinelearning.apple.com/research/core-contextual-representations",
+        "date": "2026-12-05"
+      },
+      "found": "2026-12-05",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-05",
+      "attention": 0,
+      "listed": false
+    },
+    "openai-expanding-ai-access-for-california-government": {
+      "id": "openai-expanding-ai-access-for-california-government",
+      "company": "OpenAI",
+      "name": "Expanding AI access for California government",
+      "kind": "pricing_policy",
+      "keywords": [
+        "California public servants"
+      ],
+      "members": [
+        {
+          "id": "feed:https://openai.com/index/expanding-ai-access-california-government",
+          "source": "feed",
+          "url": "https://openai.com/index/expanding-ai-access-california-government",
+          "hn_url": null,
+          "date": "2026-12-04",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/expanding-ai-access-california-government",
+        "date": "2026-12-04"
+      },
+      "found": "2026-12-05",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-04",
+      "attention": 0,
+      "listed": false
+    },
+    "hugging-face-qwen4-35b-a3b-open-weight-model-release": {
+      "id": "hugging-face-qwen4-35b-a3b-open-weight-model-release",
+      "company": "Hugging Face",
+      "name": "Qwen4-35B-A3B open-weight model release",
+      "kind": "open_source",
+      "keywords": [
+        "Qwen4-35B-A3B"
+      ],
+      "members": [
+        {
+          "id": "hn:50755448",
+          "source": "hn",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "hn_url": "https://news.ycombinator.com/item?id=50755448",
+          "date": "2026-12-04",
+          "points": 1002,
+          "comments": 245
+        }
+      ],
+      "official": null,
+      "found": "2026-12-05",
+      "summary": "Alibaba released the Qwen4-35B-A3B open-weight multimodal model under the Apache 2.0 license. Featuring a 35-billion-parameter mixture-of-experts architecture with 3 billion active parameters and a native one-million-token context window, it is designed to run efficiently on consumer and local hardware.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-05",
+        "window": [
+          "2026-12-04",
+          "2026-12-04"
+        ],
+        "collected": 333,
+        "sent": 120,
+        "labeled": 120,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 33,
+          "hn": 87
+        },
+        "counts": {
+          "positive": 51,
+          "negative": 12,
+          "mixed": 57
+        },
+        "shares": {
+          "positive": 0.425,
+          "negative": 0.1,
+          "mixed": 0.475
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "Users expressed widespread excitement and impressed reactions regarding the model's high performance, fast local inference speeds, and large context window on consumer hardware, though a few discussed stylistic habits and memory requirements.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-04",
+      "attention": 1002,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50755448",
+          "points": 1002,
+          "comments": 245
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/adinayakup.bsky.social/post/3n3src7iudc2x",
+          "points": 169
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/charm.land/post/3n3umrsxd6k27",
+          "points": 6
+        }
+      ],
+      "page": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    },
+    "openai-how-we-measure-alignment-research-paper": {
+      "id": "openai-how-we-measure-alignment-research-paper",
+      "company": "OpenAI",
+      "name": "How we measure alignment research paper",
+      "kind": "research",
+      "keywords": [
+        "alignment measurement"
+      ],
+      "members": [
+        {
+          "id": "feed:https://openai.com/index/how-we-measure-alignment",
+          "source": "feed",
+          "url": "https://openai.com/index/how-we-measure-alignment",
+          "hn_url": null,
+          "date": "2026-12-03",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/how-we-measure-alignment",
+        "date": "2026-12-03"
+      },
+      "found": "2026-12-05",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-03",
+      "attention": 0,
+      "listed": false
+    },
+    "open-euro-llm-prelude-9b-open-european-model": {
+      "id": "open-euro-llm-prelude-9b-open-european-model",
+      "company": "Open Euro LLM",
+      "name": "Prelude 9B open European model",
+      "kind": "open_source",
+      "keywords": [
+        "Prelude 9B"
+      ],
+      "members": [
+        {
+          "id": "hn:50749376",
+          "source": "hn",
+          "url": "https://openeurollm.eu/blog/prelude-announcement",
+          "hn_url": "https://news.ycombinator.com/item?id=50749376",
+          "date": "2026-12-03",
+          "points": 977,
+          "comments": 268
+        }
+      ],
+      "official": null,
+      "found": "2026-12-05",
+      "summary": "The OpenEuroLLM consortium announced Prelude 9B, its first dense, text-only base model built with European languages in mind. Released under the Apache 2.0 license, the package includes checkpoints, training data, code, logs, and evaluation results. It is intended as a foundation for research and downstream fine-tuning rather than an immediate chatbot deployment.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-05",
+        "window": [
+          "2026-12-03",
+          "2026-12-04"
+        ],
+        "collected": 300,
+        "sent": 120,
+        "labeled": 116,
+        "off_topic": 4,
+        "by_source": {
+          "bluesky": 12,
+          "hn": 104
+        },
+        "counts": {
+          "positive": 28,
+          "negative": 13,
+          "mixed": 75
+        },
+        "shares": {
+          "positive": 0.2414,
+          "negative": 0.1121,
+          "mixed": 0.6466
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "Commenters debated the value of public funding for European technology initiatives, comparing the model's scale to major frontier labs. Many praised the complete transparency and access to training data, while others questioned its competitive viability and practical utility.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-03",
+      "attention": 977,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50749376",
+          "points": 977,
+          "comments": 268
+        }
+      ],
+      "page": "https://openeurollm.eu/blog/prelude-announcement"
+    },
+    "mistral-crash-dynamics-research-and-crashtral-tool": {
+      "id": "mistral-crash-dynamics-research-and-crashtral-tool",
+      "company": "Mistral",
+      "name": "Crash Dynamics research and Crashtral tool",
+      "kind": "research",
+      "keywords": [
+        "Crashtral"
+      ],
+      "members": [
+        {
+          "id": "hn:50745806",
+          "source": "hn",
+          "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+          "hn_url": "https://news.ycombinator.com/item?id=50745806",
+          "date": "2026-12-03",
+          "points": 176,
+          "comments": 18
+        }
+      ],
+      "official": {
+        "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+        "date": "2026-12-03"
+      },
+      "found": "2026-12-05",
+      "summary": "Mistral has announced Crash Dynamics, also known as Crashtral, a physics foundation model built to simulate full-vehicle frontal impacts. Trained on thousands of simulation datasets, the model predicts structural deformation and crash trajectories in seconds rather than hours. The early preview allows engineers to rapidly evaluate multiple design variants before running traditional high-fidelity simulations, with open weights scheduled for release in January 2027.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-05",
+        "window": [
+          "2026-12-03",
+          "2026-12-04"
+        ],
+        "collected": 40,
+        "sent": 40,
+        "labeled": 40,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 24,
+          "hn": 16
+        },
+        "counts": {
+          "positive": 13,
+          "negative": 3,
+          "mixed": 24
+        },
+        "shares": {
+          "positive": 0.325,
+          "negative": 0.075,
+          "mixed": 0.6
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "The public response was mixed, featuring excitement over faster simulation speeds alongside technical skepticism regarding out-of-distribution accuracy, limits in real-world validation, and whether simulation time is actually the primary bottleneck in automotive design.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-03",
+      "attention": 176,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50745806",
+          "points": 176,
+          "comments": 18
+        }
+      ],
+      "page": "https://mistral.ai/news/mistral-crash-dynamics/"
+    },
+    "meta-muse-charm-wearable-device-announcement": {
+      "id": "meta-muse-charm-wearable-device-announcement",
+      "company": "Meta",
+      "name": "Muse Charm wearable device announcement",
+      "kind": "product",
+      "keywords": [
+        "Muse Charm"
+      ],
+      "members": [
+        {
+          "id": "feed:https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse",
+          "source": "feed",
+          "url": "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/",
+          "hn_url": null,
+          "date": "2026-12-03",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/",
+        "date": "2026-12-03"
+      },
+      "found": "2026-12-05",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-03",
+      "attention": 0,
+      "listed": false
+    },
+    "google-mid-conversation-instructions-in-the-gemini-api": {
+      "id": "google-mid-conversation-instructions-in-the-gemini-api",
+      "company": "Google",
+      "name": "Mid-conversation instructions in the Gemini API",
+      "kind": "feature",
+      "keywords": [
+        "mid-conversation instructions"
+      ],
+      "members": [
+        {
+          "id": "feed:https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates",
+          "source": "feed",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+          "hn_url": null,
+          "date": "2026-12-03",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+        "date": "2026-12-03"
+      },
+      "found": "2026-12-05",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-03",
+      "attention": 0,
+      "listed": false
+    },
+    "black-forest-labs-flux-3-1-image-model-release": {
+      "id": "black-forest-labs-flux-3-1-image-model-release",
+      "company": "Black Forest Labs",
+      "name": "Flux 3.1 Image model release",
+      "kind": "model",
+      "keywords": [
+        "Flux 3.1 Image"
+      ],
+      "members": [
+        {
+          "id": "hn:50750293",
+          "source": "hn",
+          "url": "https://bfl.ai/blog/flux-3-1",
+          "hn_url": "https://news.ycombinator.com/item?id=50750293",
+          "date": "2026-12-03",
+          "points": 185,
+          "comments": 76
+        }
+      ],
+      "official": null,
+      "found": "2026-12-05",
+      "summary": "Black Forest Labs announced the release of FLUX 3.1 Image, which it describes as a very fast frontier image generation and editing model. The model supports rapid creation and mask-based pixel editing at scale, offering two pricing tiers focused on speed versus quality.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-05",
+        "window": [
+          "2026-12-03",
+          "2026-12-04"
+        ],
+        "collected": 89,
+        "sent": 89,
+        "labeled": 89,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 14,
+          "hn": 75
+        },
+        "counts": {
+          "positive": 13,
+          "negative": 22,
+          "mixed": 54
+        },
+        "shares": {
+          "positive": 0.1461,
+          "negative": 0.2472,
+          "mixed": 0.6067
+        },
+        "verdict": "Leaning negative",
+        "reaction_summary": "Commenters discussed the model's pricing, speed claims, and commercial utility compared to existing tools. Many debated whether hosted proprietary models are preferable to local open-weight alternatives, alongside separate tangents on marketing ethics.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-03",
+      "attention": 185,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50750293",
+          "points": 185,
+          "comments": 76
+        }
+      ],
+      "page": "https://bfl.ai/blog/flux-3-1"
+    },
+    "apple-statistically-optimal-hypothesis-selection-research": {
+      "id": "apple-statistically-optimal-hypothesis-selection-research",
+      "company": "Apple",
+      "name": "Statistically optimal hypothesis selection research",
+      "kind": "research",
+      "keywords": [
+        "hypothesis selection"
+      ],
+      "members": [
+        {
+          "id": "feed:https://machinelearning.apple.com/research/optimal-hypothesis-selection",
+          "source": "feed",
+          "url": "https://machinelearning.apple.com/research/optimal-hypothesis-selection",
+          "hn_url": null,
+          "date": "2026-12-03",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://machinelearning.apple.com/research/optimal-hypothesis-selection",
+        "date": "2026-12-03"
+      },
+      "found": "2026-12-05",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-03",
+      "attention": 0,
+      "listed": false
+    },
+    "apple-points-that-matter-informative-point-selection-researc": {
+      "id": "apple-points-that-matter-informative-point-selection-researc",
+      "company": "Apple",
+      "name": "Points That Matter informative point selection research",
+      "kind": "research",
+      "keywords": [
+        "Points That Matter"
+      ],
+      "members": [
+        {
+          "id": "feed:https://machinelearning.apple.com/research/informative-point-selection",
+          "source": "feed",
+          "url": "https://machinelearning.apple.com/research/informative-point-selection",
+          "hn_url": null,
+          "date": "2026-12-03",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://machinelearning.apple.com/research/informative-point-selection",
+        "date": "2026-12-03"
+      },
+      "found": "2026-12-05",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-03",
+      "attention": 0,
+      "listed": false
+    },
+    "apple-hypertransport-amortized-conditioning-for-t2i-models": {
+      "id": "apple-hypertransport-amortized-conditioning-for-t2i-models",
+      "company": "Apple",
+      "name": "HyperTransport amortized conditioning for T2I models",
+      "kind": "research",
+      "keywords": [
+        "HyperTransport"
+      ],
+      "members": [
+        {
+          "id": "feed:https://machinelearning.apple.com/research/hypertransport-amortized-conditioning",
+          "source": "feed",
+          "url": "https://machinelearning.apple.com/research/hypertransport-amortized-conditioning",
+          "hn_url": null,
+          "date": "2026-12-03",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://machinelearning.apple.com/research/hypertransport-amortized-conditioning",
+        "date": "2026-12-03"
+      },
+      "found": "2026-12-05",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-03",
+      "attention": 0,
+      "listed": false
+    },
+    "apple-fastframes-interactive-latency-video-generation": {
+      "id": "apple-fastframes-interactive-latency-video-generation",
+      "company": "Apple",
+      "name": "FastFrames interactive latency video generation",
+      "kind": "research",
+      "keywords": [
+        "FastFrames"
+      ],
+      "members": [
+        {
+          "id": "feed:https://machinelearning.apple.com/research/fastframes-video-generation",
+          "source": "feed",
+          "url": "https://machinelearning.apple.com/research/fastframes-video-generation",
+          "hn_url": null,
+          "date": "2026-12-03",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://machinelearning.apple.com/research/fastframes-video-generation",
+        "date": "2026-12-03"
+      },
+      "found": "2026-12-05",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-03",
+      "attention": 0,
+      "listed": false
+    },
     "anthropic-joint-statement-on-transition-to-post-quantum-cryp": {
       "id": "anthropic-joint-statement-on-transition-to-post-quantum-cryp",
       "company": "Anthropic",
       "name": "Joint statement on transition to post-quantum cryptography",
       "kind": "research",
       "keywords": [
-        "post-quantum cryptography"
+        "post-quantum cryptography",
+        "PQC transition"
       ],
       "members": [
         {
@@ -18,6 +570,15 @@
           "date": "2026-12-03",
           "points": 0,
           "comments": 0
+        },
+        {
+          "id": "hn:50740295",
+          "source": "hn",
+          "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+          "hn_url": "https://news.ycombinator.com/item?id=50740295",
+          "date": "2026-12-03",
+          "points": 65,
+          "comments": 8
         }
       ],
       "official": {
@@ -25,11 +586,124 @@
         "date": "2026-12-03"
       },
       "found": "2026-12-03",
-      "summary": null,
-      "analysis": null,
+      "summary": "Major technology companies issued a joint statement supporting government guidance to accelerate the adoption of NIST post-quantum cryptography standards. Signatories are working to help organizations implement these new security algorithms across the internet.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-05",
+        "window": [
+          "2026-12-03",
+          "2026-12-04"
+        ],
+        "collected": 177,
+        "sent": 120,
+        "labeled": 120,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 116,
+          "hn": 4
+        },
+        "counts": {
+          "positive": 3,
+          "negative": 7,
+          "mixed": 110
+        },
+        "shares": {
+          "positive": 0.025,
+          "negative": 0.0583,
+          "mixed": 0.9167
+        },
+        "verdict": "Mostly negative",
+        "reaction_summary": "Commentators expressed a mix of alarm, humor, and resignation regarding the immense workload required for security upgrades, with many sharing identical satirical remarks about upgrading their systems.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
       "date": "2026-12-03",
-      "attention": 0,
-      "listed": false
+      "attention": 65,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50740295",
+          "points": 65,
+          "comments": 8
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/drkatedevlin.bsky.social/post/3n3unsqirb22k",
+          "points": 70
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/anthonymoser.com/post/3n3uobvpxes27",
+          "points": 69
+        }
+      ],
+      "page": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+    },
+    "subq-subqsavant-4m-context-llm": {
+      "id": "subq-subqsavant-4m-context-llm",
+      "company": "SubQ",
+      "name": "SubQSavant 4M context LLM",
+      "kind": "model",
+      "keywords": [
+        "SubQSavant"
+      ],
+      "members": [
+        {
+          "id": "hn:50731233",
+          "source": "hn",
+          "url": "https://subq.ai/",
+          "hn_url": "https://news.ycombinator.com/item?id=50731233",
+          "date": "2026-12-02",
+          "points": 64,
+          "comments": 15
+        }
+      ],
+      "official": null,
+      "found": "2026-12-05",
+      "summary": "SubQSavant announced an AI language model featuring a 4 million context window. For users, this massive context capacity allows processing exceptionally large amounts of data or text within a single prompt.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-05",
+        "window": [
+          "2026-12-02",
+          "2026-12-04"
+        ],
+        "collected": 17,
+        "sent": 17,
+        "labeled": 17,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 2,
+          "hn": 15
+        },
+        "counts": {
+          "positive": 0,
+          "negative": 6,
+          "mixed": 11
+        },
+        "shares": null,
+        "verdict": null,
+        "reaction_summary": null,
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-02",
+      "attention": 64,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50731233",
+          "points": 64,
+          "comments": 15
+        }
+      ],
+      "page": null
     },
     "openai-openai-and-salesforce-partnership-expansion": {
       "id": "openai-openai-and-salesforce-partnership-expansion",
@@ -68,7 +742,8 @@
       "name": "Joint statement on transition to post-quantum cryptography",
       "kind": "research",
       "keywords": [
-        "post-quantum cryptography"
+        "post-quantum cryptography",
+        "PQC transition"
       ],
       "members": [
         {
@@ -79,6 +754,15 @@
           "date": "2026-12-02",
           "points": 0,
           "comments": 0
+        },
+        {
+          "id": "hn:50740554",
+          "source": "hn",
+          "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/",
+          "hn_url": "https://news.ycombinator.com/item?id=50740554",
+          "date": "2026-12-02",
+          "points": 473,
+          "comments": 300
         }
       ],
       "official": {
@@ -86,11 +770,61 @@
         "date": "2026-12-02"
       },
       "found": "2026-12-03",
-      "summary": null,
-      "analysis": null,
+      "summary": "Major technology companies issued a joint statement supporting government guidance to transition toward post-quantum cryptography standards. The statement encourages organizations and governments to accelerate this security migration as soon as possible across the internet.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-05",
+        "window": [
+          "2026-12-02",
+          "2026-12-04"
+        ],
+        "collected": 472,
+        "sent": 120,
+        "labeled": 119,
+        "off_topic": 1,
+        "by_source": {
+          "bluesky": 50,
+          "hn": 69
+        },
+        "counts": {
+          "positive": 4,
+          "negative": 30,
+          "mixed": 85
+        },
+        "shares": {
+          "positive": 0.0336,
+          "negative": 0.2521,
+          "mixed": 0.7143
+        },
+        "verdict": "Mostly negative",
+        "reaction_summary": "Commenters expressed widespread confusion, skepticism, and anxiety regarding vague warnings and potential cryptographic vulnerabilities. Many debated whether the announcements reflected genuine mathematical breakthroughs or were simply driven by hype and marketing.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
       "date": "2026-12-02",
-      "attention": 0,
-      "listed": false
+      "attention": 473,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50740554",
+          "points": 473,
+          "comments": 300
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/alexhanna.bsky.social/post/3n3un4wa5w224",
+          "points": 254
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/sonjadrimmer.bsky.social/post/3n3unbpg66c2i",
+          "points": 51
+        }
+      ],
+      "page": "https://openai.com/index/joint-statement-post-quantum-cryptography"
     },
     "openai-bringing-dots-to-more-people-in-chatgpt": {
       "id": "openai-bringing-dots-to-more-people-in-chatgpt",
@@ -210,8 +944,8 @@
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
           "hn_url": "https://news.ycombinator.com/item?id=50732125",
           "date": "2026-12-02",
-          "points": 127,
-          "comments": 23
+          "points": 133,
+          "comments": 24
         }
       ],
       "official": {
@@ -253,7 +987,7 @@
         }
       },
       "date": "2026-12-02",
-      "attention": 127,
+      "attention": 133,
       "listed": true,
       "conversations": [
         {
@@ -359,8 +1093,8 @@
           "url": "https://deepmind.google/models/gemma/cellgemma/",
           "hn_url": "https://news.ycombinator.com/item?id=50726701",
           "date": "2026-12-02",
-          "points": 574,
-          "comments": 113
+          "points": 581,
+          "comments": 118
         }
       ],
       "official": {
@@ -402,7 +1136,7 @@
         }
       },
       "date": "2026-12-01",
-      "attention": 877,
+      "attention": 884,
       "listed": true,
       "conversations": [
         {
@@ -1044,13 +1778,13 @@
         "date": "2026-11-27"
       },
       "found": "2026-12-01",
-      "summary": "OpenAI released a research paper introducing a technical result involving Euclidean geometry in the asymptotic spectrum of tensors. The findings apply to several complex open problems in mathematics and theoretical computer science.",
+      "summary": "OpenAI released a paper describing a technical result used to address several open problems across different fields, including matrix multiplication and the Fourier Transform. For users and researchers, this demonstrates artificial intelligence generalizing and extracting useful theory from its solutions.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-01",
+        "status": "final",
+        "analyzed": "2026-12-05",
         "window": [
           "2026-11-27",
-          "2026-11-30"
+          "2026-12-03"
         ],
         "collected": 8,
         "sent": 8,
@@ -1061,8 +1795,8 @@
         },
         "counts": {
           "positive": 2,
-          "negative": 0,
-          "mixed": 6
+          "negative": 1,
+          "mixed": 5
         },
         "shares": null,
         "verdict": null,
@@ -1109,13 +1843,13 @@
         "date": "2026-11-27"
       },
       "found": "2026-12-01",
-      "summary": "Moonshot AI announced Kimi for Science, a program that offers selected research teams up to $20,000 in API credits for natural sciences and engineering work. The initiative aims to help researchers tackle complex problems by providing technical resources and model access. Applications for the first cohort close on December 8.",
+      "summary": "Moonshot AI has launched the Kimi for Science program, offering selected researchers up to $20,000 in API credits alongside dedicated technical resources and partnership opportunities. The initiative aims to support scientific discovery across natural sciences, engineering, and interdisciplinary fields by helping researchers overcome computational and resource constraints. Applications for the first cohort are open until December 8, 2026.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-01",
+        "status": "final",
+        "analyzed": "2026-12-05",
         "window": [
           "2026-11-27",
-          "2026-11-30"
+          "2026-12-03"
         ],
         "collected": 170,
         "sent": 120,
@@ -1126,17 +1860,17 @@
           "hn": 115
         },
         "counts": {
-          "positive": 16,
-          "negative": 18,
+          "positive": 19,
+          "negative": 15,
           "mixed": 86
         },
         "shares": {
-          "positive": 0.1333,
-          "negative": 0.15,
+          "positive": 0.1583,
+          "negative": 0.125,
           "mixed": 0.7167
         },
-        "verdict": "Split",
-        "reaction_summary": "Commenters debated the practical value of the offered credits and the broader implications of sharing research data with an artificial intelligence laboratory. While some participants viewed the initiative as a helpful resource for accelerating scientific progress, others raised questions regarding data privacy, geopolitical concerns, and intellectual property.",
+        "verdict": "Leaning positive",
+        "reaction_summary": "Commenters focused heavily on whether the credit amounts were sufficient for serious research, while debating the broader implications of sharing research data and ideas with AI companies. Opinions were divided between optimism about accelerated scientific progress and skepticism regarding data privacy and strategic motives.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
@@ -1170,8 +1904,8 @@
           "url": "https://research.google/blog/supercharging-transformer-residual-connections/",
           "hn_url": "https://news.ycombinator.com/item?id=50672565",
           "date": "2026-11-27",
-          "points": 630,
-          "comments": 220
+          "points": 632,
+          "comments": 218
         }
       ],
       "official": {
@@ -1179,48 +1913,48 @@
         "date": "2026-11-27"
       },
       "found": "2026-12-01",
-      "summary": "Google Research announced DeepCrossAttention (DCA), an architectural enhancement for transformer networks that replaces traditional residual connections with dynamic, layer-wise routing and depth-wise cross-attention. This mechanism allows models to dynamically select and combine features from previous layers, overcoming information dilution and achieving comparable quality up to three times faster with minimal parameter overhead. For practitioners, this means models can be trained significantly faster or scaled down in depth while maintaining performance.",
+      "summary": "Google Research announced DeepCrossAttention (DCA), an architectural enhancement for transformer networks that replaces traditional static residual connections with dynamic, layer-wise routing and depth-wise cross-attention. This mechanism allows models to dynamically select and route features from previous layers on a per-token basis, eliminating information dilution. For users, this means models can achieve the same quality up to three times faster with a negligible increase in parameters and a reduced parameter count overall.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-01",
+        "status": "final",
+        "analyzed": "2026-12-05",
         "window": [
           "2026-11-27",
-          "2026-11-30"
+          "2026-12-03"
         ],
-        "collected": 235,
+        "collected": 233,
         "sent": 120,
-        "labeled": 38,
-        "off_topic": 82,
+        "labeled": 120,
+        "off_topic": 0,
         "by_source": {
-          "bluesky": 8,
-          "hn": 30
+          "bluesky": 12,
+          "hn": 108
         },
         "counts": {
-          "positive": 14,
-          "negative": 4,
-          "mixed": 20
+          "positive": 30,
+          "negative": 22,
+          "mixed": 68
         },
         "shares": {
-          "positive": 0.3684,
-          "negative": 0.1053,
-          "mixed": 0.5263
+          "positive": 0.25,
+          "negative": 0.1833,
+          "mixed": 0.5667
         },
-        "verdict": "Mostly positive",
-        "reaction_summary": "Commenters focused heavily on the architectural mechanics of the new approach, discussing its potential for speeding up training and its relationship to other recent developments. While many expressed excitement and curiosity about these technical efficiency gains, others debated publication timelines or drifted into discussions about unrelated chatbot products.",
+        "verdict": "Leaning positive",
+        "reaction_summary": "Commenters generally focused on the technical implications of the new routing mechanism and its role within ongoing efficiency improvements in transformer architectures. While some expressed surprise at the paper's original publication date, others discussed broader experiences with the company's various AI models and tools.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-11-27",
-      "attention": 630,
+      "attention": 632,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50672565",
-          "points": 630,
-          "comments": 220
+          "points": 632,
+          "comments": 218
         }
       ],
       "page": "https://research.google/blog/supercharging-transformer-residual-connections/"
@@ -2114,8 +2848,8 @@
           "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
           "hn_url": "https://news.ycombinator.com/item?id=50731215",
           "date": "2026-12-02",
-          "points": 132,
-          "comments": 24
+          "points": 140,
+          "comments": 25
         }
       ],
       "official": {
@@ -2156,7 +2890,7 @@
         }
       },
       "date": "2026-11-23",
-      "attention": 132,
+      "attention": 140,
       "listed": true,
       "conversations": [
         {

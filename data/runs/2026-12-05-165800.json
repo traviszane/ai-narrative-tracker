@@ -1,0 +1,153 @@
+{
+  "run_date": "2026-12-05",
+  "days": [
+    "2026-12-04"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-12-05T16:58:00+00:00",
+  "gemini_requests": 50,
+  "request_cap": 200,
+  "daily_cap": 200,
+  "used_today_before_run": 0,
+  "classification": {
+    "batches_ok": 24,
+    "batches_failed": 0,
+    "stopped": null,
+    "errors": []
+  },
+  "sources": {
+    "bluesky": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    },
+    "gdelt": {
+      "status": "partial",
+      "ok_queries": 7,
+      "errors": [
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429"
+      ],
+      "error_count": 5
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [
+    {
+      "key": "bubble/2026-12-04",
+      "collected": 587,
+      "sampled": 587,
+      "classified": 587,
+      "off_topic": 27,
+      "by_source": {
+        "bluesky": 487,
+        "gdelt": 26,
+        "hn": 74
+      }
+    },
+    {
+      "key": "slop/2026-12-04",
+      "collected": 578,
+      "sampled": 578,
+      "classified": 578,
+      "off_topic": 0,
+      "by_source": {
+        "bluesky": 516,
+        "hn": 62
+      }
+    }
+  ],
+  "off_topic_rate": {
+    "bluesky": {
+      "labeled": 1003,
+      "off_topic": 7,
+      "rate": 0.007
+    },
+    "gdelt": {
+      "labeled": 26,
+      "off_topic": 19,
+      "rate": 0.7308
+    },
+    "hn": {
+      "labeled": 136,
+      "off_topic": 1,
+      "rate": 0.0074
+    }
+  },
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-12-04.json"
+  ],
+  "mood": {
+    "sample_size": 40,
+    "days": [
+      {
+        "date": "2026-12-04",
+        "sample_size": 40,
+        "total_items": 390,
+        "doom_share": 0.059,
+        "utopia_share": 0.0282,
+        "doom_utopia_balance": 0.0308
+      }
+    ],
+    "queued": [],
+    "requests": 10,
+    "batches_failed": 0,
+    "stopped": null,
+    "kept_previous": []
+  },
+  "launches": {
+    "errors": {},
+    "candidates": 84,
+    "stories": 184,
+    "feed_posts": 30,
+    "triage": {
+      "requests": 3,
+      "failed": 0,
+      "stopped": null
+    },
+    "changed": [
+      "anthropic-joint-statement-on-transition-to-post-quantum-cryp",
+      "apple-core-joint-contextual-representations-research",
+      "apple-fastframes-interactive-latency-video-generation",
+      "apple-hypertransport-amortized-conditioning-for-t2i-models",
+      "apple-points-that-matter-informative-point-selection-researc",
+      "apple-statistically-optimal-hypothesis-selection-research",
+      "black-forest-labs-flux-3-1-image-model-release",
+      "google-mid-conversation-instructions-in-the-gemini-api",
+      "hugging-face-qwen4-35b-a3b-open-weight-model-release",
+      "meta-muse-charm-wearable-device-announcement",
+      "mistral-crash-dynamics-research-and-crashtral-tool",
+      "open-euro-llm-prelude-9b-open-european-model",
+      "openai-expanding-ai-access-for-california-government",
+      "openai-how-we-measure-alignment-research-paper",
+      "openai-joint-statement-on-transition-to-post-quantum-cryptog",
+      "subq-subqsavant-4m-context-llm"
+    ],
+    "listed": 29,
+    "analyzed": [
+      "hugging-face-qwen4-35b-a3b-open-weight-model-release (early)",
+      "open-euro-llm-prelude-9b-open-european-model (early)",
+      "google-deepcrossattention-architecture (final)",
+      "openai-joint-statement-on-transition-to-post-quantum-cryptog (early)",
+      "kimi-kimi-for-science (final)",
+      "black-forest-labs-flux-3-1-image-model-release (early)",
+      "mistral-crash-dynamics-research-and-crashtral-tool (early)",
+      "anthropic-joint-statement-on-transition-to-post-quantum-cryp (early)",
+      "subq-subqsavant-4m-context-llm (early)",
+      "openai-euclidean-geometry-in-tensor-asymptotic-spectrum (final)"
+    ],
+    "analysis_failed": [],
+    "stopped": null,
+    "requests": 13
+  }
+}
