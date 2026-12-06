@@ -1,0 +1,129 @@
+{
+  "run_date": "2026-12-06",
+  "days": [
+    "2026-12-05"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-12-06T16:52:20+00:00",
+  "gemini_requests": 32,
+  "request_cap": 200,
+  "daily_cap": 200,
+  "used_today_before_run": 0,
+  "classification": {
+    "batches_ok": 20,
+    "batches_failed": 0,
+    "stopped": null,
+    "errors": []
+  },
+  "sources": {
+    "bluesky": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    },
+    "gdelt": {
+      "status": "partial",
+      "ok_queries": 10,
+      "errors": [
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429"
+      ],
+      "error_count": 2
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [
+    {
+      "key": "bubble/2026-12-05",
+      "collected": 393,
+      "sampled": 393,
+      "classified": 393,
+      "off_topic": 4,
+      "by_source": {
+        "bluesky": 347,
+        "gdelt": 2,
+        "hn": 44
+      }
+    },
+    {
+      "key": "slop/2026-12-05",
+      "collected": 595,
+      "sampled": 595,
+      "classified": 595,
+      "off_topic": 0,
+      "by_source": {
+        "bluesky": 537,
+        "gdelt": 1,
+        "hn": 57
+      }
+    }
+  ],
+  "off_topic_rate": {
+    "bluesky": {
+      "labeled": 884,
+      "off_topic": 3,
+      "rate": 0.0034
+    },
+    "gdelt": {
+      "labeled": 3,
+      "off_topic": 1,
+      "rate": 0.3333
+    },
+    "hn": {
+      "labeled": 101,
+      "off_topic": 0,
+      "rate": 0.0
+    }
+  },
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-12-05.json"
+  ],
+  "mood": {
+    "sample_size": 40,
+    "days": [
+      {
+        "date": "2026-12-05",
+        "sample_size": 40,
+        "total_items": 387,
+        "doom_share": 0.1034,
+        "utopia_share": 0.0491,
+        "doom_utopia_balance": 0.0543
+      }
+    ],
+    "queued": [],
+    "requests": 9,
+    "batches_failed": 0,
+    "stopped": null,
+    "kept_previous": []
+  },
+  "launches": {
+    "errors": {},
+    "candidates": 37,
+    "stories": 165,
+    "feed_posts": 21,
+    "triage": {
+      "requests": 2,
+      "failed": 0,
+      "stopped": null
+    },
+    "changed": [
+      "anthropic-joint-statement-on-transition-to-post-quantum-cryp",
+      "mistral-mistral-vibe-coding-agent",
+      "openai-joint-statement-on-transition-to-post-quantum-cryptog"
+    ],
+    "listed": 30,
+    "analyzed": [
+      "mistral-mistral-vibe-coding-agent (early)"
+    ],
+    "analysis_failed": [],
+    "stopped": null,
+    "requests": 3
+  }
+}
