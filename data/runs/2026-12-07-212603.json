@@ -1,0 +1,131 @@
+{
+  "run_date": "2026-12-07",
+  "days": [
+    "2026-12-06"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-12-07T21:26:03+00:00",
+  "gemini_requests": 49,
+  "request_cap": 200,
+  "daily_cap": 200,
+  "used_today_before_run": 0,
+  "classification": {
+    "batches_ok": 17,
+    "batches_failed": 0,
+    "stopped": null,
+    "errors": []
+  },
+  "sources": {
+    "bluesky": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    },
+    "gdelt": {
+      "status": "partial",
+      "ok_queries": 7,
+      "errors": [
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429"
+      ],
+      "error_count": 5
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [
+    {
+      "key": "bubble/2026-12-06",
+      "collected": 240,
+      "sampled": 240,
+      "classified": 240,
+      "off_topic": 10,
+      "by_source": {
+        "bluesky": 217,
+        "hn": 23
+      }
+    },
+    {
+      "key": "slop/2026-12-06",
+      "collected": 574,
+      "sampled": 574,
+      "classified": 574,
+      "off_topic": 0,
+      "by_source": {
+        "bluesky": 506,
+        "hn": 68
+      }
+    }
+  ],
+  "off_topic_rate": {
+    "bluesky": {
+      "labeled": 723,
+      "off_topic": 10,
+      "rate": 0.0138
+    },
+    "hn": {
+      "labeled": 91,
+      "off_topic": 0,
+      "rate": 0.0
+    }
+  },
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-12-06.json"
+  ],
+  "mood": {
+    "sample_size": 40,
+    "days": [
+      {
+        "date": "2026-12-06",
+        "sample_size": 40,
+        "total_items": 392,
+        "doom_share": 0.1097,
+        "utopia_share": 0.0434,
+        "doom_utopia_balance": 0.0663
+      }
+    ],
+    "queued": [],
+    "requests": 9,
+    "batches_failed": 0,
+    "stopped": null,
+    "kept_previous": []
+  },
+  "launches": {
+    "errors": {},
+    "candidates": 36,
+    "stories": 187,
+    "feed_posts": 11,
+    "triage": {
+      "requests": 1,
+      "failed": 0,
+      "stopped": null
+    },
+    "changed": [
+      "apple-rubrics-as-privileged-information-research",
+      "google-mid-conversation-instructions-in-the-gemini-api",
+      "meta-muse-uk-availability",
+      "microsoft-mai-transcribe-2-5-speech-recognition"
+    ],
+    "listed": 32,
+    "analyzed": [
+      "microsoft-mai-transcribe-2-5-speech-recognition (early)",
+      "anthropic-galactic-quasi-polynomial-quantum-algorithms-for-l (final)",
+      "openai-future-control-statement (final)",
+      "netflix-glownet-production-grade-hdr (final)",
+      "anthropic-mythos-for-us-public-sector-cyberdefenders-in-govc (final)",
+      "google-mid-conversation-instructions-in-the-gemini-api (early)"
+    ],
+    "analysis_failed": [],
+    "stopped": null,
+    "requests": 11
+  }
+}

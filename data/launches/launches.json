@@ -1,6 +1,106 @@
 {
-  "updated": "2026-12-06T16:52:20+00:00",
+  "updated": "2026-12-07T21:26:03+00:00",
   "launches": {
+    "apple-rubrics-as-privileged-information-research": {
+      "id": "apple-rubrics-as-privileged-information-research",
+      "company": "Apple",
+      "name": "Rubrics as privileged information research",
+      "kind": "research",
+      "keywords": [
+        "Rubrics as Privileged Information"
+      ],
+      "members": [
+        {
+          "id": "feed:https://machinelearning.apple.com/research/rubrics-privileged-information",
+          "source": "feed",
+          "url": "https://machinelearning.apple.com/research/rubrics-privileged-information",
+          "hn_url": null,
+          "date": "2026-12-07",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://machinelearning.apple.com/research/rubrics-privileged-information",
+        "date": "2026-12-07"
+      },
+      "found": "2026-12-07",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-07",
+      "attention": 0,
+      "listed": false
+    },
+    "microsoft-mai-transcribe-2-5-speech-recognition": {
+      "id": "microsoft-mai-transcribe-2-5-speech-recognition",
+      "company": "Microsoft",
+      "name": "MAI Transcribe 2.5 speech recognition",
+      "kind": "model",
+      "keywords": [
+        "MAI Transcribe 2.5"
+      ],
+      "members": [
+        {
+          "id": "hn:50780836",
+          "source": "hn",
+          "url": "https://microsoft.ai/news/mai-transcribe-2-5/",
+          "hn_url": "https://news.ycombinator.com/item?id=50780836",
+          "date": "2026-12-06",
+          "points": 426,
+          "comments": 130
+        }
+      ],
+      "official": {
+        "url": "https://microsoft.ai/news/mai-transcribe-2-5/",
+        "date": "2026-12-06"
+      },
+      "found": "2026-12-07",
+      "summary": "Microsoft has released MAI Transcribe 2.5, an upgraded speech recognition model that improves across all dimensions including speed, accuracy, diarization, and language coverage. It supports up to 10,000 custom keywords and processes an hour of audio in under six seconds for a low cost per hour. This tool is designed for demanding enterprise workflows that require precise handling of specialized vocabulary and difficult audio conditions.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-07",
+        "window": [
+          "2026-12-06",
+          "2026-12-06"
+        ],
+        "collected": 128,
+        "sent": 120,
+        "labeled": 120,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 12,
+          "hn": 108
+        },
+        "counts": {
+          "positive": 39,
+          "negative": 19,
+          "mixed": 62
+        },
+        "shares": {
+          "positive": 0.325,
+          "negative": 0.1583,
+          "mixed": 0.5167
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "Commenters discussed performance, pricing, and practical use cases like meeting transcription and dictation tools, while debating how it stacks up against competing models and expressing mixed views on its cloud-only, closed-weight nature.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-06",
+      "attention": 426,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50780836",
+          "points": 426,
+          "comments": 130
+        }
+      ],
+      "page": "https://microsoft.ai/news/mai-transcribe-2-5/"
+    },
     "mistral-mistral-vibe-coding-agent": {
       "id": "mistral-mistral-vibe-coding-agent",
       "company": "Mistral",
@@ -16,8 +116,8 @@
           "url": "https://mistral.ai/products/vibe/",
           "hn_url": "https://news.ycombinator.com/item?id=50774578",
           "date": "2026-12-05",
-          "points": 464,
-          "comments": 151
+          "points": 486,
+          "comments": 165
         }
       ],
       "official": {
@@ -59,7 +159,7 @@
         }
       },
       "date": "2026-12-05",
-      "attention": 464,
+      "attention": 486,
       "listed": true,
       "conversations": [
         {
@@ -146,8 +246,8 @@
           "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
           "hn_url": "https://news.ycombinator.com/item?id=50755448",
           "date": "2026-12-04",
-          "points": 1024,
-          "comments": 247
+          "points": 1027,
+          "comments": 252
         }
       ],
       "official": null,
@@ -186,7 +286,7 @@
         }
       },
       "date": "2026-12-04",
-      "attention": 1024,
+      "attention": 1027,
       "listed": true,
       "conversations": [
         {
@@ -411,7 +511,8 @@
       "name": "Mid-conversation instructions in the Gemini API",
       "kind": "feature",
       "keywords": [
-        "mid-conversation instructions"
+        "mid-conversation instructions",
+        "Gemini API"
       ],
       "members": [
         {
@@ -422,6 +523,15 @@
           "date": "2026-12-03",
           "points": 0,
           "comments": 0
+        },
+        {
+          "id": "hn:50785466",
+          "source": "hn",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+          "hn_url": "https://news.ycombinator.com/item?id=50785466",
+          "date": "2026-12-06",
+          "points": 99,
+          "comments": 35
         }
       ],
       "official": {
@@ -429,11 +539,51 @@
         "date": "2026-12-03"
       },
       "found": "2026-12-05",
-      "summary": null,
-      "analysis": null,
+      "summary": "Google announced a preview feature in the Gemini API allowing developers to update system instructions and tools mid-conversation without invalidating the prompt cache. The new Interactions API introduces a system_input step that takes precedence over user messages while keeping prior conversation turns cached to reduce cost and latency. This enables long-running agents to adapt dynamically to changing permissions and rules during a session.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-07",
+        "window": [
+          "2026-12-03",
+          "2026-12-06"
+        ],
+        "collected": 50,
+        "sent": 50,
+        "labeled": 40,
+        "off_topic": 10,
+        "by_source": {
+          "bluesky": 15,
+          "hn": 25
+        },
+        "counts": {
+          "positive": 16,
+          "negative": 7,
+          "mixed": 17
+        },
+        "shares": {
+          "positive": 0.4,
+          "negative": 0.175,
+          "mixed": 0.425
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "Commenters focused heavily on technical implementation details, architectural benefits for multi-turn agents, and comparisons to similar capabilities offered by other platforms. Overall reactions ranged from highly interested and appreciative of cache preservation to skeptical about novelty and potential use cases.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
       "date": "2026-12-03",
-      "attention": 0,
-      "listed": false
+      "attention": 99,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50785466",
+          "points": 99,
+          "comments": 35
+        }
+      ],
+      "page": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
     },
     "black-forest-labs-flux-3-1-image-model-release": {
       "id": "black-forest-labs-flux-3-1-image-model-release",
@@ -657,8 +807,8 @@
           "url": "https://www.anthropic.com/news/joint-statement-cryptography",
           "hn_url": "https://news.ycombinator.com/item?id=50775641",
           "date": "2026-12-06",
-          "points": 1197,
-          "comments": 791
+          "points": 1243,
+          "comments": 831
         }
       ],
       "official": {
@@ -700,7 +850,7 @@
         }
       },
       "date": "2026-12-03",
-      "attention": 1262,
+      "attention": 1308,
       "listed": true,
       "conversations": [
         {
@@ -860,7 +1010,7 @@
           "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
           "hn_url": "https://news.ycombinator.com/item?id=50775706",
           "date": "2026-12-05",
-          "points": 24,
+          "points": 25,
           "comments": 4
         }
       ],
@@ -903,7 +1053,7 @@
         }
       },
       "date": "2026-12-02",
-      "attention": 589,
+      "attention": 590,
       "listed": true,
       "conversations": [
         {
@@ -1444,8 +1594,8 @@
           "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
           "hn_url": "https://news.ycombinator.com/item?id=50704063",
           "date": "2026-11-30",
-          "points": 311,
-          "comments": 494
+          "points": 313,
+          "comments": 300
         }
       ],
       "official": {
@@ -1453,48 +1603,48 @@
         "date": "2026-11-30"
       },
       "found": "2026-12-01",
-      "summary": "OpenAI published a statement emphasizing that artificial intelligence should maximize human empowerment and ensure humanity maintains control of the future. The announcement proposes two core principles: establishing evolving limits on how intelligent superintelligence can become relative to humans, and requiring safety safeguards to be met before passing capability thresholds.",
+      "summary": "OpenAI published a statement outlining its core belief that humanity must remain in control of the future as artificial intelligence advances toward superintelligence. The company proposed establishing shared safety standards, which include evolving capability limits relative to humans and mandatory safeguards before crossing technological thresholds. For users, this vision points toward regulated development models overseen by industry leaders to address commercial, national, and human safety concerns.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-01",
+        "status": "final",
+        "analyzed": "2026-12-07",
         "window": [
           "2026-11-30",
-          "2026-11-30"
+          "2026-12-06"
         ],
-        "collected": 167,
+        "collected": 320,
         "sent": 120,
-        "labeled": 120,
-        "off_topic": 0,
+        "labeled": 119,
+        "off_topic": 1,
         "by_source": {
-          "bluesky": 4,
-          "hn": 116
+          "bluesky": 10,
+          "hn": 109
         },
         "counts": {
-          "positive": 14,
-          "negative": 47,
-          "mixed": 59
+          "positive": 0,
+          "negative": 56,
+          "mixed": 63
         },
         "shares": {
-          "positive": 0.1167,
-          "negative": 0.3917,
-          "mixed": 0.4917
+          "positive": 0.0,
+          "negative": 0.4706,
+          "mixed": 0.5294
         },
         "verdict": "Mostly negative",
-        "reaction_summary": "Commenters expressed deep skepticism about the motives behind the announcement, viewing it as a strategy to secure market dominance and lobbying advantage rather than a genuine safety measure. Many debated whether current power structures would allow ordinary people to retain control over advanced technology.",
+        "reaction_summary": "Commenters expressed widespread skepticism, viewing the announcement as a marketing ploy or an attempt at regulatory capture by corporate leaders to protect their commercial interests and financial moats. Many questioned who would actually wield control under these proposed safety standards, frequently voicing concerns over corporate power, inequality, and the centralization of technology.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-11-30",
-      "attention": 311,
+      "attention": 313,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50704063",
-          "points": 158,
-          "comments": 247
+          "points": 313,
+          "comments": 300
         }
       ],
       "page": "https://openai.com/index/people-must-remain-in-control-of-the-future/"
@@ -1514,8 +1664,8 @@
           "url": "https://netflixtechblog.com/how-netflix-turns-low-fidelity-media-into-production-grade-hdr-with-glownet-a13b8b1ae8da",
           "hn_url": "https://news.ycombinator.com/item?id=50704184",
           "date": "2026-11-30",
-          "points": 231,
-          "comments": 185
+          "points": 232,
+          "comments": 176
         }
       ],
       "official": {
@@ -1523,51 +1673,51 @@
         "date": "2026-11-30"
       },
       "found": "2026-12-01",
-      "summary": "Netflix announced GlowNet, an internal image and video enhancement model that converts low-fidelity, display-referred SDR media into uncompressed, high-fidelity, scene-referred HDR data. The system cleans up compression artifacts, increases bit depth, expands color gamut and dynamic range, and upscales resolution to 4K to help artists integrate older or generative footage into professional ACES pipelines.",
+      "summary": "Netflix introduced GlowNet, an artificial intelligence model designed to convert low-fidelity media into high-quality, scene-referred ACES data with improved dynamic range and bit depth. The tool is intended for professional workflows to help artists enhance source material during production rather than serve as a filter for end users.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-01",
+        "status": "final",
+        "analyzed": "2026-12-07",
         "window": [
           "2026-11-30",
-          "2026-11-30"
+          "2026-12-06"
         ],
-        "collected": 87,
-        "sent": 87,
-        "labeled": 86,
-        "off_topic": 1,
+        "collected": 185,
+        "sent": 120,
+        "labeled": 82,
+        "off_topic": 38,
         "by_source": {
-          "bluesky": 2,
-          "hn": 84
+          "bluesky": 6,
+          "hn": 76
         },
         "counts": {
-          "positive": 15,
-          "negative": 17,
-          "mixed": 54
+          "positive": 17,
+          "negative": 20,
+          "mixed": 45
         },
         "shares": {
-          "positive": 0.1744,
-          "negative": 0.1977,
-          "mixed": 0.6279
+          "positive": 0.2073,
+          "negative": 0.2439,
+          "mixed": 0.5488
         },
         "verdict": "Split",
-        "reaction_summary": "Commenters discussed the balance between modernizing older media and preserving original artistic intent and nostalgia, with some expressing frustration over closed-weight proprietary models and potential artificial hallucinations in video restoration.",
+        "reaction_summary": "Commenters discussed the merits and drawbacks of using AI for video restoration and upscaling, expressing a mix of curiosity about the technology, skepticism regarding visual artifacts, and strong opinions on preserving original artistic intent.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-11-30",
-      "attention": 231,
+      "attention": 232,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50704184",
-          "points": 131,
-          "comments": 101
+          "points": 232,
+          "comments": 176
         }
       ],
-      "page": "https://netflixtechblog.com/how-netflix-turns-low-fidelity-media-into-production-grade-hdr-with-glownet-a13b8b1ae8da"
+      "page": null
     },
     "mistral-mistral-multimodal-embed": {
       "id": "mistral-mistral-multimodal-embed",
@@ -1707,8 +1857,8 @@
           "url": "https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud",
           "hn_url": "https://news.ycombinator.com/item?id=50701430",
           "date": "2026-11-30",
-          "points": 169,
-          "comments": 72
+          "points": 170,
+          "comments": 60
         }
       ],
       "official": {
@@ -1716,58 +1866,58 @@
         "date": "2026-11-30"
       },
       "found": "2026-12-01",
-      "summary": "Anthropic has made its Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 models available for cyber defense to verified U.S. public sector security teams through Amazon Bedrock in AWS GovCloud (US). This marks the first time Mythos is accessible in GovCloud, allowing approved organizations to handle ITAR-compliant workloads. Eligible agencies must apply through the Cyber Verification Program to use these models for identifying and fixing software vulnerabilities.",
+      "summary": "Anthropic has made its advanced cybersecurity and reasoning models, including Claude Mythos 5.2, available for verified U.S. public sector security teams through Amazon Bedrock in AWS GovCloud. Approved organizations must undergo a Cyber Verification Program to access these tools for finding and fixing software vulnerabilities in ITAR-compliant environments. This deployment helps government agencies proactively secure critical infrastructure and services against sophisticated cyber threats.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-01",
+        "status": "final",
+        "analyzed": "2026-12-07",
         "window": [
           "2026-11-30",
-          "2026-11-30"
+          "2026-12-06"
         ],
-        "collected": 100,
-        "sent": 100,
-        "labeled": 68,
-        "off_topic": 32,
+        "collected": 253,
+        "sent": 120,
+        "labeled": 58,
+        "off_topic": 62,
         "by_source": {
-          "bluesky": 26,
-          "hn": 42
+          "bluesky": 25,
+          "hn": 33
         },
         "counts": {
-          "positive": 10,
-          "negative": 20,
-          "mixed": 38
+          "positive": 16,
+          "negative": 11,
+          "mixed": 31
         },
         "shares": {
-          "positive": 0.1471,
-          "negative": 0.2941,
-          "mixed": 0.5588
+          "positive": 0.2759,
+          "negative": 0.1897,
+          "mixed": 0.5345
         },
-        "verdict": "Mostly negative",
-        "reaction_summary": "Commenters expressed a mix of skepticism, frustration over recent security controversies and hype surrounding model capabilities, and practical discussions about API pricing, verification hurdles, and vulnerability remediation capacity.",
+        "verdict": "Leaning positive",
+        "reaction_summary": "Commenters discussed the practical challenges of handling the massive volume of vulnerabilities these models uncover, alongside debates surrounding government access compliance and recent cryptography research hype.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-11-30",
-      "attention": 169,
+      "attention": 170,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50701430",
-          "points": 143,
-          "comments": 48
+          "points": 170,
+          "comments": 60
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/dustinvolz.bsky.social/post/3n3kbk2ongs2k",
-          "points": 14
+          "url": "https://bsky.app/profile/mrsdeborahlynn.bsky.social/post/3n3ucuqbf4s24",
+          "points": 9
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/coolhand.bsky.social/post/3n3kgl26bhk2d",
-          "points": 13
+          "url": "https://bsky.app/profile/opfuchs.gay/post/3n3rw5mgkz22f",
+          "points": 9
         }
       ],
       "page": "https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud"
@@ -1797,34 +1947,34 @@
         "date": "2026-11-30"
       },
       "found": "2026-12-01",
-      "summary": "Anthropic released research detailing a theoretical quantum algorithm targeting lattice-based cryptography standards like ML-KEM and ML-DSA. Experts confirmed that while the math presents an interesting academic challenge, executing the attack requires computational resources far beyond current or near-future capabilities and poses no immediate threat to digital security.",
+      "summary": "Anthropic announced new quantum algorithms that achieve quasi-polynomial speedups on specific structured lattices. Experts note the method is theoretical and currently impractical for breaking existing post-quantum cryptography standards like ML-KEM and ML-DSA. The research highlights the potential for AI systems to generate advanced mathematical insights.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-02",
+        "status": "final",
+        "analyzed": "2026-12-07",
         "window": [
           "2026-11-30",
-          "2026-12-01"
+          "2026-12-06"
         ],
-        "collected": 383,
+        "collected": 453,
         "sent": 120,
-        "labeled": 109,
-        "off_topic": 11,
+        "labeled": 97,
+        "off_topic": 23,
         "by_source": {
-          "bluesky": 67,
-          "hn": 42
+          "bluesky": 60,
+          "hn": 37
         },
         "counts": {
-          "positive": 33,
-          "negative": 14,
-          "mixed": 62
+          "positive": 17,
+          "negative": 29,
+          "mixed": 51
         },
         "shares": {
-          "positive": 0.3028,
-          "negative": 0.1284,
-          "mixed": 0.5688
+          "positive": 0.1753,
+          "negative": 0.299,
+          "mixed": 0.5258
         },
-        "verdict": "Mostly positive",
-        "reaction_summary": "Commentators expressed a mix of amusement at the dramatic hype surrounding the paper and relief that the findings remain purely theoretical. Many focused on explaining the astronomical computational scale required for the attack to reassure the public that current encryption and digital assets are entirely safe.",
+        "verdict": "Leaning negative",
+        "reaction_summary": "The public reacted with a mix of excitement, anxiety, and frustration over sensationalized rumors, with many debating the security implications of AI-driven mathematical breakthroughs.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
@@ -1837,18 +1987,18 @@
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50707904",
-          "points": 311,
-          "comments": 162
+          "points": 313,
+          "comments": 163
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/grapheneos.org/post/3n3jy45q6yc2z",
-          "points": 66
+          "url": "https://bsky.app/profile/segyges.bsky.social/post/3n3qgajssls2q",
+          "points": 130
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/ritchietorres.bsky.social/post/3n3mc53tfbk2d",
-          "points": 21
+          "url": "https://bsky.app/profile/alphaxiv.org/post/3n3kw4sefac2v",
+          "points": 11
         }
       ],
       "page": null
@@ -2685,6 +2835,15 @@
           "url": "https://about.fb.com/news/2026/11/muse-now-available-in-the-uk-muse-does-the-work-you-stay-in-control/",
           "hn_url": null,
           "date": "2026-11-24",
+          "points": 0,
+          "comments": 0
+        },
+        {
+          "id": "feed:https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu",
+          "source": "feed",
+          "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+          "hn_url": null,
+          "date": "2026-12-07",
           "points": 0,
           "comments": 0
         }
