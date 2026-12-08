@@ -252,6 +252,11 @@ so Claude Code and Antigravity read the same files. On Windows, enable symlinks 
   (fixed order, conversation-not-quality note).
 - No tracking scripts: the only script is `site/static/theme.js` (light/dark toggle).
 - Share images are always light (`og.py`).
+- Fonts: the site serves Latin-subset WOFF2 copies (all preloaded, so pages never paint in a
+  fallback font first); the TTFs in `site/fonts/` are only for share images. After changing a
+  font, regenerate its WOFF2 with `pyftsubset` (fonttools + brotli), keeping `--layout-features='*'`
+  and the Latin + punctuation unicode range, e.g.
+  `.venv/bin/pyftsubset site/fonts/Inter.ttf --unicodes="U+0000-00FF,U+2000-206F,U+2190-21FF,U+20AC,U+2122,U+2212" --layout-features='*' --flavor=woff2 --output-file=site/fonts/Inter.woff2`.
 - The theme switch matches traviszane.com's control (moon/sun, glowing accent on the selected
   one), without its "Slot" labels.
 - Automatic briefings use only the findings' pre-formatted numbers; the page is labeled

@@ -52,6 +52,10 @@ def test_builds_with_real_data(project, repo, tmp_path):
     assert Image.open(out / "apple-touch-icon.png").size == (180, 180)
     assert "https://eyesonai.traviszane.com/mood/" in (out / "sitemap.xml").read_text()
     assert (out / "assets" / "tokens.css").read_text().count("--accent:") == 3  # light, dark x2
+    for font in ("Anton-Regular", "Inter", "JetBrainsMono"):  # small WOFF2s, all preloaded: no font flash
+        assert f'<link rel="preload" href="/fonts/{font}.woff2" as="font"' in home
+        assert (out / "fonts" / f"{font}.woff2").stat().st_size < 150_000
+    assert not list((out / "fonts").glob("*.ttf")) and ".ttf" not in (out / "assets" / "tokens.css").read_text()
     assert home.count("<script") == 1 and '<script src="/assets/theme.js">' in home  # no trackers
 
 

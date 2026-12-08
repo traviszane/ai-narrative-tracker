@@ -51,6 +51,9 @@ class Site:
                                autoescape=select_autoescape(["html"]), trim_blocks=True, lstrip_blocks=True)
         self.env.globals.update(site_name=SITE_NAME, base_url=BASE_URL, nav=NAV, author=AUTHOR,
                                 repo_url=REPO_URL, pct=pct, short=short, year=date.today().year)
+        tokens = json.loads((self.site_dir / "design-tokens.json").read_text())
+        # Every font is preloaded so it arrives before the first paint (no fallback-font flash).
+        self.env.globals["font_preloads"] = [f"/fonts/{web_font(f)}" for f in tokens["font"].values()]
         self.mood = load(data / "series" / "mood.json", {}) or {}
         self.bubble = load(data / "series" / "bubble.json", {}) or {}
         self.slop = load(data / "series" / "slop.json", {}) or {}
@@ -403,7 +406,8 @@ class Site:
         (self.out / "assets" / "tokens.css").write_text(tokens_css(tokens))
         for f in (self.site_dir / "static").iterdir():
             shutil.copy(f, self.out / "assets" / f.name)
-        shutil.copytree(self.site_dir / "fonts", self.out / "fonts")
+        # WOFF2 for the site; the TTFs stay in site/fonts/ for the share images only.
+        shutil.copytree(self.site_dir / "fonts", self.out / "fonts", ignore=shutil.ignore_patterns("*.ttf"))
         for icon in ("favicon.ico", "apple-touch-icon.png"):  # same mark as traviszane.com
             shutil.copy(self.site_dir / icon, self.out / icon)
 
@@ -460,6 +464,11 @@ def external_links_new_tab(html: str) -> str:
     return _ANCHOR.sub(fix, html)
 
 
+def web_font(f: dict) -> str:
+    """The site serves Latin-subset WOFF2 copies of the fonts (the TTFs are for share images)."""
+    return Path(f["file"]).with_suffix(".woff2").name
+
+
 def tokens_css(tokens: dict) -> str:
     def block(colors: dict) -> str:
         return "".join(f"--{k}:{v};" for k, v in colors.items())
@@ -471,7 +480,7 @@ def tokens_css(tokens: dict) -> str:
         root.extend(f"--{group}-{k}:{v};" for k, v in tokens[group].items())
     dark = block(tokens["color"]["dark"]) + "color-scheme:dark;"
     faces = "".join(
-        f"@font-face{{font-family:'{f['family']}';src:url(/fonts/{f['file']}) format('truetype');"
+        f"@font-face{{font-family:'{f['family']}';src:url(/fonts/{web_font(f)}) format('woff2');"
         f"font-weight:{'100 900' if role != 'display' else '400'};font-display:swap}}" for role, f in fonts.items())
     return (f"/* Generated from site/design-tokens.json. Edit that file, not this one. */\n{faces}\n"
             f":root{{{''.join(root)}}}\n"
