@@ -145,6 +145,11 @@ td{font-variant-numeric:tabular-nums}
 .archive li{padding:var(--space-3) 0;border-top:1px solid var(--rule)}
 .archive time{font:var(--size-xs) var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em;display:block}
 .archive a{font-weight:600;text-decoration:none}
+.archive .tag{margin-right:var(--space-3)}
+.archive .quiet{color:var(--muted)}
+.tag{font:var(--size-xs) var(--font-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.tag-auto,.tag-spike{color:var(--accent)}
+.auto-label{margin-top:var(--space-3)}
 .empty{padding:var(--space-7) 0;color:var(--muted)}
 
 /* Footer */

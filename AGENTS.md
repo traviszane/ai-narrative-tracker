@@ -82,8 +82,10 @@ TRACKER_PROVIDER=gemini make eval
 | `src/tracker/web/` | Website build: `build.py` (pages), `findings.py` (headline sentences), `charts.py` (SVG), `og.py` (share images) |
 | `site/design-tokens.json` | Shared colors, fonts, sizes, spacing (matched to traviszane.com); the build generates `tokens.css` |
 | `site/templates/`, `site/static/`, `site/fonts/`, `site/content/about.md` | Page templates, CSS and theme toggle, self-hosted OFL fonts, About text |
-| `briefings/YYYY-MM-DD.md` | Weekly briefings; `#` title on the first line. Drafted by AI, edited and merged by the owner |
-| `src/tracker/briefing.py` | Briefing drafter: public facts → one `ask("draft_briefing")` → draft file + PR description, with number and link checks |
+| `briefings/YYYY-MM-DD.md`, `-spike.md` | Briefings; `#` title on the first line. Automatic ones carry an `<!-- eyesonai: {...} -->` metadata line; files without it are the owner's and win for their week. `unpublished/` = taken down |
+| `src/tracker/autobrief.py` | Automatic briefings and spike notes: significance check, ranking, one `ask("auto_briefing")`, number/claim/style checks, template fallback, `data/briefings/log.json` |
+| `src/tracker/notify.py`, `takedown.py` | GitHub issue after each automatic publish (text, LinkedIn draft, takedown label); moving a briefing to `briefings/unpublished/` |
+| `src/tracker/briefing.py` | Manual strategist draft for the owner: public facts → one `ask("draft_briefing")` → PR |
 | `_site/` | Gitignored build output |
 | `tests/` | pytest suite; no network. `tests/fixtures/` = recorded response shapes, synthetic text |
 | `.agents/skills/` | Agent Skills (`<skill>/SKILL.md`); `.claude/skills` is a symlink to it |
@@ -100,8 +102,11 @@ TRACKER_PROVIDER=gemini make eval
 4. **Tests must pass before every commit.** Run `make test`. The pre-commit hook enforces this
    once `make setup` has run. Tests never touch the network; use the `fake` provider.
 5. **No scraping of LinkedIn, X or Reddit**, by any method.
-6. **Nothing posts publicly without human approval.** Code may draft posts, emails or messages
-   into `data/`; a human publishes them.
+6. **Nothing posts to social media or sends messages automatically.** Code may draft posts, emails
+   or messages; a human sends them. The one automatic publish is the site's own briefings
+   (`autobrief.py`): only under the `[briefings]` rules, only after the number and style checks
+   (else the numbers-only template), always labeled "Auto-generated from Eyes on AI data", with
+   a GitHub issue to the owner and a takedown workflow. Never widen this without the owner.
 7. **Private data never goes in the repo.** Secrets live in `.env` (gitignored) and GitHub Actions
    secrets. Personal files go in `private/`. Never print or log API keys.
 8. Models and paths are set in `config.toml`, never hard-coded.
@@ -249,17 +254,24 @@ so Claude Code and Antigravity read the same files. On Windows, enable symlinks 
 - Share images are always light (`og.py`).
 - The theme switch matches traviszane.com's control (moon/sun, glowing accent on the selected
   one), without its "Slot" labels.
-- Briefing drafts use only `briefing.collect_facts()` (public numbers, pre-formatted) and must
-  pass through a pull request the owner edits; flagged numbers and links are listed in the PR.
+- Automatic briefings use only the findings' pre-formatted numbers; the page is labeled
+  "Auto-generated from Eyes on AI data" with a link to `/methodology/#briefings`, shows the chart
+  behind each finding, and quiet weeks are listed on `/briefing/`. The home headline is the
+  latest briefing or spike note from the last 7 days, else the biggest current measure.
+- House style for anything automatic: what moved and by how much; no causes, no rankings or
+  winners/losers, no hype (`autobrief.check_style`). Same method for every company.
 
 ## GitHub Actions
 
 - `test.yml`: `make setup && make test` on every push and pull request.
-- `briefing.yml`: Mondays 10:00 UTC (and by hand): drafts the briefing and opens a pull request
-  assigned to the owner. Merging publishes; closing skips. Never merge it automatically (rule 6).
-- `pages.yml`: builds and deploys the website after each `daily` run, on push to `main`, and by
-  hand.
+- `briefing.yml`: by hand only: a strategist draft as a pull request for the owner to edit.
+- `takedown.yml`: the owner adds the `takedown` label to a notification issue (or runs it with a
+  file name): moves the briefing to `briefings/unpublished/`, commits, closes the issue.
+- `pages.yml`: builds and deploys the website after each `daily` or `takedown` run, on push to
+  `main`, and by hand.
 - `daily.yml`: daily at 07:23 UTC (off-peak) and on manual trigger (optional `backfill` input).
   Runs the pipeline with the `GEMINI_API_KEY`, `BLUESKY_HANDLE` and `BLUESKY_APP_PASSWORD`
   secrets (falls back to the fake provider if the Gemini secret is missing), uploads `data/raw/`
-  as a 90-day artifact, then commits new files in `data/`.
+  as a 90-day artifact, runs `tracker.autobrief` (weekly check on Fridays, spike notes any day),
+  commits `data/` and `briefings/`, then opens notification issues (`tracker.notify`) and closes
+  week-old ones.

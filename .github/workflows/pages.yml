@@ -2,12 +2,12 @@ name: pages
 
 # Builds the Eyes on AI website and deploys it to GitHub Pages (eyesonai.traviszane.com).
 # Runs after every nightly data run (its data commit is pushed with GITHUB_TOKEN, which does not
-# trigger push workflows, hence workflow_run), on every push to main, and by hand.
+# trigger push workflows, hence workflow_run), after a takedown, on every push to main, and by hand.
 on:
   push:
     branches: [main]
   workflow_run:
-    workflows: [daily]
+    workflows: [daily, takedown]
     types: [completed]
   workflow_dispatch:
 

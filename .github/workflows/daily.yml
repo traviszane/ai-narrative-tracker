@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  issues: write # notification issues for automatic briefings
 
 concurrency:
   group: daily
@@ -48,11 +49,20 @@ jobs:
           path: data/raw/
           retention-days: 90
           if-no-files-found: ignore
+      # Automatic briefings and spike notes: published only when the data shows something
+      # important ([briefings] in config.toml). Fridays run the weekly check; every day can
+      # publish a spike note. A failure here never loses the night's data.
+      - name: Automatic briefing
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TRACKER_PROVIDER: ${{ secrets.GEMINI_API_KEY != '' && 'gemini' || 'fake' }}
+        run: .venv/bin/python -m tracker.autobrief --notify-file notify.json
       - name: Commit new data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/
+          git add data/ briefings/
           if git diff --cached --quiet; then
             echo "No new data."
             exit 0
@@ -63,3 +73,15 @@ jobs:
             sleep 10
           done
           exit 1
+      # Only after the push succeeded, so every link in the issue works.
+      - name: Notify the owner
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .venv/bin/python -m tracker.notify send notify.json
+      - name: Close week-old notification issues
+        if: always()
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .venv/bin/python -m tracker.notify close-old

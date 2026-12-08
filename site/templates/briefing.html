@@ -3,20 +3,23 @@
 {% if briefing %}
 <article class="prose" aria-labelledby="bt">
   <header class="page-head">
-    <p class="kicker">Weekly briefing · <time datetime="{{ briefing.date }}">{{ short(briefing.date) }}, {{ briefing.date[:4] }}</time> · by {{ author.name }}</p>
+    <p class="kicker"><span class="tag tag-{{ briefing.type }}">{{ briefing.type_name }}</span> · <time datetime="{{ briefing.date }}">{{ short(briefing.date) }}, {{ briefing.date[:4] }}</time>{% if briefing.type == "owner" %} · by {{ author.name }}{% endif %}</p>
     <h1 id="bt">{{ briefing.title }}</h1>
+    {% if briefing.type in ("auto", "spike") %}<p class="note auto-label">Auto-generated from Eyes on AI data{% if briefing.period %} ({{ briefing.period }}){% endif %} · <a href="/methodology/#briefings">How this works</a></p>{% endif %}
   </header>
   {{ briefing.html | safe }}
+  {% for c in briefing.charts or [] %}{{ c | safe }}{% endfor %}
 </article>
 {% else %}
-<header class="page-head"><p class="kicker">Weekly briefing</p><h1>The first briefing is on its way</h1>
-<p class="lede">Each week, {{ author.name }} writes a short read on what moved in how people talk about AI.</p></header>
+<header class="page-head"><p class="kicker">Briefings</p><h1>No briefing yet</h1>
+<p class="lede">A briefing is published automatically when the data shows something important.</p></header>
 {% endif %}
 {% if archive|length > (1 if briefing else 0) %}
 <section class="block" aria-labelledby="arch">
   <h2 id="arch">All briefings</h2>
+  <p class="note">Automatic briefings appear only in weeks when a measure moves beyond its usual range (<a href="/methodology/#briefings">the rules</a>). Spike notes cover a single unusual day. Quiet weeks are listed too.</p>
   <ul class="archive">
-  {% for b in archive %}<li><time datetime="{{ b.date }}">{{ short(b.date) }}, {{ b.date[:4] }}</time><a href="{{ b.url }}">{{ b.title }}</a></li>{% endfor %}
+  {% for b in archive %}<li><time datetime="{{ b.date }}">{{ short(b.date) }}, {{ b.date[:4] }}</time><span class="tag tag-{{ b.type }}">{{ b.type_name }}</span>{% if b.url %}<a href="{{ b.url }}">{{ b.title }}</a>{% else %}<span class="quiet">{{ b.title }}</span>{% endif %}</li>{% endfor %}
   </ul>
 </section>
 {% endif %}

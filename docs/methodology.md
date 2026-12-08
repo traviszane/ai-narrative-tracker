@@ -170,6 +170,46 @@ highest-scoring on-topic posts behind it, in
 `data/spikes/<date>.json`.
 These settings are in the `[spikes]` section of `config.toml`.
 
+## Briefings
+
+Briefings are published **only when the data shows something important**, and they are written
+from aggregated numbers alone. Every Friday, after the nightly run, we check the 7 days ending
+Thursday. A week qualifies when **any** of these holds:
+
+- **Change:** a share on any page (Bubble Meter stance and subject, Slop Index "where", Mood
+  Index sentiment and framing, overall and per topic) moved **5 percentage points or more**
+  from the week before, with at least **100** labeled posts in both weeks.
+- **Baseline:** a share or a weekly post count is **2 or more standard deviations** from its
+  average over up to **8** earlier weeks. This rule waits until **4** earlier weeks exist, and
+  shares need **100** labeled posts in the week.
+- **Launch:** an announcement with at least **500** Hacker News points finished its 7-day
+  reaction read that week.
+- **Spike:** a spike that week (see the spike rule) was **3 or more standard deviations** above
+  its baseline, with at least **30** posts.
+
+Findings are ranked by how many times over its threshold each one is (a 10-point move counts as
+2×, a 3-standard-deviation baseline move as 1.5×) and the top **1 to 3** are kept. In a quiet
+week nothing is published; the Briefings page lists the week as "Quiet week: no measure moved
+beyond its usual range". The minimum-sample rule applies throughout, and every company topic
+is measured the same way.
+
+**Drafting.** Gemini gets only the findings' numbers, pre-formatted (never post text), and
+writes a headline with the main number and 2-3 short paragraphs (150-250 words) in a neutral
+style: what moved and by how much, no guesses at causes, no company rankings or winners and
+losers, no hype words. A **spike note** covers one unusual day the same way in 60-100 words, at
+most 1 a day and 3 a week.
+
+**The number check.** Before anything is published, every number in the draft is extracted and
+compared with the computed findings: each paragraph may use only its own finding's numbers, and
+its direction words (rose, fell) must agree with the data. The wording is checked for causal
+claims, rankings, hype words, quotes and links, and the length is checked. If anything fails,
+the draft is thrown away and a plain template built only from the numbers is published instead.
+
+Every automatic briefing and note is labeled "Auto-generated from Eyes on AI data" and links
+here. If the site's owner writes a briefing for a week, his is published and nothing is
+generated. The thresholds are in the `[briefings]` section of `config.toml`; every weekly check
+is recorded in `data/briefings/log.json`.
+
 ## Time windows
 
 Every day is a UTC calendar day (00:00 to 24:00). Each source decides which day a post falls on

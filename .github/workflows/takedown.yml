@@ -1,0 +1,65 @@
+name: takedown
+
+# Takes an automatic briefing or spike note off the site: moves it to briefings/unpublished/ and
+# rebuilds the site (pages.yml runs after this workflow). Two ways to start it:
+# - one click: add the "takedown" label to the notification issue (only the owner's label counts);
+# - Actions → takedown → Run workflow, with the file name (e.g. 2026-12-11.md).
+on:
+  issues:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "Briefing file in briefings/, e.g. 2026-12-11.md or 2026-12-09-spike.md"
+        required: true
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: daily # never at the same time as the nightly run, which also commits
+  cancel-in-progress: false
+
+jobs:
+  takedown:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.label.name == 'takedown' &&
+       contains(github.event.issue.labels.*.name, 'auto-briefing') &&
+       github.actor == github.repository_owner)
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      # Passed through the environment, never pasted into the script.
+      FILE_INPUT: ${{ inputs.file }}
+      ISSUE_BODY: ${{ github.event.issue.body }}
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: make setup
+      - name: Move the file
+        id: move
+        run: |
+          FILE="$FILE_INPUT"
+          if [ -z "$FILE" ]; then
+            FILE=$(.venv/bin/python -c 'import os; from tracker.takedown import from_issue; print(from_issue(os.environ["ISSUE_BODY"]) or "")')
+          fi
+          .venv/bin/python -m tracker.takedown "$FILE"
+          echo "file=$FILE" >> "$GITHUB_OUTPUT"
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A briefings/ data/briefings/
+          git commit -m "takedown: ${{ steps.move.outputs.file }}"
+          for attempt in 1 2 3; do
+            git pull --rebase && git push && break
+            sleep 10
+          done
+      - name: Close the issue
+        if: github.event_name == 'issues'
+        run: gh issue close "$ISSUE_NUMBER" --comment "Taken down: moved to briefings/unpublished/. The site rebuilds in a few minutes."

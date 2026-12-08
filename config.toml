@@ -75,3 +75,24 @@ launch_sources = "launches/sources.toml"  # Launches page: discovery and reactio
 data = "data"
 raw = "data/raw"       # gitignored; uploaded as a GitHub Actions artifact instead
 evals = "evals/examples.jsonl"
+
+[briefings]
+# Automatic briefings (src/tracker/autobrief.py). Published only when the data shows something
+# important; see docs/methodology.md#briefings. false = dry run: decide and draft, write nothing.
+auto_publish = true
+weekday = "friday"          # weekly check, after that morning's nightly run; covers the 7 days to yesterday
+share_change_pp = 5.0       # A: a share moved this many percentage points week over week ...
+min_items_change = 100      # ... with at least this many labeled items in both weeks
+z_baseline = 2.0            # B: a measure this many standard deviations from its weekly baseline ...
+baseline_weeks = 8          # ... of up to this many earlier weeks ...
+min_baseline_weeks = 4      # ... and only once this many exist
+min_items_z = 100           # ... with at least this many labeled items this week (shares)
+launch_min_points = 500     # C: a launch with this much HN attention finished its 7-day read
+spike_z = 3.0               # D: a spike this many standard deviations above its baseline ...
+spike_min_count = 30        # ... with at least this many items
+max_findings = 3            # keep the top 1-3 findings, ranked by how far past their threshold
+briefing_words = [150, 250]
+note_words = [60, 100]
+notes_per_day = 1           # spike notes
+notes_per_week = 3
+issue_days_open = 7         # notification issues close automatically after this many days

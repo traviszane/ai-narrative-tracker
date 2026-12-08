@@ -4,9 +4,10 @@ name: briefing
 # opens a pull request assigned to Travis. GitHub notifies him (email and the mobile app). He edits
 # the draft in the PR and merges it to publish; closing the PR skips the week.
 # Monthly instead? Change the cron to "0 10 1 * *" and DAYS to 30.
+# Retired as a schedule: briefings are now automatic (tracker.autobrief, in daily.yml). This
+# strategist draft still runs by hand when the owner wants to write one himself; a briefing he
+# merges for a week wins over the automatic one.
 on:
-  schedule:
-    - cron: "0 10 * * 1" # Mondays 10:00 UTC, after the 07:23 daily run
   workflow_dispatch:
     inputs:
       days:

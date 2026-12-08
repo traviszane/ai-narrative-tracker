@@ -1,11 +1,12 @@
-# Weekly briefings
+# Briefings
 
-One Markdown file per week, named `YYYY-MM-DD.md` (the date you publish). The first line is the
-title, as a `#` heading. See the "Write this week's briefing" section in the repo README.
-Files with any other name (like this one) are ignored by the site.
+One Markdown file per briefing. The first line is the title, as a `#` heading. Files with any
+other name (like this one) are ignored by the site, and so is `unpublished/` (taken-down ones).
 
-Drafts arrive as a pull request every Monday in four parts: a headline, the synthesis (the week's
-pages read as one story), "What this means for AI teams", and a Signal of the week picked from
-well-received Launches. When nothing qualifies, the draft has a `TASTEMAKER PICK` comment: replace
-it with your own pick or delete the section. The PR lists any number that doesn't match the
-week's facts and any banned phrasing to rewrite.
+- `YYYY-MM-DD.md` with an `<!-- eyesonai: ... -->` line: an automatic briefing (written by
+  `tracker.autobrief` in weeks when the data shows something important).
+- `YYYY-MM-DD-spike.md`: an automatic spike note.
+- `YYYY-MM-DD.md` without that line: written by the owner. One dated in a week wins over the
+  automatic briefing for that week.
+
+See "How auto briefings work" in the repo README.

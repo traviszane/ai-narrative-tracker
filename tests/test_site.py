@@ -64,7 +64,7 @@ def test_builds_with_empty_data(project, repo, tmp_path):
     assert "collecting its first week" in (out / "index.html").read_text()
     assert "no data yet" in (out / "mood" / "index.html").read_text()
     assert "No announcements with enough discussion" in (out / "launches" / "index.html").read_text()
-    assert "first briefing is on its way" in (out / "briefing" / "index.html").read_text()
+    assert "No briefing yet" in (out / "briefing" / "index.html").read_text()
     assert Image.open(out / "og" / "home.png").size == (1200, 630)
 
 

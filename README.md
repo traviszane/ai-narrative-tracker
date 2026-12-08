@@ -29,7 +29,8 @@ We publish counts and links, never quotes from posts. See the
 | `data/labels/<module>/<date>.json` | Per-post source, link, date and labels (no text) |
 | `data/spikes/<date>.json` | Labels well above their 14-day baseline, with top links |
 | `data/series/mood.json` | Mood Index per topic, plus daily doom share, utopia share and balance |
-| `briefings/YYYY-MM-DD.md` | Weekly briefings (written by hand) |
+| `briefings/YYYY-MM-DD.md` | Briefings: automatic ones (weeks when something moved), spike notes (`-spike.md`) and your own |
+| `data/briefings/log.json` | Every weekly check (published, quiet, yours, taken down) and spike note |
 | `data/launches/launches.json` | Launches: announcements, summaries, reaction counts and conversation links (no post text) |
 
 Updated daily at about 07:23 UTC by GitHub Actions.
@@ -57,34 +58,55 @@ tokens). `make serve` builds it and serves it at http://localhost:8766. GitHub A
 (`.github/workflows/pages.yml`) rebuilds and deploys it after every nightly data run and on every
 push to `main`.
 
-## Write this week's briefing
+## How auto briefings work, and how to override or take one down
 
-**Every Monday at 10:00 UTC an AI draft arrives as a pull request** assigned to you, so GitHub
-notifies you by email and in the GitHub mobile app. (Make sure notifications are on: GitHub →
-Settings → Notifications → "Participating, @mentions and custom" → Email and/or GitHub Mobile.)
+**You never have to write a briefing.** Every Friday, after the nightly run, the tracker checks
+the 7 days to Thursday against the rules in `[briefings]` in `config.toml` (the full method is
+on the [methodology page](https://eyesonai.traviszane.com/methodology/#briefings)):
 
-1. Open the pull request ("Briefing draft: YYYY-MM-DD"). Its description lists any numbers
-   that don't match the week's data, plus the facts the draft was written from.
-2. Edit the draft: **Files changed** → **⋯** → **Edit file** (or check out the branch locally).
-   Make it yours, and delete the `<!-- AI draft ... -->` line. Read it for meaning as well as
-   numbers: the automatic check can't tell whether a number is attached to the right thing.
-3. **Merge** to publish. The site rebuilds in about two minutes: the newest briefing shows at
-   `/briefing/`, it gets its own page (`/briefing/YYYY-MM-DD/`) and share image, and older
-   ones move to the archive.
-4. Not this week? Close the pull request. Nothing is published.
+- a share on any page moved **5+ points** week over week, with **100+** labeled posts both weeks;
+- a measure is **2+ standard deviations** from its baseline of up to 8 earlier weeks (needs 4);
+- a launch with **500+** Hacker News points finished its 7-day reaction read;
+- a spike this week was **3+ standard deviations** above its baseline, with **30+** posts.
 
-The draft is written by Gemini (1 request, inside the daily cap) from the public numbers only,
-following `prompts/draft_briefing.md` (your voice, banned AI phrasing, exact numbers, no quotes
-from posts, companies never ranked). To get a draft now: **Actions → briefing → Run workflow**.
-Monthly instead of weekly: in `.github/workflows/briefing.yml` set the cron to `0 10 1 * *` and
-`days` to 30.
+If nothing qualifies, it's a quiet week: no briefing, just a "Quiet week" line on the Briefings
+page. If something does, the top 1-3 findings (ranked by how far past their threshold they
+are) go to Gemini as numbers only, never post text. Gemini drafts 150-250 words in a neutral
+house style. Every number in the draft is checked against the data, its direction words against
+the finding, and its wording against the style rules (no causes, no rankings, no hype). Any
+miss and a plain template built from the numbers is published instead. On any day, a spike of
+3+ standard deviations and 30+ posts gets a 60-100 word **spike note** the same way (at most 1 a
+day and 3 a week). Everything automatic is labeled "Auto-generated from Eyes on AI data". About
+1 Gemini request per publish, at most about 5 a week, inside the daily cap and logged in
+`data/runs/`.
 
-**Writing one yourself:** create `briefings/YYYY-MM-DD.md` (today's date), start it with a
-`#` title line (it becomes the page title and the share-image headline), write in Markdown,
-preview with `make serve`, then commit and push:
+**After each publish you get a GitHub issue** (assigned to you, so GitHub emails you) with the
+text and its link, a LinkedIn draft in your voice with the link for the first comment, and the
+takedown button. Nothing ever posts to social media; you post it yourself if you want to. The
+issue closes itself after 7 days.
+
+**Take one down:** add the `takedown` label to its issue. The `takedown` workflow moves the
+file to `briefings/unpublished/` and rebuilds the site in a few minutes. (Or **Actions →
+takedown → Run workflow** with the file name, e.g. `2026-12-11.md`.) To put it back, move the
+file back into `briefings/` and push.
+
+**Override with your own:** commit `briefings/YYYY-MM-DD.md` dated in that week (Friday through
+the next Thursday, before the Friday run) and nothing is generated for it. Start it with a `#`
+title line, write in Markdown, preview with `make serve`:
 
 ```bash
-git add briefings/2026-11-30.md && git commit -m "Briefing: 2026-11-30" && git push
+git add briefings/2026-12-11.md && git commit -m "Briefing: 2026-12-11" && git push
+```
+
+Want an AI draft in your voice to start from? **Actions → briefing → Run workflow** opens a
+pull request with a strategist draft (`prompts/draft_briefing.md`); edit and merge it.
+
+**Turn it off or tune it:** `[briefings]` in `config.toml`: `enabled = false` stops it,
+`auto_publish = false` makes it a dry run, and the thresholds are all there. See what it would
+have done on past data (writes nothing):
+
+```bash
+TRACKER_PROVIDER=gemini .venv/bin/python -m tracker.autobrief --history
 ```
 
 Counts and links only: don't quote individual posts in a briefing, the same rule as the rest of

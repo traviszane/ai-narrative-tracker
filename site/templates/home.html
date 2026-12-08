@@ -4,6 +4,7 @@
   <p class="kicker">{{ headline.kicker }}</p>
   <h1 id="headline">{{ headline.sentence }}</h1>
   {% if headline.detail %}<p class="lede">{{ headline.detail }}</p>{% endif %}
+  {% if headline.extra.href %}<p><a class="more" href="{{ headline.extra.href }}">Read the {{ headline.kicker.split(' · ')[0] | lower }} →</a></p>{% endif %}
   {% if feature %}
   <ul class="legend" aria-hidden="true"><li class="accent">Doom framing</li><li>Utopia framing</li></ul>
   {{ feature | safe }}

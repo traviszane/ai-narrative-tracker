@@ -33,11 +33,14 @@ REPO_URL = "https://github.com/traviszane/ai-narrative-tracker"
 AUTHOR = {"name": "Travis Zane", "site": "https://traviszane.com",
           "linkedin": "https://www.linkedin.com/in/traviszane/", "x": "https://x.com/travontheweb"}
 NAV = [("/mood/", "Mood Index"), ("/bubble/", "Bubble Meter"), ("/slop/", "Slop Index"),
-       ("/launches/", "Launches"), ("/briefing/", "Briefing"), ("/methodology/", "Methodology"),
+       ("/launches/", "Launches"), ("/briefing/", "Briefings"), ("/methodology/", "Methodology"),
        ("/about/", "About")]
 SOURCE_NAMES = {"hn": "Hacker News", "bluesky": "Bluesky", "gdelt": "News (GDELT)"}
 SPIKE_FIELDS = ("module", "field", "label", "count", "baseline_mean", "baseline_stdev", "ratio")
-BRIEFING_FILE = re.compile(r"^(\d{4}-\d{2}-\d{2})\.md$")
+BRIEFING_FILE = re.compile(r"^(\d{4}-\d{2}-\d{2})(-spike)?\.md$")
+BRIEFING_META = re.compile(r"^<!-- eyesonai: (\{.*\}) -->\n?", re.M)
+BRIEFING_TYPES = {"auto": "Auto briefing", "spike": "Spike note", "owner": "Briefing", "quiet": "Quiet week"}
+QUIET = "Quiet week: no measure moved beyond its usual range"
 
 
 class Site:
@@ -72,7 +75,7 @@ class Site:
             shutil.rmtree(self.out)
         (self.out / "assets").mkdir(parents=True)
         self.assets()
-        headline = findings.home_headline(self.mood, self.bubble, self.slop)
+        headline = self.briefing_headline() or findings.home_headline(self.mood, self.bubble, self.slop)
         self.home(headline)
         self.mood_page()
         self.bubble_page()
@@ -84,6 +87,18 @@ class Site:
         self.write("404.html", "404.html", title="Page not found", path="/404.html")
         self.extras()
 
+    def briefing_headline(self) -> findings.Finding | None:
+        """The latest briefing or spike note from the last 7 days leads the home page. Otherwise
+        (a quiet week) the home page shows the biggest current measure."""
+        recent = (self.today - timedelta(days=7)).isoformat()
+        for b in self.briefing_items():
+            if b["url"] and b["date"] >= recent:
+                return findings.Finding(sentence=b["title"], kicker=f"{b['type_name']} · {short(b['date'])}",
+                                        detail=b["summary"], extra={"href": b["url"]})
+            if b["date"] < recent:
+                break
+        return None
+
     def home(self, headline) -> None:
         mood_wk = findings.mood_week(self.mood)
         if mood_wk:
@@ -91,7 +106,9 @@ class Site:
             feature = charts.line(
                 [Series("Doom", [r.get("doom_share") for r in rows], True),
                  Series("Utopia", [r.get("utopia_share") for r in rows])],
-                [short(r["date"]) for r in rows], label=headline.sentence)
+                [short(r["date"]) for r in rows],
+                label=(findings.mood_headline(self.mood) or headline).sentence if headline.extra.get("href")
+                else headline.sentence)
             og_series = [("Doom", [r.get("doom_share") for r in rows][-14:], True),
                          ("Utopia", [r.get("utopia_share") for r in rows][-14:], False)]
         else:
@@ -261,7 +278,8 @@ class Site:
                    description="Recent announcements from AI companies, big and small: what they were, "
                                "what they mean, and how people reacted.")
 
-    def briefings(self) -> None:
+    def briefing_items(self) -> list[dict]:
+        """Every published briefing (auto, spike note, the owner's) plus quiet weeks, newest first."""
         folder = self.repo / "briefings"
         items = []
         for path in sorted(folder.glob("*.md")) if folder.is_dir() else []:
@@ -269,25 +287,102 @@ class Site:
             if not m:
                 continue
             text = path.read_text()
+            meta_match = BRIEFING_META.search(text)
+            info = json.loads(meta_match.group(1)) if meta_match else {"type": "owner"}
+            text = BRIEFING_META.sub("", text)
             title_match = re.match(r"\s*#\s+(.+)", text)
-            title = title_match.group(1).strip() if title_match else f"Weekly briefing: {short(m.group(1))}"
+            title = title_match.group(1).strip() if title_match else f"Briefing: {short(m.group(1))}"
             body = text[title_match.end():] if title_match else text
-            items.append({"date": m.group(1), "title": title, "html": markdown.markdown(body, extensions=["tables", "smarty"]),
-                          "url": f"/briefing/{m.group(1)}/", "summary": _first_paragraph(body)})
-        items.sort(key=lambda b: b["date"], reverse=True)
-        for b in items:
-            img = f"briefing-{b['date']}.png"
-            rows = [r for r in self.mood.get("days", []) if r["date"] <= b["date"]][-14:]
-            og.render(self.out / "og" / img, headline=b["title"], kicker=f"Weekly briefing · {short(b['date'])}",
-                      series=[("Doom", [r.get("doom_share") for r in rows], True),
-                              ("Utopia", [r.get("utopia_share") for r in rows], False)] if rows else [],
-                      site_dir=self.site_dir)
+            slug = path.stem
+            items.append({"date": m.group(1), "slug": slug, "type": info.get("type", "owner"),
+                          "type_name": BRIEFING_TYPES[info.get("type", "owner")], "title": title,
+                          "html": markdown.markdown(body, extensions=["tables", "smarty"]),
+                          "findings": info.get("findings", []), "period": info.get("period"),
+                          "url": f"/briefing/{slug}/", "summary": _first_paragraph(body)})
+        log = load(self.data / "briefings" / "log.json", {}) or {}
+        for w in log.get("weeks", []):
+            if w.get("status") == "quiet":
+                items.append({"date": w["date"], "slug": None, "type": "quiet", "type_name": "Quiet week",
+                              "title": QUIET, "period": w.get("period"), "url": None, "summary": QUIET})
+        items.sort(key=lambda b: (b["date"], b["type"] != "spike"), reverse=True)
+        return items
+
+    def finding_chart(self, spec: dict, upto: str, title: str) -> str:
+        """The daily line behind one finding, for the 8 weeks up to the briefing."""
+        mod, kind = spec.get("module"), spec.get("kind")
+        series = {"bubble": self.bubble, "slop": self.slop, "mood": self.mood}.get(mod)
+        if not series or kind not in ("share", "topic", "volume", "spike"):
+            return ""
+        rows = [r for r in series.get("days", []) if r["date"] <= upto][-56:]
+        fld, lab = spec.get("field"), spec.get("label")
+        fmt = pct
+        if kind == "volume":
+            vals = [r.get("on_topic") if r.get("on_topic") is not None else r.get("collected") for r in rows]
+            fmt, name = (lambda v: "–" if v is None else f"{round(v):,}"), "Posts per day"
+        elif kind == "spike":
+            vals = [((r.get("labels") or {}).get(fld) or {}).get(lab) for r in rows]
+            fmt, name = (lambda v: "–" if v is None else f"{round(v):,}"), "Posts per day"
+        elif kind == "topic":
+            vals = []
+            for r in rows:
+                t = (r.get("topics") or {}).get(spec["topic"]) or {}
+                n = t.get("labeled") or 0
+                c = ((t.get("counts") or {}).get(fld) or {}).get(lab, 0)
+                vals.append(c / n if n >= self.min_labeled else None)
+            name = "Daily share"
+        elif mod == "mood":
+            vals = [_mshare(r, fld, lab) for r in rows]
+            name = "Daily share"
+        else:
+            vals = [_share(r, fld, lab) for r in rows]
+            name = "Daily share"
+        if not any(v is not None for v in vals):
+            return ""
+        if kind in ("volume", "spike"):
+            top = max(v for v in vals if v is not None) * 1.15 or 1
+            return charts.line([Series(name, vals, True)], [short(r["date"]) for r in rows], label=title, fmt=fmt,
+                               ymax=top)
+        return charts.line([Series(name, vals, True)], [short(r["date"]) for r in rows], label=title)
+
+    def briefings(self) -> list[dict]:
+        items = self.briefing_items()
+        pages = [b for b in items if b["url"]]
+        for b in pages:
+            img = f"briefing-{b['slug']}.png"
+            b["charts"] = [c for c in (self.finding_chart(f.get("chart", {}), b["date"], _chart_title(f))
+                                       for f in b["findings"]) if c]
+            og_series = []
+            if b["findings"]:
+                spec = b["findings"][0].get("chart", {})
+                og_series = self.og_series(spec, b["date"])
+            if not og_series:
+                rows = [r for r in self.mood.get("days", []) if r["date"] <= b["date"]][-14:]
+                og_series = [("Doom", [r.get("doom_share") for r in rows], True),
+                             ("Utopia", [r.get("utopia_share") for r in rows], False)] if rows else []
+            og.render(self.out / "og" / img, headline=b["title"], kicker=f"{b['type_name']} · {short(b['date'])}",
+                      series=og_series, site_dir=self.site_dir)
             self.write(b["url"], "briefing.html", title=b["title"], briefing=b, archive=items,
                        og_image=f"{BASE_URL}/og/{img}", description=b["summary"])
-        self.write("/briefing/", "briefing.html", title="Weekly Briefing", briefing=items[0] if items else None,
-                   archive=items, is_index=True,
-                   og_image=f"{BASE_URL}/og/briefing-{items[0]['date']}.png" if items else f"{BASE_URL}/og/home.png",
-                   description="A short weekly read on how people talk about AI, by Travis Zane.")
+        latest = pages[0] if pages else None
+        self.write("/briefing/", "briefing.html", title="Briefings", briefing=latest, archive=items, is_index=True,
+                   og_image=f"{BASE_URL}/og/briefing-{latest['slug']}.png" if latest else f"{BASE_URL}/og/home.png",
+                   description="Short reads on what moved in how people talk about AI: automatic briefings "
+                               "when the data shows something important, spike notes, and the owner's own.")
+        return items
+
+    def og_series(self, spec: dict, upto: str) -> list:
+        mod, fld, lab = spec.get("module"), spec.get("field"), spec.get("label")
+        series = {"bubble": self.bubble, "slop": self.slop, "mood": self.mood}.get(mod)
+        if not series or spec.get("kind") not in ("share", "spike"):
+            return []
+        rows = [r for r in series.get("days", []) if r["date"] <= upto][-14:]
+        if spec["kind"] == "spike":
+            vals = [((r.get("labels") or {}).get(fld) or {}).get(lab) for r in rows]
+            top = max([v for v in vals if v] or [1])
+            vals = [v / top if v is not None else None for v in vals]
+        else:
+            vals = [(_mshare if mod == "mood" else _share)(r, fld, lab) for r in rows]
+        return [(lab.replace("_", " ").capitalize(), vals, True)] if any(v is not None for v in vals) else []
 
     def methodology(self) -> None:
         text = (self.repo / "docs" / "methodology.md").read_text()
@@ -394,6 +489,19 @@ def _mshare(row: dict, field: str, label: str) -> float | None:
     if not total:
         return None
     return row["counts"][field][label] / total
+
+
+def _chart_title(f: dict) -> str:
+    """A finding's chart title: the finding as a sentence with its number (website rule)."""
+    x = f.get("facts", {})
+    if f.get("rule") == "change":
+        return f"{x['measure'].capitalize()}: {x['last_week']} last week, {x['this_week']} this week ({x['page']})"
+    if f.get("rule") == "baseline":
+        return (f"{x['measure'].capitalize()}: {x['this_week']} this week, {x['standard_deviations']} standard "
+                f"deviations from the previous {x['baseline_weeks']} weeks ({x['page']})")
+    if f.get("rule") == "spike":
+        return f"{x['measure'].capitalize()}: {x['count']} posts on {x['date']} ({x['page']})"
+    return ""
 
 
 def _first_paragraph(text: str) -> str:
