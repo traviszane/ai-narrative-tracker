@@ -1,6 +1,115 @@
 {
-  "updated": "2026-12-07T21:26:03+00:00",
+  "updated": "2026-12-08T20:17:12+00:00",
   "launches": {
+    "google-nano-banana-3-image-model": {
+      "id": "google-nano-banana-3-image-model",
+      "company": "Google",
+      "name": "Nano Banana 3 image model",
+      "kind": "model",
+      "keywords": [
+        "Nano Banana 3"
+      ],
+      "members": [
+        {
+          "id": "feed:https://blog.google/products-and-platforms/products/search/nano-banana-3-search",
+          "source": "feed",
+          "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+          "hn_url": null,
+          "date": "2026-12-08",
+          "points": 0,
+          "comments": 0
+        },
+        {
+          "id": "feed:https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images",
+          "source": "feed",
+          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+          "hn_url": null,
+          "date": "2026-12-08",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+        "date": "2026-12-08"
+      },
+      "found": "2026-12-08",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-08",
+      "attention": 0,
+      "listed": false
+    },
+    "cohere-cohere-transcribe-2-0-and-nano-asr-models": {
+      "id": "cohere-cohere-transcribe-2-0-and-nano-asr-models",
+      "company": "Cohere",
+      "name": "Cohere Transcribe 2.0 and Nano ASR models",
+      "kind": "open_source",
+      "keywords": [
+        "Cohere Transcribe 2.0",
+        "Cohere Transcribe Nano"
+      ],
+      "members": [
+        {
+          "id": "hn:50799662",
+          "source": "hn",
+          "url": "https://cohere.com/blog/transcribe-2",
+          "hn_url": "https://news.ycombinator.com/item?id=50799662",
+          "date": "2026-12-07",
+          "points": 428,
+          "comments": 119
+        }
+      ],
+      "official": {
+        "url": "https://cohere.com/blog/transcribe-2",
+        "date": "2026-12-07"
+      },
+      "found": "2026-12-08",
+      "summary": "Cohere has released Transcribe 2 and Transcribe 2 Nano, two open-weight automatic speech recognition models available under the Apache 2.0 license. The models offer high transcription accuracy, fast inference throughput, word-level timestamps, automatic language detection, and configurable verbatim or clean modes. Users can run them locally, in the cloud, or access them via managed APIs and popular voice dictation applications.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-08",
+        "window": [
+          "2026-12-07",
+          "2026-12-07"
+        ],
+        "collected": 73,
+        "sent": 73,
+        "labeled": 67,
+        "off_topic": 6,
+        "by_source": {
+          "hn": 67
+        },
+        "counts": {
+          "positive": 19,
+          "negative": 10,
+          "mixed": 38
+        },
+        "shares": {
+          "positive": 0.2836,
+          "negative": 0.1493,
+          "mixed": 0.5672
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "Commenters expressed enthusiasm for the new open-weight release and its strong benchmark performance compared to existing tools. While many discussed practical experiences with local deployment and voice dictation setups, others debated broader industry trends in speech recognition and translation automation.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-07",
+      "attention": 428,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50799662",
+          "points": 428,
+          "comments": 119
+        }
+      ],
+      "page": "https://cohere.com/blog/transcribe-2"
+    },
     "apple-rubrics-as-privileged-information-research": {
       "id": "apple-rubrics-as-privileged-information-research",
       "company": "Apple",
@@ -46,8 +155,8 @@
           "url": "https://microsoft.ai/news/mai-transcribe-2-5/",
           "hn_url": "https://news.ycombinator.com/item?id=50780836",
           "date": "2026-12-06",
-          "points": 426,
-          "comments": 130
+          "points": 428,
+          "comments": 134
         }
       ],
       "official": {
@@ -89,7 +198,7 @@
         }
       },
       "date": "2026-12-06",
-      "attention": 426,
+      "attention": 428,
       "listed": true,
       "conversations": [
         {
@@ -116,8 +225,8 @@
           "url": "https://mistral.ai/products/vibe/",
           "hn_url": "https://news.ycombinator.com/item?id=50774578",
           "date": "2026-12-05",
-          "points": 486,
-          "comments": 165
+          "points": 489,
+          "comments": 170
         }
       ],
       "official": {
@@ -159,7 +268,7 @@
         }
       },
       "date": "2026-12-05",
-      "attention": 486,
+      "attention": 489,
       "listed": true,
       "conversations": [
         {
@@ -531,7 +640,7 @@
           "hn_url": "https://news.ycombinator.com/item?id=50785466",
           "date": "2026-12-06",
           "points": 99,
-          "comments": 35
+          "comments": 36
         }
       ],
       "official": {
@@ -807,8 +916,8 @@
           "url": "https://www.anthropic.com/news/joint-statement-cryptography",
           "hn_url": "https://news.ycombinator.com/item?id=50775641",
           "date": "2026-12-06",
-          "points": 1243,
-          "comments": 831
+          "points": 1256,
+          "comments": 832
         }
       ],
       "official": {
@@ -850,7 +959,7 @@
         }
       },
       "date": "2026-12-03",
-      "attention": 1308,
+      "attention": 1321,
       "listed": true,
       "conversations": [
         {
@@ -1324,8 +1433,8 @@
           "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
           "hn_url": "https://news.ycombinator.com/item?id=50717614",
           "date": "2026-12-01",
-          "points": 303,
-          "comments": 81
+          "points": 304,
+          "comments": 36
         },
         {
           "id": "feed:https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research",
@@ -1351,58 +1460,59 @@
         "date": "2026-12-01"
       },
       "found": "2026-12-02",
-      "summary": "Google DeepMind has introduced CellGemma, an open foundation model built on Gemma 4 E4B designed to predict how human cells respond to candidate treatments. By modeling cellular reactions to drugs, CRISPR perturbations, and other interventions, the lightweight model allows researchers to virtually screen thousands of targets on a single workstation GPU. Together with academic partners, the team used the model to identify candidate drugs that successfully sensitized resistant tumor cells in lab tests.",
+      "summary": "Google DeepMind has introduced CellGemma, an open foundation model designed to predict how human cells respond to chemical medicines, immune signaling proteins, and genetic changes. By enabling researchers to perform large-scale virtual screens on a single workstation graphics card, the model helps prioritize promising cancer treatment strategies before laboratory testing.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-02",
+        "status": "final",
+        "analyzed": "2026-12-08",
         "window": [
           "2026-12-01",
-          "2026-12-01"
+          "2026-12-07"
         ],
-        "collected": 81,
-        "sent": 81,
-        "labeled": 81,
+        "collected": 307,
+        "sent": 120,
+        "labeled": 120,
         "off_topic": 0,
         "by_source": {
-          "bluesky": 39,
-          "hn": 42
+          "bluesky": 63,
+          "hn": 57
         },
         "counts": {
-          "positive": 20,
-          "negative": 11,
-          "mixed": 50
+          "positive": 52,
+          "negative": 13,
+          "mixed": 55
         },
         "shares": {
-          "positive": 0.2469,
-          "negative": 0.1358,
-          "mixed": 0.6173
+          "positive": 0.4333,
+          "negative": 0.1083,
+          "mixed": 0.4583
         },
-        "verdict": "Leaning positive",
-        "reaction_summary": "Commenters generally expressed enthusiasm and optimism regarding the release of a specialized, openly available model focused on scientific and medical applications rather than general commercial hype. Discussions also included broader debates about the societal direction of artificial intelligence, comparing different industry incentives and weighing medical advancements against existential concerns.",
+        "verdict": "Mostly positive",
+        "reaction_summary": "Commenters focused on the technical implications, open availability, and potential utility of the model in drug discovery, while others debated the complexities and limitations of modeling biological systems computationally.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-01",
-      "attention": 884,
+      "attention": 885,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50726701",
+          "points": 581,
+          "comments": 118
+        },
+        {
+          "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50717614",
-          "points": 213,
-          "comments": 54
+          "points": 304,
+          "comments": 36
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/newsfromgoogle.bsky.social/post/3n3mro3alys2k",
-          "points": 101
-        },
-        {
-          "source": "bluesky",
-          "url": "https://bsky.app/profile/newsfromgoogle.bsky.social/post/3n3mro3e2e22k",
-          "points": 21
+          "url": "https://bsky.app/profile/gusthema.bsky.social/post/3n3msa53jig2z",
+          "points": 16
         }
       ],
       "page": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/"
@@ -1423,7 +1533,7 @@
           "url": "https://blog.cloudflare.com/open-clairic/",
           "hn_url": "https://news.ycombinator.com/item?id=50710269",
           "date": "2026-12-01",
-          "points": 320,
+          "points": 321,
           "comments": 62
         }
       ],
@@ -1432,48 +1542,48 @@
         "date": "2026-12-01"
       },
       "found": "2026-12-02",
-      "summary": "Cloudflare has released open-weight versions of Clairic and Clairic-flash, which are specialized models designed for high-speed structured data extraction from documents, PDFs, and images. The updated architecture improves accuracy and handles complex formatting like tables and multi-page documents while maintaining fast response times. These models are available on Hugging Face and hosted on Workers AI.",
+      "summary": "Cloudflare has released open-weight versions of its Clairic and Clairic-flash models, which are designed for fast data extraction from complex documents, images, and PDFs. The updated architecture uses parallel slot autoregressive generation and specialized heads to improve accuracy and handle calculations. These models are hosted on Workers AI and available on Hugging Face.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-02",
+        "status": "final",
+        "analyzed": "2026-12-08",
         "window": [
           "2026-12-01",
-          "2026-12-01"
+          "2026-12-07"
         ],
-        "collected": 67,
-        "sent": 67,
-        "labeled": 64,
-        "off_topic": 3,
+        "collected": 71,
+        "sent": 71,
+        "labeled": 71,
+        "off_topic": 0,
         "by_source": {
-          "bluesky": 7,
-          "hn": 57
+          "bluesky": 9,
+          "hn": 62
         },
         "counts": {
-          "positive": 24,
-          "negative": 5,
+          "positive": 29,
+          "negative": 7,
           "mixed": 35
         },
         "shares": {
-          "positive": 0.375,
-          "negative": 0.0781,
-          "mixed": 0.5469
+          "positive": 0.4085,
+          "negative": 0.0986,
+          "mixed": 0.493
         },
         "verdict": "Mostly positive",
-        "reaction_summary": "Users expressed enthusiasm for accessible open-weight document extraction tools, while also discussing self-hosting hardware requirements, alternative pipelines, and criticizing the company's use of buzzwords in marketing.",
+        "reaction_summary": "Commenters expressed appreciation for new open-weight data extraction options and discussed various OCR pipelines, while many criticized the marketing use of the term superintelligence.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-01",
-      "attention": 320,
+      "attention": 321,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50710269",
-          "points": 304,
-          "comments": 61
+          "points": 321,
+          "comments": 62
         }
       ],
       "page": "https://blog.cloudflare.com/open-clairic/"
@@ -1494,8 +1604,8 @@
           "url": "https://www.aboutamazon.com/amazon-ergo",
           "hn_url": "https://news.ycombinator.com/item?id=50718402",
           "date": "2026-12-01",
-          "points": 1793,
-          "comments": 701
+          "points": 1838,
+          "comments": 300
         },
         {
           "id": "hn:50718410",
@@ -1521,53 +1631,53 @@
         "date": "2026-12-01"
       },
       "found": "2026-12-02",
-      "summary": "Amazon introduced Ergo, a new open-weights agentic reasoning model designed for enterprise and software development tasks. The model features 1.1 trillion total parameters with 55 billion active parameters per token, ranking strongly among U.S. open-weights models on coding benchmarks. Users can run Ergo on their own hardware or access it through Amazon Bedrock.",
+      "summary": "Amazon introduced Ergo, a new open-weights reasoning model optimized for enterprise software development and agentic workflows. Featuring 1.1 trillion total parameters, the model is designed to deliver high-speed, cost-effective performance while scoring competitively on major coding benchmarks.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-02",
+        "status": "final",
+        "analyzed": "2026-12-08",
         "window": [
           "2026-12-01",
-          "2026-12-01"
+          "2026-12-07"
         ],
-        "collected": 435,
+        "collected": 643,
         "sent": 120,
-        "labeled": 97,
-        "off_topic": 23,
+        "labeled": 96,
+        "off_topic": 24,
         "by_source": {
-          "bluesky": 24,
-          "hn": 73
+          "bluesky": 49,
+          "hn": 47
         },
         "counts": {
           "positive": 32,
-          "negative": 11,
-          "mixed": 54
+          "negative": 13,
+          "mixed": 51
         },
         "shares": {
-          "positive": 0.3299,
-          "negative": 0.1134,
-          "mixed": 0.5567
+          "positive": 0.3333,
+          "negative": 0.1354,
+          "mixed": 0.5312
         },
         "verdict": "Mostly positive",
-        "reaction_summary": "People discussed the model's architecture, benchmark performance, and its strategic implications for the open-weights AI ecosystem. Many expressed surprise and excitement over Amazon's unexpected entry into open models, while others debated licensing terms and hardware requirements.",
+        "reaction_summary": "People debated the model's massive hardware requirements, its impressive execution speed on cloud infrastructure, and its competitive standing against existing proprietary alternatives. Observers also discussed licensing terms and the implications of large tech companies entering the open-weights space.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-01",
-      "attention": 1996,
+      "attention": 2041,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50718402",
-          "points": 1196,
+          "points": 1838,
           "comments": 300
         },
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50718410",
-          "points": 176,
+          "points": 177,
           "comments": 4
         },
         {
@@ -1575,6 +1685,11 @@
           "url": "https://news.ycombinator.com/item?id=50718441",
           "points": 26,
           "comments": 2
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/kedr.lol/post/3n43popkd5c2n",
+          "points": 77
         }
       ],
       "page": "https://www.aboutamazon.com/amazon-ergo"
