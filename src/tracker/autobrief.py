@@ -236,12 +236,13 @@ def find(config: Config, end: date) -> list[Finding]:
         if (rec.get("attention") or 0) < int(s["launch_min_points"]):
             continue
         c = a["counts"]
-        facts = {"company": rec["company"], "name": rec["name"], "page": "Launches", "verdict": a["verdict"],
+        facts = {"company": rec["company"], "name": rec["name"], "page": "Launches", "announced": short(rec["date"]),
+                 "what_happened_this_week": "its 7-day reaction read finished", "verdict": a["verdict"],
                  "labeled": f"{a['labeled']:,}", "positive": f"{c['positive']:,}", "negative": f"{c['negative']:,}",
                  "neutral_or_mixed": f"{c['mixed']:,}", "hacker_news_points": f"{rec['attention']:,}"}
         keep(Finding(f"launch:{rec['id']}", "launch", "launches", min(rec["attention"] / int(s["launch_min_points"]), 3.0),
                      facts, {"module": "launches", "kind": "launch", "id": rec["id"]}, "", (
-            f"On Launches, {rec['company']}'s {rec['name']} finished its 7-day reaction read: "
+            f"On Launches, {rec['company']}'s {rec['name']} (announced {facts['announced']}) finished its 7-day reaction read: "
             f"{a['verdict'].lower()}, with {facts['positive']} positive and {facts['negative']} negative "
             f"among {facts['labeled']} labeled posts.")))
     # D. spikes this week
@@ -430,10 +431,11 @@ def meta(path: Path) -> dict | None:
 
 
 def manual_briefing(folder: Path, start: date, end: date) -> Path | None:
-    """A briefing written by hand dated inside start..end (inclusive)."""
+    """A briefing written by hand for the week starting `start`: dated after its first day (one
+    dated on the first day was written about the week before) and up to `end`."""
     for path in sorted(folder.glob("*.md")) if folder.is_dir() else []:
         m = BRIEFING_NAME.match(path.name)
-        if m and not m.group(2) and start.isoformat() <= m.group(1) <= end.isoformat() and meta(path) is None:
+        if m and not m.group(2) and start.isoformat() < m.group(1) <= end.isoformat() and meta(path) is None:
             return path
     return None
 
@@ -551,6 +553,21 @@ def run(config: Config, today: date, *, dry_run: bool = False) -> dict:
     return report
 
 
+def catch_up(config: Config, week_ending: date, *, dry_run: bool = False) -> dict:
+    """The weekly check for a week the schedule missed; the briefing is dated the day after."""
+    s = settings(config)
+    publish = bool(s["auto_publish"]) and not dry_run
+    ai.reset_requests()
+    ai.set_limit(usage.run_limit(config))
+    try:
+        weekly_report = weekly(config, week_ending + timedelta(days=1), publish=publish)
+    finally:
+        if config.provider not in usage.OFFLINE_PROVIDERS and ai.requests_used():
+            usage.record(config, "autobrief", ai.requests_used())
+    return {"date": weekly_report["date"], "publish": publish, "notes": [], "weekly": weekly_report,
+            "requests": ai.requests_used()}
+
+
 def history(config: Config, today: date) -> list[dict]:
     """What would have been published on each past weekday-run and day with data (nothing is
     written; Gemini drafts count against the daily cap like any run)."""
@@ -614,6 +631,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--date", type=date.fromisoformat, help="pretend today is this UTC date")
     p.add_argument("--dry-run", action="store_true", help="decide and draft, but write nothing")
     p.add_argument("--history", action="store_true", help="show what each past week would have published")
+    p.add_argument("--week-ending", type=date.fromisoformat,
+                   help="catch up: run the weekly check (and publish) for the 7 days ending this date, any weekday")
     p.add_argument("--notify-file", type=Path, help="write the published items here for tracker.notify")
     p.add_argument("--out", type=Path, help="with --history: write the report (JSON) here")
     args = p.parse_args(argv)
@@ -628,7 +647,10 @@ def main(argv: list[str] | None = None) -> int:
             extra = f" (owner's {r['manual_file']} would win)" if r.get("manual_file") else ""
             print(f"{r.get('date')} {r.get('kind')}: {r.get('status')} {r.get('file', '')} {r.get('draft', '')}{extra}")
         return 0
-    report = run(config, today, dry_run=args.dry_run)
+    if args.week_ending:
+        report = catch_up(config, args.week_ending, dry_run=args.dry_run)
+    else:
+        report = run(config, today, dry_run=args.dry_run)
     if args.notify_file:
         args.notify_file.write_text(json.dumps(notify_items(report), ensure_ascii=False, indent=1))
     w = report["weekly"]

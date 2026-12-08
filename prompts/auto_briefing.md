@@ -8,6 +8,10 @@ Everything you may state is in the JSON below: aggregated counts and shares, nev
 finding has an id, a direction ("up", "down" or "" for a launch reaction) and pre-formatted
 numbers. Copy numbers exactly as written ("38.9%", "6.2", "1,204"), in digits. Never round,
 combine, subtract or invent a number, a comparison or a trend. Posts are not people.
+A launch finding (rule "launch") means the launch's 7-day reaction read finished this week; the
+launch itself was announced on its "announced" date, which may be in an earlier week. Say
+"announced on <date>", never that it was released this week. Don't describe a measure beyond
+its name (no "this measure tracks pessimistic sentiment"): name it and give its numbers.
 
 <facts>
 {facts}

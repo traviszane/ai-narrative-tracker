@@ -117,7 +117,7 @@ def test_rule_launch_final_read_this_week(cfg):
     folder.mkdir(parents=True)
 
     def save(points):
-        rec = {"id": "x-model", "company": "ExampleAI", "name": "Example-9", "listed": True, "attention": points,
+        rec = {"id": "x-model", "company": "ExampleAI", "name": "Example-9", "date": "2026-12-01", "listed": True, "attention": points,
                "analysis": {"status": "final", "analyzed": "2026-12-08", "labeled": 80, "verdict": "Mostly positive",
                             "counts": {"positive": 50, "negative": 10, "mixed": 20}, "shares": {"positive": 0.625}}}
         (folder / "launches.json").write_text(json.dumps({"launches": {"x-model": rec}}))
@@ -245,6 +245,19 @@ def test_owner_briefing_wins(cfg, scripted):
     w = A.run(load_config(), FRIDAY)["weekly"]
     assert w["status"] == "manual" and w["file"] == "2026-12-08.md" and scripted["calls"] == 0
     assert not (cfg / "briefings" / "2026-12-11.md").exists()
+
+
+def test_owner_briefing_dated_on_the_first_day_belongs_to_the_week_before(cfg, scripted):
+    write_series(cfg, "bubble", [0.5, 0.6])
+    (cfg / "briefings" / "2026-12-04.md").write_text("# Last week\n\nWritten Friday about the week before.\n")
+    assert A.run(load_config(), FRIDAY)["weekly"]["status"] == "published"
+
+
+def test_catch_up_publishes_a_missed_week(cfg, scripted):
+    write_series(cfg, "bubble", [0.5, 0.6])
+    out = A.catch_up(load_config(), END)          # a Thursday: any weekday works
+    assert out["weekly"]["status"] == "published" and (cfg / "briefings" / "2026-12-11.md").exists()
+    assert A.notify_items(out) == [out["weekly"]]
 
 
 def test_dry_run_writes_nothing(cfg, scripted):
