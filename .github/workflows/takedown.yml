@@ -62,4 +62,5 @@ jobs:
           done
       - name: Close the issue
         if: github.event_name == 'issues'
-        run: gh issue close "$ISSUE_NUMBER" --comment "Taken down: moved to briefings/unpublished/. The site rebuilds in a few minutes."
+        run: |
+          gh issue close "$ISSUE_NUMBER" --comment "Taken down: moved to briefings/unpublished/. The site rebuilds in a few minutes."
