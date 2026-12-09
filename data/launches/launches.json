@@ -1,6 +1,190 @@
 {
-  "updated": "2026-12-08T20:17:12+00:00",
+  "updated": "2026-12-09T23:03:59+00:00",
   "launches": {
+    "openai-violence-interventions-in-chatgpt-with-moonshot": {
+      "id": "openai-violence-interventions-in-chatgpt-with-moonshot",
+      "company": "OpenAI",
+      "name": "Violence interventions in ChatGPT with Moonshot",
+      "kind": "feature",
+      "keywords": [
+        "violence interventions",
+        "Moonshot"
+      ],
+      "members": [
+        {
+          "id": "feed:https://openai.com/index/violence-interventions-in-chatgpt",
+          "source": "feed",
+          "url": "https://openai.com/index/violence-interventions-in-chatgpt",
+          "hn_url": null,
+          "date": "2026-12-09",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/violence-interventions-in-chatgpt",
+        "date": "2026-12-09"
+      },
+      "found": "2026-12-09",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-09",
+      "attention": 0,
+      "listed": false
+    },
+    "openai-resource-consumption-analysis-of-ai-water-and-electri": {
+      "id": "openai-resource-consumption-analysis-of-ai-water-and-electri",
+      "company": "OpenAI",
+      "name": "Resource consumption analysis of AI water and electricity use",
+      "kind": "research",
+      "keywords": [
+        "water and electricity",
+        "energy use"
+      ],
+      "members": [
+        {
+          "id": "feed:https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+          "source": "feed",
+          "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+          "hn_url": null,
+          "date": "2026-12-09",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+        "date": "2026-12-09"
+      },
+      "found": "2026-12-09",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-09",
+      "attention": 0,
+      "listed": false
+    },
+    "openai-automotive-design-with-astra-for-mazda": {
+      "id": "openai-automotive-design-with-astra-for-mazda",
+      "company": "OpenAI",
+      "name": "Automotive design with Astra for Mazda",
+      "kind": "product",
+      "keywords": [
+        "Mazda",
+        "Astra"
+      ],
+      "members": [
+        {
+          "id": "feed:https://openai.com/index/mazda-openai-automotive-design-astra",
+          "source": "feed",
+          "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
+          "hn_url": null,
+          "date": "2026-12-09",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
+        "date": "2026-12-09"
+      },
+      "found": "2026-12-09",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-09",
+      "attention": 0,
+      "listed": false
+    },
+    "google-policy-compass-south-africa-ai-research-assistant": {
+      "id": "google-policy-compass-south-africa-ai-research-assistant",
+      "company": "Google",
+      "name": "Policy Compass South Africa AI research assistant",
+      "kind": "research",
+      "keywords": [
+        "Policy Compass",
+        "South Africa"
+      ],
+      "members": [
+        {
+          "id": "feed:https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research",
+          "source": "feed",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/",
+          "hn_url": null,
+          "date": "2026-12-09",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/",
+        "date": "2026-12-09"
+      },
+      "found": "2026-12-09",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-09",
+      "attention": 0,
+      "listed": false
+    },
+    "google-google-ai-ultra-plan-in-eligible-coding-agents": {
+      "id": "google-google-ai-ultra-plan-in-eligible-coding-agents",
+      "company": "Google",
+      "name": "Google AI Ultra plan in eligible coding agents",
+      "kind": "product",
+      "keywords": [
+        "Google AI Ultra"
+      ],
+      "members": [
+        {
+          "id": "feed:https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents",
+          "source": "feed",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+          "hn_url": null,
+          "date": "2026-12-09",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+        "date": "2026-12-09"
+      },
+      "found": "2026-12-09",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-09",
+      "attention": 0,
+      "listed": false
+    },
+    "openai-scaling-a-coordinated-vulnerability-response-with-ai": {
+      "id": "openai-scaling-a-coordinated-vulnerability-response-with-ai",
+      "company": "OpenAI",
+      "name": "Scaling a coordinated vulnerability response with AI",
+      "kind": "other",
+      "keywords": [
+        "vulnerability response"
+      ],
+      "members": [
+        {
+          "id": "feed:https://openai.com/index/vulnerability-response-with-ai",
+          "source": "feed",
+          "url": "https://openai.com/index/vulnerability-response-with-ai",
+          "hn_url": null,
+          "date": "2026-12-08",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/vulnerability-response-with-ai",
+        "date": "2026-12-08"
+      },
+      "found": "2026-12-09",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-08",
+      "attention": 0,
+      "listed": false
+    },
     "google-nano-banana-3-image-model": {
       "id": "google-nano-banana-3-image-model",
       "company": "Google",
@@ -27,6 +211,15 @@
           "date": "2026-12-08",
           "points": 0,
           "comments": 0
+        },
+        {
+          "id": "hn:50810966",
+          "source": "hn",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+          "hn_url": "https://news.ycombinator.com/item?id=50810966",
+          "date": "2026-12-08",
+          "points": 1282,
+          "comments": 300
         }
       ],
       "official": {
@@ -34,11 +227,157 @@
         "date": "2026-12-08"
       },
       "found": "2026-12-08",
-      "summary": null,
-      "analysis": null,
+      "summary": "Google has announced the global rollout of Nano Banana 3 in Google Search and Gemini, its most precise image model to date. The model introduces new capabilities including object-level editing, layer support, transparent backgrounds, and improved instruction following. Users can generate, edit, and refine images directly within Search or the Gemini ecosystem.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-09",
+        "window": [
+          "2026-12-08",
+          "2026-12-08"
+        ],
+        "collected": 370,
+        "sent": 120,
+        "labeled": 119,
+        "off_topic": 1,
+        "by_source": {
+          "bluesky": 47,
+          "hn": 72
+        },
+        "counts": {
+          "positive": 48,
+          "negative": 15,
+          "mixed": 56
+        },
+        "shares": {
+          "positive": 0.4034,
+          "negative": 0.1261,
+          "mixed": 0.4706
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "People discussed the technical capabilities and editing controls of the new model, with many expressing excitement over features like layer separation and precise object editing, while others raised concerns about authenticity and the societal impact of synthetic media.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
       "date": "2026-12-08",
-      "attention": 0,
-      "listed": false
+      "attention": 1282,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50810966",
+          "points": 1282,
+          "comments": 300
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/timkellogg.me/post/3n45uvrrvcc25",
+          "points": 50
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/minimaxir.bsky.social/post/3n46jbtd4t222",
+          "points": 44
+        }
+      ],
+      "page": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/"
+    },
+    "anthropic-updates-to-usage-policy-and-cryptography-cyber-saf": {
+      "id": "anthropic-updates-to-usage-policy-and-cryptography-cyber-saf",
+      "company": "Anthropic",
+      "name": "Updates to Usage Policy and cryptography cyber safeguards",
+      "kind": "pricing_policy",
+      "keywords": [
+        "cryptography",
+        "Usage Policy"
+      ],
+      "members": [
+        {
+          "id": "hn:50811208",
+          "source": "hn",
+          "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+          "hn_url": "https://news.ycombinator.com/item?id=50811208",
+          "date": "2026-12-08",
+          "points": 227,
+          "comments": 220
+        },
+        {
+          "id": "hn:50813672",
+          "source": "hn",
+          "url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
+          "hn_url": "https://news.ycombinator.com/item?id=50813672",
+          "date": "2026-12-08",
+          "points": 491,
+          "comments": 182
+        }
+      ],
+      "official": {
+        "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+        "date": "2026-12-08"
+      },
+      "found": "2026-12-09",
+      "summary": "Anthropic updated its Usage Policy and expanded cyber safeguards to prohibit using Claude for developing methods to break widely used cryptography or solving the mathematical problems underlying its security. The new restrictions are live on select models and apply to all customers, though the company acknowledges they may occasionally block unrelated mathematical research or cause false positives.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-09",
+        "window": [
+          "2026-12-08",
+          "2026-12-08"
+        ],
+        "collected": 249,
+        "sent": 120,
+        "labeled": 120,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 73,
+          "hn": 47
+        },
+        "counts": {
+          "positive": 1,
+          "negative": 40,
+          "mixed": 79
+        },
+        "shares": {
+          "positive": 0.0083,
+          "negative": 0.3333,
+          "mixed": 0.6583
+        },
+        "verdict": "Mostly negative",
+        "reaction_summary": "Commenters expressed widespread skepticism about the effectiveness of restricting advanced models, arguing that such bans primarily hinder legitimate researchers while bad actors continue using unconstrained alternatives. Many drew parallels to historical export controls and voiced concern over centralized tech and government oversight.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-08",
+      "attention": 718,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50813672",
+          "points": 491,
+          "comments": 182
+        },
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50811208",
+          "points": 227,
+          "comments": 220
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/pwnallthethings.bsky.social/post/3n46jio433s2v",
+          "points": 236
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/carnage4life.bsky.social/post/3n46v6qqctc2u",
+          "points": 128
+        }
+      ],
+      "page": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
     },
     "cohere-cohere-transcribe-2-0-and-nano-asr-models": {
       "id": "cohere-cohere-transcribe-2-0-and-nano-asr-models",
@@ -56,8 +395,8 @@
           "url": "https://cohere.com/blog/transcribe-2",
           "hn_url": "https://news.ycombinator.com/item?id=50799662",
           "date": "2026-12-07",
-          "points": 428,
-          "comments": 119
+          "points": 444,
+          "comments": 128
         }
       ],
       "official": {
@@ -98,7 +437,7 @@
         }
       },
       "date": "2026-12-07",
-      "attention": 428,
+      "attention": 444,
       "listed": true,
       "conversations": [
         {
@@ -156,7 +495,7 @@
           "hn_url": "https://news.ycombinator.com/item?id=50780836",
           "date": "2026-12-06",
           "points": 428,
-          "comments": 134
+          "comments": 135
         }
       ],
       "official": {
@@ -996,19 +1335,19 @@
           "url": "https://subq.ai/",
           "hn_url": "https://news.ycombinator.com/item?id=50731233",
           "date": "2026-12-02",
-          "points": 64,
+          "points": 66,
           "comments": 15
         }
       ],
       "official": null,
       "found": "2026-12-05",
-      "summary": "SubQSavant announced an AI language model featuring a 4 million context window. For users, this massive context capacity allows processing exceptionally large amounts of data or text within a single prompt.",
+      "summary": "SubQSavant announced an LLM featuring a four million token context window enabled by subquadratic sparse attention. Users can access the model to process large amounts of data, though availability and performance are currently being tested by the public.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-05",
+        "status": "final",
+        "analyzed": "2026-12-09",
         "window": [
           "2026-12-02",
-          "2026-12-04"
+          "2026-12-08"
         ],
         "collected": 17,
         "sent": 17,
@@ -1020,8 +1359,8 @@
         },
         "counts": {
           "positive": 0,
-          "negative": 6,
-          "mixed": 11
+          "negative": 5,
+          "mixed": 12
         },
         "shares": null,
         "verdict": null,
@@ -1032,13 +1371,13 @@
         }
       },
       "date": "2026-12-02",
-      "attention": 64,
+      "attention": 66,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50731233",
-          "points": 64,
+          "points": 66,
           "comments": 15
         }
       ],
@@ -1101,8 +1440,8 @@
           "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/",
           "hn_url": "https://news.ycombinator.com/item?id=50740554",
           "date": "2026-12-02",
-          "points": 475,
-          "comments": 438
+          "points": 477,
+          "comments": 300
         },
         {
           "id": "hn:50775658",
@@ -1128,58 +1467,70 @@
         "date": "2026-12-02"
       },
       "found": "2026-12-03",
-      "summary": "Major technology companies issued a joint statement supporting government guidance to transition toward post-quantum cryptography standards. The statement encourages organizations and governments to accelerate this security migration as soon as possible across the internet.",
+      "summary": "Major technology companies and security agencies have issued a joint statement urging organizations to transition to post-quantum cryptography standards as quickly as possible. This shift requires businesses and governments to update their encryption methods to protect data against future computational capabilities. For everyday users, the migration happens largely behind the scenes as software and service providers upgrade their underlying security protocols.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-05",
+        "status": "final",
+        "analyzed": "2026-12-09",
         "window": [
           "2026-12-02",
-          "2026-12-04"
+          "2026-12-08"
         ],
-        "collected": 472,
+        "collected": 460,
         "sent": 120,
-        "labeled": 119,
-        "off_topic": 1,
+        "labeled": 120,
+        "off_topic": 0,
         "by_source": {
-          "bluesky": 50,
-          "hn": 69
+          "bluesky": 46,
+          "hn": 74
         },
         "counts": {
-          "positive": 4,
-          "negative": 30,
-          "mixed": 85
+          "positive": 11,
+          "negative": 31,
+          "mixed": 78
         },
         "shares": {
-          "positive": 0.0336,
-          "negative": 0.2521,
-          "mixed": 0.7143
+          "positive": 0.0917,
+          "negative": 0.2583,
+          "mixed": 0.65
         },
         "verdict": "Mostly negative",
-        "reaction_summary": "Commenters expressed widespread confusion, skepticism, and anxiety regarding vague warnings and potential cryptographic vulnerabilities. Many debated whether the announcements reflected genuine mathematical breakthroughs or were simply driven by hype and marketing.",
+        "reaction_summary": "Many people expressed frustration with vague warnings and a perceived lack of transparent details from industry leaders. Observers debated whether the announcements signaled genuine technical breakthroughs or served primarily as promotional hype.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-02",
-      "attention": 590,
+      "attention": 592,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50740554",
-          "points": 473,
+          "points": 477,
           "comments": 300
         },
         {
-          "source": "bluesky",
-          "url": "https://bsky.app/profile/alexhanna.bsky.social/post/3n3un4wa5w224",
-          "points": 254
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50775658",
+          "points": 90,
+          "comments": 3
+        },
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50775706",
+          "points": 25,
+          "comments": 4
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/sonjadrimmer.bsky.social/post/3n3unbpg66c2i",
-          "points": 51
+          "url": "https://bsky.app/profile/ej23.bsky.social/post/3n45z443r322s",
+          "points": 28
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/peark.es/post/3n46ctogmys2k",
+          "points": 18
         }
       ],
       "page": "https://openai.com/index/joint-statement-post-quantum-cryptography"
@@ -1302,7 +1653,7 @@
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
           "hn_url": "https://news.ycombinator.com/item?id=50732125",
           "date": "2026-12-02",
-          "points": 133,
+          "points": 134,
           "comments": 24
         }
       ],
@@ -1311,48 +1662,58 @@
         "date": "2026-12-02"
       },
       "found": "2026-12-03",
-      "summary": "Google announced Gemini 4 Live and Gemini 4 Live Translate, which are new real-time audio and speech translation models designed for faster and more natural voice interactions. These models reduce audio latency and improve reasoning capabilities across multiple languages and devices. Users can access the updates through the Gemini app, Google Translate, Google AI Studio, and upcoming intelligent eyewear.",
+      "summary": "Google announced Gemini 4 Live and Gemini 4 Live Translate, two audio models designed to deliver faster voice responses and real-time speech translation. Gemini 4 Live reduces audio latency and features adjustable thinking levels for complex multi-step tasks, while Live Translate cuts wait times across more than 70 languages. These updates are rolling out across Google applications, APIs, and upcoming intelligent eyewear.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-03",
+        "status": "final",
+        "analyzed": "2026-12-09",
         "window": [
           "2026-12-02",
-          "2026-12-02"
+          "2026-12-08"
         ],
-        "collected": 67,
-        "sent": 67,
-        "labeled": 66,
-        "off_topic": 1,
+        "collected": 169,
+        "sent": 120,
+        "labeled": 120,
+        "off_topic": 0,
         "by_source": {
-          "bluesky": 46,
-          "hn": 20
+          "bluesky": 105,
+          "hn": 15
         },
         "counts": {
-          "positive": 36,
-          "negative": 9,
-          "mixed": 21
+          "positive": 48,
+          "negative": 7,
+          "mixed": 65
         },
         "shares": {
-          "positive": 0.5455,
-          "negative": 0.1364,
-          "mixed": 0.3182
+          "positive": 0.4,
+          "negative": 0.0583,
+          "mixed": 0.5417
         },
         "verdict": "Mostly positive",
-        "reaction_summary": "People primarily discussed the announced performance improvements, speed benchmarks, and developer features, with many sharing news links and official details. Some users also expressed skepticism or shared mixed personal experiences regarding voice assistant reliability and competition.",
+        "reaction_summary": "The public mainly shared news coverage and discussed the technical latency improvements and expanded language capabilities. While many expressed excitement over the speed boosts and proactive features, some users reported practical glitches and questioned real-world performance.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-02",
-      "attention": 133,
+      "attention": 134,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50732125",
-          "points": 127,
-          "comments": 23
+          "points": 134,
+          "comments": 24
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/gusthema.bsky.social/post/3n3u6licjkc2q",
+          "points": 23
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/alternativeto.net/post/3n3slj6p6fx2e",
+          "points": 6
         }
       ],
       "page": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"

@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-08",
+  "rule": {
+    "baseline_days": 14,
+    "min_baseline_days": 5,
+    "min_count": 10,
+    "ratio": 2.0,
+    "z": 3.0
+  },
+  "checked": {
+    "bubble": {
+      "baseline_days": 14,
+      "enough_history": true
+    },
+    "slop": {
+      "baseline_days": 14,
+      "enough_history": true
+    }
+  },
+  "spikes": [
+    {
+      "field": "framing",
+      "label": "utopia",
+      "count": 25,
+      "baseline_mean": 12.38,
+      "baseline_stdev": 2.78,
+      "ratio": 2.02,
+      "module": "bubble",
+      "links": [
+        {
+          "url": "https://bsky.app/profile/sayuyu.bsky.social/post/3n46hxmiwk22v",
+          "source": "bluesky",
+          "score": 13
+        },
+        {
+          "url": "https://bsky.app/profile/eschatonblog.com/post/3n46ceiwze22h",
+          "source": "bluesky",
+          "score": 13
+        },
+        {
+          "url": "https://bsky.app/profile/q1t3d0.eurosky.social/post/3n46mdebbkc2h",
+          "source": "bluesky",
+          "score": 4
+        },
+        {
+          "url": "https://bsky.app/profile/thatmartin.bsky.social/post/3n46h53c3ss2w",
+          "source": "bluesky",
+          "score": 4
+        },
+        {
+          "url": "https://bsky.app/profile/ambrosia-engine.blacksky.app/post/3n46y62jgd22c",
+          "source": "bluesky",
+          "score": 3
+        }
+      ]
+    }
+  ]
+}

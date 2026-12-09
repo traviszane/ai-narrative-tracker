@@ -1,0 +1,147 @@
+{
+  "module": "bubble",
+  "date": "2026-12-08",
+  "collected": 320,
+  "off_topic": 11,
+  "on_topic": 309,
+  "sampled": 320,
+  "classified": 309,
+  "by_source": {
+    "bluesky": 268,
+    "hn": 41
+  },
+  "off_topic_by_source": {
+    "bluesky": 10,
+    "hn": 1
+  },
+  "labels": {
+    "stance": {
+      "skeptic": 180,
+      "booster": 26,
+      "analysis": 83,
+      "joke": 18,
+      "other": 2
+    },
+    "subject": {
+      "valuations": 149,
+      "capex": 28,
+      "jobs": 12,
+      "capabilities": 102,
+      "other": 18
+    },
+    "sentiment": {
+      "positive": 24,
+      "negative": 175,
+      "neutral": 110
+    },
+    "framing": {
+      "doom": 14,
+      "utopia": 25,
+      "economic": 201,
+      "everyday": 55,
+      "regulation_ethics": 14
+    }
+  },
+  "shares": {
+    "stance": {
+      "skeptic": 0.5825,
+      "booster": 0.0841,
+      "analysis": 0.2686,
+      "joke": 0.0583,
+      "other": 0.0065
+    },
+    "subject": {
+      "valuations": 0.4822,
+      "capex": 0.0906,
+      "jobs": 0.0388,
+      "capabilities": 0.3301,
+      "other": 0.0583
+    },
+    "sentiment": {
+      "positive": 0.0777,
+      "negative": 0.5663,
+      "neutral": 0.356
+    },
+    "framing": {
+      "doom": 0.0453,
+      "utopia": 0.0809,
+      "economic": 0.6505,
+      "everyday": 0.178,
+      "regulation_ethics": 0.0453
+    }
+  },
+  "estimated": {
+    "stance": {
+      "skeptic": 180,
+      "booster": 26,
+      "analysis": 83,
+      "joke": 18,
+      "other": 2
+    },
+    "subject": {
+      "valuations": 149,
+      "capex": 28,
+      "jobs": 12,
+      "capabilities": 102,
+      "other": 18
+    },
+    "sentiment": {
+      "positive": 24,
+      "negative": 175,
+      "neutral": 110
+    },
+    "framing": {
+      "doom": 14,
+      "utopia": 25,
+      "economic": 201,
+      "everyday": 55,
+      "regulation_ethics": 14
+    }
+  },
+  "sources": {
+    "hn": "ok",
+    "bluesky": "ok",
+    "gdelt": "error"
+  },
+  "matrix": {
+    "rows": "stance",
+    "columns": "subject",
+    "counts": {
+      "skeptic": {
+        "valuations": 109,
+        "capex": 17,
+        "jobs": 8,
+        "capabilities": 39,
+        "other": 7
+      },
+      "booster": {
+        "valuations": 3,
+        "capex": 1,
+        "jobs": 1,
+        "capabilities": 19,
+        "other": 2
+      },
+      "analysis": {
+        "valuations": 33,
+        "capex": 8,
+        "jobs": 3,
+        "capabilities": 35,
+        "other": 4
+      },
+      "joke": {
+        "valuations": 4,
+        "capex": 2,
+        "jobs": 0,
+        "capabilities": 9,
+        "other": 3
+      },
+      "other": {
+        "valuations": 0,
+        "capex": 0,
+        "jobs": 0,
+        "capabilities": 0,
+        "other": 2
+      }
+    }
+  }
+}

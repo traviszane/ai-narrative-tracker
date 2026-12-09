@@ -1,0 +1,134 @@
+{
+  "run_date": "2026-12-09",
+  "days": [
+    "2026-12-08"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-12-09T23:03:59+00:00",
+  "gemini_requests": 36,
+  "request_cap": 200,
+  "daily_cap": 200,
+  "used_today_before_run": 0,
+  "classification": {
+    "batches_ok": 19,
+    "batches_failed": 0,
+    "stopped": null,
+    "errors": []
+  },
+  "sources": {
+    "bluesky": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    },
+    "gdelt": {
+      "status": "partial",
+      "ok_queries": 7,
+      "errors": [
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429"
+      ],
+      "error_count": 5
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [
+    {
+      "key": "bubble/2026-12-08",
+      "collected": 320,
+      "sampled": 320,
+      "classified": 320,
+      "off_topic": 11,
+      "by_source": {
+        "bluesky": 278,
+        "hn": 42
+      }
+    },
+    {
+      "key": "slop/2026-12-08",
+      "collected": 600,
+      "sampled": 600,
+      "classified": 600,
+      "off_topic": 1,
+      "by_source": {
+        "bluesky": 520,
+        "hn": 80
+      }
+    }
+  ],
+  "off_topic_rate": {
+    "bluesky": {
+      "labeled": 798,
+      "off_topic": 11,
+      "rate": 0.0138
+    },
+    "hn": {
+      "labeled": 122,
+      "off_topic": 1,
+      "rate": 0.0082
+    }
+  },
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-12-08.json"
+  ],
+  "mood": {
+    "sample_size": 40,
+    "days": [
+      {
+        "date": "2026-12-08",
+        "sample_size": 40,
+        "total_items": 386,
+        "doom_share": 0.0648,
+        "utopia_share": 0.044,
+        "doom_utopia_balance": 0.0207
+      }
+    ],
+    "queued": [],
+    "requests": 9,
+    "batches_failed": 0,
+    "stopped": null,
+    "kept_previous": []
+  },
+  "launches": {
+    "errors": {},
+    "candidates": 38,
+    "stories": 162,
+    "feed_posts": 23,
+    "triage": {
+      "requests": 2,
+      "failed": 0,
+      "stopped": null
+    },
+    "changed": [
+      "anthropic-updates-to-usage-policy-and-cryptography-cyber-saf",
+      "google-google-ai-ultra-plan-in-eligible-coding-agents",
+      "google-nano-banana-3-image-model",
+      "google-policy-compass-south-africa-ai-research-assistant",
+      "openai-automotive-design-with-astra-for-mazda",
+      "openai-resource-consumption-analysis-of-ai-water-and-electri",
+      "openai-scaling-a-coordinated-vulnerability-response-with-ai",
+      "openai-violence-interventions-in-chatgpt-with-moonshot"
+    ],
+    "listed": 35,
+    "analyzed": [
+      "google-nano-banana-3-image-model (early)",
+      "anthropic-updates-to-usage-policy-and-cryptography-cyber-saf (early)",
+      "openai-joint-statement-on-transition-to-post-quantum-cryptog (final)",
+      "google-gemini-4-live-and-gemini-4-live-translate (final)",
+      "subq-subqsavant-4m-context-llm (final)"
+    ],
+    "analysis_failed": [],
+    "stopped": null,
+    "requests": 8
+  }
+}
