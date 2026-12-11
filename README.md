@@ -121,10 +121,21 @@ Summaries are written by Gemini and can be wrong; the page says so.
 If the triage gets one wrong (say, two unrelated stories grouped together), add its id from
 `data/launches/launches.json` to `hide` in that file and it drops off the page.
 
-## For coding agents
+## Open this in any coding agent
 
-All agent instructions live in [AGENTS.md](AGENTS.md). `CLAUDE.md` imports it, and
-`.claude/skills` points to `.agents/skills`.
+This repo works the same in Google Antigravity, Gemini CLI, Claude Code or any agent that reads
+`AGENTS.md`. Nothing here needs a Claude account.
+
+- **Instructions:** [AGENTS.md](AGENTS.md) holds everything an agent needs. `CLAUDE.md` is a
+  one-line pointer to it. Skills live in `.agents/skills/<name>/SKILL.md`, which Antigravity
+  reads directly (`.claude/skills` is a link to the same folder).
+- **Test command:** `make setup && make test`. It runs offline and needs no keys.
+- **AI calls:** every model call goes through `ask()` in `src/tracker/ai.py`, on the Gemini free
+  tier. Put `GEMINI_API_KEY` in `.env` locally (copy `.env.example`); GitHub Actions read the
+  repo secret of the same name.
+- **MCP server:** `make mcp` starts it on stdio. To add it in Antigravity, see "MCP server" in
+  AGENTS.md.
+- **Schedules:** the daily pipeline runs in GitHub Actions (`.github/workflows/daily.yml`), not in any agent.
 
 ## License
 
