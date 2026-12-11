@@ -95,7 +95,18 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "positive"
+      "sentiment": "mixed"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:isknzun52p5oanqidcnqcfo6/app.bsky.feed.post/3n3w4igrzpf2j",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/alextech.ai/post/3n3w4igrzpf2j",
+    "created": "2026-12-05T10:39:51Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "mixed"
     }
   },
   {
@@ -121,6 +132,50 @@
     }
   },
   {
+    "id": "bluesky:at://did:plc:lpawiui7r2fnxrqw76tm32ou/app.bsky.feed.post/3n42ugpkean2r",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/axylusion.bsky.social/post/3n42ugpkean2r",
+    "created": "2026-12-07T07:59:02Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "mixed"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:rc6edxntywm72ubn7vt55ldc/app.bsky.feed.post/3n3zsyk4up72l",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/oludai.bsky.social/post/3n3zsyk4up72l",
+    "created": "2026-12-06T22:00:32Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "mixed"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:rc6edxntywm72ubn7vt55ldc/app.bsky.feed.post/3n46n7l5ojz2b",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/oludai.bsky.social/post/3n46n7l5ojz2b",
+    "created": "2026-12-08T20:00:25Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "mixed"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:rrpul7rxm2s4opncn6pwr475/app.bsky.feed.post/3n45sxidi4j2h",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/todaystopainews.bsky.social/post/3n45sxidi4j2h",
+    "created": "2026-12-08T12:10:35Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive"
+    }
+  },
+  {
     "id": "bluesky:at://did:plc:s4xmseub4a4pwwetg2xxmcyy/app.bsky.feed.post/3n3rzu6twex2l",
     "source": "bluesky",
     "url": "https://bsky.app/profile/hn100.bsky.social/post/3n3rzu6twex2l",
@@ -129,6 +184,17 @@
     "off_topic": false,
     "labels": {
       "sentiment": "mixed"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:sifgiq6pcuiaojv77xpgk7wz/app.bsky.feed.post/3n44dnpwnc32i",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/alternativeto.net/post/3n44dnpwnc32i",
+    "created": "2026-12-07T22:04:03Z",
+    "score": 5,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive"
     }
   },
   {
@@ -216,7 +282,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "mixed"
+      "sentiment": "negative"
     }
   },
   {
@@ -227,7 +293,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "positive"
+      "sentiment": "mixed"
     }
   },
   {
@@ -480,7 +546,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "mixed"
+      "sentiment": "negative"
     }
   },
   {
@@ -491,7 +557,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "positive"
+      "sentiment": "mixed"
     }
   },
   {
@@ -689,7 +755,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "mixed"
+      "sentiment": "positive"
     }
   },
   {
@@ -700,7 +766,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "mixed"
+      "sentiment": "positive"
     }
   },
   {
@@ -821,7 +887,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "mixed"
+      "sentiment": "negative"
     }
   },
   {
@@ -975,7 +1041,29 @@
     "score": 0,
     "off_topic": false,
     "labels": {
+      "sentiment": "negative"
+    }
+  },
+  {
+    "id": "hn:50770133",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=50770133",
+    "created": "2026-12-05T04:03:45Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
       "sentiment": "mixed"
+    }
+  },
+  {
+    "id": "hn:50775998",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=50775998",
+    "created": "2026-12-05T17:56:19Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative"
     }
   }
 ]

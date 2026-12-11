@@ -1,0 +1,163 @@
+{
+  "run_date": "2026-12-11",
+  "days": [
+    "2026-12-10"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-12-11T00:46:25+00:00",
+  "gemini_requests": 53,
+  "request_cap": 200,
+  "daily_cap": 200,
+  "used_today_before_run": 0,
+  "classification": {
+    "batches_ok": 22,
+    "batches_failed": 0,
+    "stopped": null,
+    "errors": []
+  },
+  "sources": {
+    "bluesky": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    },
+    "gdelt": {
+      "status": "down",
+      "ok_queries": 7,
+      "errors": [
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429"
+      ],
+      "error_count": 3
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [
+    {
+      "key": "bubble/2026-12-10",
+      "collected": 425,
+      "sampled": 425,
+      "classified": 425,
+      "off_topic": 15,
+      "by_source": {
+        "bluesky": 360,
+        "gdelt": 7,
+        "hn": 58
+      }
+    },
+    {
+      "key": "slop/2026-12-10",
+      "collected": 604,
+      "sampled": 604,
+      "classified": 604,
+      "off_topic": 1,
+      "by_source": {
+        "bluesky": 523,
+        "hn": 81
+      }
+    }
+  ],
+  "off_topic_rate": {
+    "bluesky": {
+      "labeled": 883,
+      "off_topic": 15,
+      "rate": 0.017
+    },
+    "gdelt": {
+      "labeled": 7,
+      "off_topic": 1,
+      "rate": 0.1429
+    },
+    "hn": {
+      "labeled": 139,
+      "off_topic": 0,
+      "rate": 0.0
+    }
+  },
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-12-10.json"
+  ],
+  "mood": {
+    "sample_size": 40,
+    "days": [
+      {
+        "date": "2026-12-10",
+        "sample_size": 40,
+        "total_items": 393,
+        "doom_share": 0.0941,
+        "utopia_share": 0.0382,
+        "doom_utopia_balance": 0.056
+      }
+    ],
+    "queued": [],
+    "requests": 8,
+    "batches_failed": 0,
+    "stopped": null,
+    "kept_previous": []
+  },
+  "launches": {
+    "errors": {},
+    "candidates": 90,
+    "stories": 179,
+    "feed_posts": 35,
+    "triage": {
+      "requests": 3,
+      "failed": 0,
+      "stopped": null
+    },
+    "changed": [
+      "anthropic-anthropic-public-ai-preference-survey-results",
+      "anthropic-explore-claude-artifacts-app-store",
+      "anthropic-risk-report-alignment-and-r-d-updates",
+      "anthropic-updates-to-usage-policy-and-cryptography-cyber-saf",
+      "apple-ai-agents-persistent-awareness-research",
+      "apple-astra-bench-tool-use-agent-reasoning-and-action-planni",
+      "apple-knack-sample-efficient-learning-research",
+      "apple-unified-framework-for-probability-estimation-research",
+      "google-accurate-and-robust-transcription-for-real-world-audi",
+      "google-alphafold-kinome-internal-wiring-of-the-cell-mapping",
+      "google-gemini-transcribe-1-speech-recognition-model",
+      "google-google-ai-ultra-plan-in-eligible-coding-agents",
+      "google-new-updates-to-synthid-detector",
+      "google-playground-expansion-to-new-countries-and-languages",
+      "google-search-live-visual-responses-for-voice-conversations",
+      "grafana-open-weight-models-for-observability",
+      "meta-muse-for-small-business-launch-in-australia",
+      "meta-universal-brain-model-open-weights-release",
+      "openai-reconstructing-molecular-structures-with-ai",
+      "openai-resource-consumption-analysis-of-ai-water-and-electri",
+      "qwen-qwen-svg-release",
+      "weightspace-labs-theta-neural-network-weight-foundation-mode"
+    ],
+    "listed": 45,
+    "analyzed": [
+      "anthropic-joint-statement-on-transition-to-post-quantum-cryp (final)",
+      "hugging-face-qwen4-35b-a3b-open-weight-model-release (final)",
+      "open-euro-llm-prelude-9b-open-european-model (final)",
+      "qwen-qwen-svg-release (early)",
+      "weightspace-labs-theta-neural-network-weight-foundation-mode (early)",
+      "google-gemini-transcribe-1-speech-recognition-model (early)",
+      "meta-universal-brain-model-open-weights-release (early)",
+      "google-alphafold-kinome-internal-wiring-of-the-cell-mapping (early)",
+      "anthropic-explore-claude-artifacts-app-store (early)",
+      "openai-resource-consumption-analysis-of-ai-water-and-electri (early)",
+      "black-forest-labs-flux-3-1-image-model-release (final)",
+      "mistral-crash-dynamics-research-and-crashtral-tool (final)",
+      "grafana-open-weight-models-for-observability (early)",
+      "google-mid-conversation-instructions-in-the-gemini-api (final)",
+      "google-google-ai-ultra-plan-in-eligible-coding-agents (early)",
+      "anthropic-anthropic-public-ai-preference-survey-results (early)"
+    ],
+    "analysis_failed": [],
+    "stopped": null,
+    "requests": 21
+  }
+}

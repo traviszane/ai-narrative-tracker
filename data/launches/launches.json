@@ -1,6 +1,806 @@
 {
-  "updated": "2026-12-09T23:03:59+00:00",
+  "updated": "2026-12-11T00:46:25+00:00",
   "launches": {
+    "anthropic-risk-report-alignment-and-r-d-updates": {
+      "id": "anthropic-risk-report-alignment-and-r-d-updates",
+      "company": "Anthropic",
+      "name": "Risk Report alignment and R&D updates",
+      "kind": "research",
+      "keywords": [
+        "Risk Report"
+      ],
+      "members": [
+        {
+          "id": "feed:https://anthropic.com/news/risk-report-updates",
+          "source": "feed",
+          "url": "https://www.anthropic.com/news/risk-report-updates",
+          "hn_url": null,
+          "date": "2026-12-11",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://www.anthropic.com/news/risk-report-updates",
+        "date": "2026-12-11"
+      },
+      "found": "2026-12-11",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-11",
+      "attention": 0,
+      "listed": false
+    },
+    "qwen-qwen-svg-release": {
+      "id": "qwen-qwen-svg-release",
+      "company": "Qwen",
+      "name": "Qwen-SVG release",
+      "kind": "open_source",
+      "keywords": [
+        "Qwen-SVG"
+      ],
+      "members": [
+        {
+          "id": "hn:50837516",
+          "source": "hn",
+          "url": "https://github.com/QwenLM/Qwen-SVG",
+          "hn_url": "https://news.ycombinator.com/item?id=50837516",
+          "date": "2026-12-10",
+          "points": 630,
+          "comments": 88
+        }
+      ],
+      "official": {
+        "url": "https://github.com/QwenLM/Qwen-SVG",
+        "date": "2026-12-10"
+      },
+      "found": "2026-12-11",
+      "summary": "Qwen has announced Qwen-SVG, a multimodal framework that generates images, animations, text, and audio entirely in code within a single SVG file. It uses structured vector primitives, gradients, transforms, and a JavaScript decoder to render visual elements and synthesize sound. The release includes a technical report, README documentation, and output samples.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-11",
+        "window": [
+          "2026-12-10",
+          "2026-12-10"
+        ],
+        "collected": 95,
+        "sent": 95,
+        "labeled": 95,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 8,
+          "hn": 87
+        },
+        "counts": {
+          "positive": 29,
+          "negative": 11,
+          "mixed": 55
+        },
+        "shares": {
+          "positive": 0.3053,
+          "negative": 0.1158,
+          "mixed": 0.5789
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "Commenters reacted with a mix of curiosity, excitement, and skepticism. Many discussed the technical implications of using code-based representations for multiple modalities and noted the absence of downloadable model weights.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-10",
+      "attention": 630,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50837516",
+          "points": 630,
+          "comments": 88
+        }
+      ],
+      "page": "https://github.com/QwenLM/Qwen-SVG"
+    },
+    "openai-reconstructing-molecular-structures-with-ai": {
+      "id": "openai-reconstructing-molecular-structures-with-ai",
+      "company": "OpenAI",
+      "name": "Reconstructing molecular structures with AI",
+      "kind": "research",
+      "keywords": [
+        "molecular structures"
+      ],
+      "members": [
+        {
+          "id": "feed:https://openai.com/index/reconstructing-molecular-structures-with-ai",
+          "source": "feed",
+          "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+          "hn_url": null,
+          "date": "2026-12-10",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+        "date": "2026-12-10"
+      },
+      "found": "2026-12-11",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-10",
+      "attention": 0,
+      "listed": false
+    },
+    "meta-universal-brain-model-open-weights-release": {
+      "id": "meta-universal-brain-model-open-weights-release",
+      "company": "Meta",
+      "name": "Universal Brain Model open weights release",
+      "kind": "model",
+      "keywords": [
+        "Universal Brain Model"
+      ],
+      "members": [
+        {
+          "id": "hn:50832741",
+          "source": "hn",
+          "url": "https://github.com/facebookresearch/universal-brain",
+          "hn_url": "https://news.ycombinator.com/item?id=50832741",
+          "date": "2026-12-10",
+          "points": 329,
+          "comments": 218
+        }
+      ],
+      "official": {
+        "url": "https://github.com/facebookresearch/universal-brain",
+        "date": "2026-12-10"
+      },
+      "found": "2026-12-11",
+      "summary": "Meta released the Universal Brain Model, an open-weights foundation model that acts as a shared encoder for five different brain-recording devices including EEG, MEG, iEEG, fMRI, and fNIRS. Pretrained on 113,000 hours of public recordings by reconstructing masked signals and predicting stimuli, it adapts to 74 benchmark tasks across multiple domains. For researchers and developers, the release provides model checkpoints, code, and tutorials to process brain recordings and evaluate neural data representations.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-11",
+        "window": [
+          "2026-12-10",
+          "2026-12-10"
+        ],
+        "collected": 231,
+        "sent": 120,
+        "labeled": 119,
+        "off_topic": 1,
+        "by_source": {
+          "bluesky": 8,
+          "hn": 111
+        },
+        "counts": {
+          "positive": 14,
+          "negative": 51,
+          "mixed": 54
+        },
+        "shares": {
+          "positive": 0.1176,
+          "negative": 0.4286,
+          "mixed": 0.4538
+        },
+        "verdict": "Mostly negative",
+        "reaction_summary": "Commenters expressed a mix of technical curiosity and deep apprehension regarding neural data collection, corporate surveillance, and dystopian implications. While some neuroscientists and developers discussed the model's architecture and practical applications as a feature extractor, many users worried about potential privacy violations, targeted advertising based on cognitive states, and the broader societal risks of brain-computer interfaces.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-10",
+      "attention": 329,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50832741",
+          "points": 329,
+          "comments": 218
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/jeanremiking.bsky.social/post/3n4cw6dpdrc2u",
+          "points": 83
+        }
+      ],
+      "page": "https://github.com/facebookresearch/universal-brain"
+    },
+    "meta-muse-for-small-business-launch-in-australia": {
+      "id": "meta-muse-for-small-business-launch-in-australia",
+      "company": "Meta",
+      "name": "Muse for Small Business launch in Australia",
+      "kind": "product",
+      "keywords": [
+        "Muse for Small Business"
+      ],
+      "members": [
+        {
+          "id": "feed:https://about.fb.com/news/2026/12/muse-for-small-business-launches-in-australia",
+          "source": "feed",
+          "url": "https://about.fb.com/news/2026/12/muse-for-small-business-launches-in-australia/",
+          "hn_url": null,
+          "date": "2026-12-10",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://about.fb.com/news/2026/12/muse-for-small-business-launches-in-australia/",
+        "date": "2026-12-10"
+      },
+      "found": "2026-12-11",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-10",
+      "attention": 0,
+      "listed": false
+    },
+    "grafana-open-weight-models-for-observability": {
+      "id": "grafana-open-weight-models-for-observability",
+      "company": "Grafana",
+      "name": "Open-weight models for Observability",
+      "kind": "open_source",
+      "keywords": [
+        "Grafana models"
+      ],
+      "members": [
+        {
+          "id": "hn:50843120",
+          "source": "hn",
+          "url": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/",
+          "hn_url": "https://news.ycombinator.com/item?id=50843120",
+          "date": "2026-12-10",
+          "points": 144,
+          "comments": 9
+        }
+      ],
+      "official": {
+        "url": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/",
+        "date": "2026-12-10"
+      },
+      "found": "2026-12-11",
+      "summary": "Grafana announced open-weight models designed for observability applications. The release utilizes established base models and standard infrastructure providers to make advanced observability tooling more accessible.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-11",
+        "window": [
+          "2026-12-10",
+          "2026-12-10"
+        ],
+        "collected": 9,
+        "sent": 9,
+        "labeled": 9,
+        "off_topic": 0,
+        "by_source": {
+          "hn": 9
+        },
+        "counts": {
+          "positive": 3,
+          "negative": 0,
+          "mixed": 6
+        },
+        "shares": null,
+        "verdict": null,
+        "reaction_summary": null,
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-10",
+      "attention": 144,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50843120",
+          "points": 144,
+          "comments": 9
+        }
+      ],
+      "page": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/"
+    },
+    "google-search-live-visual-responses-for-voice-conversations": {
+      "id": "google-search-live-visual-responses-for-voice-conversations",
+      "company": "Google",
+      "name": "Search Live visual responses for voice conversations",
+      "kind": "feature",
+      "keywords": [
+        "Search Live",
+        "Gemini 4 Live"
+      ],
+      "members": [
+        {
+          "id": "feed:https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live",
+          "source": "feed",
+          "url": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/",
+          "hn_url": null,
+          "date": "2026-12-10",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/",
+        "date": "2026-12-10"
+      },
+      "found": "2026-12-11",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-10",
+      "attention": 0,
+      "listed": false
+    },
+    "google-playground-expansion-to-new-countries-and-languages": {
+      "id": "google-playground-expansion-to-new-countries-and-languages",
+      "company": "Google",
+      "name": "Playground expansion to new countries and languages",
+      "kind": "product",
+      "keywords": [
+        "Playground"
+      ],
+      "members": [
+        {
+          "id": "feed:https://blog.google/innovation-and-ai/technology/ai/playground-expansion",
+          "source": "feed",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/",
+          "hn_url": null,
+          "date": "2026-12-10",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/",
+        "date": "2026-12-10"
+      },
+      "found": "2026-12-11",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-10",
+      "attention": 0,
+      "listed": false
+    },
+    "google-new-updates-to-synthid-detector": {
+      "id": "google-new-updates-to-synthid-detector",
+      "company": "Google",
+      "name": "New updates to SynthID Detector",
+      "kind": "feature",
+      "keywords": [
+        "SynthID Detector"
+      ],
+      "members": [
+        {
+          "id": "feed:https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector",
+          "source": "feed",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+          "hn_url": null,
+          "date": "2026-12-10",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+        "date": "2026-12-10"
+      },
+      "found": "2026-12-11",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-10",
+      "attention": 0,
+      "listed": false
+    },
+    "google-gemini-transcribe-1-speech-recognition-model": {
+      "id": "google-gemini-transcribe-1-speech-recognition-model",
+      "company": "Google",
+      "name": "Gemini Transcribe 1 speech recognition model",
+      "kind": "model",
+      "keywords": [
+        "Gemini Transcribe 1"
+      ],
+      "members": [
+        {
+          "id": "hn:50841026",
+          "source": "hn",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+          "hn_url": "https://news.ycombinator.com/item?id=50841026",
+          "date": "2026-12-10",
+          "points": 403,
+          "comments": 224
+        }
+      ],
+      "official": {
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+        "date": "2026-12-10"
+      },
+      "found": "2026-12-11",
+      "summary": "Google announced the Gemini Transcribe 1 and Gemini Transcribe Live 1 models for speech-to-text processing. The batch model supports pre-recorded audio up to eight hours long with word-level timestamps, while the live model is designed for real-time streaming and noisy phone calls.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-11",
+        "window": [
+          "2026-12-10",
+          "2026-12-10"
+        ],
+        "collected": 237,
+        "sent": 120,
+        "labeled": 119,
+        "off_topic": 1,
+        "by_source": {
+          "bluesky": 11,
+          "hn": 108
+        },
+        "counts": {
+          "positive": 31,
+          "negative": 32,
+          "mixed": 56
+        },
+        "shares": {
+          "positive": 0.2605,
+          "negative": 0.2689,
+          "mixed": 0.4706
+        },
+        "verdict": "Split",
+        "reaction_summary": "People discussed performance benchmarks, pricing, and latency compared to open source alternatives, while raising privacy concerns about pervasive conversation recording.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-10",
+      "attention": 403,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50841026",
+          "points": 403,
+          "comments": 224
+        }
+      ],
+      "page": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+    },
+    "google-alphafold-kinome-internal-wiring-of-the-cell-mapping": {
+      "id": "google-alphafold-kinome-internal-wiring-of-the-cell-mapping",
+      "company": "Google",
+      "name": "AlphaFold Kinome internal wiring of the cell mapping",
+      "kind": "research",
+      "keywords": [
+        "AlphaFold Kinome"
+      ],
+      "members": [
+        {
+          "id": "hn:50838361",
+          "source": "hn",
+          "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+          "hn_url": "https://news.ycombinator.com/item?id=50838361",
+          "date": "2026-12-10",
+          "points": 265,
+          "comments": 41
+        }
+      ],
+      "official": {
+        "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+        "date": "2026-12-10"
+      },
+      "found": "2026-12-11",
+      "summary": "Google has released AlphaFold Kinome, a molecular biology model built on AlphaFold 3 that predicts how cellular signaling enzymes called kinases switch target proteins on and off. Developed with EMBL-EBI, the release includes more than 150 million kinase signaling predictions across six species integrated into the AlphaFold Database, along with confidence scores to help researchers prioritize candidates for laboratory testing.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-11",
+        "window": [
+          "2026-12-10",
+          "2026-12-10"
+        ],
+        "collected": 57,
+        "sent": 57,
+        "labeled": 57,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 18,
+          "hn": 39
+        },
+        "counts": {
+          "positive": 18,
+          "negative": 8,
+          "mixed": 31
+        },
+        "shares": {
+          "positive": 0.3158,
+          "negative": 0.1404,
+          "mixed": 0.5439
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "Observers engaged in widespread discussion about the technical utility of the new model for narrowing down experimental targets, while also debating broader industry leadership, corporate motivations, and the realistic timeline for achieving fully automated biological simulation.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-10",
+      "attention": 265,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50838361",
+          "points": 265,
+          "comments": 41
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/ebi.embl.org/post/3n4d2cevme224",
+          "points": 21
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/pedrobeltrao.bsky.social/post/3n4d2wi5iwc2l",
+          "points": 19
+        }
+      ],
+      "page": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+    },
+    "google-accurate-and-robust-transcription-for-real-world-audi": {
+      "id": "google-accurate-and-robust-transcription-for-real-world-audi",
+      "company": "Google",
+      "name": "Accurate and robust transcription for real-world audio",
+      "kind": "model",
+      "keywords": [
+        "DeepMind audio transcription"
+      ],
+      "members": [
+        {
+          "id": "feed:https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio",
+          "source": "feed",
+          "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
+          "hn_url": null,
+          "date": "2026-12-10",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
+        "date": "2026-12-10"
+      },
+      "found": "2026-12-11",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-10",
+      "attention": 0,
+      "listed": false
+    },
+    "apple-unified-framework-for-probability-estimation-research": {
+      "id": "apple-unified-framework-for-probability-estimation-research",
+      "company": "Apple",
+      "name": "Unified framework for probability estimation research",
+      "kind": "research",
+      "keywords": [
+        "Probability Estimation"
+      ],
+      "members": [
+        {
+          "id": "feed:https://machinelearning.apple.com/research/unified-framework-probability-estimation",
+          "source": "feed",
+          "url": "https://machinelearning.apple.com/research/unified-framework-probability-estimation",
+          "hn_url": null,
+          "date": "2026-12-10",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://machinelearning.apple.com/research/unified-framework-probability-estimation",
+        "date": "2026-12-10"
+      },
+      "found": "2026-12-11",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-10",
+      "attention": 0,
+      "listed": false
+    },
+    "apple-knack-sample-efficient-learning-research": {
+      "id": "apple-knack-sample-efficient-learning-research",
+      "company": "Apple",
+      "name": "Knack sample-efficient learning research",
+      "kind": "research",
+      "keywords": [
+        "Knack"
+      ],
+      "members": [
+        {
+          "id": "feed:https://machinelearning.apple.com/research/knack-sample-efficient-learning",
+          "source": "feed",
+          "url": "https://machinelearning.apple.com/research/knack-sample-efficient-learning",
+          "hn_url": null,
+          "date": "2026-12-10",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://machinelearning.apple.com/research/knack-sample-efficient-learning",
+        "date": "2026-12-10"
+      },
+      "found": "2026-12-11",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-10",
+      "attention": 0,
+      "listed": false
+    },
+    "apple-astra-bench-tool-use-agent-reasoning-and-action-planni": {
+      "id": "apple-astra-bench-tool-use-agent-reasoning-and-action-planni",
+      "company": "Apple",
+      "name": "ASTRA-bench tool-use agent reasoning and action planning research",
+      "kind": "research",
+      "keywords": [
+        "ASTRA-bench"
+      ],
+      "members": [
+        {
+          "id": "feed:https://machinelearning.apple.com/research/astra-bench",
+          "source": "feed",
+          "url": "https://machinelearning.apple.com/research/astra-bench",
+          "hn_url": null,
+          "date": "2026-12-10",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://machinelearning.apple.com/research/astra-bench",
+        "date": "2026-12-10"
+      },
+      "found": "2026-12-11",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-10",
+      "attention": 0,
+      "listed": false
+    },
+    "anthropic-anthropic-public-ai-preference-survey-results": {
+      "id": "anthropic-anthropic-public-ai-preference-survey-results",
+      "company": "Anthropic",
+      "name": "Anthropic public AI preference survey results",
+      "kind": "research",
+      "keywords": [
+        "Anthropic public consultation"
+      ],
+      "members": [
+        {
+          "id": "hn:50840859",
+          "source": "hn",
+          "url": "https://institute.anthropic.com/your-thoughts-on-ai/",
+          "hn_url": "https://news.ycombinator.com/item?id=50840859",
+          "date": "2026-12-10",
+          "points": 87,
+          "comments": 137
+        }
+      ],
+      "official": {
+        "url": "https://institute.anthropic.com/your-thoughts-on-ai/",
+        "date": "2026-12-10"
+      },
+      "found": "2026-12-11",
+      "summary": "Anthropic published the results of a global preference survey gathering public feedback on artificial intelligence. The findings show that while users in higher-income regions primarily requested stronger safety measures, respondents in developing nations prioritized broader access and affordability. The report also highlights widespread public tension regarding economic outcomes and the protection of jobs, relationships, and creative fields.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-11",
+        "window": [
+          "2026-12-10",
+          "2026-12-10"
+        ],
+        "collected": 136,
+        "sent": 120,
+        "labeled": 120,
+        "off_topic": 0,
+        "by_source": {
+          "hn": 120
+        },
+        "counts": {
+          "positive": 5,
+          "negative": 48,
+          "mixed": 67
+        },
+        "shares": {
+          "positive": 0.0417,
+          "negative": 0.4,
+          "mixed": 0.5583
+        },
+        "verdict": "Mostly negative",
+        "reaction_summary": "Commenters reacted with heavy skepticism toward the company's motives, viewing the survey as a polished public relations campaign. Many expressed deep unease over dystopian user responses and argued that the findings served to push a regulatory agenda.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-10",
+      "attention": 87,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50840859",
+          "points": 87,
+          "comments": 137
+        }
+      ],
+      "page": "https://institute.anthropic.com/your-thoughts-on-ai/"
+    },
+    "weightspace-labs-theta-neural-network-weight-foundation-mode": {
+      "id": "weightspace-labs-theta-neural-network-weight-foundation-mode",
+      "company": "WeightSpace Labs",
+      "name": "Theta neural network weight foundation model",
+      "kind": "model",
+      "keywords": [
+        "Theta"
+      ],
+      "members": [
+        {
+          "id": "hn:50823377",
+          "source": "hn",
+          "url": "https://weightspacelabs.ai/theta/",
+          "hn_url": "https://news.ycombinator.com/item?id=50823377",
+          "date": "2026-12-09",
+          "points": 596,
+          "comments": 197
+        }
+      ],
+      "official": {
+        "url": "https://weightspacelabs.ai/theta/",
+        "date": "2026-12-09"
+      },
+      "found": "2026-12-11",
+      "summary": "Weight Space Labs announced Theta, a three-billion-parameter foundation model trained directly on the weights of 50,000 open-source neural networks. The model maps neural network weights into a latent space where networks can be embedded, reconstructed, compressed, and optimized through latent-space operations. For practitioners, this introduces a new method to analyze model lineage, compress existing architectures, and potentially streamline training processes.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-11",
+        "window": [
+          "2026-12-09",
+          "2026-12-10"
+        ],
+        "collected": 286,
+        "sent": 120,
+        "labeled": 97,
+        "off_topic": 23,
+        "by_source": {
+          "bluesky": 15,
+          "hn": 82
+        },
+        "counts": {
+          "positive": 25,
+          "negative": 10,
+          "mixed": 62
+        },
+        "shares": {
+          "positive": 0.2577,
+          "negative": 0.1031,
+          "mixed": 0.6392
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "Commenters had mixed reactions, ranging from genuine fascination with treating model weights as a data modality to skepticism about its practical performance, lossy reconstruction, and limitations with larger architectures. Many users also became distracted by completely unrelated products sharing the same name.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-09",
+      "attention": 596,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50823377",
+          "points": 596,
+          "comments": 197
+        }
+      ],
+      "page": "https://weightspacelabs.ai/theta/"
+    },
     "openai-violence-interventions-in-chatgpt-with-moonshot": {
       "id": "openai-violence-interventions-in-chatgpt-with-moonshot",
       "company": "OpenAI",
@@ -50,6 +850,15 @@
           "date": "2026-12-09",
           "points": 0,
           "comments": 0
+        },
+        {
+          "id": "hn:50828791",
+          "source": "hn",
+          "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+          "hn_url": "https://news.ycombinator.com/item?id=50828791",
+          "date": "2026-12-09",
+          "points": 259,
+          "comments": 277
         }
       ],
       "official": {
@@ -57,11 +866,61 @@
         "date": "2026-12-09"
       },
       "found": "2026-12-09",
-      "summary": null,
-      "analysis": null,
+      "summary": "OpenAI published a report estimating the water consumption, electricity usage, and carbon emissions required to answer ChatGPT and Codex queries in July 2026. The data breaks down resources per prompt into median, average, and 90th percentile figures to show how different types of requests impact data center efficiency. The findings are intended to provide transparency on the environmental resource costs associated with running AI models.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-11",
+        "window": [
+          "2026-12-09",
+          "2026-12-10"
+        ],
+        "collected": 377,
+        "sent": 120,
+        "labeled": 113,
+        "off_topic": 7,
+        "by_source": {
+          "bluesky": 23,
+          "hn": 90
+        },
+        "counts": {
+          "positive": 5,
+          "negative": 46,
+          "mixed": 62
+        },
+        "shares": {
+          "positive": 0.0442,
+          "negative": 0.4071,
+          "mixed": 0.5487
+        },
+        "verdict": "Mostly negative",
+        "reaction_summary": "Commentators debated the environmental impact of data centers, comparing their resource consumption to other industries like agriculture and sports while raising concerns about local grid stability and the transparency of overall usage.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
       "date": "2026-12-09",
-      "attention": 0,
-      "listed": false
+      "attention": 259,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50828791",
+          "points": 259,
+          "comments": 277
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/implausibleblog.bsky.social/post/3n4aqn2hpys2d",
+          "points": 627
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/larryneufeldsk.bsky.social/post/3n4d2xa6s4c2y",
+          "points": 29
+        }
+      ],
+      "page": "https://openai.com/index/how-much-water-and-electricity-does-ai-use"
     },
     "openai-automotive-design-with-astra-for-mazda": {
       "id": "openai-automotive-design-with-astra-for-mazda",
@@ -131,7 +990,8 @@
       "name": "Google AI Ultra plan in eligible coding agents",
       "kind": "product",
       "keywords": [
-        "Google AI Ultra"
+        "Google AI Ultra",
+        "AI Ultra plan"
       ],
       "members": [
         {
@@ -142,6 +1002,15 @@
           "date": "2026-12-09",
           "points": 0,
           "comments": 0
+        },
+        {
+          "id": "hn:50830140",
+          "source": "hn",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+          "hn_url": "https://news.ycombinator.com/item?id=50830140",
+          "date": "2026-12-09",
+          "points": 94,
+          "comments": 102
         }
       ],
       "official": {
@@ -149,11 +1018,181 @@
         "date": "2026-12-09"
       },
       "found": "2026-12-09",
+      "summary": "Google launched a 30-day pilot allowing personal Google AI Ultra subscribers to use Gemini 4 models within specific third-party coding agents. Subscribers receive a separate monthly allowance for these apps through January 9, 2027, without impacting their existing Google Antigravity or Gemini app limits.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-11",
+        "window": [
+          "2026-12-09",
+          "2026-12-10"
+        ],
+        "collected": 136,
+        "sent": 120,
+        "labeled": 120,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 30,
+          "hn": 90
+        },
+        "counts": {
+          "positive": 18,
+          "negative": 24,
+          "mixed": 78
+        },
+        "shares": {
+          "positive": 0.15,
+          "negative": 0.2,
+          "mixed": 0.65
+        },
+        "verdict": "Leaning negative",
+        "reaction_summary": "People debated the restrictions and short timeframe of the pilot, with some expressing frustration over rigid terms of service and others appreciating the ability to use preferred developer tools.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-09",
+      "attention": 94,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50830140",
+          "points": 94,
+          "comments": 102
+        }
+      ],
+      "page": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+    },
+    "apple-ai-agents-persistent-awareness-research": {
+      "id": "apple-ai-agents-persistent-awareness-research",
+      "company": "Apple",
+      "name": "AI agents persistent awareness research",
+      "kind": "research",
+      "keywords": [
+        "Persistent Awareness"
+      ],
+      "members": [
+        {
+          "id": "feed:https://machinelearning.apple.com/research/persistent-awareness-external-memory",
+          "source": "feed",
+          "url": "https://machinelearning.apple.com/research/persistent-awareness-external-memory",
+          "hn_url": null,
+          "date": "2026-12-09",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://machinelearning.apple.com/research/persistent-awareness-external-memory",
+        "date": "2026-12-09"
+      },
+      "found": "2026-12-11",
       "summary": null,
       "analysis": null,
       "date": "2026-12-09",
       "attention": 0,
       "listed": false
+    },
+    "anthropic-explore-claude-artifacts-app-store": {
+      "id": "anthropic-explore-claude-artifacts-app-store",
+      "company": "Anthropic",
+      "name": "Explore Claude artifacts app store",
+      "kind": "product",
+      "keywords": [
+        "Claude Explore"
+      ],
+      "members": [
+        {
+          "id": "hn:50829443",
+          "source": "hn",
+          "url": "https://claude.com/resources/articles/explore-artifacts",
+          "hn_url": "https://news.ycombinator.com/item?id=50829443",
+          "date": "2026-12-09",
+          "points": 157,
+          "comments": 115
+        },
+        {
+          "id": "hn:50826993",
+          "source": "hn",
+          "url": "https://claude.ai/explore",
+          "hn_url": "https://news.ycombinator.com/item?id=50826993",
+          "date": "2026-12-09",
+          "points": 19,
+          "comments": 8
+        },
+        {
+          "id": "hn:50829626",
+          "source": "hn",
+          "url": "https://claude.ai/artifact/Cy2d8Vn63CnzCtonA1LSah",
+          "hn_url": "https://news.ycombinator.com/item?id=50829626",
+          "date": "2026-12-09",
+          "points": 87,
+          "comments": 85
+        }
+      ],
+      "official": {
+        "url": "https://claude.com/resources/articles/explore-artifacts",
+        "date": "2026-12-09"
+      },
+      "found": "2026-12-11",
+      "summary": "Anthropic introduced Explore, a beta feature on web and desktop that lets users discover, share, and customize AI-generated artifacts created by colleagues or featured creators. Team and Enterprise accounts receive a dedicated company page, while a public gallery showcases select applications ranging from dashboards to interactive tools. Users can examine existing tools and build personalized versions using prompts without starting from scratch or requiring traditional coding skills.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-11",
+        "window": [
+          "2026-12-09",
+          "2026-12-10"
+        ],
+        "collected": 217,
+        "sent": 120,
+        "labeled": 49,
+        "off_topic": 71,
+        "by_source": {
+          "bluesky": 8,
+          "hn": 41
+        },
+        "counts": {
+          "positive": 17,
+          "negative": 18,
+          "mixed": 14
+        },
+        "shares": {
+          "positive": 0.3469,
+          "negative": 0.3673,
+          "mixed": 0.2857
+        },
+        "verdict": "Split",
+        "reaction_summary": "Commenters engaged in broad discussions about AI capabilities, user experience friction with animations, and the long-term viability of proprietary app ecosystems versus open formats. While some appreciated the collaborative utility of sharing internal tools, others expressed skepticism regarding software quality and platform lock-in.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-09",
+      "attention": 263,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50829443",
+          "points": 157,
+          "comments": 115
+        },
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50829626",
+          "points": 87,
+          "comments": 85
+        },
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50826993",
+          "points": 19,
+          "comments": 8
+        }
+      ],
+      "page": "https://claude.com/resources/articles/explore-artifacts"
     },
     "openai-scaling-a-coordinated-vulnerability-response-with-ai": {
       "id": "openai-scaling-a-coordinated-vulnerability-response-with-ai",
@@ -218,8 +1257,8 @@
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
           "hn_url": "https://news.ycombinator.com/item?id=50810966",
           "date": "2026-12-08",
-          "points": 1282,
-          "comments": 300
+          "points": 1309,
+          "comments": 591
         }
       ],
       "official": {
@@ -261,7 +1300,7 @@
         }
       },
       "date": "2026-12-08",
-      "attention": 1282,
+      "attention": 1309,
       "listed": true,
       "conversations": [
         {
@@ -290,7 +1329,9 @@
       "kind": "pricing_policy",
       "keywords": [
         "cryptography",
-        "Usage Policy"
+        "Usage Policy",
+        "Explore",
+        "Explore App Store"
       ],
       "members": [
         {
@@ -299,8 +1340,8 @@
           "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
           "hn_url": "https://news.ycombinator.com/item?id=50811208",
           "date": "2026-12-08",
-          "points": 227,
-          "comments": 220
+          "points": 228,
+          "comments": 241
         },
         {
           "id": "hn:50813672",
@@ -308,8 +1349,26 @@
           "url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
           "hn_url": "https://news.ycombinator.com/item?id=50813672",
           "date": "2026-12-08",
-          "points": 491,
-          "comments": 182
+          "points": 505,
+          "comments": 207
+        },
+        {
+          "id": "hn:50819079",
+          "source": "hn",
+          "url": "https://www.anthropic.com/legal/aup",
+          "hn_url": "https://news.ycombinator.com/item?id=50819079",
+          "date": "2026-12-09",
+          "points": 55,
+          "comments": 4
+        },
+        {
+          "id": "hn:50825328",
+          "source": "hn",
+          "url": "https://www.bbc.com/news/articles/cmg46px4gee7o",
+          "hn_url": "https://news.ycombinator.com/item?id=50825328",
+          "date": "2026-12-09",
+          "points": 235,
+          "comments": 204
         }
       ],
       "official": {
@@ -351,7 +1410,7 @@
         }
       },
       "date": "2026-12-08",
-      "attention": 718,
+      "attention": 1023,
       "listed": true,
       "conversations": [
         {
@@ -694,64 +1753,64 @@
           "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
           "hn_url": "https://news.ycombinator.com/item?id=50755448",
           "date": "2026-12-04",
-          "points": 1027,
-          "comments": 252
+          "points": 1035,
+          "comments": 253
         }
       ],
       "official": null,
       "found": "2026-12-05",
-      "summary": "Alibaba released the Qwen4-35B-A3B open-weight multimodal model under the Apache 2.0 license. Featuring a 35-billion-parameter mixture-of-experts architecture with 3 billion active parameters and a native one-million-token context window, it is designed to run efficiently on consumer and local hardware.",
+      "summary": "Alibaba released the Qwen4-35B-A3B open-weight multimodal model on Hugging Face with an Apache 2.0 license. The model features a native million-token context window and utilizes a sparse mixture-of-architecture design activating about three billion parameters per token. It aims to improve on-device deployment efficiency and performance for text, image, and video tasks.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-05",
+        "status": "final",
+        "analyzed": "2026-12-11",
         "window": [
           "2026-12-04",
-          "2026-12-04"
+          "2026-12-10"
         ],
-        "collected": 333,
+        "collected": 388,
         "sent": 120,
         "labeled": 120,
         "off_topic": 0,
         "by_source": {
-          "bluesky": 33,
-          "hn": 87
+          "bluesky": 51,
+          "hn": 69
         },
         "counts": {
-          "positive": 51,
-          "negative": 12,
-          "mixed": 57
+          "positive": 54,
+          "negative": 7,
+          "mixed": 59
         },
         "shares": {
-          "positive": 0.425,
-          "negative": 0.1,
-          "mixed": 0.475
+          "positive": 0.45,
+          "negative": 0.0583,
+          "mixed": 0.4917
         },
         "verdict": "Mostly positive",
-        "reaction_summary": "Users expressed widespread excitement and impressed reactions regarding the model's high performance, fast local inference speeds, and large context window on consumer hardware, though a few discussed stylistic habits and memory requirements.",
+        "reaction_summary": "Users expressed significant excitement about running the new model locally, discussing various quantization formats, speed benchmarks on consumer hardware, and memory usage trade-offs.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-04",
-      "attention": 1027,
+      "attention": 1035,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50755448",
-          "points": 1002,
-          "comments": 245
+          "points": 1035,
+          "comments": 253
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/adinayakup.bsky.social/post/3n3src7iudc2x",
-          "points": 169
+          "url": "https://bsky.app/profile/thinkingmachines.ai/post/3n4awx6uyas24",
+          "points": 84
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/charm.land/post/3n3umrsxd6k27",
-          "points": 6
+          "url": "https://bsky.app/profile/brianckeegan.com/post/3n3zvkcll6s23",
+          "points": 7
         }
       ],
       "page": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
@@ -801,54 +1860,54 @@
           "url": "https://openeurollm.eu/blog/prelude-announcement",
           "hn_url": "https://news.ycombinator.com/item?id=50749376",
           "date": "2026-12-03",
-          "points": 981,
-          "comments": 270
+          "points": 987,
+          "comments": 273
         }
       ],
       "official": null,
       "found": "2026-12-05",
-      "summary": "The OpenEuroLLM consortium announced Prelude 9B, its first dense, text-only base model built with European languages in mind. Released under the Apache 2.0 license, the package includes checkpoints, training data, code, logs, and evaluation results. It is intended as a foundation for research and downstream fine-tuning rather than an immediate chatbot deployment.",
+      "summary": "The OpenEuroLLM consortium released Prelude 9B, a 9-billion-parameter open base model trained on European supercomputers across 35 languages. The release provides the complete training data, code, logs, and checkpoints under an Apache 2.0 license to support European AI research. It is a text-only base model requiring further fine-tuning before deployment as a chatbot.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-05",
+        "status": "final",
+        "analyzed": "2026-12-11",
         "window": [
           "2026-12-03",
-          "2026-12-04"
+          "2026-12-09"
         ],
-        "collected": 300,
+        "collected": 315,
         "sent": 120,
         "labeled": 116,
         "off_topic": 4,
         "by_source": {
-          "bluesky": 12,
-          "hn": 104
+          "bluesky": 18,
+          "hn": 98
         },
         "counts": {
-          "positive": 28,
-          "negative": 13,
-          "mixed": 75
+          "positive": 21,
+          "negative": 12,
+          "mixed": 83
         },
         "shares": {
-          "positive": 0.2414,
-          "negative": 0.1121,
-          "mixed": 0.6466
+          "positive": 0.181,
+          "negative": 0.1034,
+          "mixed": 0.7155
         },
-        "verdict": "Mostly positive",
-        "reaction_summary": "Commenters debated the value of public funding for European technology initiatives, comparing the model's scale to major frontier labs. Many praised the complete transparency and access to training data, while others questioned its competitive viability and practical utility.",
+        "verdict": "Leaning positive",
+        "reaction_summary": "Commenters welcomed the transparent, fully open approach and the availability of training data and logs, though some debated the model's scale and practical utility.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-03",
-      "attention": 981,
+      "attention": 987,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50749376",
-          "points": 977,
-          "comments": 268
+          "points": 987,
+          "comments": 273
         }
       ],
       "page": "https://openeurollm.eu/blog/prelude-announcement"
@@ -868,7 +1927,7 @@
           "url": "https://mistral.ai/news/mistral-crash-dynamics/",
           "hn_url": "https://news.ycombinator.com/item?id=50745806",
           "date": "2026-12-03",
-          "points": 176,
+          "points": 177,
           "comments": 19
         }
       ],
@@ -877,48 +1936,48 @@
         "date": "2026-12-03"
       },
       "found": "2026-12-05",
-      "summary": "Mistral has announced Crash Dynamics, also known as Crashtral, a physics foundation model built to simulate full-vehicle frontal impacts. Trained on thousands of simulation datasets, the model predicts structural deformation and crash trajectories in seconds rather than hours. The early preview allows engineers to rapidly evaluate multiple design variants before running traditional high-fidelity simulations, with open weights scheduled for release in January 2027.",
+      "summary": "Mistral announced Crash Dynamics, a physics foundation model also known as Crashtral, designed to predict vehicle frontal impact deformation in seconds. The model generalizes crash physics across vehicles and is intended to help engineers explore design variants faster before running traditional finite element simulations. An early preview is currently available, with open weights planned for release in January 2027.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-05",
+        "status": "final",
+        "analyzed": "2026-12-11",
         "window": [
           "2026-12-03",
-          "2026-12-04"
+          "2026-12-09"
         ],
-        "collected": 40,
-        "sent": 40,
-        "labeled": 40,
+        "collected": 61,
+        "sent": 61,
+        "labeled": 61,
         "off_topic": 0,
         "by_source": {
-          "bluesky": 24,
-          "hn": 16
+          "bluesky": 42,
+          "hn": 19
         },
         "counts": {
-          "positive": 13,
-          "negative": 3,
-          "mixed": 24
+          "positive": 29,
+          "negative": 5,
+          "mixed": 27
         },
         "shares": {
-          "positive": 0.325,
-          "negative": 0.075,
-          "mixed": 0.6
+          "positive": 0.4754,
+          "negative": 0.082,
+          "mixed": 0.4426
         },
         "verdict": "Mostly positive",
-        "reaction_summary": "The public response was mixed, featuring excitement over faster simulation speeds alongside technical skepticism regarding out-of-distribution accuracy, limits in real-world validation, and whether simulation time is actually the primary bottleneck in automotive design.",
+        "reaction_summary": "People discussed the potential speed improvements for engineering workflows alongside skepticism regarding out-of-distribution accuracy, the lack of immediate open weights, and the difference between accelerated approximations and regulatory certification standards.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-03",
-      "attention": 176,
+      "attention": 177,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50745806",
-          "points": 176,
-          "comments": 18
+          "points": 177,
+          "comments": 19
         }
       ],
       "page": "https://mistral.ai/news/mistral-crash-dynamics/"
@@ -987,34 +2046,34 @@
         "date": "2026-12-03"
       },
       "found": "2026-12-05",
-      "summary": "Google announced a preview feature in the Gemini API allowing developers to update system instructions and tools mid-conversation without invalidating the prompt cache. The new Interactions API introduces a system_input step that takes precedence over user messages while keeping prior conversation turns cached to reduce cost and latency. This enables long-running agents to adapt dynamically to changing permissions and rules during a session.",
+      "summary": "Google announced mid-conversation system instruction and tool updates for the Gemini API via the Interactions API. Developers can now modify instructions or add and remove tools during a session without invalidating the prompt cache or increasing latency and costs.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-07",
+        "status": "final",
+        "analyzed": "2026-12-11",
         "window": [
           "2026-12-03",
-          "2026-12-06"
+          "2026-12-09"
         ],
-        "collected": 50,
-        "sent": 50,
-        "labeled": 40,
-        "off_topic": 10,
+        "collected": 84,
+        "sent": 84,
+        "labeled": 72,
+        "off_topic": 12,
         "by_source": {
-          "bluesky": 15,
-          "hn": 25
+          "bluesky": 36,
+          "hn": 36
         },
         "counts": {
-          "positive": 16,
-          "negative": 7,
-          "mixed": 17
+          "positive": 20,
+          "negative": 16,
+          "mixed": 36
         },
         "shares": {
-          "positive": 0.4,
-          "negative": 0.175,
-          "mixed": 0.425
+          "positive": 0.2778,
+          "negative": 0.2222,
+          "mixed": 0.5
         },
-        "verdict": "Mostly positive",
-        "reaction_summary": "Commenters focused heavily on technical implementation details, architectural benefits for multi-turn agents, and comparisons to similar capabilities offered by other platforms. Overall reactions ranged from highly interested and appreciative of cache preservation to skeptical about novelty and potential use cases.",
+        "verdict": "Leaning positive",
+        "reaction_summary": "Developers and observers discussed the technical details, caching mechanics, and comparison with other platforms, with some expressing appreciation for improved agent capabilities while others debated whether it constitutes a novel innovation or merely catches up to existing industry standards.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
@@ -1028,7 +2087,7 @@
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50785466",
           "points": 99,
-          "comments": 35
+          "comments": 36
         }
       ],
       "page": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
@@ -1048,54 +2107,59 @@
           "url": "https://bfl.ai/blog/flux-3-1",
           "hn_url": "https://news.ycombinator.com/item?id=50750293",
           "date": "2026-12-03",
-          "points": 187,
+          "points": 188,
           "comments": 77
         }
       ],
       "official": null,
       "found": "2026-12-05",
-      "summary": "Black Forest Labs announced the release of FLUX 3.1 Image, which it describes as a very fast frontier image generation and editing model. The model supports rapid creation and mask-based pixel editing at scale, offering two pricing tiers focused on speed versus quality.",
+      "summary": "Black Forest Labs released FLUX 3.1 Image, an image generation and editing model designed for high-speed workflows and precise mask-based edits. The model offers fast and quality pricing tiers, improved reference consistency, and performance that scores ahead of competing models.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-05",
+        "status": "final",
+        "analyzed": "2026-12-11",
         "window": [
           "2026-12-03",
-          "2026-12-04"
+          "2026-12-09"
         ],
-        "collected": 89,
-        "sent": 89,
-        "labeled": 89,
+        "collected": 97,
+        "sent": 97,
+        "labeled": 97,
         "off_topic": 0,
         "by_source": {
-          "bluesky": 14,
-          "hn": 75
+          "bluesky": 20,
+          "hn": 77
         },
         "counts": {
-          "positive": 13,
-          "negative": 22,
-          "mixed": 54
+          "positive": 14,
+          "negative": 27,
+          "mixed": 56
         },
         "shares": {
-          "positive": 0.1461,
-          "negative": 0.2472,
-          "mixed": 0.6067
+          "positive": 0.1443,
+          "negative": 0.2784,
+          "mixed": 0.5773
         },
-        "verdict": "Leaning negative",
-        "reaction_summary": "Commenters discussed the model's pricing, speed claims, and commercial utility compared to existing tools. Many debated whether hosted proprietary models are preferable to local open-weight alternatives, alongside separate tangents on marketing ethics.",
+        "verdict": "Mostly negative",
+        "reaction_summary": "Commenters focused heavily on pricing, API access versus open-weight availability, and whether the output quality justifies paying for the service. Many users also debated the ethics and reliability of using AI imagery for commercial product photography.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-03",
-      "attention": 187,
+      "attention": 188,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50750293",
-          "points": 185,
-          "comments": 76
+          "points": 188,
+          "comments": 77
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/alternativeto.net/post/3n44dnpwnc32i",
+          "points": 5
         }
       ],
       "page": "https://bfl.ai/blog/flux-3-1"
@@ -1255,8 +2319,8 @@
           "url": "https://www.anthropic.com/news/joint-statement-cryptography",
           "hn_url": "https://news.ycombinator.com/item?id=50775641",
           "date": "2026-12-06",
-          "points": 1256,
-          "comments": 832
+          "points": 1261,
+          "comments": 300
         }
       ],
       "official": {
@@ -1264,43 +2328,49 @@
         "date": "2026-12-03"
       },
       "found": "2026-12-03",
-      "summary": "Major technology companies issued a joint statement supporting government guidance to accelerate the adoption of NIST post-quantum cryptography standards. Signatories are working to help organizations implement these new security algorithms across the internet.",
+      "summary": "Major technology companies have issued a joint statement supporting the U.S. government's guidance to transition toward National Institute of Standards and Technology Post-Quantum Cryptography standards. The coalition is actively working to help organizations and governments implement this cryptographic migration across the internet as soon as possible.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-05",
+        "status": "final",
+        "analyzed": "2026-12-11",
         "window": [
           "2026-12-03",
-          "2026-12-04"
+          "2026-12-09"
         ],
-        "collected": 177,
+        "collected": 600,
         "sent": 120,
-        "labeled": 120,
-        "off_topic": 0,
+        "labeled": 117,
+        "off_topic": 3,
         "by_source": {
-          "bluesky": 116,
-          "hn": 4
+          "bluesky": 60,
+          "hn": 57
         },
         "counts": {
-          "positive": 3,
-          "negative": 7,
-          "mixed": 110
+          "positive": 14,
+          "negative": 47,
+          "mixed": 56
         },
         "shares": {
-          "positive": 0.025,
-          "negative": 0.0583,
-          "mixed": 0.9167
+          "positive": 0.1197,
+          "negative": 0.4017,
+          "mixed": 0.4786
         },
         "verdict": "Mostly negative",
-        "reaction_summary": "Commentators expressed a mix of alarm, humor, and resignation regarding the immense workload required for security upgrades, with many sharing identical satirical remarks about upgrading their systems.",
+        "reaction_summary": "Commenters expressed widespread skepticism and frustration over what they perceived as vague, fear-driven marketing campaigns designed to push government regulation or demand panic-driven upgrades. Many questioned the lack of concrete technical details regarding the alleged cryptographic vulnerabilities and worried about ulterior motives or potential state intelligence backdoors.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-03",
-      "attention": 1321,
+      "attention": 1326,
       "listed": true,
       "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50775641",
+          "points": 1261,
+          "comments": 300
+        },
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50740295",
@@ -1309,13 +2379,13 @@
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/drkatedevlin.bsky.social/post/3n3unsqirb22k",
-          "points": 70
+          "url": "https://bsky.app/profile/iskamag.com/post/3n4b6jyqi6s2z",
+          "points": 210
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/anthonymoser.com/post/3n3uobvpxes27",
-          "points": 69
+          "url": "https://bsky.app/profile/fightforthefuture.org/post/3n4bjwryld22q",
+          "points": 132
         }
       ],
       "page": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"

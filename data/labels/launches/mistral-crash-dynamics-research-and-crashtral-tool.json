@@ -11,6 +11,17 @@
     }
   },
   {
+    "id": "bluesky:at://did:plc:5zww7zorx2ajw7hqrhuix3ba/app.bsky.feed.post/3n3xeppkefr2y",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/byteseu.bsky.social/post/3n3xeppkefr2y",
+    "created": "2026-12-05T22:39:42Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive"
+    }
+  },
+  {
     "id": "bluesky:at://did:plc:7k4vfws3kkxokmrg5co7n2b6/app.bsky.feed.post/3n3s5p2eir72p",
     "source": "bluesky",
     "url": "https://bsky.app/profile/greatmatrix.bsky.social/post/3n3s5p2eir72p",
@@ -49,6 +60,39 @@
     "url": "https://bsky.app/profile/nerdticker.com/post/3n3sdumdxng2d",
     "created": "2026-12-03T22:41:14Z",
     "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:bd7kuweilgk7d3p4w26eoq7u/app.bsky.feed.post/3n42vfx6eyy22",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/aieuropa.bsky.social/post/3n42vfx6eyy22",
+    "created": "2026-12-07T08:16:30Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:bd7kuweilgk7d3p4w26eoq7u/app.bsky.feed.post/3n4abyrkbg32q",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/aieuropa.bsky.social/post/3n4abyrkbg32q",
+    "created": "2026-12-09T11:45:05Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:bgvol3h4hwwxfvih63737vdz/app.bsky.feed.post/3n434adu76c2d",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/techgeargr.bsky.social/post/3n434adu76c2d",
+    "created": "2026-12-07T10:18:38Z",
+    "score": 2,
     "off_topic": false,
     "labels": {
       "sentiment": "mixed"
@@ -99,6 +143,17 @@
     }
   },
   {
+    "id": "bluesky:at://did:plc:drebiamtudxenqarjzdnj6ng/app.bsky.feed.post/3n3ytzm2re624",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/aifoundersczech.bsky.social/post/3n3ytzm2re624",
+    "created": "2026-12-06T12:46:22Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive"
+    }
+  },
+  {
     "id": "bluesky:at://did:plc:dz6nfx3fzclxh2bbuxfzr5gv/app.bsky.feed.post/3n3rjwlpbeb2a",
     "source": "bluesky",
     "url": "https://bsky.app/profile/wojak7537.bsky.social/post/3n3rjwlpbeb2a",
@@ -117,7 +172,18 @@
     "score": 1,
     "off_topic": false,
     "labels": {
-      "sentiment": "mixed"
+      "sentiment": "positive"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:gll7pbz2jcergf73qkpr6pzm/app.bsky.feed.post/3n3whx4zpsk2w",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/techpulse1.bsky.social/post/3n3whx4zpsk2w",
+    "created": "2026-12-05T14:04:55Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive"
     }
   },
   {
@@ -154,6 +220,17 @@
     }
   },
   {
+    "id": "bluesky:at://did:plc:huffyelwlkdhwr6r5nnmlvzo/app.bsky.feed.post/3n3vzjltdhz2z",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/newpom.bsky.social/post/3n3vzjltdhz2z",
+    "created": "2026-12-05T09:46:48Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "mixed"
+    }
+  },
+  {
     "id": "bluesky:at://did:plc:iw27kt5rqvigz7nmle4lfzmx/app.bsky.feed.post/3n3s3vn3jtv2f",
     "source": "bluesky",
     "url": "https://bsky.app/profile/karanluthra.bsky.social/post/3n3s3vn3jtv2f",
@@ -172,7 +249,18 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "mixed"
+      "sentiment": "positive"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:lrbprpdpkv6prjqqtd3qumrd/app.bsky.feed.post/3n42influzh2l",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/koltregaskes.bsky.social/post/3n42influzh2l",
+    "created": "2026-12-07T04:28:01Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive"
     }
   },
   {
@@ -183,7 +271,40 @@
     "score": 0,
     "off_topic": false,
     "labels": {
+      "sentiment": "positive"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:lz4ta2l75t2otr42hwz5v6qe/app.bsky.feed.post/3n3v7clrumw2x",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/scholar42.bsky.social/post/3n3v7clrumw2x",
+    "created": "2026-12-05T01:57:35Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:lz4ta2l75t2otr42hwz5v6qe/app.bsky.feed.post/3n3v7ct52gz2r",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/scholar42.bsky.social/post/3n3v7ct52gz2r",
+    "created": "2026-12-05T01:57:43Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
       "sentiment": "mixed"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:lz4ta2l75t2otr42hwz5v6qe/app.bsky.feed.post/3n3v7d26fw62k",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/scholar42.bsky.social/post/3n3v7d26fw62k",
+    "created": "2026-12-05T01:57:50Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive"
     }
   },
   {
@@ -194,7 +315,18 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "mixed"
+      "sentiment": "positive"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:m2yuqynl2cttvi4k5453yegh/app.bsky.feed.post/3n3ze2s7ofez2",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/feed.igeek.gamer-geek-news.com.ap.brid.gy/post/3n3ze2s7ofez2",
+    "created": "2026-12-06T17:33:02Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive"
     }
   },
   {
@@ -231,6 +363,28 @@
     }
   },
   {
+    "id": "bluesky:at://did:plc:p7zepx54xndfmc53lzvt6ps5/app.bsky.feed.post/3n42r5ajvdi2s",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/kloudihub.bsky.social/post/3n42r5ajvdi2s",
+    "created": "2026-12-07T07:00:03Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "mixed"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:py2jwahd54gp6uipnutjefw5/app.bsky.feed.post/3n44hbzyblj2y",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/rtfclmgzn.bsky.social/post/3n44hbzyblj2y",
+    "created": "2026-12-07T23:09:05Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "mixed"
+    }
+  },
+  {
     "id": "bluesky:at://did:plc:qdzkz6gw4quvrfnnzv2ctoba/app.bsky.feed.post/3n3tpmnwx2o2b",
     "source": "bluesky",
     "url": "https://bsky.app/profile/jumpdailyen.bsky.social/post/3n3tpmnwx2o2b",
@@ -242,10 +396,54 @@
     }
   },
   {
+    "id": "bluesky:at://did:plc:qksx2k33jeiqizdn6w6gmlor/app.bsky.feed.post/3n44p6lrs6t2d",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/mrlaronski.bsky.social/post/3n44p6lrs6t2d",
+    "created": "2026-12-08T01:30:23Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:qksx2k33jeiqizdn6w6gmlor/app.bsky.feed.post/3n46xgbxe7y27",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/mrlaronski.bsky.social/post/3n46xgbxe7y27",
+    "created": "2026-12-08T23:05:02Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative"
+    }
+  },
+  {
     "id": "bluesky:at://did:plc:s4xmseub4a4pwwetg2xxmcyy/app.bsky.feed.post/3n3rozbugyy26",
     "source": "bluesky",
     "url": "https://bsky.app/profile/hn100.bsky.social/post/3n3rozbugyy26",
     "created": "2026-12-03T16:28:05Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "mixed"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:vn4fdcz7zdlw47levugrxlr2/app.bsky.feed.post/3n3xygmyscr26",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/techtreesolution.bsky.social/post/3n3xygmyscr26",
+    "created": "2026-12-06T04:32:35Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:vwt6opoyqeui2nnohjejp3ms/app.bsky.feed.post/3n3w2tiycpu2f",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/yomimonoid.bsky.social/post/3n3w2tiycpu2f",
+    "created": "2026-12-05T10:10:15Z",
     "score": 0,
     "off_topic": false,
     "labels": {
@@ -433,6 +631,39 @@
     "source": "hn",
     "url": "https://news.ycombinator.com/item?id=50760176",
     "created": "2026-12-04T13:03:19Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "mixed"
+    }
+  },
+  {
+    "id": "hn:50769375",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=50769375",
+    "created": "2026-12-05T02:00:59Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative"
+    }
+  },
+  {
+    "id": "hn:50774750",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=50774750",
+    "created": "2026-12-05T15:55:16Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "mixed"
+    }
+  },
+  {
+    "id": "hn:50776015",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=50776015",
+    "created": "2026-12-05T17:57:33Z",
     "score": 0,
     "off_topic": false,
     "labels": {
