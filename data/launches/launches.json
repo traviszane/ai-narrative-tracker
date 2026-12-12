@@ -1,13 +1,109 @@
 {
-  "updated": "2026-12-11T00:46:25+00:00",
+  "updated": "2026-12-12T01:05:09+00:00",
   "launches": {
+    "openai-gpt-6-3-astra-model-release": {
+      "id": "openai-gpt-6-3-astra-model-release",
+      "company": "OpenAI",
+      "name": "GPT-6.3 Astra model release",
+      "kind": "model",
+      "keywords": [
+        "GPT-6.3 Astra"
+      ],
+      "members": [
+        {
+          "id": "hn:50857431",
+          "source": "hn",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+          "hn_url": "https://news.ycombinator.com/item?id=50857431",
+          "date": "2026-12-11",
+          "points": 1067,
+          "comments": 300
+        },
+        {
+          "id": "hn:50859326",
+          "source": "hn",
+          "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+          "hn_url": "https://news.ycombinator.com/item?id=50859326",
+          "date": "2026-12-11",
+          "points": 200,
+          "comments": 72
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "date": "2026-12-11"
+      },
+      "found": "2026-12-12",
+      "summary": "OpenAI has announced GPT-6.3 Astra, its new flagship model designed for advanced coding, visual design, and professional tasks. The release features improved performance on key benchmarks, direct native understanding of audio and video, and longer autonomous work sessions. Additionally, OpenAI is increasing usage limits for subscribers and boosting API speeds.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-12",
+        "window": [
+          "2026-12-11",
+          "2026-12-11"
+        ],
+        "collected": 493,
+        "sent": 120,
+        "labeled": 120,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 40,
+          "hn": 80
+        },
+        "counts": {
+          "positive": 35,
+          "negative": 18,
+          "mixed": 67
+        },
+        "shares": {
+          "positive": 0.2917,
+          "negative": 0.15,
+          "mixed": 0.5583
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "Users expressed a wide range of reactions, with many praising the model's impressive capabilities in coding and multimedia handling, while others voiced frustrations over strict safety guardrails, previous model limitations, and shifting usage quotas.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-11",
+      "attention": 1267,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50857431",
+          "points": 1067,
+          "comments": 300
+        },
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50859326",
+          "points": 200,
+          "comments": 72
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/emollick.bsky.social/post/3n4g5bqqvvs2n",
+          "points": 97
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/openai.xmirror.bot/post/3n4g3zsr5452d",
+          "points": 6
+        }
+      ],
+      "page": "https://openai.com/index/introducing-gpt-6-3-astra/"
+    },
     "anthropic-risk-report-alignment-and-r-d-updates": {
       "id": "anthropic-risk-report-alignment-and-r-d-updates",
       "company": "Anthropic",
       "name": "Risk Report alignment and R&D updates",
       "kind": "research",
       "keywords": [
-        "Risk Report"
+        "Risk Report",
+        "alignment"
       ],
       "members": [
         {
@@ -18,6 +114,33 @@
           "date": "2026-12-11",
           "points": 0,
           "comments": 0
+        },
+        {
+          "id": "hn:50847451",
+          "source": "hn",
+          "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+          "hn_url": "https://news.ycombinator.com/item?id=50847451",
+          "date": "2026-12-11",
+          "points": 246,
+          "comments": 180
+        },
+        {
+          "id": "hn:50850547",
+          "source": "hn",
+          "url": "https://www.anthropic.com/news/risk-report-updates",
+          "hn_url": "https://news.ycombinator.com/item?id=50850547",
+          "date": "2026-12-11",
+          "points": 120,
+          "comments": 105
+        },
+        {
+          "id": "hn:50846449",
+          "source": "hn",
+          "url": "https://www.anthropic.com/research/working-papers/2026-04",
+          "hn_url": "https://news.ycombinator.com/item?id=50846449",
+          "date": "2026-12-10",
+          "points": 18,
+          "comments": 2
         }
       ],
       "official": {
@@ -25,11 +148,68 @@
         "date": "2026-12-11"
       },
       "found": "2026-12-11",
-      "summary": null,
-      "analysis": null,
+      "summary": "Anthropic published updates to its August 2026 Risk Report, revising its assessments on AI alignment and automated R&D based on newer internal models. The company now rates catastrophic risk from misalignment as low but increasing, while the risk from automated AI research and development is classified as uncertain due to security limits and advancing model capabilities. To address these risks, Anthropic announced plans to pace frontier model development, delay pretraining, and invest further in model-weight security and rigorous internal evaluations.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-12",
+        "window": [
+          "2026-12-11",
+          "2026-12-11"
+        ],
+        "collected": 447,
+        "sent": 120,
+        "labeled": 69,
+        "off_topic": 51,
+        "by_source": {
+          "bluesky": 9,
+          "hn": 60
+        },
+        "counts": {
+          "positive": 1,
+          "negative": 18,
+          "mixed": 50
+        },
+        "shares": {
+          "positive": 0.0145,
+          "negative": 0.2609,
+          "mixed": 0.7246
+        },
+        "verdict": "Mostly negative",
+        "reaction_summary": "Commenters expressed a range of skepticism, viewing the reports as clever marketing or preposterously vague hype designed to influence regulation. Others debated the technical realities of recursive self-improvement, alignment vulnerabilities, and the broader safety implications of deploying advanced systems.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
       "date": "2026-12-11",
-      "attention": 0,
-      "listed": false
+      "attention": 384,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50847451",
+          "points": 246,
+          "comments": 180
+        },
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50850547",
+          "points": 120,
+          "comments": 105
+        },
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50846449",
+          "points": 18,
+          "comments": 2
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/anthropicai.xmirror.bot/post/3n4e5s2kx7f23",
+          "points": 10
+        }
+      ],
+      "page": "https://www.anthropic.com/news/risk-report-updates"
     },
     "qwen-qwen-svg-release": {
       "id": "qwen-qwen-svg-release",
@@ -46,8 +226,8 @@
           "url": "https://github.com/QwenLM/Qwen-SVG",
           "hn_url": "https://news.ycombinator.com/item?id=50837516",
           "date": "2026-12-10",
-          "points": 630,
-          "comments": 88
+          "points": 749,
+          "comments": 107
         }
       ],
       "official": {
@@ -89,7 +269,7 @@
         }
       },
       "date": "2026-12-10",
-      "attention": 630,
+      "attention": 749,
       "listed": true,
       "conversations": [
         {
@@ -146,8 +326,8 @@
           "url": "https://github.com/facebookresearch/universal-brain",
           "hn_url": "https://news.ycombinator.com/item?id=50832741",
           "date": "2026-12-10",
-          "points": 329,
-          "comments": 218
+          "points": 336,
+          "comments": 223
         }
       ],
       "official": {
@@ -189,7 +369,7 @@
         }
       },
       "date": "2026-12-10",
-      "attention": 329,
+      "attention": 336,
       "listed": true,
       "conversations": [
         {
@@ -251,8 +431,8 @@
           "url": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/",
           "hn_url": "https://news.ycombinator.com/item?id=50843120",
           "date": "2026-12-10",
-          "points": 144,
-          "comments": 9
+          "points": 348,
+          "comments": 28
         }
       ],
       "official": {
@@ -289,7 +469,7 @@
         }
       },
       "date": "2026-12-10",
-      "attention": 144,
+      "attention": 348,
       "listed": true,
       "conversations": [
         {
@@ -407,8 +587,8 @@
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
           "hn_url": "https://news.ycombinator.com/item?id=50841026",
           "date": "2026-12-10",
-          "points": 403,
-          "comments": 224
+          "points": 580,
+          "comments": 294
         }
       ],
       "official": {
@@ -450,7 +630,7 @@
         }
       },
       "date": "2026-12-10",
-      "attention": 403,
+      "attention": 580,
       "listed": true,
       "conversations": [
         {
@@ -477,8 +657,8 @@
           "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
           "hn_url": "https://news.ycombinator.com/item?id=50838361",
           "date": "2026-12-10",
-          "points": 265,
-          "comments": 41
+          "points": 319,
+          "comments": 52
         }
       ],
       "official": {
@@ -520,7 +700,7 @@
         }
       },
       "date": "2026-12-10",
-      "attention": 265,
+      "attention": 319,
       "listed": true,
       "conversations": [
         {
@@ -677,8 +857,8 @@
           "url": "https://institute.anthropic.com/your-thoughts-on-ai/",
           "hn_url": "https://news.ycombinator.com/item?id=50840859",
           "date": "2026-12-10",
-          "points": 87,
-          "comments": 137
+          "points": 95,
+          "comments": 155
         }
       ],
       "official": {
@@ -719,7 +899,7 @@
         }
       },
       "date": "2026-12-10",
-      "attention": 87,
+      "attention": 95,
       "listed": true,
       "conversations": [
         {
@@ -746,8 +926,8 @@
           "url": "https://weightspacelabs.ai/theta/",
           "hn_url": "https://news.ycombinator.com/item?id=50823377",
           "date": "2026-12-09",
-          "points": 596,
-          "comments": 197
+          "points": 604,
+          "comments": 205
         }
       ],
       "official": {
@@ -789,7 +969,7 @@
         }
       },
       "date": "2026-12-09",
-      "attention": 596,
+      "attention": 604,
       "listed": true,
       "conversations": [
         {
@@ -857,8 +1037,8 @@
           "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
           "hn_url": "https://news.ycombinator.com/item?id=50828791",
           "date": "2026-12-09",
-          "points": 259,
-          "comments": 277
+          "points": 263,
+          "comments": 283
         }
       ],
       "official": {
@@ -900,7 +1080,7 @@
         }
       },
       "date": "2026-12-09",
-      "attention": 259,
+      "attention": 263,
       "listed": true,
       "conversations": [
         {
@@ -1010,7 +1190,7 @@
           "hn_url": "https://news.ycombinator.com/item?id=50830140",
           "date": "2026-12-09",
           "points": 94,
-          "comments": 102
+          "comments": 107
         }
       ],
       "official": {
@@ -1109,8 +1289,8 @@
           "url": "https://claude.com/resources/articles/explore-artifacts",
           "hn_url": "https://news.ycombinator.com/item?id=50829443",
           "date": "2026-12-09",
-          "points": 157,
-          "comments": 115
+          "points": 161,
+          "comments": 124
         },
         {
           "id": "hn:50826993",
@@ -1127,7 +1307,7 @@
           "url": "https://claude.ai/artifact/Cy2d8Vn63CnzCtonA1LSah",
           "hn_url": "https://news.ycombinator.com/item?id=50829626",
           "date": "2026-12-09",
-          "points": 87,
+          "points": 89,
           "comments": 85
         }
       ],
@@ -1170,7 +1350,7 @@
         }
       },
       "date": "2026-12-09",
-      "attention": 263,
+      "attention": 269,
       "listed": true,
       "conversations": [
         {
@@ -1358,7 +1538,7 @@
           "url": "https://www.anthropic.com/legal/aup",
           "hn_url": "https://news.ycombinator.com/item?id=50819079",
           "date": "2026-12-09",
-          "points": 55,
+          "points": 56,
           "comments": 4
         },
         {
@@ -1410,7 +1590,7 @@
         }
       },
       "date": "2026-12-08",
-      "attention": 1023,
+      "attention": 1024,
       "listed": true,
       "conversations": [
         {
@@ -1624,7 +1804,7 @@
           "hn_url": "https://news.ycombinator.com/item?id=50774578",
           "date": "2026-12-05",
           "points": 489,
-          "comments": 170
+          "comments": 163
         }
       ],
       "official": {
@@ -1632,34 +1812,34 @@
         "date": "2026-12-05"
       },
       "found": "2026-12-06",
-      "summary": "Mistral has announced Vibe, an AI coding agent designed for large codebases that functions as both a terminal harness and a desktop application. The product integrates previous chat services and provides users with long-horizon task capabilities, tool use, and access to various models under a subscription plan.",
+      "summary": "Mistral has announced Vibe, a coding agent designed to handle large codebases and long-horizon tasks. The tool integrates with existing user tools and knowledge, and is made available for download across major operating systems including macOS, Windows, Linux, iOS, and Android.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-06",
+        "status": "final",
+        "analyzed": "2026-12-12",
         "window": [
           "2026-12-05",
-          "2026-12-05"
+          "2026-12-11"
         ],
-        "collected": 112,
-        "sent": 112,
-        "labeled": 112,
+        "collected": 189,
+        "sent": 120,
+        "labeled": 120,
         "off_topic": 0,
         "by_source": {
-          "bluesky": 5,
-          "hn": 107
+          "bluesky": 16,
+          "hn": 104
         },
         "counts": {
-          "positive": 25,
-          "negative": 20,
-          "mixed": 67
+          "positive": 47,
+          "negative": 19,
+          "mixed": 54
         },
         "shares": {
-          "positive": 0.2232,
-          "negative": 0.1786,
-          "mixed": 0.5982
+          "positive": 0.3917,
+          "negative": 0.1583,
+          "mixed": 0.45
         },
-        "verdict": "Leaning positive",
-        "reaction_summary": "Users expressed a mix of interest in the pricing value and frustration over recent policy changes restricting third-party harness usage. Many also discussed branding choices, multi-platform availability, and regional data handling preferences.",
+        "verdict": "Mostly positive",
+        "reaction_summary": "Users discussed the pricing value and subscription allowances relative to other AI tools, while expressing frustration over changes regarding third-party harness support and confusing branding choices.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
@@ -1672,8 +1852,13 @@
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50774578",
-          "points": 464,
-          "comments": 151
+          "points": 489,
+          "comments": 163
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/frankel.wsocial.eu/post/3n3zjsbufgc27",
+          "points": 13
         }
       ],
       "page": "https://mistral.ai/products/vibe/"

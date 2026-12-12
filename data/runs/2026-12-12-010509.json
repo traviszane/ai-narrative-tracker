@@ -1,0 +1,126 @@
+{
+  "run_date": "2026-12-12",
+  "days": [
+    "2026-12-11"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-12-12T01:05:09+00:00",
+  "gemini_requests": 39,
+  "request_cap": 200,
+  "daily_cap": 200,
+  "used_today_before_run": 0,
+  "classification": {
+    "batches_ok": 23,
+    "batches_failed": 0,
+    "stopped": null,
+    "errors": []
+  },
+  "sources": {
+    "bluesky": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    },
+    "gdelt": {
+      "status": "down",
+      "ok_queries": 3,
+      "errors": [
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429"
+      ],
+      "error_count": 6
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [
+    {
+      "key": "bubble/2026-12-11",
+      "collected": 465,
+      "sampled": 465,
+      "classified": 465,
+      "off_topic": 12,
+      "by_source": {
+        "bluesky": 423,
+        "hn": 42
+      }
+    },
+    {
+      "key": "slop/2026-12-11",
+      "collected": 614,
+      "sampled": 614,
+      "classified": 614,
+      "off_topic": 3,
+      "by_source": {
+        "bluesky": 528,
+        "hn": 86
+      }
+    }
+  ],
+  "off_topic_rate": {
+    "bluesky": {
+      "labeled": 951,
+      "off_topic": 15,
+      "rate": 0.0158
+    },
+    "hn": {
+      "labeled": 128,
+      "off_topic": 0,
+      "rate": 0.0
+    }
+  },
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-12-11.json"
+  ],
+  "mood": {
+    "sample_size": 40,
+    "days": [
+      {
+        "date": "2026-12-11",
+        "sample_size": 40,
+        "total_items": 395,
+        "doom_share": 0.0734,
+        "utopia_share": 0.038,
+        "doom_utopia_balance": 0.0354
+      }
+    ],
+    "queued": [],
+    "requests": 10,
+    "batches_failed": 0,
+    "stopped": null,
+    "kept_previous": []
+  },
+  "launches": {
+    "errors": {},
+    "candidates": 38,
+    "stories": 195,
+    "feed_posts": 26,
+    "triage": {
+      "requests": 1,
+      "failed": 0,
+      "stopped": null
+    },
+    "changed": [
+      "anthropic-risk-report-alignment-and-r-d-updates",
+      "openai-gpt-6-3-astra-model-release"
+    ],
+    "listed": 47,
+    "analyzed": [
+      "openai-gpt-6-3-astra-model-release (early)",
+      "mistral-mistral-vibe-coding-agent (final)",
+      "anthropic-risk-report-alignment-and-r-d-updates (early)"
+    ],
+    "analysis_failed": [],
+    "stopped": null,
+    "requests": 4
+  }
+}
