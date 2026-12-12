@@ -1,6 +1,7 @@
 """Website build: real data, empty data, minimum sample, no post text, OG images. No network."""
 
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -189,3 +190,35 @@ def test_external_links_open_in_a_new_tab(project, repo, tmp_path):
     assert all('target="_blank"' in a and "noopener" in a for a in external)
     assert not any("target=" in a for a in internal)
     assert 'href="https://traviszane.com" target="_blank" rel="noopener"' in (out / "index.html").read_text()  # footer credit
+
+
+def test_hostile_content_never_runs(project, repo, tmp_path):
+    """Raw HTML and script links in a briefing (say, from an AI draft) are shown as text or
+    neutralized; every page carries the Content-Security-Policy."""
+    (repo / "briefings" / "2026-12-01.md").write_text(
+        "# Planted\n\n<script>alert(1)</script>\n\n<img src=x onerror=alert(2)>\n\n"
+        "Click [here](javascript:alert(3)) or [there](JaVaScRiPt&#58;alert(4)) or "
+        "[data](data:text/html;base64,PHNjcmlwdD4=) or [fine](https://example.com/ok).\n\n"
+        "<!-- a hidden note -->\n")
+    out = build(repo, REPO / "data", tmp_path)
+    page = (out / "briefing" / "2026-12-01" / "index.html").read_text()
+    body = page.split('id="bt"', 1)[1]
+    assert "<script>alert" not in body and "&lt;script&gt;alert(1)&lt;/script&gt;" in body
+    assert "<img" not in body and "onerror=alert" not in body.replace("&lt;img src=x onerror=alert(2)&gt;", "")
+    assert "javascript:" not in page.lower() and "data:text/html" not in page
+    assert 'href="https://example.com/ok"' in body and "hidden note" not in page
+    for html in out.rglob("*.html"):
+        text = html.read_text()
+        assert ("Content-Security-Policy" in text and "script-src 'self'" in text
+                and "object-src 'none'" in text), html
+        assert re.findall(r"<script\b[^>]*>", text) in ([], ['<script src="/assets/theme.js">']), html
+
+
+@pytest.mark.parametrize("url,safe", [
+    ("https://news.ycombinator.com/item?id=1", True), ("/mood/", True), ("#top", True),
+    ("mailto:a@example.com", True), ("javascript:alert(1)", False), (" java\tscript:alert(1)", False),
+    ("&#106;avascript:alert(1)", False), ("vbscript:x", False), ("data:text/html,x", False),
+])
+def test_safe_urls(url, safe):
+    html = site_build.safe_urls(f'<a href="{url}">x</a>')
+    assert (html == f'<a href="{url}">x</a>') is safe and (safe or html == '<a href="#">x</a>')

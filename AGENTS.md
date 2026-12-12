@@ -251,6 +251,11 @@ so Claude Code and Antigravity read the same files. On Windows, enable symlinks 
 - Mood topics under the minimum sample show "not enough data"; company topics are never ranked
   (fixed order, conversation-not-quality note).
 - No tracking scripts: the only script is `site/static/theme.js` (light/dark toggle).
+- Visitor safety: every page has a Content-Security-Policy meta tag (`base.html`): only the site's
+  own scripts, styles, fonts and images; no inline scripts or `style=` attributes, no forms,
+  frames or third-party embeds. Markdown is rendered with raw HTML off (`render_markdown`), and
+  every link and source passes `safe_urls` (http(s), mailto or on-site only). Don't add
+  third-party scripts, inline code or raw HTML; `tests/test_site.py` plants hostile content.
 - Share images are always light (`og.py`).
 - Fonts: the site serves Latin-subset WOFF2 copies (all preloaded, so pages never paint in a
   fallback font first); the TTFs in `site/fonts/` are only for share images. After changing a

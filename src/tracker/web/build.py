@@ -13,6 +13,7 @@ import argparse
 import json
 import re
 import shutil
+from html import unescape
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -65,7 +66,7 @@ class Site:
     def write(self, url_path: str, template: str, **ctx) -> None:
         ctx.setdefault("path", url_path)
         ctx.setdefault("og_image", f"{BASE_URL}/og/home.png")
-        html = external_links_new_tab(self.env.get_template(template).render(**ctx))
+        html = external_links_new_tab(safe_urls(self.env.get_template(template).render(**ctx)))
         target = self.out / url_path.strip("/") / "index.html" if url_path.endswith("/") else self.out / url_path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(html)
@@ -299,7 +300,7 @@ class Site:
             slug = path.stem
             items.append({"date": m.group(1), "slug": slug, "type": info.get("type", "owner"),
                           "type_name": BRIEFING_TYPES[info.get("type", "owner")], "title": title,
-                          "html": markdown.markdown(body, extensions=["tables", "smarty"]),
+                          "html": render_markdown(body, ["tables", "smarty"]),
                           "findings": info.get("findings", []), "period": info.get("period"),
                           "url": f"/briefing/{slug}/", "summary": _first_paragraph(body)})
         log = load(self.data / "briefings" / "log.json", {}) or {}
@@ -391,12 +392,12 @@ class Site:
         text = (self.repo / "docs" / "methodology.md").read_text()
         text = re.sub(r"^# .*\n", "", text, count=1)
         text = re.sub(r"\]\(\.\./([^)]+)\)", lambda m: f"]({REPO_URL}/blob/main/{m.group(1)})", text)
-        html = markdown.markdown(text, extensions=["tables", "smarty", "toc"])
+        html = render_markdown(text, ["tables", "smarty", "toc"])
         self.write("/methodology/", "page.html", title="Methodology", body=html,
                    description="How Eyes on AI collects, labels and counts public talk about AI.")
 
     def about(self) -> None:
-        html = markdown.markdown((self.site_dir / "content" / "about.md").read_text(), extensions=["smarty"])
+        html = render_markdown((self.site_dir / "content" / "about.md").read_text(), ["smarty"])
         self.write("/about/", "page.html", title="About", body=html, about=True,
                    description="Eyes on AI is a data project by Travis Zane.")
 
@@ -441,6 +442,28 @@ class Site:
 
 
 _ANCHOR = re.compile(r"<a\b([^>]*)>", re.IGNORECASE)
+_COMMENT = re.compile(r"<!--.*?-->", re.S)
+_URL_ATTR = re.compile(r'\b(href|src|action|formaction|xlink:href)=(["\'])(.*?)\2', re.IGNORECASE | re.S)
+_SAFE_URL = re.compile(r"^(https?://|mailto:|/|#|\?|\.{0,2}/)", re.IGNORECASE)
+
+
+def render_markdown(text: str, extensions: list[str]) -> str:
+    """Markdown with raw HTML turned off: any HTML in a briefing (including an AI-written one) is
+    shown as text, never run. HTML comments (notes and metadata) are dropped first."""
+    md = markdown.Markdown(extensions=extensions)
+    md.preprocessors.deregister("html_block")
+    md.inlinePatterns.deregister("html")
+    return md.convert(_COMMENT.sub("", text))
+
+
+def safe_urls(html: str) -> str:
+    """Every link and source on the site is http(s), mailto or on-site. Anything else (javascript:,
+    data:, vbscript:, ...), say from a scraped link or a Markdown link, becomes "#"."""
+    def fix(m: re.Match) -> str:
+        url = unescape(m.group(3))
+        url = re.sub(r"[\x00-\x20\x7f]", "", url)  # browsers ignore these inside a scheme
+        return m.group(0) if not url or _SAFE_URL.match(url) else f"{m.group(1)}={m.group(2)}#{m.group(2)}"
+    return _URL_ATTR.sub(fix, html)
 
 
 def external_links_new_tab(html: str) -> str:
