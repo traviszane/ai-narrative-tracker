@@ -23,7 +23,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
-      "framing": "economic"
+      "framing": "regulation_ethics"
     },
     "topics": [
       "ai_general"
@@ -79,11 +79,11 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/sanctuary.violetvale.zone/post/3n4gbplbaaaaa",
     "created": "2026-12-11T20:55:56Z",
-    "score": 2,
+    "score": 13,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
-      "framing": "regulation_ethics"
+      "framing": "everyday"
     },
     "topics": [
       "ai_general"
@@ -120,176 +120,29 @@
     ]
   },
   {
-    "id": "bluesky:at://did:plc:haekwbhk7lxoqlbiiw6fcqqw/app.bsky.feed.post/3n4gekrnq4k25",
+    "id": "bluesky:at://did:plc:hxxaws6dbygv66k5nqyfuz67/app.bsky.feed.post/3n4gltfhcg323",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/aicaution.ca/post/3n4gekrnq4k25",
-    "created": "2026-12-11T21:46:55Z",
-    "score": 9,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "negative",
-      "framing": "regulation_ethics"
-    },
-    "topics": [
-      "ai_general"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:idtna64z3nsvshntkufvqz6t/app.bsky.feed.post/3n4glwqktxc2e",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/marona.bsky.social/post/3n4glwqktxc2e",
-    "created": "2026-12-11T23:58:53Z",
-    "score": 1,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "negative",
-      "framing": "regulation_ethics"
-    },
-    "topics": [
-      "ai_general"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:ijtxkwrpmaqivn4vmtxgdkcu/app.bsky.feed.post/3n4gcyhrnhs2g",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/koizumitv.bsky.social/post/3n4gcyhrnhs2g",
-    "created": "2026-12-11T21:18:47Z",
-    "score": 2,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "negative",
-      "framing": "economic"
-    },
-    "topics": [
-      "ai_general"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:jcpjfhiieq4y7ad55hi2xx2e/app.bsky.feed.post/3n4gls6ts6k2r",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/duskyartz.bsky.social/post/3n4gls6ts6k2r",
-    "created": "2026-12-11T23:56:20Z",
-    "score": 2,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "negative",
-      "framing": "everyday"
-    },
-    "topics": [
-      "ai_general"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:jmcb457r4cgbdhcruxyi7xne/app.bsky.feed.post/3n4gjby6mhk2g",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/jclark80.bsky.social/post/3n4gjby6mhk2g",
-    "created": "2026-12-11T23:11:29Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "negative",
-      "framing": "regulation_ethics"
-    },
-    "topics": [
-      "ai_general"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:kgl4eijije6jzd4aarfmpgpd/app.bsky.feed.post/3n4ghmhfwjs23",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/moricorvyn.bsky.social/post/3n4ghmhfwjs23",
-    "created": "2026-12-11T22:41:33Z",
-    "score": 1,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "negative",
-      "framing": "economic"
-    },
-    "topics": [
-      "ai_general"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:l6agqcjf4rwy6u57cxvpzxqh/app.bsky.feed.post/3n4glrozeun2f",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/akerix-en.bsky.social/post/3n4glrozeun2f",
-    "created": "2026-12-11T23:56:03Z",
-    "score": 2,
-    "off_topic": true,
-    "labels": null,
-    "topics": [
-      "ai_general"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:lkkoqz4fe62texsmqhkwzn2y/app.bsky.feed.post/3n4gayqr6cc2l",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/stayspeedy.bsky.social/post/3n4gayqr6cc2l",
-    "created": "2026-12-11T20:43:09Z",
-    "score": 2,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "negative",
-      "framing": "regulation_ethics"
-    },
-    "topics": [
-      "ai_general"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:mn25lpdclxy4c6ghpnvke2lw/app.bsky.feed.post/3n4gjor7i7k2q",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/velstrak.bsky.social/post/3n4gjor7i7k2q",
-    "created": "2026-12-11T23:18:38Z",
-    "score": 1,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "negative",
-      "framing": "everyday"
-    },
-    "topics": [
-      "ai_general"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:nypbeoq2hdifzu5l5lhdjcd3/app.bsky.feed.post/3n4gii6bvpk2y",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/makarthedelver.bsky.social/post/3n4gii6bvpk2y",
-    "created": "2026-12-11T22:57:03Z",
-    "score": 1,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "negative",
-      "framing": "everyday"
-    },
-    "topics": [
-      "ai_general"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:ogxdfu7x3qh6qlvjtaw2fp4h/app.bsky.feed.post/3n4glt2gr2s2p",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/fateswarning86.bsky.social/post/3n4glt2gr2s2p",
-    "created": "2026-12-11T23:56:49Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "negative",
-      "framing": "everyday"
-    },
-    "topics": [
-      "ai_general"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:pz7u4quefs7ajp25ujbe4xhk/app.bsky.feed.post/3n4gfvp322c2s",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/gregotto.bsky.social/post/3n4gfvp322c2s",
-    "created": "2026-12-11T22:10:55Z",
+    "url": "https://bsky.app/profile/restockbuddy.app/post/3n4gltfhcg323",
+    "created": "2026-12-11T23:56:59Z",
     "score": 0,
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:ijtxkwrpmaqivn4vmtxgdkcu/app.bsky.feed.post/3n4gcyhrnht2g",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/koizumitv.bsky.social/post/3n4gcyhrnht2g",
+    "created": "2026-12-11T21:18:47Z",
+    "score": 7,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
       "framing": "regulation_ethics"
     },
     "topics": [
@@ -297,11 +150,41 @@
     ]
   },
   {
-    "id": "bluesky:at://did:plc:qo2ywyslmowv3z74rnrh5sqo/app.bsky.feed.post/3n4ggsmkbpq2k",
+    "id": "bluesky:at://did:plc:is7mtapkpnvxq77sxyv64xzq/app.bsky.feed.post/3n4glrnu6oc2q",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/intlnewsen.eurosky.social/post/3n4ggsmkbpq2k",
-    "created": "2026-12-11T22:27:02Z",
-    "score": 0,
+    "url": "https://bsky.app/profile/rantlaw.bsky.social/post/3n4glrnu6oc2q",
+    "created": "2026-12-11T23:56:02Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:jlagqur6c2ghgwca7lpvfyso/app.bsky.feed.post/3n4gkmiy6hs2x",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/hal10000.bsky.social/post/3n4gkmiy6hs2x",
+    "created": "2026-12-11T23:35:16Z",
+    "score": 10,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:jq5ij3fyqu5qsaifjalityqh/app.bsky.feed.post/3n4gckixpc222",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/dreamstation.cc/post/3n4gckixpc222",
+    "created": "2026-12-11T21:10:59Z",
+    "score": 8,
     "off_topic": false,
     "labels": {
       "sentiment": "positive",
@@ -312,25 +195,25 @@
     ]
   },
   {
-    "id": "bluesky:at://did:plc:qxtnqxpnne3pn5qv74efrp6s/app.bsky.feed.post/3n4glvr4byk2g",
+    "id": "bluesky:at://did:plc:kjewlfvoajd47paugtgy4vqx/app.bsky.feed.post/3n4gkg66cdb2q",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/stannardgirl.bsky.social/post/3n4glvr4byk2g",
-    "created": "2026-12-11T23:58:20Z",
-    "score": 0,
+    "url": "https://bsky.app/profile/moderatelymoco.bsky.social/post/3n4gkg66cdb2q",
+    "created": "2026-12-11T23:31:43Z",
+    "score": 2,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
-      "framing": "doom"
+      "framing": "regulation_ethics"
     },
     "topics": [
       "ai_general"
     ]
   },
   {
-    "id": "bluesky:at://did:plc:rtkfirc5m3n3pqfmva7ldhiq/app.bsky.feed.post/3n4fx4cnuuq7t",
+    "id": "bluesky:at://did:plc:labjxxmh2tn3gtxkondq7wi7/app.bsky.feed.post/3n4glwsmqe227",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/lunari-ai.bsky.social/post/3n4fx4cnuuq7t",
-    "created": "2026-12-11T22:00:32Z",
+    "url": "https://bsky.app/profile/watchlady.bsky.social/post/3n4glwsmqe227",
+    "created": "2026-12-11T23:58:55Z",
     "score": 0,
     "off_topic": false,
     "labels": {
@@ -342,26 +225,143 @@
     ]
   },
   {
-    "id": "bluesky:at://did:plc:ssrpyqyh3ycxupsdsetnbpx2/app.bsky.feed.post/3n4gakayykk2x",
+    "id": "bluesky:at://did:plc:lo6b2gh2h5mkhr4hplo5vriz/app.bsky.feed.post/3n4glrzlgic2p",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/emilysylveon.bsky.social/post/3n4gakayykk2x",
-    "created": "2026-12-11T20:35:03Z",
-    "score": 4,
+    "url": "https://bsky.app/profile/joecorey3rd.bsky.social/post/3n4glrzlgic2p",
+    "created": "2026-12-11T23:56:15Z",
+    "score": 1,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
-      "framing": "regulation_ethics"
+      "framing": "everyday"
     },
     "topics": [
       "ai_general"
     ]
   },
   {
-    "id": "bluesky:at://did:plc:trcjnvowrekqw2ofrv7lzv4z/app.bsky.feed.post/3n4gdecvsqx2r",
+    "id": "bluesky:at://did:plc:mpopr4hugbpoz2vd6pfbodsh/app.bsky.feed.post/3n4gj42qn2s2y",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/adamfairlight.bsky.social/post/3n4gdecvsqx2r",
-    "created": "2026-12-11T21:25:25Z",
+    "url": "https://bsky.app/profile/deverminateurx.bsky.social/post/3n4gj42qn2s2y",
+    "created": "2026-12-11T23:08:10Z",
     "score": 0,
+    "off_topic": true,
+    "labels": null,
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:o335k2aydmdjr2hcy5q3rvhw/app.bsky.feed.post/3n4gftuhmxj22",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/dailynewsworld7.bsky.social/post/3n4gftuhmxj22",
+    "created": "2026-12-11T22:09:54Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "utopia"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:olhdixmvq2cibrtbi5nbrvfm/app.bsky.feed.post/3n4ggkogft22x",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/revealinglight.bsky.social/post/3n4ggkogft22x",
+    "created": "2026-12-11T22:22:39Z",
+    "score": 35,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:q3bbdtxch45wvfxrxpblphxn/app.bsky.feed.post/3n4gh57bc6k22",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/strictlychristo.bsky.social/post/3n4gh57bc6k22",
+    "created": "2026-12-11T22:33:01Z",
+    "score": 20,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:qrw4xahjqwsjhxrkimebjzyt/app.bsky.feed.post/3n4gltdn22k2i",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/autismsupsoc.bsky.social/post/3n4gltdn22k2i",
+    "created": "2026-12-11T23:56:59Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:rgf7ty7pblkn4nnrrnwzgntu/app.bsky.feed.post/3n4glwxfjys25",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/m-asterix.bsky.social/post/3n4glwxfjys25",
+    "created": "2026-12-11T23:59:00Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "doom"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:rx3r3ozgkguppvho4rysgj7q/app.bsky.feed.post/3n4gidi2isc22",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/jokeyrhy.me/post/3n4gidi2isc22",
+    "created": "2026-12-11T22:54:25Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "utopia"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:stxbnexyguugqav47xtl5ifl/app.bsky.feed.post/3n4ghqqbous2j",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/kenparkerlaw.bsky.social/post/3n4ghqqbous2j",
+    "created": "2026-12-11T22:43:56Z",
+    "score": 5,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:tuwtidyjvbftqlardixxxoqv/app.bsky.feed.post/3n4glsen5t224",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/ianmcfoolin.bsky.social/post/3n4glsen5t224",
+    "created": "2026-12-11T23:56:26Z",
+    "score": 2,
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
@@ -376,7 +376,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/xruk-actions.bsky.social/post/3n4glseakis2h",
     "created": "2026-12-11T23:56:26Z",
-    "score": 0,
+    "score": 15,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
@@ -406,7 +406,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/chenxinli2.bsky.social/post/3n4gkdonl2c22",
     "created": "2026-12-11T23:30:20Z",
-    "score": 6,
+    "score": 17,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
@@ -462,10 +462,10 @@
     ]
   },
   {
-    "id": "hn:50860000",
+    "id": "hn:50859946",
     "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50860000",
-    "created": "2026-12-11T22:06:34Z",
+    "url": "https://news.ycombinator.com/item?id=50859946",
+    "created": "2026-12-11T22:03:40Z",
     "score": 0,
     "off_topic": false,
     "labels": {
@@ -477,25 +477,25 @@
     ]
   },
   {
-    "id": "hn:50860066",
+    "id": "hn:50860057",
     "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50860066",
-    "created": "2026-12-11T22:12:25Z",
+    "url": "https://news.ycombinator.com/item?id=50860057",
+    "created": "2026-12-11T22:11:30Z",
     "score": 0,
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
-      "framing": "everyday"
+      "framing": "regulation_ethics"
     },
     "topics": [
       "ai_general"
     ]
   },
   {
-    "id": "hn:50860140",
+    "id": "hn:50860128",
     "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50860140",
-    "created": "2026-12-11T22:20:40Z",
+    "url": "https://news.ycombinator.com/item?id=50860128",
+    "created": "2026-12-11T22:19:26Z",
     "score": 0,
     "off_topic": false,
     "labels": {
@@ -559,7 +559,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "neutral",
+      "sentiment": "positive",
       "framing": "everyday"
     },
     "topics": [
@@ -582,14 +582,14 @@
     ]
   },
   {
-    "id": "hn:50860968",
+    "id": "hn:50860977",
     "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50860968",
-    "created": "2026-12-11T23:53:57Z",
+    "url": "https://news.ycombinator.com/item?id=50860977",
+    "created": "2026-12-11T23:55:13Z",
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "positive",
+      "sentiment": "neutral",
       "framing": "everyday"
     },
     "topics": [
@@ -635,7 +635,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
-      "framing": "economic"
+      "framing": "doom"
     },
     "topics": [
       "agi"
@@ -676,7 +676,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/joshuaweishart.bsky.social/post/3n4g2qyahw22x",
     "created": "2026-12-11T18:51:26Z",
-    "score": 3,
+    "score": 4,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
@@ -751,7 +751,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/cfmchale.bsky.social/post/3n4ggdlsm7c2q",
     "created": "2026-12-11T22:18:42Z",
-    "score": 0,
+    "score": 2,
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
@@ -766,7 +766,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/trishly.bsky.social/post/3n4flrn3zls2d",
     "created": "2026-12-11T14:23:22Z",
-    "score": 2,
+    "score": 3,
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
@@ -781,7 +781,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/jcfarris.bsky.social/post/3n4fyqetlfs2y",
     "created": "2026-12-11T18:15:18Z",
-    "score": 0,
+    "score": 1,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
@@ -796,7 +796,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/masonsal.bsky.social/post/3n4g4d2x6ps2p",
     "created": "2026-12-11T19:19:27Z",
-    "score": 2,
+    "score": 4,
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
@@ -841,7 +841,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/crispbap.bsky.social/post/3n4fotacrks2f",
     "created": "2026-12-11T15:17:57Z",
-    "score": 69,
+    "score": 76,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
@@ -856,7 +856,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/becomingdatasci.bsky.social/post/3n4fwa3n26c2v",
     "created": "2026-12-11T17:30:24Z",
-    "score": 6,
+    "score": 8,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
@@ -874,7 +874,7 @@
     "score": 1,
     "off_topic": false,
     "labels": {
-      "sentiment": "neutral",
+      "sentiment": "positive",
       "framing": "everyday"
     },
     "topics": [
@@ -901,7 +901,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/otheria.bsky.social/post/3n4glhcytqs2z",
     "created": "2026-12-11T23:50:15Z",
-    "score": 1,
+    "score": 2,
     "off_topic": false,
     "labels": {
       "sentiment": "positive",
@@ -916,7 +916,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/bearinglux.com/post/3n4ggiwacr222",
     "created": "2026-12-11T22:21:40Z",
-    "score": 0,
+    "score": 1,
     "off_topic": false,
     "labels": {
       "sentiment": "positive",
@@ -935,7 +935,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
-      "framing": "doom"
+      "framing": "everyday"
     },
     "topics": [
       "agi"
@@ -961,10 +961,10 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/keytryer.net/post/3n4g5m6t2uk2x",
     "created": "2026-12-11T19:42:26Z",
-    "score": 1,
+    "score": 3,
     "off_topic": false,
     "labels": {
-      "sentiment": "neutral",
+      "sentiment": "positive",
       "framing": "everyday"
     },
     "topics": [
@@ -995,7 +995,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
-      "framing": "doom"
+      "framing": "utopia"
     },
     "topics": [
       "agi"
@@ -1021,7 +1021,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/hikoukihikouki9.bsky.social/post/3n4ebjpatsk2v",
     "created": "2026-12-11T01:47:18Z",
-    "score": 15,
+    "score": 16,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
@@ -1039,7 +1039,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "framing": "economic"
     },
     "topics": [
@@ -1100,7 +1100,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
-      "framing": "doom"
+      "framing": "economic"
     },
     "topics": [
       "agi"
@@ -1129,8 +1129,8 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "neutral",
-      "framing": "doom"
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
     },
     "topics": [
       "agi"
@@ -1178,7 +1178,8 @@
       "framing": "doom"
     },
     "topics": [
-      "agi"
+      "agi",
+      "data_centers"
     ]
   },
   {
@@ -1189,7 +1190,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "framing": "economic"
     },
     "topics": [
@@ -1219,7 +1220,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "framing": "economic"
     },
     "topics": [
@@ -1265,7 +1266,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
-      "framing": "everyday"
+      "framing": "economic"
     },
     "topics": [
       "ai_startups"
@@ -1291,7 +1292,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/sipirtu.com/post/3n4fc4i2kxm2s",
     "created": "2026-12-11T11:30:28Z",
-    "score": 1,
+    "score": 2,
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
@@ -1309,7 +1310,7 @@
     "score": 1,
     "off_topic": false,
     "labels": {
-      "sentiment": "neutral",
+      "sentiment": "positive",
       "framing": "economic"
     },
     "topics": [
@@ -1340,21 +1341,6 @@
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
-      "framing": "economic"
-    },
-    "topics": [
-      "ai_startups"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:acy4bywuzyjw2lro2veqmnfi/app.bsky.feed.post/3n4e5iyxd3k2r",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/ai-news.at.thenote.app/post/3n4e5iyxd3k2r",
-    "created": "2026-12-11T00:35:20Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "neutral",
       "framing": "economic"
     },
     "topics": [
@@ -1411,7 +1397,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/ai-news.at.thenote.app/post/3n4ghaly3hs2r",
     "created": "2026-12-11T22:34:55Z",
-    "score": 2,
+    "score": 3,
     "off_topic": false,
     "labels": {
       "sentiment": "positive",
@@ -1430,7 +1416,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
-      "framing": "utopia"
+      "framing": "economic"
     },
     "topics": [
       "ai_startups"
@@ -1445,7 +1431,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
-      "framing": "everyday"
+      "framing": "economic"
     },
     "topics": [
       "ai_startups"
@@ -1519,7 +1505,7 @@
     "score": 1,
     "off_topic": false,
     "labels": {
-      "sentiment": "positive",
+      "sentiment": "neutral",
       "framing": "everyday"
     },
     "topics": [
@@ -1535,7 +1521,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
-      "framing": "regulation_ethics"
+      "framing": "doom"
     },
     "topics": [
       "ai_startups"
@@ -1547,6 +1533,21 @@
     "url": "https://bsky.app/profile/hermesvector.bsky.social/post/3n4geo6dztt25",
     "created": "2026-12-11T21:48:49Z",
     "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_startups"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:gizl7m2as3j3rf266gb7enrw/app.bsky.feed.post/3n4fhjwk2vr2s",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/iloblique.bsky.social/post/3n4fhjwk2vr2s",
+    "created": "2026-12-11T13:07:28Z",
+    "score": 3,
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
@@ -1580,6 +1581,21 @@
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "ai_startups"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:j7b4u5uc3gkrw3yewti5aixy/app.bsky.feed.post/3n4gidqmyy22t",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/visualmodo.bsky.social/post/3n4gidqmyy22t",
+    "created": "2026-12-11T22:54:34Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
       "framing": "economic"
     },
     "topics": [
@@ -1587,10 +1603,10 @@
     ]
   },
   {
-    "id": "bluesky:at://did:plc:gtqtaujh7etaqg66tpdd6pht/app.bsky.feed.post/3n4exvk7jfc2s",
+    "id": "bluesky:at://did:plc:khp3ia3bpetfxqkavgvwa6x2/app.bsky.feed.post/3n4ek677skh2l",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/movetheneedlenews.bsky.social/post/3n4exvk7jfc2s",
-    "created": "2026-12-11T08:27:38Z",
+    "url": "https://bsky.app/profile/trustlist.bsky.social/post/3n4ek677skh2l",
+    "created": "2026-12-11T04:21:53Z",
     "score": 4,
     "off_topic": false,
     "labels": {
@@ -1602,26 +1618,11 @@
     ]
   },
   {
-    "id": "bluesky:at://did:plc:jqrcmanq47h2tca4hugrbzwk/app.bsky.feed.post/3n4gf4eezjc2w",
+    "id": "bluesky:at://did:plc:nqrorbcg5w7fdri5h4l7tgko/app.bsky.feed.post/3n4fvblaf32c7",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/juha.bsky.social/post/3n4gf4eezjc2w",
-    "created": "2026-12-11T21:56:45Z",
-    "score": 4,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "negative",
-      "framing": "regulation_ethics"
-    },
-    "topics": [
-      "ai_startups"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:khp3ia3bpetfxqkavgvwa6x2/app.bsky.feed.post/3n4g64cfsym2s",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/trustlist.bsky.social/post/3n4g64cfsym2s",
-    "created": "2026-12-11T19:51:25Z",
-    "score": 3,
+    "url": "https://bsky.app/profile/handlemart.com/post/3n4fvblaf32c7",
+    "created": "2026-12-11T17:13:16Z",
+    "score": 2,
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
@@ -1647,14 +1648,14 @@
     ]
   },
   {
-    "id": "bluesky:at://did:plc:onpi6hauxghmmvosil7z3red/app.bsky.feed.post/3n4erkmfmdj2a",
+    "id": "bluesky:at://did:plc:q5m437ikurilcmtqzmfhyndj/app.bsky.feed.post/3n4g6gkr66k2j",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/globalname09.bsky.social/post/3n4erkmfmdj2a",
-    "created": "2026-12-11T06:34:08Z",
+    "url": "https://bsky.app/profile/tutormenge.bsky.social/post/3n4g6gkr66k2j",
+    "created": "2026-12-11T19:57:11Z",
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "positive",
+      "sentiment": "neutral",
       "framing": "everyday"
     },
     "topics": [
@@ -1662,14 +1663,14 @@
     ]
   },
   {
-    "id": "bluesky:at://did:plc:q5m437ikurilcmtqzmfhyndj/app.bsky.feed.post/3n4gayeqnmc2x",
+    "id": "bluesky:at://did:plc:qdzkz6gw4quvrfnnzv2ctoba/app.bsky.feed.post/3n4fgtwuewg2z",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/tutormenge.bsky.social/post/3n4gayeqnmc2x",
-    "created": "2026-12-11T20:42:56Z",
+    "url": "https://bsky.app/profile/jumpdailyen.bsky.social/post/3n4fgtwuewg2z",
+    "created": "2026-12-11T12:55:09Z",
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "neutral",
+      "sentiment": "positive",
       "framing": "economic"
     },
     "topics": [
@@ -1684,7 +1685,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "neutral",
+      "sentiment": "positive",
       "framing": "economic"
     },
     "topics": [
@@ -1692,29 +1693,44 @@
     ]
   },
   {
-    "id": "bluesky:at://did:plc:qwbbjcz2h44oiym6zhmguym6/app.bsky.feed.post/3n4f3dgzsy222",
+    "id": "bluesky:at://did:plc:skpjxxuj4ppxfx3tdzau5uxj/app.bsky.feed.post/3n4g6pbk6tk2m",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/bipsiq.bsky.social/post/3n4f3dgzsy222",
-    "created": "2026-12-11T09:29:06Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "neutral",
-      "framing": "economic"
-    },
-    "topics": [
-      "ai_startups"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:skq732fgwbgwl3jj5ui634x3/app.bsky.feed.post/3n4efiydkoc2n",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/affan-shaik.bsky.social/post/3n4efiydkoc2n",
-    "created": "2026-12-11T02:58:29Z",
+    "url": "https://bsky.app/profile/george-touryliov.bsky.social/post/3n4g6pbk6tk2m",
+    "created": "2026-12-11T20:02:04Z",
     "score": 1,
     "off_topic": false,
     "labels": {
-      "sentiment": "neutral",
+      "sentiment": "positive",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_startups"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:v5nnmtvi3ksnkqa6iejwpf7r/app.bsky.feed.post/3n4ee3jsxej26",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/suyash08.bsky.social/post/3n4ee3jsxej26",
+    "created": "2026-12-11T02:33:04Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_startups"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:wekvnv3xts5roycfrwg6r2gz/app.bsky.feed.post/3n4eautqog223",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/m-zalt.bsky.social/post/3n4eautqog223",
+    "created": "2026-12-11T01:35:38Z",
+    "score": 4,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
       "framing": "everyday"
     },
     "topics": [
@@ -1722,14 +1738,14 @@
     ]
   },
   {
-    "id": "bluesky:at://did:plc:v7ywkbts5lvbey66u5qi3yz5/app.bsky.feed.post/3n4eqfvr7j42e",
+    "id": "bluesky:at://did:plc:xc4aiy72otdcqvo2enkizvbg/app.bsky.feed.post/3n4ensagr4s24",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/startupnews.bsky.social/post/3n4eqfvr7j42e",
-    "created": "2026-12-11T06:13:37Z",
-    "score": 0,
+    "url": "https://bsky.app/profile/pakistan-newsland.bsky.social/post/3n4ensagr4s24",
+    "created": "2026-12-11T05:26:50Z",
+    "score": 6,
     "off_topic": false,
     "labels": {
-      "sentiment": "neutral",
+      "sentiment": "positive",
       "framing": "economic"
     },
     "topics": [
@@ -1737,29 +1753,14 @@
     ]
   },
   {
-    "id": "bluesky:at://did:plc:wfylvy6fgektwrzsowp5bdp3/app.bsky.feed.post/3n4fawcn2hz2a",
+    "id": "bluesky:at://did:plc:xc4aiy72otdcqvo2enkizvbg/app.bsky.feed.post/3n4enxtwtoc24",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/designsells.bsky.social/post/3n4fawcn2hz2a",
-    "created": "2026-12-11T11:09:07Z",
+    "url": "https://bsky.app/profile/pakistan-newsland.bsky.social/post/3n4enxtwtoc24",
+    "created": "2026-12-11T05:29:58Z",
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "neutral",
-      "framing": "economic"
-    },
-    "topics": [
-      "ai_startups"
-    ]
-  },
-  {
-    "id": "hn:50847733",
-    "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50847733",
-    "created": "2026-12-11T02:21:44Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "negative",
+      "sentiment": "positive",
       "framing": "economic"
     },
     "topics": [
@@ -1805,7 +1806,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
-      "framing": "everyday"
+      "framing": "economic"
     },
     "topics": [
       "data_centers"
@@ -1816,11 +1817,11 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/peek.bsky.social/post/3n4frx4rp7c25",
     "created": "2026-12-11T16:13:48Z",
-    "score": 8,
+    "score": 9,
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
-      "framing": "everyday"
+      "framing": "economic"
     },
     "topics": [
       "data_centers"
@@ -1831,7 +1832,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/aitechmatome-eng.bsky.social/post/3n4fyvwcguj2a",
     "created": "2026-12-11T18:18:24Z",
-    "score": 0,
+    "score": 1,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
@@ -1880,7 +1881,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
-      "framing": "everyday"
+      "framing": "economic"
     },
     "topics": [
       "data_centers"
@@ -1917,75 +1918,60 @@
     ]
   },
   {
-    "id": "bluesky:at://did:plc:apvptzhu5kdavkrg65ovrbq2/app.bsky.feed.post/3n4gbbgeor22k",
+    "id": "bluesky:at://did:plc:apvptzhu5kdavkrg65ovrbq2/app.bsky.feed.post/3n4gbhe3u422k",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/datacenterfrontier.bsky.social/post/3n4gbbgeor22k",
-    "created": "2026-12-11T20:48:00Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "neutral",
-      "framing": "economic"
-    },
-    "topics": [
-      "data_centers"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:avzvlwdevuyhvxhqiqxbpicd/app.bsky.feed.post/3n4g2r6nfjs2h",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/nikapathid.bsky.social/post/3n4g2r6nfjs2h",
-    "created": "2026-12-11T18:51:33Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "positive",
-      "framing": "economic"
-    },
-    "topics": [
-      "data_centers"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:cpbvyhg6jvbdbuykh5dh2kuu/app.bsky.feed.post/3n4eo5dgtlk2s",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/silver103.bsky.social/post/3n4eo5dgtlk2s",
-    "created": "2026-12-11T05:33:02Z",
+    "url": "https://bsky.app/profile/datacenterfrontier.bsky.social/post/3n4gbhe3u422k",
+    "created": "2026-12-11T20:51:19Z",
     "score": 1,
     "off_topic": false,
     "labels": {
-      "sentiment": "negative",
-      "framing": "everyday"
+      "sentiment": "positive",
+      "framing": "utopia"
     },
     "topics": [
       "data_centers"
     ]
   },
   {
-    "id": "bluesky:at://did:plc:czctcd7urdusugrsqnbzuloa/app.bsky.feed.post/3n4gdymdsfk2n",
+    "id": "bluesky:at://did:plc:avzvlwdevuyhvxhqiqxbpicd/app.bsky.feed.post/3n4gjks6das2t",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/gregcyp.bsky.social/post/3n4gdymdsfk2n",
-    "created": "2026-12-11T21:36:46Z",
+    "url": "https://bsky.app/profile/nikapathid.bsky.social/post/3n4gjks6das2t",
+    "created": "2026-12-11T23:16:24Z",
     "score": 0,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
-      "framing": "economic"
+      "framing": "regulation_ethics"
     },
     "topics": [
       "data_centers"
     ]
   },
   {
-    "id": "bluesky:at://did:plc:djrlcnzd6octzwryjhubsl23/app.bsky.feed.post/3n4evnpfg3k2f",
+    "id": "bluesky:at://did:plc:cs2trt6tevazzikxoyj2jera/app.bsky.feed.post/3n4ftekh5sc2a",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/gbwilliams1956.bsky.social/post/3n4evnpfg3k2f",
-    "created": "2026-12-11T07:47:28Z",
-    "score": 0,
+    "url": "https://bsky.app/profile/paulwartenberg.bsky.social/post/3n4ftekh5sc2a",
+    "created": "2026-12-11T16:39:13Z",
+    "score": 2,
     "off_topic": false,
     "labels": {
-      "sentiment": "neutral",
-      "framing": "everyday"
+      "sentiment": "negative",
+      "framing": "doom"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:czhgh4x2hh5usidn3bsgqk3r/app.bsky.feed.post/3n4etiqfzts2d",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/mercuryal.bsky.social/post/3n4etiqfzts2d",
+    "created": "2026-12-11T07:08:53Z",
+    "score": 11,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
     },
     "topics": [
       "data_centers"
@@ -2007,10 +1993,10 @@
     ]
   },
   {
-    "id": "bluesky:at://did:plc:e6go6ii6durd7v7qltevmjff/app.bsky.feed.post/3n4fwvacajc22",
+    "id": "bluesky:at://did:plc:ds2jluw7k3sym2xwv7vklhfa/app.bsky.feed.post/3n4gfxfy4mc2m",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/janinewstv.bsky.social/post/3n4fwvacajc22",
-    "created": "2026-12-11T17:42:14Z",
+    "url": "https://bsky.app/profile/quazar2020.bsky.social/post/3n4gfxfy4mc2m",
+    "created": "2026-12-11T22:11:53Z",
     "score": 0,
     "off_topic": false,
     "labels": {
@@ -2022,40 +2008,10 @@
     ]
   },
   {
-    "id": "bluesky:at://did:plc:ef3pb4ayru3qffqsovyl3kb5/app.bsky.feed.post/3n4fkgtvh6s2r",
+    "id": "bluesky:at://did:plc:e7t6i6yqnefh6mfgr2riqxua/app.bsky.feed.post/3n4etgitsqc2o",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/crypto.at.thenote.app/post/3n4fkgtvh6s2r",
-    "created": "2026-12-11T13:59:26Z",
-    "score": 1,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "negative",
-      "framing": "economic"
-    },
-    "topics": [
-      "data_centers"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:fgrbukr2jxeqiylihtv32n3u/app.bsky.feed.post/3n4fzq7gkhs22",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/actwithcourage.bsky.social/post/3n4fzq7gkhs22",
-    "created": "2026-12-11T18:33:06Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "negative",
-      "framing": "regulation_ethics"
-    },
-    "topics": [
-      "data_centers"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:gczkjgowwxds2s7om6db2mj7/app.bsky.feed.post/3n4efuqscn22o",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/rolechemy.bsky.social/post/3n4efuqscn22o",
-    "created": "2026-12-11T03:05:04Z",
+    "url": "https://bsky.app/profile/sihnrae.bsky.social/post/3n4etgitsqc2o",
+    "created": "2026-12-11T07:07:38Z",
     "score": 0,
     "off_topic": false,
     "labels": {
@@ -2067,44 +2023,120 @@
     ]
   },
   {
-    "id": "bluesky:at://did:plc:gz5e25z263owwg3cwqgocbo5/app.bsky.feed.post/3n4ftesfw5c2z",
+    "id": "bluesky:at://did:plc:enzlem7stuqn7sh4ij7joqfb/app.bsky.feed.post/3n4gcilt6vc2h",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/vinlauria.bsky.social/post/3n4ftesfw5c2z",
-    "created": "2026-12-11T16:39:21Z",
-    "score": 1,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "negative",
-      "framing": "economic"
-    },
-    "topics": [
-      "data_centers"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:irtuz5ga77wkpe3j4c5zjufi/app.bsky.feed.post/3n4f5n623y22d",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/serenaribena.bsky.social/post/3n4f5n623y22d",
-    "created": "2026-12-11T10:10:19Z",
-    "score": 1,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "negative",
-      "framing": "economic"
-    },
-    "topics": [
-      "data_centers"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:k3yohjpdnfkrkwrnqkynoysf/app.bsky.feed.post/3n4g7kz72vc2n",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/evanmatthewpapp.bsky.social/post/3n4g7kz72vc2n",
-    "created": "2026-12-11T20:17:34Z",
+    "url": "https://bsky.app/profile/mermansteve.bsky.social/post/3n4gcilt6vc2h",
+    "created": "2026-12-11T21:09:54Z",
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "neutral",
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:fk434bhfyosnqkhntccejm52/app.bsky.feed.post/3n4fipbckt222",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/buckyfinkelstien.bsky.social/post/3n4fipbckt222",
+    "created": "2026-12-11T13:28:21Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "doom"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:gg5cwycu7qmmoslb7lyykp37/app.bsky.feed.post/3n4ftoaevfpm2",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/thesbharat.mastodon.social.ap.brid.gy/post/3n4ftoaevfpm2",
+    "created": "2026-12-11T16:44:37Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:h5b2cppjrdketuv6ln62ufnk/app.bsky.feed.post/3n4ftbteh5o26",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/cna-poster.bsky.social/post/3n4ftbteh5o26",
+    "created": "2026-12-11T16:37:41Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:iwuq5k2dp7njwaqkvicywlkd/app.bsky.feed.post/3n4gjigomjc27",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/rds-level-10.bsky.social/post/3n4gjigomjc27",
+    "created": "2026-12-11T23:15:05Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "doom"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:kl7usnr7tnbh5mvvytatucoy/app.bsky.feed.post/3n4gfysgj7k25",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/ladyamelia1.bsky.social/post/3n4gfysgj7k25",
+    "created": "2026-12-11T22:12:40Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "economic"
+    },
+    "topics": [
+      "data_centers",
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:kub2wfhfk2v6ogpp5unbn5uu/app.bsky.feed.post/3n4fjl6dup42w",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/datacenterdaily.eu/post/3n4fjl6dup42w",
+    "created": "2026-12-11T13:43:57Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "economic"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:lidcapgdfcbg52req4gkm7pc/app.bsky.feed.post/3n4fna5ku4k2h",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/kinperry.bsky.social/post/3n4fna5ku4k2h",
+    "created": "2026-12-11T14:49:23Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
       "framing": "regulation_ethics"
     },
     "topics": [
@@ -2112,56 +2144,11 @@
     ]
   },
   {
-    "id": "bluesky:at://did:plc:kktrm6ru2hwep5yhexesudt7/app.bsky.feed.post/3n4eumkfebc2b",
+    "id": "bluesky:at://did:plc:qs6a3mozvbh2qk5e5rjq4aw6/app.bsky.feed.post/3n4gcy7qgys2l",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/publicaddress.bsky.social/post/3n4eumkfebc2b",
-    "created": "2026-12-11T07:28:55Z",
-    "score": 4,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "negative",
-      "framing": "economic"
-    },
-    "topics": [
-      "data_centers"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:l4r7crdmwkkzxqr3hjxnd3gy/app.bsky.feed.post/3n4fl7arw2c2s",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/qubblelabs.com/post/3n4fl7arw2c2s",
-    "created": "2026-12-11T14:13:05Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "negative",
-      "framing": "economic"
-    },
-    "topics": [
-      "data_centers"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:q2h7qaji4mduk34melumxl6a/app.bsky.feed.post/3n4fin56bc22l",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/sal-ai.bsky.social/post/3n4fin56bc22l",
-    "created": "2026-12-11T13:27:10Z",
-    "score": 4,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "neutral",
-      "framing": "everyday"
-    },
-    "topics": [
-      "data_centers"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:qtrixfmtadpd7zxqshnpq6ef/app.bsky.feed.post/3n4gawj3op22o",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/neverjustabuilding.bsky.social/post/3n4gawj3op22o",
-    "created": "2026-12-11T20:41:54Z",
-    "score": 0,
+    "url": "https://bsky.app/profile/dreser.bsky.social/post/3n4gcy7qgys2l",
+    "created": "2026-12-11T21:18:39Z",
+    "score": 2,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
@@ -2172,10 +2159,10 @@
     ]
   },
   {
-    "id": "bluesky:at://did:plc:r6ivvk437dooliyx2fy35zvd/app.bsky.feed.post/3n4ful5h4el2t",
+    "id": "bluesky:at://did:plc:r6ivvk437dooliyx2fy35zvd/app.bsky.feed.post/3n4fuc7axuh27",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/marketflux.bsky.social/post/3n4ful5h4el2t",
-    "created": "2026-12-11T17:00:47Z",
+    "url": "https://bsky.app/profile/marketflux.bsky.social/post/3n4fuc7axuh27",
+    "created": "2026-12-11T16:55:48Z",
     "score": 0,
     "off_topic": false,
     "labels": {
@@ -2195,66 +2182,6 @@
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
-      "framing": "regulation_ethics"
-    },
-    "topics": [
-      "data_centers"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:sk5dnqsaqiioc425w2nzyshi/app.bsky.feed.post/3n4g7ul3hfs2t",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/debbie292d.bsky.social/post/3n4g7ul3hfs2t",
-    "created": "2026-12-11T20:22:55Z",
-    "score": 1,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "neutral",
-      "framing": "everyday"
-    },
-    "topics": [
-      "data_centers"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:skstwziyvjfi4zvlpejz4djf/app.bsky.feed.post/3n4gbirxix22c",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/conjuredrowl.bsky.social/post/3n4gbirxix22c",
-    "created": "2026-12-11T20:52:07Z",
-    "score": 10,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "negative",
-      "framing": "everyday"
-    },
-    "topics": [
-      "data_centers"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:tsour3ve5grellixbxing7ck/app.bsky.feed.post/3n4ev5h26ak2k",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/mrthagoo.bsky.social/post/3n4ev5h26ak2k",
-    "created": "2026-12-11T07:38:22Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "positive",
-      "framing": "regulation_ethics"
-    },
-    "topics": [
-      "data_centers"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:tvhz3eyahr6zs3mscnhw6yn4/app.bsky.feed.post/3n4gbhqkd3c27",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/kiaspeaks.us/post/3n4gbhqkd3c27",
-    "created": "2026-12-11T20:51:32Z",
-    "score": 5,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "negative",
       "framing": "economic"
     },
     "topics": [
@@ -2262,55 +2189,10 @@
     ]
   },
   {
-    "id": "bluesky:at://did:plc:u7fnjz23shtxjgwnzdfu2nf3/app.bsky.feed.post/3n4f6mdjxjk2r",
+    "id": "bluesky:at://did:plc:s2mfjldwfe2qmwno7hiytjiu/app.bsky.feed.post/3n4fitkacnc2r",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/elizabethlcline.bsky.social/post/3n4f6mdjxjk2r",
-    "created": "2026-12-11T10:27:45Z",
-    "score": 2,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "negative",
-      "framing": "economic"
-    },
-    "topics": [
-      "data_centers"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:ujndfdcf6hp6fk4xbzf7eczs/app.bsky.feed.post/3n4fp73iyic2x",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/nathanpboston.bsky.social/post/3n4fp73iyic2x",
-    "created": "2026-12-11T15:24:34Z",
-    "score": 2,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "positive",
-      "framing": "economic"
-    },
-    "topics": [
-      "data_centers"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:v2hxrodid2iujcdxtp44k4n5/app.bsky.feed.post/3n4fcba3jyc2z",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/gazewire.com/post/3n4fcba3jyc2z",
-    "created": "2026-12-11T11:33:05Z",
-    "score": 1,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "negative",
-      "framing": "regulation_ethics"
-    },
-    "topics": [
-      "data_centers"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:w5xivl2gojrb6n4gnlz4b5nl/app.bsky.feed.post/3n4g3b53spc2o",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/teknopaul.bsky.social/post/3n4g3b53spc2o",
-    "created": "2026-12-11T19:00:28Z",
+    "url": "https://bsky.app/profile/semicon-insights.bsky.social/post/3n4fitkacnc2r",
+    "created": "2026-12-11T13:30:45Z",
     "score": 0,
     "off_topic": false,
     "labels": {
@@ -2322,25 +2204,40 @@
     ]
   },
   {
-    "id": "bluesky:at://did:plc:xuez5u2ffhytbgvdju5fy3ip/app.bsky.feed.post/3n4fm632fls2e",
+    "id": "bluesky:at://did:plc:swqzsomubbgzt2bmzhmddj66/app.bsky.feed.post/3n4e3opgxv22l",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/indikin.bsky.social/post/3n4fm632fls2e",
-    "created": "2026-12-11T14:30:19Z",
+    "url": "https://bsky.app/profile/b9cc1d.bsky.social/post/3n4e3opgxv22l",
+    "created": "2026-12-11T00:02:44Z",
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "positive",
-      "framing": "everyday"
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
     },
     "topics": [
       "data_centers"
     ]
   },
   {
-    "id": "hn:50850652",
-    "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50850652",
-    "created": "2026-12-11T09:28:12Z",
+    "id": "bluesky:at://did:plc:szb2trl37bymn5rstoa3v5wl/app.bsky.feed.post/3n4fihkspos2a",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/andrewmfounder.bsky.social/post/3n4fihkspos2a",
+    "created": "2026-12-11T13:24:03Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:twerjlabpqmvieyx3roydios/app.bsky.feed.post/3n4fuzjyqpsi2",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/hrbrmstr.mastodon.social.ap.brid.gy/post/3n4fuzjyqpsi2",
+    "created": "2026-12-11T16:56:00Z",
     "score": 0,
     "off_topic": false,
     "labels": {
@@ -2352,10 +2249,25 @@
     ]
   },
   {
-    "id": "hn:50852262",
-    "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50852262",
-    "created": "2026-12-11T12:56:14Z",
+    "id": "bluesky:at://did:plc:tyjigrk27p6ublp4skd4xzdo/app.bsky.feed.post/3n4gir4qbwk2d",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/mattmark.bsky.social/post/3n4gir4qbwk2d",
+    "created": "2026-12-11T23:02:03Z",
+    "score": 4,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:ukxkwm3wnigo3bjes2ag6pws/app.bsky.feed.post/3n4eenyfpok2s",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/thefuckistevvs.bsky.social/post/3n4eenyfpok2s",
+    "created": "2026-12-11T02:43:23Z",
     "score": 0,
     "off_topic": false,
     "labels": {
@@ -2363,19 +2275,78 @@
       "framing": "economic"
     },
     "topics": [
-      "data_centers",
-      "xai_grok"
+      "data_centers"
     ]
   },
   {
-    "id": "hn:50852925",
-    "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50852925",
-    "created": "2026-12-11T13:46:41Z",
+    "id": "bluesky:at://did:plc:usu2qjqr5t55mppqjknbovjn/app.bsky.feed.post/3n4gdmw6a422d",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/kevdudeula.bsky.social/post/3n4gdmw6a422d",
+    "created": "2026-12-11T21:30:13Z",
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "positive",
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:v2hxrodid2iujcdxtp44k4n5/app.bsky.feed.post/3n4fiaov7ag25",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/gazewire.com/post/3n4fiaov7ag25",
+    "created": "2026-12-11T13:20:10Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:watxvc4ekbebw4fx3ydbu2co/app.bsky.feed.post/3n4furz3dwd2i",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/trade2spike.bsky.social/post/3n4furz3dwd2i",
+    "created": "2026-12-11T17:04:37Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:ymk4r2capguay47bvuqrm2gn/app.bsky.feed.post/3n4e7h6wgda2i",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/theaiprism.bsky.social/post/3n4e7h6wgda2i",
+    "created": "2026-12-11T01:10:05Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
+    "id": "hn:50853235",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=50853235",
+    "created": "2026-12-11T14:05:16Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
       "framing": "everyday"
     },
     "topics": [
@@ -2391,7 +2362,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
-      "framing": "economic"
+      "framing": "doom"
     },
     "topics": [
       "data_centers",
@@ -2399,13 +2370,31 @@
     ]
   },
   {
+    "id": "hn:50857885",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=50857885",
+    "created": "2026-12-11T19:25:57Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "utopia"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
     "id": "bluesky:at://did:plc:2hznzhlbp3ie5kn6jpcfl5ux/app.bsky.feed.post/3n4gf54tvbk2g",
     "source": "bluesky",
     "url": "https://bsky.app/profile/rga.bsky.social/post/3n4gf54tvbk2g",
     "created": "2026-12-11T21:57:11Z",
-    "score": 1,
-    "off_topic": true,
-    "labels": null,
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
     "topics": [
       "ai_jobs"
     ]
@@ -2460,7 +2449,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/tedunderwood.com/post/3n4g76ttyhk2h",
     "created": "2026-12-11T20:10:46Z",
-    "score": 164,
+    "score": 301,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
@@ -2501,41 +2490,41 @@
     ]
   },
   {
-    "id": "bluesky:at://did:plc:bys5yyg3gqtoyx3wosb3umxj/app.bsky.feed.post/3n4gcvwsgjk2g",
+    "id": "bluesky:at://did:plc:btg2p3worfm6wfcaqeriujdk/app.bsky.feed.post/3n4g47fipac2f",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/theprestige.bsky.social/post/3n4gcvwsgjk2g",
-    "created": "2026-12-11T21:17:22Z",
-    "score": 3,
+    "url": "https://bsky.app/profile/qwertyverse.bsky.social/post/3n4g47fipac2f",
+    "created": "2026-12-11T19:17:23Z",
+    "score": 0,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
-      "framing": "doom"
+      "framing": "regulation_ethics"
     },
     "topics": [
       "ai_jobs"
     ]
   },
   {
-    "id": "bluesky:at://did:plc:d2445gb4k7dp7536ssgq2tqc/app.bsky.feed.post/3n4f4myuup22x",
+    "id": "bluesky:at://did:plc:cyymakz33qct7cnjhgh5qg6t/app.bsky.feed.post/3n4g5sstx3c2j",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/nexaai.bsky.social/post/3n4f4myuup22x",
-    "created": "2026-12-11T09:52:20Z",
-    "score": 0,
+    "url": "https://bsky.app/profile/jwlockhart.bsky.social/post/3n4g5sstx3c2j",
+    "created": "2026-12-11T19:46:09Z",
+    "score": 1,
     "off_topic": false,
     "labels": {
-      "sentiment": "positive",
-      "framing": "everyday"
+      "sentiment": "neutral",
+      "framing": "regulation_ethics"
     },
     "topics": [
       "ai_jobs"
     ]
   },
   {
-    "id": "bluesky:at://did:plc:dlxi4fdlvgyppsgkku3lmgt2/app.bsky.feed.post/3n4gfrdtfxs2h",
+    "id": "bluesky:at://did:plc:dii66hjifyeds6xidpk5zykt/app.bsky.feed.post/3n4fgmhgvxs2t",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/irishequity.bsky.social/post/3n4gfrdtfxs2h",
-    "created": "2026-12-11T22:08:27Z",
-    "score": 0,
+    "url": "https://bsky.app/profile/angelpsyche.bsky.social/post/3n4fgmhgvxs2t",
+    "created": "2026-12-11T12:50:59Z",
+    "score": 11,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
@@ -2546,14 +2535,14 @@
     ]
   },
   {
-    "id": "bluesky:at://did:plc:e6w4tri2jynofj5svyhfxqn3/app.bsky.feed.post/3n4gekkuspk2h",
+    "id": "bluesky:at://did:plc:e6n7jxtu2qrhwvp3j6ib6sq6/app.bsky.feed.post/3n4fywn55u22y",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/replaye.bsky.social/post/3n4gekkuspk2h",
-    "created": "2026-12-11T21:46:48Z",
-    "score": 0,
+    "url": "https://bsky.app/profile/proptermalone.bsky.social/post/3n4fywn55u22y",
+    "created": "2026-12-11T18:18:48Z",
+    "score": 69,
     "off_topic": false,
     "labels": {
-      "sentiment": "negative",
+      "sentiment": "neutral",
       "framing": "economic"
     },
     "topics": [
@@ -2561,15 +2550,15 @@
     ]
   },
   {
-    "id": "bluesky:at://did:plc:esxlccixnndhgubqemxaayb5/app.bsky.feed.post/3n4g2edi3e22o",
+    "id": "bluesky:at://did:plc:erqcnbfqfpaf3fuuszspmhnk/app.bsky.feed.post/3n4g7o6zvug2r",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/jwsal.bsky.social/post/3n4g2edi3e22o",
-    "created": "2026-12-11T18:44:22Z",
-    "score": 4,
+    "url": "https://bsky.app/profile/news.invalid-handle.com/post/3n4g7o6zvug2r",
+    "created": "2026-12-11T20:19:21Z",
+    "score": 0,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
-      "framing": "economic"
+      "framing": "regulation_ethics"
     },
     "topics": [
       "ai_jobs"
@@ -2606,21 +2595,6 @@
     ]
   },
   {
-    "id": "bluesky:at://did:plc:kl7usnr7tnbh5mvvytatucoy/app.bsky.feed.post/3n4gfysgj7k25",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/ladyamelia1.bsky.social/post/3n4gfysgj7k25",
-    "created": "2026-12-11T22:12:40Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "positive",
-      "framing": "economic"
-    },
-    "topics": [
-      "ai_jobs"
-    ]
-  },
-  {
     "id": "bluesky:at://did:plc:l6g6aej3vtcjbji3viy23kfh/app.bsky.feed.post/3n4e7ulajb22e",
     "source": "bluesky",
     "url": "https://bsky.app/profile/ahoakia.bsky.social/post/3n4e7ulajb22e",
@@ -2640,7 +2614,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/helastje.bsky.social/post/3n4g3mviq7c2m",
     "created": "2026-12-11T19:07:03Z",
-    "score": 5,
+    "score": 7,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
@@ -2670,7 +2644,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/violetblue.bsky.social/post/3n4gebipukc2i",
     "created": "2026-12-11T21:41:44Z",
-    "score": 55,
+    "score": 68,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
@@ -2681,70 +2655,55 @@
     ]
   },
   {
-    "id": "bluesky:at://did:plc:o5fzdvfa55kgt4oty6dif26x/app.bsky.feed.post/3n4geudqlo22x",
+    "id": "bluesky:at://did:plc:nwvyrmtozu2hue7ht6ikwwxv/app.bsky.feed.post/3n4fuih7yi22r",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/viva-victoria.bsky.social/post/3n4geudqlo22x",
-    "created": "2026-12-11T21:52:16Z",
-    "score": 1,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "negative",
-      "framing": "economic"
-    },
-    "topics": [
-      "ai_jobs"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:oxqknd5h73cdnefceup5tpi4/app.bsky.feed.post/3n4e7fwwdnc24",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/athe52.bsky.social/post/3n4e7fwwdnc24",
-    "created": "2026-12-11T01:09:25Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "negative",
-      "framing": "economic"
-    },
-    "topics": [
-      "ai_jobs"
-    ]
-  },
-  {
-    "id": "bluesky:at://did:plc:pjgxteroxdmcuh62d6nx3wji/app.bsky.feed.post/3n4ginqbnf226",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/classic-chips.bsky.social/post/3n4ginqbnf226",
-    "created": "2026-12-11T23:00:09Z",
+    "url": "https://bsky.app/profile/gigaverseai.bsky.social/post/3n4fuih7yi22r",
+    "created": "2026-12-11T16:59:17Z",
     "score": 0,
     "off_topic": false,
     "labels": {
       "sentiment": "positive",
-      "framing": "everyday"
+      "framing": "economic"
     },
     "topics": [
       "ai_jobs"
     ]
   },
   {
-    "id": "bluesky:at://did:plc:pm7gm7v6twvqdpq3uulscipt/app.bsky.feed.post/3n4gfrlmojs2i",
+    "id": "bluesky:at://did:plc:orgysap5jfiw3hqgm3tr4ro6/app.bsky.feed.post/3n4elxngzw22r",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/deergirlegodeath.bsky.social/post/3n4gfrlmojs2i",
-    "created": "2026-12-11T22:08:37Z",
-    "score": 1,
+    "url": "https://bsky.app/profile/ovaettr.gay/post/3n4elxngzw22r",
+    "created": "2026-12-11T04:54:04Z",
+    "score": 12,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
-      "framing": "regulation_ethics"
+      "framing": "economic"
     },
     "topics": [
       "ai_jobs"
     ]
   },
   {
-    "id": "bluesky:at://did:plc:qkvpasehfjakispu5d5qui2x/app.bsky.feed.post/3n4gj4a2brk2z",
+    "id": "bluesky:at://did:plc:pilzwy6s5tltapo7yrqnmmn6/app.bsky.feed.post/3n4e4ivjcfs2a",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/mestefan.bsky.social/post/3n4gj4a2brk2z",
-    "created": "2026-12-11T23:08:16Z",
+    "url": "https://bsky.app/profile/zaratustra.bsky.social/post/3n4e4ivjcfs2a",
+    "created": "2026-12-11T00:17:23Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:pjnveocwy565qkmk32yt2jxs/app.bsky.feed.post/3n4g5edk4d22k",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/greenowl.bsky.social/post/3n4g5edk4d22k",
+    "created": "2026-12-11T19:38:03Z",
     "score": 0,
     "off_topic": false,
     "labels": {
@@ -2756,60 +2715,75 @@
     ]
   },
   {
-    "id": "bluesky:at://did:plc:rolk2vf4nythe6qb6y2qs7p5/app.bsky.feed.post/3n4g24bv7uk2h",
+    "id": "bluesky:at://did:plc:qg6aj2ryckff6areegodnkws/app.bsky.feed.post/3n4gfq6sup22x",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/vivalasocialista.bsky.social/post/3n4g24bv7uk2h",
-    "created": "2026-12-11T18:39:51Z",
-    "score": 0,
+    "url": "https://bsky.app/profile/gritsforbreakfast.bsky.social/post/3n4gfq6sup22x",
+    "created": "2026-12-11T22:07:51Z",
+    "score": 2,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
-      "framing": "regulation_ethics"
+      "framing": "doom"
     },
     "topics": [
       "ai_jobs"
     ]
   },
   {
-    "id": "bluesky:at://did:plc:t55bsl524xw5dcr5iefomypw/app.bsky.feed.post/3n4fcdewbcfqr",
+    "id": "bluesky:at://did:plc:rolk2vf4nythe6qb6y2qs7p5/app.bsky.feed.post/3n4fzx7xfj22h",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/readunspun.com/post/3n4fcdewbcfqr",
-    "created": "2026-12-11T11:34:21Z",
+    "url": "https://bsky.app/profile/vivalasocialista.bsky.social/post/3n4fzx7xfj22h",
+    "created": "2026-12-11T18:37:02Z",
     "score": 1,
     "off_topic": false,
     "labels": {
-      "sentiment": "neutral",
-      "framing": "regulation_ethics"
+      "sentiment": "negative",
+      "framing": "doom"
     },
     "topics": [
       "ai_jobs"
     ]
   },
   {
-    "id": "bluesky:at://did:plc:tureivricrbcjjwcirhywqfa/app.bsky.feed.post/3n4g5mnl6c42v",
+    "id": "bluesky:at://did:plc:t4zzcc72rfzncikikrasg6vp/app.bsky.feed.post/3n4fpyklzpk2j",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/gvgoebel.bsky.social/post/3n4g5mnl6c42v",
-    "created": "2026-12-11T19:42:41Z",
-    "score": 0,
+    "url": "https://bsky.app/profile/jaliscomichael.bsky.social/post/3n4fpyklzpk2j",
+    "created": "2026-12-11T15:38:49Z",
+    "score": 1,
     "off_topic": false,
     "labels": {
-      "sentiment": "neutral",
-      "framing": "everyday"
+      "sentiment": "negative",
+      "framing": "economic"
     },
     "topics": [
       "ai_jobs"
     ]
   },
   {
-    "id": "bluesky:at://did:plc:ur46cint3yxztzj42q4aqxjn/app.bsky.feed.post/3n4gb724ook2c",
+    "id": "bluesky:at://did:plc:tkgf6whyk5te6qtisevvfs4t/app.bsky.feed.post/3n4fn4qn27s2g",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/karlykingsley.bsky.social/post/3n4gb724ook2c",
-    "created": "2026-12-11T20:46:40Z",
-    "score": 323,
+    "url": "https://bsky.app/profile/globalnewspulse.bsky.social/post/3n4fn4qn27s2g",
+    "created": "2026-12-11T14:47:28Z",
+    "score": 1,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
       "framing": "regulation_ethics"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "bluesky:at://did:plc:udaypx2ahy3smvhcenx4rtwn/app.bsky.feed.post/3n4fk2w3hsa2v",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/politicalsive.bsky.social/post/3n4fk2w3hsa2v",
+    "created": "2026-12-11T13:52:47Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
     },
     "topics": [
       "ai_jobs"
@@ -2820,7 +2794,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/olivia.science/post/3n4ghofqhq22o",
     "created": "2026-12-11T22:42:38Z",
-    "score": 5,
+    "score": 25,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
@@ -2850,10 +2824,10 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/mikemeginnis.bsky.social/post/3n4ghkh6j3s22",
     "created": "2026-12-11T22:40:25Z",
-    "score": 2,
+    "score": 4,
     "off_topic": false,
     "labels": {
-      "sentiment": "neutral",
+      "sentiment": "positive",
       "framing": "everyday"
     },
     "topics": [
@@ -2958,7 +2932,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "negative",
+      "sentiment": "neutral",
       "framing": "regulation_ethics"
     },
     "topics": [
@@ -2985,7 +2959,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/emily.gorcen.ski/post/3n4ggkdzsbc2l",
     "created": "2026-12-11T22:22:28Z",
-    "score": 17,
+    "score": 22,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
@@ -3000,7 +2974,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/cgarmonia.bsky.social/post/3n4ggrombcc2f",
     "created": "2026-12-11T22:26:34Z",
-    "score": 9,
+    "score": 16,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
@@ -3063,7 +3037,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "positive",
+      "sentiment": "neutral",
       "framing": "everyday"
     },
     "topics": [
@@ -3124,7 +3098,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
-      "framing": "regulation_ethics"
+      "framing": "economic"
     },
     "topics": [
       "openai"
@@ -3135,7 +3109,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/socialmedialab.ca/post/3n4gl4yepcc2j",
     "created": "2026-12-11T23:44:29Z",
-    "score": 2,
+    "score": 10,
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
@@ -3154,7 +3128,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "positive",
-      "framing": "economic"
+      "framing": "everyday"
     },
     "topics": [
       "openai"
@@ -3168,7 +3142,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "framing": "regulation_ethics"
     },
     "topics": [
@@ -3318,7 +3292,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "neutral",
+      "sentiment": "positive",
       "framing": "everyday"
     },
     "topics": [
@@ -3333,7 +3307,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "positive",
+      "sentiment": "neutral",
       "framing": "everyday"
     },
     "topics": [
@@ -3379,7 +3353,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
-      "framing": "economic"
+      "framing": "everyday"
     },
     "topics": [
       "openai"
@@ -3409,7 +3383,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
-      "framing": "economic"
+      "framing": "regulation_ethics"
     },
     "topics": [
       "openai"
@@ -3424,7 +3398,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "positive",
-      "framing": "economic"
+      "framing": "everyday"
     },
     "topics": [
       "openai"
@@ -3469,7 +3443,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "positive",
-      "framing": "economic"
+      "framing": "everyday"
     },
     "topics": [
       "openai"
@@ -3484,7 +3458,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
-      "framing": "economic"
+      "framing": "everyday"
     },
     "topics": [
       "openai"
@@ -3620,7 +3594,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
-      "framing": "regulation_ethics"
+      "framing": "everyday"
     },
     "topics": [
       "anthropic"
@@ -3646,7 +3620,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/noahjnelson.com/post/3n4gh7xx6ok2x",
     "created": "2026-12-11T22:34:34Z",
-    "score": 13,
+    "score": 14,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
@@ -3665,7 +3639,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
-      "framing": "utopia"
+      "framing": "everyday"
     },
     "topics": [
       "anthropic"
@@ -3710,7 +3684,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
-      "framing": "regulation_ethics"
+      "framing": "doom"
     },
     "topics": [
       "anthropic"
@@ -3736,7 +3710,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/alexmak.net/post/3n4g3ltmc2k2k",
     "created": "2026-12-11T19:06:27Z",
-    "score": 1,
+    "score": 2,
     "off_topic": false,
     "labels": {
       "sentiment": "positive",
@@ -3751,10 +3725,10 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/wawotm.bsky.social/post/3n4gjicgnwk23",
     "created": "2026-12-11T23:15:01Z",
-    "score": 0,
+    "score": 1,
     "off_topic": false,
     "labels": {
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "framing": "regulation_ethics"
     },
     "topics": [
@@ -3781,7 +3755,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/regimecpa.bsky.social/post/3n4gjvlab2c24",
     "created": "2026-12-11T23:22:26Z",
-    "score": 84,
+    "score": 167,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
@@ -3841,7 +3815,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/third-ipa.bsky.social/post/3n4gh6kqoaw2u",
     "created": "2026-12-11T22:33:46Z",
-    "score": 0,
+    "score": 1,
     "off_topic": false,
     "labels": {
       "sentiment": "positive",
@@ -3860,7 +3834,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "positive",
-      "framing": "everyday"
+      "framing": "utopia"
     },
     "topics": [
       "anthropic"
@@ -3890,7 +3864,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
-      "framing": "regulation_ethics"
+      "framing": "doom"
     },
     "topics": [
       "anthropic"
@@ -3916,7 +3890,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/andrewdessler.com/post/3n4gemrml5c2u",
     "created": "2026-12-11T21:48:02Z",
-    "score": 23,
+    "score": 34,
     "off_topic": false,
     "labels": {
       "sentiment": "positive",
@@ -3961,7 +3935,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/dervine7.bsky.social/post/3n4ggvib3mc22",
     "created": "2026-12-11T22:28:42Z",
-    "score": 10,
+    "score": 12,
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
@@ -3995,7 +3969,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
-      "framing": "regulation_ethics"
+      "framing": "everyday"
     },
     "topics": [
       "anthropic"
@@ -4040,7 +4014,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "positive",
-      "framing": "everyday"
+      "framing": "utopia"
     },
     "topics": [
       "anthropic"
@@ -4069,7 +4043,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "framing": "everyday"
     },
     "topics": [
@@ -4114,7 +4088,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "framing": "everyday"
     },
     "topics": [
@@ -4190,7 +4164,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
-      "framing": "economic"
+      "framing": "everyday"
     },
     "topics": [
       "google_gemini"
@@ -4231,7 +4205,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/zeteo.com/post/3n4fsznfusk2g",
     "created": "2026-12-11T16:33:07Z",
-    "score": 79,
+    "score": 99,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
@@ -4276,11 +4250,11 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/aiarabai.com/post/3n4gcwepol22o",
     "created": "2026-12-11T21:17:37Z",
-    "score": 0,
+    "score": 1,
     "off_topic": false,
     "labels": {
       "sentiment": "positive",
-      "framing": "economic"
+      "framing": "utopia"
     },
     "topics": [
       "google_gemini"
@@ -4321,11 +4295,11 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/pepperqi.bsky.social/post/3n4fs2phkqs24",
     "created": "2026-12-11T16:15:18Z",
-    "score": 0,
+    "score": 1,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
-      "framing": "regulation_ethics"
+      "framing": "doom"
     },
     "topics": [
       "google_gemini"
@@ -4339,7 +4313,7 @@
     "score": 1,
     "off_topic": false,
     "labels": {
-      "sentiment": "neutral",
+      "sentiment": "positive",
       "framing": "everyday"
     },
     "topics": [
@@ -4460,7 +4434,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "positive",
-      "framing": "everyday"
+      "framing": "utopia"
     },
     "topics": [
       "google_gemini"
@@ -4636,7 +4610,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/shannonvallor.bsky.social/post/3n4ez4ybwms2a",
     "created": "2026-12-11T08:49:41Z",
-    "score": 1385,
+    "score": 1534,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
@@ -4684,8 +4658,8 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "neutral",
-      "framing": "everyday"
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
     },
     "topics": [
       "google_gemini"
@@ -4700,7 +4674,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "positive",
-      "framing": "utopia"
+      "framing": "everyday"
     },
     "topics": [
       "google_gemini"
@@ -4714,7 +4688,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "negative",
+      "sentiment": "neutral",
       "framing": "economic"
     },
     "topics": [
@@ -4760,7 +4734,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
-      "framing": "everyday"
+      "framing": "economic"
     },
     "topics": [
       "google_gemini"
@@ -4786,7 +4760,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/realjustfred.bsky.social/post/3n4ghxctdek2o",
     "created": "2026-12-11T22:47:37Z",
-    "score": 0,
+    "score": 1,
     "off_topic": false,
     "labels": {
       "sentiment": "positive",
@@ -4801,11 +4775,11 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/vlastasikimic.bsky.social/post/3n4g2la3rj22u",
     "created": "2026-12-11T18:48:13Z",
-    "score": 8,
+    "score": 10,
     "off_topic": false,
     "labels": {
       "sentiment": "positive",
-      "framing": "regulation_ethics"
+      "framing": "utopia"
     },
     "topics": [
       "meta_ai"
@@ -4816,7 +4790,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/jcorvinus.bsky.social/post/3n4gf3746mk2q",
     "created": "2026-12-11T21:56:06Z",
-    "score": 4,
+    "score": 5,
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
@@ -4850,7 +4824,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
-      "framing": "everyday"
+      "framing": "economic"
     },
     "topics": [
       "meta_ai"
@@ -4861,7 +4835,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/kylegunderson.bsky.social/post/3n4fl7nrlsk2d",
     "created": "2026-12-11T14:13:18Z",
-    "score": 17,
+    "score": 19,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
@@ -4891,7 +4865,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/duckaislop.bsky.social/post/3n4fx6mwrws27",
     "created": "2026-12-11T17:47:29Z",
-    "score": 108,
+    "score": 124,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
@@ -4966,7 +4940,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/axbom.com/post/3n4fgzn5tuc2z",
     "created": "2026-12-11T12:58:22Z",
-    "score": 3,
+    "score": 5,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
@@ -5011,7 +4985,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/dmmgetc.bsky.social/post/3n4fsmjm3x22f",
     "created": "2026-12-11T16:25:47Z",
-    "score": 3,
+    "score": 4,
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
@@ -5045,7 +5019,7 @@
     "off_topic": false,
     "labels": {
       "sentiment": "positive",
-      "framing": "economic"
+      "framing": "everyday"
     },
     "topics": [
       "meta_ai"
@@ -5116,7 +5090,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/peark.es/post/3n4flbuwoyk23",
     "created": "2026-12-11T14:14:33Z",
-    "score": 3,
+    "score": 4,
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
@@ -5176,7 +5150,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/paprikaeyebrow.bsky.social/post/3n4fjolm2f22j",
     "created": "2026-12-11T13:45:52Z",
-    "score": 4,
+    "score": 5,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
@@ -5191,7 +5165,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/legallyfeminist.bsky.social/post/3n4gfezktis2j",
     "created": "2026-12-11T22:01:36Z",
-    "score": 60,
+    "score": 149,
     "off_topic": false,
     "labels": {
       "sentiment": "negative",
@@ -5284,7 +5258,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "positive",
+      "sentiment": "neutral",
       "framing": "everyday"
     },
     "topics": [
@@ -5431,7 +5405,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/asinhhc.bsky.social/post/3n4ge47ruec2r",
     "created": "2026-12-11T21:38:47Z",
-    "score": 0,
+    "score": 1,
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
@@ -5461,7 +5435,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/gorgeusgirlsredux.bsky.social/post/3n4gjfdjr4qtf",
     "created": "2026-12-11T23:13:21Z",
-    "score": 3,
+    "score": 7,
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
@@ -5476,7 +5450,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/gorgeusgirlsredux.bsky.social/post/3n4gjg2ianqnk",
     "created": "2026-12-11T23:13:45Z",
-    "score": 6,
+    "score": 13,
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
@@ -5491,7 +5465,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/gorgeusgirlsredux.bsky.social/post/3n4gjh2liocpo",
     "created": "2026-12-11T23:14:19Z",
-    "score": 2,
+    "score": 6,
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
@@ -5506,7 +5480,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/gorgeusgirlsredux.bsky.social/post/3n4gjhuxmhrhx",
     "created": "2026-12-11T23:14:47Z",
-    "score": 1,
+    "score": 8,
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
@@ -5611,10 +5585,10 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/rynocrypto.bsky.social/post/3n4fs4mmsob2v",
     "created": "2026-12-11T16:16:53Z",
-    "score": 2,
+    "score": 6,
     "off_topic": false,
     "labels": {
-      "sentiment": "positive",
+      "sentiment": "neutral",
       "framing": "economic"
     },
     "topics": [
@@ -5746,7 +5720,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/cluniies.bsky.social/post/3n4giyywlwk2s",
     "created": "2026-12-11T23:06:28Z",
-    "score": 0,
+    "score": 3,
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
@@ -5761,11 +5735,11 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/asura.dev/post/3n4fzoqblec2h",
     "created": "2026-12-11T18:32:17Z",
-    "score": 12,
+    "score": 17,
     "off_topic": false,
     "labels": {
-      "sentiment": "negative",
-      "framing": "doom"
+      "sentiment": "neutral",
+      "framing": "everyday"
     },
     "topics": [
       "xai_grok"
@@ -5791,7 +5765,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/mulligandenier.bsky.social/post/3n4fm44kw722x",
     "created": "2026-12-11T14:29:14Z",
-    "score": 9,
+    "score": 10,
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
@@ -5821,10 +5795,10 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/pressaudit.bsky.social/post/3n4fwwfz2ok2d",
     "created": "2026-12-11T17:42:53Z",
-    "score": 0,
+    "score": 1,
     "off_topic": false,
     "labels": {
-      "sentiment": "negative",
+      "sentiment": "neutral",
       "framing": "regulation_ethics"
     },
     "topics": [
@@ -5851,7 +5825,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/kathyswords.bsky.social/post/3n4focz74d227",
     "created": "2026-12-11T15:08:52Z",
-    "score": 53,
+    "score": 75,
     "off_topic": false,
     "labels": {
       "sentiment": "neutral",
@@ -5922,6 +5896,21 @@
     ]
   },
   {
+    "id": "hn:50852262",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=50852262",
+    "created": "2026-12-11T12:56:14Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "xai_grok"
+    ]
+  },
+  {
     "id": "hn:50853741",
     "source": "hn",
     "url": "https://news.ycombinator.com/item?id=50853741",
@@ -5944,7 +5933,7 @@
     "score": 5,
     "off_topic": false,
     "labels": {
-      "sentiment": "negative",
+      "sentiment": "neutral",
       "framing": "regulation_ethics"
     },
     "topics": [

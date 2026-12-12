@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T01:05:09+00:00",
+  "updated": "2026-12-12T23:35:34+00:00",
   "launches": {
     "openai-gpt-6-3-astra-model-release": {
       "id": "openai-gpt-6-3-astra-model-release",
@@ -16,8 +16,8 @@
           "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
           "hn_url": "https://news.ycombinator.com/item?id=50857431",
           "date": "2026-12-11",
-          "points": 1067,
-          "comments": 300
+          "points": 1712,
+          "comments": 965
         },
         {
           "id": "hn:50859326",
@@ -25,8 +25,8 @@
           "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
           "hn_url": "https://news.ycombinator.com/item?id=50859326",
           "date": "2026-12-11",
-          "points": 200,
-          "comments": 72
+          "points": 496,
+          "comments": 225
         }
       ],
       "official": {
@@ -68,7 +68,7 @@
         }
       },
       "date": "2026-12-11",
-      "attention": 1267,
+      "attention": 2208,
       "listed": true,
       "conversations": [
         {
@@ -96,6 +96,71 @@
       ],
       "page": "https://openai.com/index/introducing-gpt-6-3-astra/"
     },
+    "google-tensorflow-2-22-release": {
+      "id": "google-tensorflow-2-22-release",
+      "company": "Google",
+      "name": "TensorFlow 2.22 release",
+      "kind": "product",
+      "keywords": [
+        "TensorFlow 2.22"
+      ],
+      "members": [
+        {
+          "id": "hn:50860741",
+          "source": "hn",
+          "url": "https://developers.googleblog.com/whats-new-in-tensorflow-222/",
+          "hn_url": "https://news.ycombinator.com/item?id=50860741",
+          "date": "2026-12-11",
+          "points": 175,
+          "comments": 43
+        }
+      ],
+      "official": {
+        "url": "https://developers.googleblog.com/whats-new-in-tensorflow-222/",
+        "date": "2026-12-11"
+      },
+      "found": "2026-12-12",
+      "summary": "Google released TensorFlow 2.22, introducing support for Python 3.14, NVIDIA tensorflow-cuda13 packages, cuDNN upgrades, and Intel oneDNN v3.14.1. The release maintains a focus on critical bug fixes and dependency updates while encouraging users to adopt alternative frameworks like Keras 3, JAX, and LiteRT for new generative AI and on-device workloads.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-12",
+        "window": [
+          "2026-12-11",
+          "2026-12-11"
+        ],
+        "collected": 1,
+        "sent": 1,
+        "labeled": 1,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 1
+        },
+        "counts": {
+          "positive": 0,
+          "negative": 1,
+          "mixed": 0
+        },
+        "shares": null,
+        "verdict": null,
+        "reaction_summary": null,
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-11",
+      "attention": 175,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50860741",
+          "points": 175,
+          "comments": 43
+        }
+      ],
+      "page": "https://developers.googleblog.com/whats-new-in-tensorflow-222/"
+    },
     "anthropic-risk-report-alignment-and-r-d-updates": {
       "id": "anthropic-risk-report-alignment-and-r-d-updates",
       "company": "Anthropic",
@@ -121,8 +186,8 @@
           "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
           "hn_url": "https://news.ycombinator.com/item?id=50847451",
           "date": "2026-12-11",
-          "points": 246,
-          "comments": 180
+          "points": 251,
+          "comments": 186
         },
         {
           "id": "hn:50850547",
@@ -130,8 +195,8 @@
           "url": "https://www.anthropic.com/news/risk-report-updates",
           "hn_url": "https://news.ycombinator.com/item?id=50850547",
           "date": "2026-12-11",
-          "points": 120,
-          "comments": 105
+          "points": 125,
+          "comments": 110
         },
         {
           "id": "hn:50846449",
@@ -182,7 +247,7 @@
         }
       },
       "date": "2026-12-11",
-      "attention": 384,
+      "attention": 394,
       "listed": true,
       "conversations": [
         {
@@ -226,8 +291,8 @@
           "url": "https://github.com/QwenLM/Qwen-SVG",
           "hn_url": "https://news.ycombinator.com/item?id=50837516",
           "date": "2026-12-10",
-          "points": 749,
-          "comments": 107
+          "points": 754,
+          "comments": 108
         }
       ],
       "official": {
@@ -269,7 +334,7 @@
         }
       },
       "date": "2026-12-10",
-      "attention": 749,
+      "attention": 754,
       "listed": true,
       "conversations": [
         {
@@ -326,8 +391,8 @@
           "url": "https://github.com/facebookresearch/universal-brain",
           "hn_url": "https://news.ycombinator.com/item?id=50832741",
           "date": "2026-12-10",
-          "points": 336,
-          "comments": 223
+          "points": 338,
+          "comments": 224
         }
       ],
       "official": {
@@ -369,7 +434,7 @@
         }
       },
       "date": "2026-12-10",
-      "attention": 336,
+      "attention": 338,
       "listed": true,
       "conversations": [
         {
@@ -431,7 +496,7 @@
           "url": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/",
           "hn_url": "https://news.ycombinator.com/item?id=50843120",
           "date": "2026-12-10",
-          "points": 348,
+          "points": 353,
           "comments": 28
         }
       ],
@@ -469,7 +534,7 @@
         }
       },
       "date": "2026-12-10",
-      "attention": 348,
+      "attention": 353,
       "listed": true,
       "conversations": [
         {
@@ -587,8 +652,8 @@
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
           "hn_url": "https://news.ycombinator.com/item?id=50841026",
           "date": "2026-12-10",
-          "points": 580,
-          "comments": 294
+          "points": 587,
+          "comments": 295
         }
       ],
       "official": {
@@ -630,7 +695,7 @@
         }
       },
       "date": "2026-12-10",
-      "attention": 580,
+      "attention": 587,
       "listed": true,
       "conversations": [
         {
@@ -657,7 +722,7 @@
           "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
           "hn_url": "https://news.ycombinator.com/item?id=50838361",
           "date": "2026-12-10",
-          "points": 319,
+          "points": 321,
           "comments": 52
         }
       ],
@@ -700,7 +765,7 @@
         }
       },
       "date": "2026-12-10",
-      "attention": 319,
+      "attention": 321,
       "listed": true,
       "conversations": [
         {
@@ -858,7 +923,7 @@
           "hn_url": "https://news.ycombinator.com/item?id=50840859",
           "date": "2026-12-10",
           "points": 95,
-          "comments": 155
+          "comments": 157
         }
       ],
       "official": {
@@ -926,8 +991,8 @@
           "url": "https://weightspacelabs.ai/theta/",
           "hn_url": "https://news.ycombinator.com/item?id=50823377",
           "date": "2026-12-09",
-          "points": 604,
-          "comments": 205
+          "points": 605,
+          "comments": 209
         }
       ],
       "official": {
@@ -969,7 +1034,7 @@
         }
       },
       "date": "2026-12-09",
-      "attention": 604,
+      "attention": 605,
       "listed": true,
       "conversations": [
         {
@@ -1037,7 +1102,7 @@
           "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
           "hn_url": "https://news.ycombinator.com/item?id=50828791",
           "date": "2026-12-09",
-          "points": 263,
+          "points": 265,
           "comments": 283
         }
       ],
@@ -1080,7 +1145,7 @@
         }
       },
       "date": "2026-12-09",
-      "attention": 263,
+      "attention": 265,
       "listed": true,
       "conversations": [
         {
@@ -1189,7 +1254,7 @@
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
           "hn_url": "https://news.ycombinator.com/item?id=50830140",
           "date": "2026-12-09",
-          "points": 94,
+          "points": 95,
           "comments": 107
         }
       ],
@@ -1232,7 +1297,7 @@
         }
       },
       "date": "2026-12-09",
-      "attention": 94,
+      "attention": 95,
       "listed": true,
       "conversations": [
         {
@@ -1548,7 +1613,7 @@
           "hn_url": "https://news.ycombinator.com/item?id=50825328",
           "date": "2026-12-09",
           "points": 235,
-          "comments": 204
+          "comments": 205
         }
       ],
       "official": {
