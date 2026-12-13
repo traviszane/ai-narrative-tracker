@@ -1,5 +1,16 @@
 [
   {
+    "id": "bluesky:at://did:plc:3tadq4w54a5yc27m6azfghwe/app.bsky.feed.post/3n42uivadm32r",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/hnbest.bsky.social/post/3n42uivadm32r",
+    "created": "2026-12-07T08:00:15Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "mixed"
+    }
+  },
+  {
     "id": "bluesky:at://did:plc:d33ko6h7v6dm2kaafdkfgfxr/app.bsky.feed.post/3n3yzemxpg22i",
     "source": "bluesky",
     "url": "https://bsky.app/profile/breachprotocol.bsky.social/post/3n3yzemxpg22i",
@@ -29,7 +40,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "positive"
+      "sentiment": "mixed"
     }
   },
   {
@@ -40,7 +51,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "positive"
+      "sentiment": "mixed"
     }
   },
   {
@@ -62,15 +73,15 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "positive"
+      "sentiment": "mixed"
     }
   },
   {
-    "id": "bluesky:at://did:plc:ibm4rcbvo6l3bcdseqbc2663/app.bsky.feed.post/3n3ynpmcaxt2n",
+    "id": "bluesky:at://did:plc:khp3ia3bpetfxqkavgvwa6x2/app.bsky.feed.post/3n4baknfcao2m",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/hn-frontpage-bot.bsky.social/post/3n3ynpmcaxt2n",
-    "created": "2026-12-06T10:53:25Z",
-    "score": 0,
+    "url": "https://bsky.app/profile/trustlist.bsky.social/post/3n4baknfcao2m",
+    "created": "2026-12-09T20:51:54Z",
+    "score": 3,
     "off_topic": false,
     "labels": {
       "sentiment": "positive"
@@ -81,6 +92,17 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/hn.rbrt.fr/post/3n3ywb5n5cc26",
     "created": "2026-12-06T13:26:23Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "mixed"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:lrbprpdpkv6prjqqtd3qumrd/app.bsky.feed.post/3n45d67sufa2e",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/koltregaskes.bsky.social/post/3n45d67sufa2e",
+    "created": "2026-12-08T07:28:02Z",
     "score": 0,
     "off_topic": false,
     "labels": {
@@ -99,22 +121,22 @@
     }
   },
   {
+    "id": "bluesky:at://did:plc:p7zepx54xndfmc53lzvt6ps5/app.bsky.feed.post/3n45qp23azi23",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/kloudihub.bsky.social/post/3n45qp23azi23",
+    "created": "2026-12-08T11:30:05Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "mixed"
+    }
+  },
+  {
     "id": "bluesky:at://did:plc:q2erpjval46cgalgww35ziyz/app.bsky.feed.post/3n3y6ok3uj52c",
     "source": "bluesky",
     "url": "https://bsky.app/profile/techyonai.bsky.social/post/3n3y6ok3uj52c",
     "created": "2026-12-06T06:24:23Z",
     "score": 1,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "positive"
-    }
-  },
-  {
-    "id": "bluesky:at://did:plc:s4xmseub4a4pwwetg2xxmcyy/app.bsky.feed.post/3n3xxj3yjqs23",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/hn100.bsky.social/post/3n3xxj3yjqs23",
-    "created": "2026-12-06T04:16:04Z",
-    "score": 0,
     "off_topic": false,
     "labels": {
       "sentiment": "mixed"
@@ -143,14 +165,14 @@
     }
   },
   {
-    "id": "hn:50781082",
+    "id": "hn:50781127",
     "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50781082",
-    "created": "2026-12-06T04:49:25Z",
+    "url": "https://news.ycombinator.com/item?id=50781127",
+    "created": "2026-12-06T04:58:20Z",
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "positive"
+      "sentiment": "mixed"
     }
   },
   {
@@ -191,17 +213,6 @@
     "source": "hn",
     "url": "https://news.ycombinator.com/item?id=50781242",
     "created": "2026-12-06T05:26:45Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "mixed"
-    }
-  },
-  {
-    "id": "hn:50781243",
-    "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50781243",
-    "created": "2026-12-06T05:27:23Z",
     "score": 0,
     "off_topic": false,
     "labels": {
@@ -286,25 +297,14 @@
     }
   },
   {
-    "id": "hn:50781329",
+    "id": "hn:50781310",
     "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50781329",
-    "created": "2026-12-06T05:44:31Z",
+    "url": "https://news.ycombinator.com/item?id=50781310",
+    "created": "2026-12-06T05:40:53Z",
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "mixed"
-    }
-  },
-  {
-    "id": "hn:50781367",
-    "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50781367",
-    "created": "2026-12-06T05:55:06Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "mixed"
+      "sentiment": "positive"
     }
   },
   {
@@ -315,7 +315,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "negative"
+      "sentiment": "mixed"
     }
   },
   {
@@ -429,14 +429,14 @@
     }
   },
   {
-    "id": "hn:50781634",
+    "id": "hn:50781627",
     "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50781634",
-    "created": "2026-12-06T06:55:04Z",
+    "url": "https://news.ycombinator.com/item?id=50781627",
+    "created": "2026-12-06T06:54:02Z",
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "mixed"
+      "sentiment": "negative"
     }
   },
   {
@@ -451,32 +451,10 @@
     }
   },
   {
-    "id": "hn:50781672",
+    "id": "hn:50781671",
     "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50781672",
-    "created": "2026-12-06T07:02:13Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "negative"
-    }
-  },
-  {
-    "id": "hn:50781685",
-    "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50781685",
-    "created": "2026-12-06T07:06:44Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "positive"
-    }
-  },
-  {
-    "id": "hn:50781759",
-    "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50781759",
-    "created": "2026-12-06T07:26:08Z",
+    "url": "https://news.ycombinator.com/item?id=50781671",
+    "created": "2026-12-06T07:02:03Z",
     "score": 0,
     "off_topic": false,
     "labels": {
@@ -484,21 +462,10 @@
     }
   },
   {
-    "id": "hn:50781792",
+    "id": "hn:50781759",
     "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50781792",
-    "created": "2026-12-06T07:34:36Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "negative"
-    }
-  },
-  {
-    "id": "hn:50781812",
-    "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50781812",
-    "created": "2026-12-06T07:38:42Z",
+    "url": "https://news.ycombinator.com/item?id=50781759",
+    "created": "2026-12-06T07:26:08Z",
     "score": 0,
     "off_topic": false,
     "labels": {
@@ -528,10 +495,21 @@
     }
   },
   {
-    "id": "hn:50781849",
+    "id": "hn:50781878",
     "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50781849",
-    "created": "2026-12-06T07:44:32Z",
+    "url": "https://news.ycombinator.com/item?id=50781878",
+    "created": "2026-12-06T07:51:33Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative"
+    }
+  },
+  {
+    "id": "hn:50781942",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=50781942",
+    "created": "2026-12-06T08:03:53Z",
     "score": 0,
     "off_topic": false,
     "labels": {
@@ -602,17 +580,6 @@
     "off_topic": false,
     "labels": {
       "sentiment": "positive"
-    }
-  },
-  {
-    "id": "hn:50782140",
-    "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50782140",
-    "created": "2026-12-06T08:45:23Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "mixed"
     }
   },
   {
@@ -737,28 +704,6 @@
     }
   },
   {
-    "id": "hn:50782630",
-    "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50782630",
-    "created": "2026-12-06T10:12:17Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "positive"
-    }
-  },
-  {
-    "id": "hn:50782653",
-    "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50782653",
-    "created": "2026-12-06T10:16:28Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "mixed"
-    }
-  },
-  {
     "id": "hn:50782659",
     "source": "hn",
     "url": "https://news.ycombinator.com/item?id=50782659",
@@ -814,32 +759,21 @@
     }
   },
   {
-    "id": "hn:50782795",
-    "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50782795",
-    "created": "2026-12-06T10:46:13Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "mixed"
-    }
-  },
-  {
-    "id": "hn:50782866",
-    "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50782866",
-    "created": "2026-12-06T11:01:58Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "mixed"
-    }
-  },
-  {
     "id": "hn:50782891",
     "source": "hn",
     "url": "https://news.ycombinator.com/item?id=50782891",
     "created": "2026-12-06T11:07:10Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive"
+    }
+  },
+  {
+    "id": "hn:50783039",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=50783039",
+    "created": "2026-12-06T11:35:58Z",
     "score": 0,
     "off_topic": false,
     "labels": {
@@ -866,17 +800,6 @@
     "off_topic": false,
     "labels": {
       "sentiment": "negative"
-    }
-  },
-  {
-    "id": "hn:50783099",
-    "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50783099",
-    "created": "2026-12-06T11:46:35Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "positive"
     }
   },
   {
@@ -1012,28 +935,6 @@
     }
   },
   {
-    "id": "hn:50783645",
-    "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50783645",
-    "created": "2026-12-06T13:27:49Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "positive"
-    }
-  },
-  {
-    "id": "hn:50783778",
-    "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50783778",
-    "created": "2026-12-06T13:47:45Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "mixed"
-    }
-  },
-  {
     "id": "hn:50783832",
     "source": "hn",
     "url": "https://news.ycombinator.com/item?id=50783832",
@@ -1041,7 +942,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "mixed"
+      "sentiment": "positive"
     }
   },
   {
@@ -1052,18 +953,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "negative"
-    }
-  },
-  {
-    "id": "hn:50784063",
-    "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50784063",
-    "created": "2026-12-06T14:29:55Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "negative"
+      "sentiment": "mixed"
     }
   },
   {
@@ -1129,7 +1019,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "negative"
+      "sentiment": "mixed"
     }
   },
   {
@@ -1173,7 +1063,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "positive"
+      "sentiment": "mixed"
     }
   },
   {
@@ -1206,7 +1096,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "sentiment": "negative"
+      "sentiment": "mixed"
     }
   },
   {
@@ -1218,39 +1108,6 @@
     "off_topic": false,
     "labels": {
       "sentiment": "mixed"
-    }
-  },
-  {
-    "id": "hn:50785499",
-    "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50785499",
-    "created": "2026-12-06T17:11:42Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "positive"
-    }
-  },
-  {
-    "id": "hn:50785628",
-    "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50785628",
-    "created": "2026-12-06T17:28:39Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "positive"
-    }
-  },
-  {
-    "id": "hn:50785795",
-    "source": "hn",
-    "url": "https://news.ycombinator.com/item?id=50785795",
-    "created": "2026-12-06T17:46:29Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "sentiment": "positive"
     }
   },
   {
@@ -1313,6 +1170,149 @@
     "source": "hn",
     "url": "https://news.ycombinator.com/item?id=50788126",
     "created": "2026-12-06T21:43:45Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "mixed"
+    }
+  },
+  {
+    "id": "hn:50789332",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=50789332",
+    "created": "2026-12-07T00:13:32Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "mixed"
+    }
+  },
+  {
+    "id": "hn:50789522",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=50789522",
+    "created": "2026-12-07T00:40:26Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive"
+    }
+  },
+  {
+    "id": "hn:50789792",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=50789792",
+    "created": "2026-12-07T01:14:38Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "mixed"
+    }
+  },
+  {
+    "id": "hn:50790464",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=50790464",
+    "created": "2026-12-07T02:57:28Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "mixed"
+    }
+  },
+  {
+    "id": "hn:50790515",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=50790515",
+    "created": "2026-12-07T03:06:12Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative"
+    }
+  },
+  {
+    "id": "hn:50791281",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=50791281",
+    "created": "2026-12-07T04:57:10Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative"
+    }
+  },
+  {
+    "id": "hn:50791576",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=50791576",
+    "created": "2026-12-07T05:44:40Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "mixed"
+    }
+  },
+  {
+    "id": "hn:50791830",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=50791830",
+    "created": "2026-12-07T06:27:16Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive"
+    }
+  },
+  {
+    "id": "hn:50793066",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=50793066",
+    "created": "2026-12-07T09:20:11Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive"
+    }
+  },
+  {
+    "id": "hn:50793238",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=50793238",
+    "created": "2026-12-07T09:48:30Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "mixed"
+    }
+  },
+  {
+    "id": "hn:50794376",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=50794376",
+    "created": "2026-12-07T12:21:39Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive"
+    }
+  },
+  {
+    "id": "hn:50810753",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=50810753",
+    "created": "2026-12-08T16:50:11Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "mixed"
+    }
+  },
+  {
+    "id": "hn:50816145",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=50816145",
+    "created": "2026-12-08T23:20:25Z",
     "score": 0,
     "off_topic": false,
     "labels": {

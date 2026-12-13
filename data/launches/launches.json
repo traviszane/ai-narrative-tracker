@@ -1,6 +1,302 @@
 {
-  "updated": "2026-12-12T23:35:34+00:00",
+  "updated": "2026-12-13T23:24:52+00:00",
   "launches": {
+    "openai-the-abc-conjecture-proof": {
+      "id": "openai-the-abc-conjecture-proof",
+      "company": "OpenAI",
+      "name": "The abc conjecture proof",
+      "kind": "research",
+      "keywords": [
+        "abc conjecture"
+      ],
+      "members": [
+        {
+          "id": "hn:50867875",
+          "source": "hn",
+          "url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+          "hn_url": "https://news.ycombinator.com/item?id=50867875",
+          "date": "2026-12-12",
+          "points": 613,
+          "comments": 300
+        }
+      ],
+      "official": {
+        "url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+        "date": "2026-12-12"
+      },
+      "found": "2026-12-13",
+      "summary": "OpenAI released a research preprint addressing the abc conjecture. The publication provides raw automated research data rather than a polished academic paper, offering new mathematical insights for researchers to examine.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-13",
+        "window": [
+          "2026-12-12",
+          "2026-12-12"
+        ],
+        "collected": 292,
+        "sent": 120,
+        "labeled": 120,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 11,
+          "hn": 109
+        },
+        "counts": {
+          "positive": 37,
+          "negative": 19,
+          "mixed": 64
+        },
+        "shares": {
+          "positive": 0.3083,
+          "negative": 0.1583,
+          "mixed": 0.5333
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "Commentators expressed a mix of awe, skepticism, and concern regarding automated mathematical breakthroughs. Many focused on the rivalry between research groups, the implications for human mathematicians, and debates over whether machine-generated proofs represent genuine conceptual advancement.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-12",
+      "attention": 613,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50867875",
+          "points": 613,
+          "comments": 300
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/publicfrenemy.bsky.social/post/3n4huac6sy22e",
+          "points": 33
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/cscheid.net/post/3n4imffevnc2c",
+          "points": 17
+        }
+      ],
+      "page": null
+    },
+    "openai-schanuel-s-conjecture-proof": {
+      "id": "openai-schanuel-s-conjecture-proof",
+      "company": "OpenAI",
+      "name": "Schanuel's conjecture proof",
+      "kind": "research",
+      "keywords": [
+        "Schanuel's conjecture"
+      ],
+      "members": [
+        {
+          "id": "hn:50869920",
+          "source": "hn",
+          "url": "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+          "hn_url": "https://news.ycombinator.com/item?id=50869920",
+          "date": "2026-12-12",
+          "points": 121,
+          "comments": 87
+        }
+      ],
+      "official": {
+        "url": "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+        "date": "2026-12-12"
+      },
+      "found": "2026-12-13",
+      "summary": "OpenAI announced a mathematical proof of Schanuel's conjecture, addressing a long-standing problem concerning transcendental numbers. For researchers and users, the release provides verified proof data and manuscripts that settle foundational questions in number theory.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-13",
+        "window": [
+          "2026-12-12",
+          "2026-12-12"
+        ],
+        "collected": 67,
+        "sent": 67,
+        "labeled": 66,
+        "off_topic": 1,
+        "by_source": {
+          "bluesky": 12,
+          "hn": 54
+        },
+        "counts": {
+          "positive": 20,
+          "negative": 17,
+          "mixed": 29
+        },
+        "shares": {
+          "positive": 0.303,
+          "negative": 0.2576,
+          "mixed": 0.4394
+        },
+        "verdict": "Split",
+        "reaction_summary": "Commenters expressed a mix of astonishment, excitement, and skepticism regarding the rapid pace of automated breakthroughs. Many debated whether unverified machine outputs provide genuine intellectual insight or merely add unreadable complexity to the field.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-12",
+      "attention": 121,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50869920",
+          "points": 121,
+          "comments": 87
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/sunshowers.io/post/3n4ilfda7a22i",
+          "points": 118
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/sunshowers.io/post/3n4illfcmms2i",
+          "points": 51
+        }
+      ],
+      "page": null
+    },
+    "openai-algebraic-independence-of-odd-zeta-values": {
+      "id": "openai-algebraic-independence-of-odd-zeta-values",
+      "company": "OpenAI",
+      "name": "Algebraic Independence of Odd Zeta Values",
+      "kind": "research",
+      "keywords": [
+        "Odd Zeta Values"
+      ],
+      "members": [
+        {
+          "id": "hn:50870425",
+          "source": "hn",
+          "url": "https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf",
+          "hn_url": "https://news.ycombinator.com/item?id=50870425",
+          "date": "2026-12-12",
+          "points": 67,
+          "comments": 23
+        }
+      ],
+      "official": {
+        "url": "https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf",
+        "date": "2026-12-12"
+      },
+      "found": "2026-12-13",
+      "summary": "OpenAI released a research paper regarding the algebraic independence of odd zeta values. This development proves that these values are all irrational and algebraically independent from one another and from pi.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-13",
+        "window": [
+          "2026-12-12",
+          "2026-12-12"
+        ],
+        "collected": 3,
+        "sent": 3,
+        "labeled": 3,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 2,
+          "hn": 1
+        },
+        "counts": {
+          "positive": 2,
+          "negative": 0,
+          "mixed": 1
+        },
+        "shares": null,
+        "verdict": null,
+        "reaction_summary": null,
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-12",
+      "attention": 67,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50870425",
+          "points": 67,
+          "comments": 23
+        }
+      ],
+      "page": null
+    },
+    "anthropic-claude-ultra-plan-price-adjustment": {
+      "id": "anthropic-claude-ultra-plan-price-adjustment",
+      "company": "Anthropic",
+      "name": "Claude Ultra Plan price adjustment",
+      "kind": "pricing_policy",
+      "keywords": [
+        "Claude Ultra"
+      ],
+      "members": [
+        {
+          "id": "hn:50869666",
+          "source": "hn",
+          "url": "https://claude.com/pricing",
+          "hn_url": "https://news.ycombinator.com/item?id=50869666",
+          "date": "2026-12-12",
+          "points": 68,
+          "comments": 73
+        }
+      ],
+      "official": {
+        "url": "https://claude.com/pricing",
+        "date": "2026-12-12"
+      },
+      "found": "2026-12-13",
+      "summary": "Anthropic adjusted the pricing and terms for its high-tier Claude plan, clarifying usage limits and removing the 5-hour restriction while formalizing the weekly multiplier. This change redefines how heavy users access the model and manage their subscription costs.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-13",
+        "window": [
+          "2026-12-12",
+          "2026-12-12"
+        ],
+        "collected": 59,
+        "sent": 59,
+        "labeled": 59,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 1,
+          "hn": 58
+        },
+        "counts": {
+          "positive": 9,
+          "negative": 15,
+          "mixed": 35
+        },
+        "shares": {
+          "positive": 0.1525,
+          "negative": 0.2542,
+          "mixed": 0.5932
+        },
+        "verdict": "Leaning negative",
+        "reaction_summary": "Users discussed how the plan changes reflect previous limitations and marketing claims, with many expressing frustration over costs and considering alternative providers.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-12",
+      "attention": 68,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50869666",
+          "points": 68,
+          "comments": 73
+        }
+      ],
+      "page": "https://claude.com/pricing"
+    },
     "openai-gpt-6-3-astra-model-release": {
       "id": "openai-gpt-6-3-astra-model-release",
       "company": "OpenAI",
@@ -16,8 +312,8 @@
           "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
           "hn_url": "https://news.ycombinator.com/item?id=50857431",
           "date": "2026-12-11",
-          "points": 1712,
-          "comments": 965
+          "points": 1740,
+          "comments": 994
         },
         {
           "id": "hn:50859326",
@@ -25,8 +321,8 @@
           "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
           "hn_url": "https://news.ycombinator.com/item?id=50859326",
           "date": "2026-12-11",
-          "points": 496,
-          "comments": 225
+          "points": 520,
+          "comments": 242
         }
       ],
       "official": {
@@ -68,7 +364,7 @@
         }
       },
       "date": "2026-12-11",
-      "attention": 2208,
+      "attention": 2260,
       "listed": true,
       "conversations": [
         {
@@ -111,8 +407,8 @@
           "url": "https://developers.googleblog.com/whats-new-in-tensorflow-222/",
           "hn_url": "https://news.ycombinator.com/item?id=50860741",
           "date": "2026-12-11",
-          "points": 175,
-          "comments": 43
+          "points": 178,
+          "comments": 47
         }
       ],
       "official": {
@@ -149,7 +445,7 @@
         }
       },
       "date": "2026-12-11",
-      "attention": 175,
+      "attention": 178,
       "listed": true,
       "conversations": [
         {
@@ -187,7 +483,7 @@
           "hn_url": "https://news.ycombinator.com/item?id=50847451",
           "date": "2026-12-11",
           "points": 251,
-          "comments": 186
+          "comments": 187
         },
         {
           "id": "hn:50850547",
@@ -195,7 +491,7 @@
           "url": "https://www.anthropic.com/news/risk-report-updates",
           "hn_url": "https://news.ycombinator.com/item?id=50850547",
           "date": "2026-12-11",
-          "points": 125,
+          "points": 126,
           "comments": 110
         },
         {
@@ -247,7 +543,7 @@
         }
       },
       "date": "2026-12-11",
-      "attention": 394,
+      "attention": 395,
       "listed": true,
       "conversations": [
         {
@@ -291,8 +587,8 @@
           "url": "https://github.com/QwenLM/Qwen-SVG",
           "hn_url": "https://news.ycombinator.com/item?id=50837516",
           "date": "2026-12-10",
-          "points": 754,
-          "comments": 108
+          "points": 762,
+          "comments": 109
         }
       ],
       "official": {
@@ -334,7 +630,7 @@
         }
       },
       "date": "2026-12-10",
-      "attention": 754,
+      "attention": 762,
       "listed": true,
       "conversations": [
         {
@@ -653,7 +949,7 @@
           "hn_url": "https://news.ycombinator.com/item?id=50841026",
           "date": "2026-12-10",
           "points": 587,
-          "comments": 295
+          "comments": 297
         }
       ],
       "official": {
@@ -722,8 +1018,8 @@
           "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
           "hn_url": "https://news.ycombinator.com/item?id=50838361",
           "date": "2026-12-10",
-          "points": 321,
-          "comments": 52
+          "points": 322,
+          "comments": 54
         }
       ],
       "official": {
@@ -765,7 +1061,7 @@
         }
       },
       "date": "2026-12-10",
-      "attention": 321,
+      "attention": 322,
       "listed": true,
       "conversations": [
         {
@@ -922,7 +1218,7 @@
           "url": "https://institute.anthropic.com/your-thoughts-on-ai/",
           "hn_url": "https://news.ycombinator.com/item?id=50840859",
           "date": "2026-12-10",
-          "points": 95,
+          "points": 97,
           "comments": 157
         }
       ],
@@ -964,7 +1260,7 @@
         }
       },
       "date": "2026-12-10",
-      "attention": 95,
+      "attention": 97,
       "listed": true,
       "conversations": [
         {
@@ -1799,7 +2095,7 @@
           "hn_url": "https://news.ycombinator.com/item?id=50780836",
           "date": "2026-12-06",
           "points": 428,
-          "comments": 135
+          "comments": 132
         }
       ],
       "official": {
@@ -1807,34 +2103,34 @@
         "date": "2026-12-06"
       },
       "found": "2026-12-07",
-      "summary": "Microsoft has released MAI Transcribe 2.5, an upgraded speech recognition model that improves across all dimensions including speed, accuracy, diarization, and language coverage. It supports up to 10,000 custom keywords and processes an hour of audio in under six seconds for a low cost per hour. This tool is designed for demanding enterprise workflows that require precise handling of specialized vocabulary and difficult audio conditions.",
+      "summary": "Microsoft has released MAI Transcribe 2.5, a speech recognition model that improves upon its predecessor in speed, accuracy, diarization, and keyword support across 65 languages. Available at a low cost per audio hour, it is designed for demanding enterprise workflows involving noisy environments and specialized terminology.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-07",
+        "status": "final",
+        "analyzed": "2026-12-13",
         "window": [
           "2026-12-06",
-          "2026-12-06"
+          "2026-12-12"
         ],
-        "collected": 128,
+        "collected": 149,
         "sent": 120,
         "labeled": 120,
         "off_topic": 0,
         "by_source": {
-          "bluesky": 12,
-          "hn": 108
+          "bluesky": 14,
+          "hn": 106
         },
         "counts": {
-          "positive": 39,
-          "negative": 19,
-          "mixed": 62
+          "positive": 33,
+          "negative": 16,
+          "mixed": 71
         },
         "shares": {
-          "positive": 0.325,
-          "negative": 0.1583,
-          "mixed": 0.5167
+          "positive": 0.275,
+          "negative": 0.1333,
+          "mixed": 0.5917
         },
         "verdict": "Mostly positive",
-        "reaction_summary": "Commenters discussed performance, pricing, and practical use cases like meeting transcription and dictation tools, while debating how it stacks up against competing models and expressing mixed views on its cloud-only, closed-weight nature.",
+        "reaction_summary": "People discussed the model's speed, pricing, and accuracy across various languages compared to alternative tools. While some appreciated its performance and utility for specialized tasks, others expressed reservations about its closed nature and lack of local deployment options.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
@@ -1847,8 +2143,8 @@
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50780836",
-          "points": 426,
-          "comments": 130
+          "points": 428,
+          "comments": 132
         }
       ],
       "page": "https://microsoft.ai/news/mai-transcribe-2-5/"
