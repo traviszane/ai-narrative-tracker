@@ -221,6 +221,15 @@ differently:
 - **GDELT:** when GDELT first saw the article (`seendate`). That can be later than the
   publication time.
 
+**Choosing a time frame.** Every page can show the past 7 days (the default), the 7 days
+before that, the past 30 or 90 days, the past year, all time, or any calendar week (Monday to
+Sunday). Each period is compared with the period of the same length just before it, in a
+"What changed" table: shares change in percentage points, post counts as a per-day average in
+percent. A comparison is shown only when at least half of the earlier period has data, and a
+range is offered only once at least half of it has data. Mood Index topics appear in the table
+only when both periods have at least 20 labeled posts. Periods longer than 120 days are charted
+as weekly points (counts summed, shares recomputed from the sums).
+
 ## Launches
 
 The Launches page lists recent announcements from AI companies, major and emerging: new models,

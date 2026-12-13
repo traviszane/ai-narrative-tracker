@@ -63,8 +63,11 @@ class Finding:
 # ---------------------------------------------------------------- mood
 
 def mood_week(series: dict) -> dict | None:
-    rows = series.get("days", []) if series else []
-    week = last_week(rows)
+    return mood_summary(last_week(series.get("days", []) if series else []))
+
+
+def mood_summary(week: list[dict]) -> dict | None:
+    """Totals for any run of days (a week, 30 days, a year)."""
     if not week:
         return None
     total = sum(r.get("total_items") or 0 for r in week)
@@ -133,7 +136,10 @@ def top_framing(wk: dict) -> tuple[str, float]:
 
 
 def doom_days(series: dict) -> tuple[int, int]:
-    week = last_week(series.get("days", []) if series else [])
+    return doom_days_in(last_week(series.get("days", []) if series else []))
+
+
+def doom_days_in(week: list[dict]) -> tuple[int, int]:
     vals = [r.get("doom_utopia_balance") for r in week if r.get("doom_utopia_balance") is not None]
     return sum(1 for v in vals if v > 0), len(vals)
 
@@ -141,7 +147,10 @@ def doom_days(series: dict) -> tuple[int, int]:
 # ---------------------------------------------------------------- bubble / slop
 
 def bubble_week(series: dict) -> dict | None:
-    week = last_week(series.get("days", []) if series else [])
+    return bubble_summary(last_week(series.get("days", []) if series else []))
+
+
+def bubble_summary(week: list[dict]) -> dict | None:
     if not week:
         return None
     labeled = sum(r.get("classified") or 0 for r in week)
@@ -153,22 +162,29 @@ def bubble_week(series: dict) -> dict | None:
 
 
 def bubble_finding(series: dict) -> Finding | None:
-    wk = bubble_week(series)
+    return bubble_sentence(bubble_week(series), "this week")
+
+
+def bubble_sentence(wk: dict | None, phrase: str) -> Finding | None:
+    """The Bubble Meter's headline for a period; `phrase` is e.g. "this week", "in the past 30 days"."""
     if not wk or not wk["labeled"]:
         return None
     sk, bo = wk["stance"]["skeptic"], wk["stance"]["booster"]
     n = wk["labeled"]
     if bo and sk / bo >= 2:
-        s = f"Skeptics outnumbered boosters {sk / bo:.0f} to 1 in AI bubble talk this week"
+        s = f"Skeptics outnumbered boosters {sk / bo:.0f} to 1 in AI bubble talk {phrase}"
     elif sk and bo / sk >= 2:
-        s = f"Boosters outnumbered skeptics {bo / sk:.0f} to 1 in AI bubble talk this week"
+        s = f"Boosters outnumbered skeptics {bo / sk:.0f} to 1 in AI bubble talk {phrase}"
     else:
-        s = f"Skeptics made up {sk / n:.0%} of AI bubble talk this week, boosters {bo / n:.0%}"
+        s = f"Skeptics made up {sk / n:.0%} of AI bubble talk {phrase}, boosters {bo / n:.0%}"
     return Finding(s, f"{sk / n:.0%}", f"Bubble Meter · {span(wk['days'])}")
 
 
 def slop_week(series: dict) -> dict | None:
-    week = last_week(series.get("days", []) if series else [])
+    return slop_summary(last_week(series.get("days", []) if series else []))
+
+
+def slop_summary(week: list[dict]) -> dict | None:
     if not week:
         return None
     where = {k: sum((r.get("labels") or {}).get("where", {}).get(k, 0) for r in week) for k in WHERE_NAMES}
@@ -178,13 +194,16 @@ def slop_week(series: dict) -> dict | None:
 
 
 def slop_finding(series: dict) -> Finding | None:
-    wk = slop_week(series)
+    return slop_sentence(slop_week(series), "this week")
+
+
+def slop_sentence(wk: dict | None, phrase: str) -> Finding | None:
     if not wk or not wk["labeled"]:
         return None
     named = {k: v for k, v in wk["where"].items() if k != "other"}
     top = max(named, key=named.get)
     share = named[top] / wk["labeled"]
-    return Finding(f"{WHERE_NAMES[top]} drew the most AI slop complaints this week: {share:.0%}",
+    return Finding(f"{WHERE_NAMES[top]} drew the most AI slop complaints {phrase}: {share:.0%}",
                    f"{share:.0%}", f"Slop Index · {span(wk['days'])}", extra={"top": top})
 
 

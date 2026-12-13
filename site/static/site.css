@@ -172,3 +172,22 @@ td{font-variant-numeric:tabular-nums}
   .theme-switch button{padding:7px 8px}
   .theme-switch .bar{left:8px;right:8px}
 }
+
+/* Time-frame picker and "What changed" (static links, no script) */
+.periods{margin:var(--space-5) 0 var(--space-3)}
+.periods ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.periods a,.periods .off{display:inline-block;padding:6px 12px;border:1px solid var(--rule);border-radius:var(--radius-pill);
+  font-size:var(--size-sm);text-decoration:none;color:var(--foreground);background:var(--surface)}
+.periods a:hover{border-color:var(--accent)}
+.periods a[aria-current=page]{background:var(--accent);border-color:var(--accent);color:var(--background);font-weight:600}
+.periods .off{color:var(--subtle);border-style:dashed;cursor:not-allowed}
+.periods .weeks{margin-top:var(--space-3)}
+.periods summary,.changes summary{cursor:pointer;font-size:var(--size-sm);font-weight:600;color:var(--accent)}
+.periods .weeks ul{margin-top:var(--space-3)}
+.period-note{margin:0 0 var(--space-4)}
+.changes{margin:0 0 var(--space-6);padding:var(--space-4);border:1px solid var(--rule);border-radius:var(--radius-md);background:var(--surface)}
+.changes table{width:100%;border-collapse:collapse;margin-top:var(--space-3);font-size:var(--size-sm)}
+.changes th,.changes td{text-align:left;padding:6px 8px;border-top:1px solid var(--rule)}
+.changes thead th{font:var(--size-xs) var(--font-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-top:0}
+.changes td{font-variant-numeric:tabular-nums}
+.changes td.up,.changes td.down{font-weight:600}

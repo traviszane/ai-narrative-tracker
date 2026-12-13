@@ -58,6 +58,13 @@ tokens). `make serve` builds it and serves it at http://localhost:8766. GitHub A
 (`.github/workflows/pages.yml`) rebuilds and deploys it after every nightly data run and on every
 push to `main`.
 
+Every module page has a time-frame picker: the past 7 days (`/mood/`), the previous 7 days, 30
+days, 90 days, a year, all time (`/mood/previous-7-days/`, `/mood/30-days/`, `/mood/90-days/`,
+`/mood/year/`, `/mood/all/`) and every calendar week (`/mood/week/2026-11-30/`). Each page has a
+"What changed" table against the period just before it. They're plain static pages (no script),
+so every view has a link you can share. Launches default to the past 30 days (`/launches/`).
+Ranges appear once at least half of them has data (`src/tracker/web/periods.py`).
+
 ## How auto briefings work, and how to override or take one down
 
 **You never have to write a briefing.** Every Friday, after the nightly run, the tracker checks

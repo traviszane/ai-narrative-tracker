@@ -79,7 +79,7 @@ TRACKER_PROVIDER=gemini make eval
 | `data/runs/<date>-<HHMMSS>.json` | Run log (one per run): requests used, source health, counts, off-topic rate per source |
 | `data/raw/` | Gitignored. Raw post text; uploaded as a 90-day GitHub Actions artifact |
 | `docs/methodology.md` | Public methodology (also rendered on the site) |
-| `src/tracker/web/` | Website build: `build.py` (pages), `findings.py` (headline sentences), `charts.py` (SVG), `og.py` (share images) |
+| `src/tracker/web/` | Website build: `build.py` (pages), `findings.py` (headline sentences), `periods.py` (time frames, weekly points, what changed), `charts.py` (SVG), `og.py` (share images) |
 | `site/design-tokens.json` | Shared colors, fonts, sizes, spacing (matched to traviszane.com); the build generates `tokens.css` |
 | `site/templates/`, `site/static/`, `site/fonts/`, `site/content/about.md` | Page templates, CSS and theme toggle, self-hosted OFL fonts, About text |
 | `briefings/YYYY-MM-DD.md`, `-spike.md` | Briefings; `#` title on the first line. Automatic ones carry an `<!-- eyesonai: {...} -->` metadata line; files without it are the owner's and win for their week. `unpublished/` = taken down |
@@ -244,6 +244,10 @@ so Claude Code and Antigravity read the same files. On Windows, enable symlinks 
 ## Website rules
 
 - Every chart title states its finding as a sentence with its number (`findings.py`).
+- Time frames (`periods.py`): each module page is built once per range (past 7 days, previous
+  7, 30, 90, year, all) and per complete calendar week, as static pages with a picker (links,
+  no script) and a "What changed" table against the period just before. Headlines take the
+  period's phrase ("in the past 30 days"); periods over 120 days chart weekly points.
 - One accent color per chart, everything else grey; charts are drawn twice (wide/narrow) so labels
   stay readable on phones, and each has a "Show the data" table.
 - Never show post text: pages use series, spikes (whitelisted fields) and `launches.json` only.

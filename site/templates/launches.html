@@ -1,13 +1,14 @@
 {% extends "base.html" %}
 {% block main %}
 <header class="page-head">
-  <p class="kicker">Launches · last {{ days }} days</p>
+  <p class="kicker">Launches · {{ period.when if period else "last 30 days" }}</p>
   <h1>What AI companies announced, and how people took it</h1>
   <p class="lede">New models, products, policy changes and research from AI companies, big and small. Each one gets a short summary of what it was and what it means, then a read on the public reaction from Hacker News comments and Bluesky posts.</p>
   <p class="small">Found and summarized automatically: an announcement is listed once its Hacker News threads pass 40 points. Summaries and sentiment labels are written by Gemini and can be wrong. <a href="/methodology/#launches">How this works</a></p>
 </header>
+{% include "_period.html" %}
 {% if not launches %}
-<p class="empty">No announcements with enough discussion in the last {{ days }} days.</p>
+<p class="empty">No announcements with enough discussion in this period.</p>
 {% endif %}
 {% for l in launches %}
 <article class="launch" aria-labelledby="l-{{ l.id }}">

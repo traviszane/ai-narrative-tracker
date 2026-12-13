@@ -5,8 +5,9 @@
   <h1>{{ title }}</h1>
   <p class="lede">{{ description }}</p>
 </header>
+{% include "_period.html" %}
 {% if empty %}
-<p class="empty">No data yet. Check back after the next daily run.</p>
+<p class="empty">There is no data yet for this period.</p>
 {% else %}
 {% for heading, chart, note in sections %}
 <section class="block" aria-labelledby="s{{ loop.index }}">
