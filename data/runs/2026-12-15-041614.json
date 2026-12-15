@@ -1,0 +1,137 @@
+{
+  "run_date": "2026-12-15",
+  "days": [
+    "2026-12-14"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-12-15T04:16:14+00:00",
+  "gemini_requests": 48,
+  "request_cap": 200,
+  "daily_cap": 200,
+  "used_today_before_run": 0,
+  "classification": {
+    "batches_ok": 25,
+    "batches_failed": 0,
+    "stopped": null,
+    "errors": []
+  },
+  "sources": {
+    "bluesky": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    },
+    "gdelt": {
+      "status": "partial",
+      "ok_queries": 8,
+      "errors": [
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429"
+      ],
+      "error_count": 4
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [
+    {
+      "key": "bubble/2026-12-14",
+      "collected": 403,
+      "sampled": 403,
+      "classified": 403,
+      "off_topic": 8,
+      "by_source": {
+        "bluesky": 351,
+        "gdelt": 1,
+        "hn": 51
+      }
+    },
+    {
+      "key": "slop/2026-12-14",
+      "collected": 791,
+      "sampled": 791,
+      "classified": 791,
+      "off_topic": 0,
+      "by_source": {
+        "bluesky": 547,
+        "hn": 244
+      }
+    }
+  ],
+  "off_topic_rate": {
+    "bluesky": {
+      "labeled": 898,
+      "off_topic": 7,
+      "rate": 0.0078
+    },
+    "gdelt": {
+      "labeled": 1,
+      "off_topic": 1,
+      "rate": 1.0
+    },
+    "hn": {
+      "labeled": 295,
+      "off_topic": 0,
+      "rate": 0.0
+    }
+  },
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-12-14.json"
+  ],
+  "mood": {
+    "sample_size": 40,
+    "days": [
+      {
+        "date": "2026-12-14",
+        "sample_size": 40,
+        "total_items": 398,
+        "doom_share": 0.1131,
+        "utopia_share": 0.0276,
+        "doom_utopia_balance": 0.0854
+      }
+    ],
+    "queued": [],
+    "requests": 8,
+    "batches_failed": 0,
+    "stopped": null,
+    "kept_previous": []
+  },
+  "launches": {
+    "errors": {},
+    "candidates": 67,
+    "stories": 168,
+    "feed_posts": 11,
+    "triage": {
+      "requests": 3,
+      "failed": 0,
+      "stopped": null
+    },
+    "changed": [
+      "apple-siri-ai-27-3-software-update-expansion",
+      "deepseek-deepseek-v4-1-flash-1214-model-release",
+      "google-gemini-agent-release",
+      "openai-norad-tracks-santa-holiday-integration",
+      "openai-preserving-human-understanding-in-superintelligence-r",
+      "openai-skydive-release"
+    ],
+    "listed": 55,
+    "analyzed": [
+      "google-nano-banana-3-image-model (final)",
+      "openai-skydive-release (early)",
+      "anthropic-updates-to-usage-policy-and-cryptography-cyber-saf (final)",
+      "google-gemini-agent-release (early)",
+      "cohere-cohere-transcribe-2-0-and-nano-asr-models (final)"
+    ],
+    "analysis_failed": [],
+    "stopped": null,
+    "requests": 8
+  }
+}

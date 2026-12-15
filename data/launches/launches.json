@@ -1,6 +1,294 @@
 {
-  "updated": "2026-12-13T23:24:52+00:00",
+  "updated": "2026-12-15T04:16:14+00:00",
   "launches": {
+    "deepseek-deepseek-v4-1-flash-1214-model-release": {
+      "id": "deepseek-deepseek-v4-1-flash-1214-model-release",
+      "company": "DeepSeek",
+      "name": "DeepSeek-v4.1-Flash-1214 model release",
+      "kind": "model",
+      "keywords": [
+        "DeepSeek-v4.1-Flash-1214"
+      ],
+      "members": [
+        {
+          "id": "hn:50890044",
+          "source": "hn",
+          "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
+          "hn_url": "https://news.ycombinator.com/item?id=50890044",
+          "date": "2026-12-14",
+          "points": 170,
+          "comments": 64
+        },
+        {
+          "id": "hn:50889013",
+          "source": "hn",
+          "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+          "hn_url": "https://news.ycombinator.com/item?id=50889013",
+          "date": "2026-12-14",
+          "points": 1970,
+          "comments": 842
+        },
+        {
+          "id": "feed:https://api-docs.deepseek.com/news/news261214",
+          "source": "feed",
+          "url": "https://api-docs.deepseek.com/news/news261214/",
+          "hn_url": null,
+          "date": "2026-12-15",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://api-docs.deepseek.com/news/news261214/",
+        "date": "2026-12-15"
+      },
+      "found": "2026-12-15",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-15",
+      "attention": 2140,
+      "listed": true
+    },
+    "openai-skydive-release": {
+      "id": "openai-skydive-release",
+      "company": "OpenAI",
+      "name": "Skydive release",
+      "kind": "product",
+      "keywords": [
+        "Skydive"
+      ],
+      "members": [
+        {
+          "id": "hn:50895017",
+          "source": "hn",
+          "url": "https://openai.com/index/meet-skydive/",
+          "hn_url": "https://news.ycombinator.com/item?id=50895017",
+          "date": "2026-12-14",
+          "points": 1182,
+          "comments": 300
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/meet-skydive/",
+        "date": "2026-12-14"
+      },
+      "found": "2026-12-15",
+      "summary": "OpenAI announced Skydive, a new macOS desktop application interface for ChatGPT that lets users control their computer using voice or text. Powered by the GPT-6 model family, it streams a live desktop video feed and audio tokens to execute actions significantly faster than previous computer use tools. It is currently rolling out to Pro users outside certain regions and to Business Premium users globally.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-15",
+        "window": [
+          "2026-12-14",
+          "2026-12-14"
+        ],
+        "collected": 451,
+        "sent": 120,
+        "labeled": 119,
+        "off_topic": 1,
+        "by_source": {
+          "bluesky": 45,
+          "hn": 74
+        },
+        "counts": {
+          "positive": 39,
+          "negative": 33,
+          "mixed": 47
+        },
+        "shares": {
+          "positive": 0.3277,
+          "negative": 0.2773,
+          "mixed": 0.395
+        },
+        "verdict": "Split",
+        "reaction_summary": "Commenters discussed the impressive performance gains and potential for accessibility alongside heavy skepticism regarding privacy, constant audio-visual streaming, and the practicality of voice-driven workflows.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-14",
+      "attention": 1182,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50895017",
+          "points": 1182,
+          "comments": 300
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/dominicervolina.com/post/3n4nypseqacuy",
+          "points": 36
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/turbo.bsky.social/post/3n4nt2oxt322i",
+          "points": 5
+        }
+      ],
+      "page": "https://openai.com/index/meet-skydive/"
+    },
+    "openai-preserving-human-understanding-in-superintelligence-r": {
+      "id": "openai-preserving-human-understanding-in-superintelligence-r",
+      "company": "OpenAI",
+      "name": "Preserving human understanding in superintelligence research",
+      "kind": "research",
+      "keywords": [
+        "Preserving human understanding"
+      ],
+      "members": [
+        {
+          "id": "feed:https://openai.com/index/preserving-human-understanding",
+          "source": "feed",
+          "url": "https://openai.com/index/preserving-human-understanding",
+          "hn_url": null,
+          "date": "2026-12-14",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/preserving-human-understanding",
+        "date": "2026-12-14"
+      },
+      "found": "2026-12-15",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-14",
+      "attention": 0,
+      "listed": false
+    },
+    "openai-norad-tracks-santa-holiday-integration": {
+      "id": "openai-norad-tracks-santa-holiday-integration",
+      "company": "OpenAI",
+      "name": "NORAD Tracks Santa holiday integration",
+      "kind": "product",
+      "keywords": [
+        "NORAD Tracks Santa"
+      ],
+      "members": [
+        {
+          "id": "feed:https://openai.com/index/norad-tracks-santa-2026",
+          "source": "feed",
+          "url": "https://openai.com/index/norad-tracks-santa-2026",
+          "hn_url": null,
+          "date": "2026-12-14",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/norad-tracks-santa-2026",
+        "date": "2026-12-14"
+      },
+      "found": "2026-12-15",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-14",
+      "attention": 0,
+      "listed": false
+    },
+    "google-gemini-agent-release": {
+      "id": "google-gemini-agent-release",
+      "company": "Google",
+      "name": "Gemini Agent release",
+      "kind": "product",
+      "keywords": [
+        "Gemini Agent"
+      ],
+      "members": [
+        {
+          "id": "hn:50893169",
+          "source": "hn",
+          "url": "https://gemini.google/overview/agent/",
+          "hn_url": "https://news.ycombinator.com/item?id=50893169",
+          "date": "2026-12-14",
+          "points": 455,
+          "comments": 228
+        }
+      ],
+      "official": {
+        "url": "https://gemini.google/overview/agent/",
+        "date": "2026-12-14"
+      },
+      "found": "2026-12-15",
+      "summary": "Google has announced the release of a new Gemini agent that combines continuous conversation with proactive assistance across devices and supported Google apps. It is designed to handle multiple background tasks, manage schedules, and interact with the web and local services under user supervision. The service is rolling out free of charge to eligible personal accounts in select countries.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-15",
+        "window": [
+          "2026-12-14",
+          "2026-12-14"
+        ],
+        "collected": 274,
+        "sent": 120,
+        "labeled": 118,
+        "off_topic": 2,
+        "by_source": {
+          "bluesky": 31,
+          "hn": 87
+        },
+        "counts": {
+          "positive": 18,
+          "negative": 29,
+          "mixed": 71
+        },
+        "shares": {
+          "positive": 0.1525,
+          "negative": 0.2458,
+          "mixed": 0.6017
+        },
+        "verdict": "Leaning negative",
+        "reaction_summary": "Commenters primarily discussed fears of losing access to their primary email accounts due to automated bans and debated the utility of integrated assistants compared to self-hosted alternatives. Reactions ranged from cautious interest in its capabilities to strong skepticism regarding privacy and data lock-in.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-14",
+      "attention": 455,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50893169",
+          "points": 455,
+          "comments": 228
+        }
+      ],
+      "page": "https://gemini.google/overview/agent/"
+    },
+    "apple-siri-ai-27-3-software-update-expansion": {
+      "id": "apple-siri-ai-27-3-software-update-expansion",
+      "company": "Apple",
+      "name": "Siri AI 27.3 software update expansion",
+      "kind": "feature",
+      "keywords": [
+        "Siri AI 27.3"
+      ],
+      "members": [
+        {
+          "id": "feed:https://apple.com/newsroom/2026/12/apple-expands-siri-ai-to-be-even-more-helpful-with-27-3-software-updates",
+          "source": "feed",
+          "url": "https://www.apple.com/newsroom/2026/12/apple-expands-siri-ai-to-be-even-more-helpful-with-27-3-software-updates/",
+          "hn_url": null,
+          "date": "2026-12-14",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://www.apple.com/newsroom/2026/12/apple-expands-siri-ai-to-be-even-more-helpful-with-27-3-software-updates/",
+        "date": "2026-12-14"
+      },
+      "found": "2026-12-15",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-14",
+      "attention": 0,
+      "listed": false
+    },
     "openai-the-abc-conjecture-proof": {
       "id": "openai-the-abc-conjecture-proof",
       "company": "OpenAI",
@@ -16,8 +304,8 @@
           "url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
           "hn_url": "https://news.ycombinator.com/item?id=50867875",
           "date": "2026-12-12",
-          "points": 613,
-          "comments": 300
+          "points": 633,
+          "comments": 596
         }
       ],
       "official": {
@@ -59,7 +347,7 @@
         }
       },
       "date": "2026-12-12",
-      "attention": 613,
+      "attention": 633,
       "listed": true,
       "conversations": [
         {
@@ -96,8 +384,8 @@
           "url": "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
           "hn_url": "https://news.ycombinator.com/item?id=50869920",
           "date": "2026-12-12",
-          "points": 121,
-          "comments": 87
+          "points": 124,
+          "comments": 90
         }
       ],
       "official": {
@@ -139,7 +427,7 @@
         }
       },
       "date": "2026-12-12",
-      "attention": 121,
+      "attention": 124,
       "listed": true,
       "conversations": [
         {
@@ -176,8 +464,8 @@
           "url": "https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf",
           "hn_url": "https://news.ycombinator.com/item?id=50870425",
           "date": "2026-12-12",
-          "points": 67,
-          "comments": 23
+          "points": 69,
+          "comments": 25
         }
       ],
       "official": {
@@ -215,7 +503,7 @@
         }
       },
       "date": "2026-12-12",
-      "attention": 67,
+      "attention": 69,
       "listed": true,
       "conversations": [
         {
@@ -242,7 +530,7 @@
           "url": "https://claude.com/pricing",
           "hn_url": "https://news.ycombinator.com/item?id=50869666",
           "date": "2026-12-12",
-          "points": 68,
+          "points": 70,
           "comments": 73
         }
       ],
@@ -285,7 +573,7 @@
         }
       },
       "date": "2026-12-12",
-      "attention": 68,
+      "attention": 70,
       "listed": true,
       "conversations": [
         {
@@ -1798,8 +2086,8 @@
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
           "hn_url": "https://news.ycombinator.com/item?id=50810966",
           "date": "2026-12-08",
-          "points": 1309,
-          "comments": 591
+          "points": 1317,
+          "comments": 300
         }
       ],
       "official": {
@@ -1807,58 +2095,58 @@
         "date": "2026-12-08"
       },
       "found": "2026-12-08",
-      "summary": "Google has announced the global rollout of Nano Banana 3 in Google Search and Gemini, its most precise image model to date. The model introduces new capabilities including object-level editing, layer support, transparent backgrounds, and improved instruction following. Users can generate, edit, and refine images directly within Search or the Gemini ecosystem.",
+      "summary": "Google announced the rollout of Nano Banana 3 globally in Google Search and Gemini, describing it as its most precise image model yet. The tool introduces improved instruction following, character consistency, real-world knowledge, transparent backgrounds, and advanced editing features like layer splitting and object isolation.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-09",
+        "status": "final",
+        "analyzed": "2026-12-15",
         "window": [
           "2026-12-08",
-          "2026-12-08"
+          "2026-12-14"
         ],
-        "collected": 370,
+        "collected": 464,
         "sent": 120,
-        "labeled": 119,
-        "off_topic": 1,
+        "labeled": 116,
+        "off_topic": 4,
         "by_source": {
-          "bluesky": 47,
-          "hn": 72
+          "bluesky": 51,
+          "hn": 65
         },
         "counts": {
-          "positive": 48,
-          "negative": 15,
-          "mixed": 56
+          "positive": 55,
+          "negative": 16,
+          "mixed": 45
         },
         "shares": {
-          "positive": 0.4034,
-          "negative": 0.1261,
-          "mixed": 0.4706
+          "positive": 0.4741,
+          "negative": 0.1379,
+          "mixed": 0.3879
         },
         "verdict": "Mostly positive",
-        "reaction_summary": "People discussed the technical capabilities and editing controls of the new model, with many expressing excitement over features like layer separation and precise object editing, while others raised concerns about authenticity and the societal impact of synthetic media.",
+        "reaction_summary": "Users tested the model's capabilities in image editing, text rendering, and layer manipulation, reacting with a mix of excitement over its improved precision and concerns about realistic fakes.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-08",
-      "attention": 1309,
+      "attention": 1317,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50810966",
-          "points": 1282,
+          "points": 1317,
           "comments": 300
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/timkellogg.me/post/3n45uvrrvcc25",
-          "points": 50
+          "url": "https://bsky.app/profile/emollick.bsky.social/post/3n4driov3hc2h",
+          "points": 281
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/minimaxir.bsky.social/post/3n46jbtd4t222",
-          "points": 44
+          "url": "https://bsky.app/profile/j0sh.bsky.social/post/3n4flh3gja22t",
+          "points": 18
         }
       ],
       "page": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/"
@@ -1881,8 +2169,8 @@
           "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
           "hn_url": "https://news.ycombinator.com/item?id=50811208",
           "date": "2026-12-08",
-          "points": 228,
-          "comments": 241
+          "points": 230,
+          "comments": 228
         },
         {
           "id": "hn:50813672",
@@ -1890,8 +2178,8 @@
           "url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
           "hn_url": "https://news.ycombinator.com/item?id=50813672",
           "date": "2026-12-08",
-          "points": 505,
-          "comments": 207
+          "points": 507,
+          "comments": 192
         },
         {
           "id": "hn:50819079",
@@ -1917,64 +2205,70 @@
         "date": "2026-12-08"
       },
       "found": "2026-12-09",
-      "summary": "Anthropic updated its Usage Policy and expanded cyber safeguards to prohibit using Claude for developing methods to break widely used cryptography or solving the mathematical problems underlying its security. The new restrictions are live on select models and apply to all customers, though the company acknowledges they may occasionally block unrelated mathematical research or cause false positives.",
+      "summary": "Anthropic updated its Usage Policy and expanded cyber safeguards across several Claude models to prohibit using the technology for developing novel or improved methods to break widely deployed cryptography. The changes aim to prevent advanced models from solving the underlying mathematical security problems of standard algorithms while allowing routine tasks like adding encryption or fixing code bugs. The company noted that these safeguards may occasionally produce false positives or restrict legitimate related math research.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-09",
+        "status": "final",
+        "analyzed": "2026-12-15",
         "window": [
           "2026-12-08",
-          "2026-12-08"
+          "2026-12-14"
         ],
-        "collected": 249,
+        "collected": 1000,
         "sent": 120,
-        "labeled": 120,
-        "off_topic": 0,
+        "labeled": 105,
+        "off_topic": 15,
         "by_source": {
-          "bluesky": 73,
-          "hn": 47
+          "bluesky": 31,
+          "hn": 74
         },
         "counts": {
           "positive": 1,
-          "negative": 40,
-          "mixed": 79
+          "negative": 41,
+          "mixed": 63
         },
         "shares": {
-          "positive": 0.0083,
-          "negative": 0.3333,
-          "mixed": 0.6583
+          "positive": 0.0095,
+          "negative": 0.3905,
+          "mixed": 0.6
         },
         "verdict": "Mostly negative",
-        "reaction_summary": "Commenters expressed widespread skepticism about the effectiveness of restricting advanced models, arguing that such bans primarily hinder legitimate researchers while bad actors continue using unconstrained alternatives. Many drew parallels to historical export controls and voiced concern over centralized tech and government oversight.",
+        "reaction_summary": "Commenters expressed widespread concern and frustration over the new restrictions, viewing them as a form of censorship that concentrates advanced capabilities in the hands of governments and large corporations while limiting public access. Many questioned the effectiveness of such bans, arguing they would only hinder independent researchers rather than stop malicious actors.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-08",
-      "attention": 1024,
+      "attention": 1028,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50813672",
-          "points": 491,
-          "comments": 182
+          "points": 507,
+          "comments": 192
+        },
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50825328",
+          "points": 235,
+          "comments": 205
         },
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50811208",
-          "points": 227,
-          "comments": 220
+          "points": 230,
+          "comments": 228
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/pwnallthethings.bsky.social/post/3n46jio433s2v",
-          "points": 236
+          "url": "https://bsky.app/profile/kocel.bsky.social/post/3n4auwfnj2224",
+          "points": 10
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/carnage4life.bsky.social/post/3n46v6qqctc2u",
-          "points": 128
+          "url": "https://bsky.app/profile/elucidating.extradimensional.space/post/3n4nunwtaws25",
+          "points": 7
         }
       ],
       "page": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
@@ -1995,8 +2289,8 @@
           "url": "https://cohere.com/blog/transcribe-2",
           "hn_url": "https://news.ycombinator.com/item?id=50799662",
           "date": "2026-12-07",
-          "points": 444,
-          "comments": 128
+          "points": 446,
+          "comments": 133
         }
       ],
       "official": {
@@ -2004,47 +2298,53 @@
         "date": "2026-12-07"
       },
       "found": "2026-12-08",
-      "summary": "Cohere has released Transcribe 2 and Transcribe 2 Nano, two open-weight automatic speech recognition models available under the Apache 2.0 license. The models offer high transcription accuracy, fast inference throughput, word-level timestamps, automatic language detection, and configurable verbatim or clean modes. Users can run them locally, in the cloud, or access them via managed APIs and popular voice dictation applications.",
+      "summary": "Cohere has released Transcribe 2 and Transcribe 2 Nano, two open-weight automatic speech recognition models with an Apache 2.0 license. The models offer improved transcription accuracy, word-level timestamps, automatic language detection, and verbatim or clean modes.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-08",
+        "status": "final",
+        "analyzed": "2026-12-15",
         "window": [
           "2026-12-07",
-          "2026-12-07"
+          "2026-12-13"
         ],
-        "collected": 73,
-        "sent": 73,
-        "labeled": 67,
-        "off_topic": 6,
+        "collected": 137,
+        "sent": 120,
+        "labeled": 107,
+        "off_topic": 13,
         "by_source": {
-          "hn": 67
+          "bluesky": 6,
+          "hn": 101
         },
         "counts": {
-          "positive": 19,
-          "negative": 10,
-          "mixed": 38
+          "positive": 27,
+          "negative": 5,
+          "mixed": 75
         },
         "shares": {
-          "positive": 0.2836,
-          "negative": 0.1493,
-          "mixed": 0.5672
+          "positive": 0.2523,
+          "negative": 0.0467,
+          "mixed": 0.7009
         },
         "verdict": "Mostly positive",
-        "reaction_summary": "Commenters expressed enthusiasm for the new open-weight release and its strong benchmark performance compared to existing tools. While many discussed practical experiences with local deployment and voice dictation setups, others debated broader industry trends in speech recognition and translation automation.",
+        "reaction_summary": "Users expressed a mix of excitement, skepticism, and technical feedback regarding the new models. While many appreciated the open-weight release, strong performance, and easy integration, others reported mixed experiences with hallucinations or benchmark comparisons.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-07",
-      "attention": 444,
+      "attention": 446,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50799662",
-          "points": 428,
-          "comments": 119
+          "points": 446,
+          "comments": 133
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/danielvanstrien.bsky.social/post/3n46by54yu22u",
+          "points": 20
         }
       ],
       "page": "https://cohere.com/blog/transcribe-2"
