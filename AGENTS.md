@@ -277,6 +277,14 @@ so Claude Code and Antigravity read the same files. On Windows, enable symlinks 
 
 ## GitHub Actions
 
+**Scheduled jobs must not fail for the wrong reason** (a failed run emails the owner):
+- Bot data commits use `git commit --no-verify` and push with a `pull --rebase` retry loop. Code
+  is tested on every push; a nightly commit never runs, or waits on, the test suite.
+- Tests never depend on today's date or on the live files in `data/`: build fixtures in
+  `tmp_path`, or pick the newest file instead of a hard-coded date.
+- Anything that can get stuck heals itself (retry now, then skip or give up after a set number
+  of days) instead of failing the run. Fail a run only for something the owner must fix.
+
 - `test.yml`: `make setup && make test` on every push and pull request.
 - `briefing.yml`: by hand only: a strategist draft as a pull request for the owner to edit.
 - `takedown.yml`: the owner adds the `takedown` label to a notification issue (or runs it with a

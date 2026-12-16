@@ -1,0 +1,7 @@
+{
+  "kind": "daily-lost-run",
+  "provider": "gemini",
+  "gemini_requests": 81,
+  "generated_at": "2026-12-16T17:11:19+00:00",
+  "note": "usage of run 49706173829, whose data commit was blocked by a failing test; recorded so the re-run stays inside the daily cap"
+}

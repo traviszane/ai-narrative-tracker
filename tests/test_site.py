@@ -122,7 +122,7 @@ def test_no_post_text_anywhere(project, repo, tmp_path):
     rows = json.loads(labels.read_text())
     rows[0]["text"] = SECRET
     labels.write_text(json.dumps(rows))
-    spikes = data / "spikes" / "2026-11-27.json"
+    spikes = sorted((data / "spikes").glob("*.json"))[-1]   # the newest: the home page lists recent ones
     payload = json.loads(spikes.read_text())
     payload["spikes"] = [{"module": "bubble", "field": "stance", "label": "skeptic", "count": 99,
                           "baseline_mean": 9, "ratio": 11, "text": SECRET,
