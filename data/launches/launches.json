@@ -1,6 +1,430 @@
 {
-  "updated": "2026-12-15T04:16:14+00:00",
+  "updated": "2026-12-16T17:56:59+00:00",
   "launches": {
+    "meta-muse-expansion-to-india": {
+      "id": "meta-muse-expansion-to-india",
+      "company": "Meta",
+      "name": "Muse expansion to India",
+      "kind": "product",
+      "keywords": [
+        "Muse"
+      ],
+      "members": [
+        {
+          "id": "feed:https://about.fb.com/news/2026/12/muse-is-now-in-india-and-connects-people-with-the-brands-they-love-and-use-daily",
+          "source": "feed",
+          "url": "https://about.fb.com/news/2026/12/muse-is-now-in-india-and-connects-people-with-the-brands-they-love-and-use-daily/",
+          "hn_url": null,
+          "date": "2026-12-16",
+          "points": 0,
+          "comments": 0
+        },
+        {
+          "id": "feed:https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone",
+          "source": "feed",
+          "url": "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/",
+          "hn_url": null,
+          "date": "2026-12-16",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/",
+        "date": "2026-12-16"
+      },
+      "found": "2026-12-16",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-16",
+      "attention": 0,
+      "listed": false
+    },
+    "google-gemini-titanium-frontier-cyber-defense-model": {
+      "id": "google-gemini-titanium-frontier-cyber-defense-model",
+      "company": "Google",
+      "name": "Gemini Titanium frontier cyber defense model",
+      "kind": "model",
+      "keywords": [
+        "Gemini Titanium"
+      ],
+      "members": [
+        {
+          "id": "feed:https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense",
+          "source": "feed",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+          "hn_url": null,
+          "date": "2026-12-16",
+          "points": 0,
+          "comments": 0
+        },
+        {
+          "id": "feed:https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium",
+          "source": "feed",
+          "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+          "hn_url": null,
+          "date": "2026-12-16",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+        "date": "2026-12-16"
+      },
+      "found": "2026-12-16",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-16",
+      "attention": 0,
+      "listed": false
+    },
+    "anthropic-policy-principles-for-embedding-independent-evalua": {
+      "id": "anthropic-policy-principles-for-embedding-independent-evalua",
+      "company": "Anthropic",
+      "name": "Policy principles for embedding independent evaluators",
+      "kind": "research",
+      "keywords": [
+        "independent evaluators"
+      ],
+      "members": [
+        {
+          "id": "feed:https://anthropic.com/news/policy-principles-embedded-evaluators",
+          "source": "feed",
+          "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+          "hn_url": null,
+          "date": "2026-12-16",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+        "date": "2026-12-16"
+      },
+      "found": "2026-12-16",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-16",
+      "attention": 0,
+      "listed": false
+    },
+    "anthropic-disrupting-claude-s-use-in-a-deceptive-recruitment": {
+      "id": "anthropic-disrupting-claude-s-use-in-a-deceptive-recruitment",
+      "company": "Anthropic",
+      "name": "Disrupting Claude's use in a deceptive recruitment operation",
+      "kind": "other",
+      "keywords": [
+        "Claude"
+      ],
+      "members": [
+        {
+          "id": "hn:50907830",
+          "source": "hn",
+          "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+          "hn_url": "https://news.ycombinator.com/item?id=50907830",
+          "date": "2026-12-16",
+          "points": 46,
+          "comments": 9
+        }
+      ],
+      "official": {
+        "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+        "date": "2026-12-16"
+      },
+      "found": "2026-12-16",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-16",
+      "attention": 46,
+      "listed": true
+    },
+    "anthropic-advancing-the-model-hardware-standard-with-arm": {
+      "id": "anthropic-advancing-the-model-hardware-standard-with-arm",
+      "company": "Anthropic",
+      "name": "Advancing the Model Hardware Standard with Arm",
+      "kind": "research",
+      "keywords": [
+        "Model Hardware Standard"
+      ],
+      "members": [
+        {
+          "id": "feed:https://anthropic.com/news/model-hardware-standard-arm",
+          "source": "feed",
+          "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+          "hn_url": null,
+          "date": "2026-12-16",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+        "date": "2026-12-16"
+      },
+      "found": "2026-12-16",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-16",
+      "attention": 0,
+      "listed": false
+    },
+    "perplexity-browser-in-the-agent-api": {
+      "id": "perplexity-browser-in-the-agent-api",
+      "company": "Perplexity",
+      "name": "Browser in the Agent API",
+      "kind": "feature",
+      "keywords": [
+        "Browser in the Agent API"
+      ],
+      "members": [
+        {
+          "id": "hn:50905922",
+          "source": "hn",
+          "url": "https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api",
+          "hn_url": "https://news.ycombinator.com/item?id=50905922",
+          "date": "2026-12-15",
+          "points": 97,
+          "comments": 58
+        }
+      ],
+      "official": {
+        "url": "https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api",
+        "date": "2026-12-15"
+      },
+      "found": "2026-12-16",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-15",
+      "attention": 97,
+      "listed": true
+    },
+    "openai-chat-work-and-codex-shared-usage-limits": {
+      "id": "openai-chat-work-and-codex-shared-usage-limits",
+      "company": "OpenAI",
+      "name": "Chat, Work and Codex shared usage limits",
+      "kind": "pricing_policy",
+      "keywords": [
+        "Codex"
+      ],
+      "members": [
+        {
+          "id": "hn:50906936",
+          "source": "hn",
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+          "hn_url": "https://news.ycombinator.com/item?id=50906936",
+          "date": "2026-12-15",
+          "points": 155,
+          "comments": 108
+        }
+      ],
+      "official": {
+        "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "date": "2026-12-15"
+      },
+      "found": "2026-12-16",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-15",
+      "attention": 155,
+      "listed": true
+    },
+    "openai-beal-s-conjecture-proof": {
+      "id": "openai-beal-s-conjecture-proof",
+      "company": "OpenAI",
+      "name": "Beal's Conjecture proof",
+      "kind": "research",
+      "keywords": [
+        "Beal's Conjecture"
+      ],
+      "members": [
+        {
+          "id": "hn:50905945",
+          "source": "hn",
+          "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
+          "hn_url": "https://news.ycombinator.com/item?id=50905945",
+          "date": "2026-12-15",
+          "points": 91,
+          "comments": 9
+        },
+        {
+          "id": "hn:50902382",
+          "source": "hn",
+          "url": "https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
+          "hn_url": "https://news.ycombinator.com/item?id=50902382",
+          "date": "2026-12-15",
+          "points": 171,
+          "comments": 194
+        }
+      ],
+      "official": {
+        "url": "https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
+        "date": "2026-12-15"
+      },
+      "found": "2026-12-16",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-15",
+      "attention": 262,
+      "listed": true
+    },
+    "nubank-mcp-server-for-ai-agents": {
+      "id": "nubank-mcp-server-for-ai-agents",
+      "company": "Nubank",
+      "name": "MCP server for AI agents",
+      "kind": "feature",
+      "keywords": [
+        "nu-mcp"
+      ],
+      "members": [
+        {
+          "id": "hn:50899739",
+          "source": "hn",
+          "url": "https://nu-mcp.nubank.com.br/?lang=en",
+          "hn_url": "https://news.ycombinator.com/item?id=50899739",
+          "date": "2026-12-15",
+          "points": 131,
+          "comments": 64
+        }
+      ],
+      "official": null,
+      "found": "2026-12-16",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-15",
+      "attention": 131,
+      "listed": true
+    },
+    "google-lyria-4-music-generation": {
+      "id": "google-lyria-4-music-generation",
+      "company": "Google",
+      "name": "Lyria 4 music generation",
+      "kind": "model",
+      "keywords": [
+        "Lyria 4"
+      ],
+      "members": [
+        {
+          "id": "hn:50908817",
+          "source": "hn",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+          "hn_url": "https://news.ycombinator.com/item?id=50908817",
+          "date": "2026-12-15",
+          "points": 125,
+          "comments": 123
+        }
+      ],
+      "official": {
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+        "date": "2026-12-15"
+      },
+      "found": "2026-12-16",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-15",
+      "attention": 125,
+      "listed": true
+    },
+    "google-google-flow-agent-preview": {
+      "id": "google-google-flow-agent-preview",
+      "company": "Google",
+      "name": "Google Flow agent preview",
+      "kind": "product",
+      "keywords": [
+        "Google Flow"
+      ],
+      "members": [
+        {
+          "id": "feed:https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview",
+          "source": "feed",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+          "hn_url": null,
+          "date": "2026-12-15",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+        "date": "2026-12-15"
+      },
+      "found": "2026-12-16",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-15",
+      "attention": 0,
+      "listed": false
+    },
+    "google-gemini-decision-2-model-release": {
+      "id": "google-gemini-decision-2-model-release",
+      "company": "Google",
+      "name": "Gemini Decision 2 model release",
+      "kind": "model",
+      "keywords": [
+        "Gemini Decision 2"
+      ],
+      "members": [
+        {
+          "id": "hn:50911482",
+          "source": "hn",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+          "hn_url": "https://news.ycombinator.com/item?id=50911482",
+          "date": "2026-12-15",
+          "points": 567,
+          "comments": 166
+        }
+      ],
+      "official": {
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+        "date": "2026-12-15"
+      },
+      "found": "2026-12-16",
+      "summary": "Google released Gemini Decision 2, an updated model that provides faster speeds and higher accuracy for multimodal and long-context tasks. The model analyzes text, images, audio, video, and PDFs to deliver probability scores and answers in milliseconds without output-token fees. It is available now in Google AI Studio and Gemini for business at $0.10 per 1 million input tokens.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-16",
+        "window": [
+          "2026-12-15",
+          "2026-12-15"
+        ],
+        "collected": 51,
+        "sent": 51,
+        "labeled": 51,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 17,
+          "hn": 34
+        },
+        "counts": {
+          "positive": 28,
+          "negative": 2,
+          "mixed": 21
+        },
+        "shares": {
+          "positive": 0.549,
+          "negative": 0.0392,
+          "mixed": 0.4118
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "People discussed technical benchmark scores, speed improvements, and potential use cases like verification and content filtering, with generally positive or inquisitive reactions.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-15",
+      "attention": 567,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50911482",
+          "points": 567,
+          "comments": 166
+        }
+      ],
+      "page": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+    },
     "deepseek-deepseek-v4-1-flash-1214-model-release": {
       "id": "deepseek-deepseek-v4-1-flash-1214-model-release",
       "company": "DeepSeek",
@@ -16,8 +440,8 @@
           "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
           "hn_url": "https://news.ycombinator.com/item?id=50890044",
           "date": "2026-12-14",
-          "points": 170,
-          "comments": 64
+          "points": 188,
+          "comments": 79
         },
         {
           "id": "hn:50889013",
@@ -25,8 +449,8 @@
           "url": "https://api-docs.deepseek.com/zh-cn/updates/",
           "hn_url": "https://news.ycombinator.com/item?id=50889013",
           "date": "2026-12-14",
-          "points": 1970,
-          "comments": 842
+          "points": 2353,
+          "comments": 300
         },
         {
           "id": "feed:https://api-docs.deepseek.com/news/news261214",
@@ -43,11 +467,122 @@
         "date": "2026-12-15"
       },
       "found": "2026-12-15",
+      "summary": "DeepSeek has released the V4.1-Flash-1214 model across Web, App, and API platforms, featuring improved agentic capabilities, faster task completion times through parallel tool calls, and better long-horizon computer use. The update aims to address limitations of its predecessor and improve performance on coding and self-training tasks while keeping API call structures unchanged. For users, it provides a faster and more efficient open-weight option for development, coding assistants, and automated workflows.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-16",
+        "window": [
+          "2026-12-15",
+          "2026-12-15"
+        ],
+        "collected": 408,
+        "sent": 120,
+        "labeled": 118,
+        "off_topic": 2,
+        "by_source": {
+          "bluesky": 10,
+          "hn": 108
+        },
+        "counts": {
+          "positive": 38,
+          "negative": 14,
+          "mixed": 66
+        },
+        "shares": {
+          "positive": 0.322,
+          "negative": 0.1186,
+          "mixed": 0.5593
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "Users expressed a mix of excitement, skepticism, and technical curiosity regarding the speed, cost-effectiveness, and hardware requirements of the new release. While many praised its impressive performance benchmarks and value compared to proprietary alternatives, others debated its real-world reliability and the implications of open-weight scaling.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-15",
+      "attention": 2541,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50889013",
+          "points": 2353,
+          "comments": 300
+        },
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50890044",
+          "points": 188,
+          "comments": 79
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/trustlist.bsky.social/post/3n4ow4o64de2a",
+          "points": 5
+        }
+      ],
+      "page": "https://api-docs.deepseek.com/news/news261214/"
+    },
+    "anthropic-make-your-own-phone-widgets-with-claude": {
+      "id": "anthropic-make-your-own-phone-widgets-with-claude",
+      "company": "Anthropic",
+      "name": "Make your own phone widgets with Claude",
+      "kind": "feature",
+      "keywords": [
+        "phone widgets"
+      ],
+      "members": [
+        {
+          "id": "hn:50900415",
+          "source": "hn",
+          "url": "https://claude.com/resources/articles/make-widgets",
+          "hn_url": "https://news.ycombinator.com/item?id=50900415",
+          "date": "2026-12-15",
+          "points": 32,
+          "comments": 11
+        }
+      ],
+      "official": {
+        "url": "https://claude.com/resources/articles/make-widgets",
+        "date": "2026-12-15"
+      },
+      "found": "2026-12-16",
       "summary": null,
       "analysis": null,
       "date": "2026-12-15",
-      "attention": 2140,
-      "listed": true
+      "attention": 32,
+      "listed": false
+    },
+    "anthropic-evidence-from-scaling-agents": {
+      "id": "anthropic-evidence-from-scaling-agents",
+      "company": "Anthropic",
+      "name": "Evidence from Scaling Agents",
+      "kind": "research",
+      "keywords": [
+        "Scaling Agents"
+      ],
+      "members": [
+        {
+          "id": "hn:50902486",
+          "source": "hn",
+          "url": "https://www.anthropic.com/institute/scaling-agents",
+          "hn_url": "https://news.ycombinator.com/item?id=50902486",
+          "date": "2026-12-15",
+          "points": 38,
+          "comments": 9
+        }
+      ],
+      "official": {
+        "url": "https://www.anthropic.com/institute/scaling-agents",
+        "date": "2026-12-15"
+      },
+      "found": "2026-12-16",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-15",
+      "attention": 38,
+      "listed": false
     },
     "openai-skydive-release": {
       "id": "openai-skydive-release",
@@ -64,8 +599,8 @@
           "url": "https://openai.com/index/meet-skydive/",
           "hn_url": "https://news.ycombinator.com/item?id=50895017",
           "date": "2026-12-14",
-          "points": 1182,
-          "comments": 300
+          "points": 1686,
+          "comments": 1468
         }
       ],
       "official": {
@@ -107,7 +642,7 @@
         }
       },
       "date": "2026-12-14",
-      "attention": 1182,
+      "attention": 1686,
       "listed": true,
       "conversations": [
         {
@@ -204,8 +739,8 @@
           "url": "https://gemini.google/overview/agent/",
           "hn_url": "https://news.ycombinator.com/item?id=50893169",
           "date": "2026-12-14",
-          "points": 455,
-          "comments": 228
+          "points": 630,
+          "comments": 324
         }
       ],
       "official": {
@@ -247,7 +782,7 @@
         }
       },
       "date": "2026-12-14",
-      "attention": 455,
+      "attention": 630,
       "listed": true,
       "conversations": [
         {
@@ -1575,8 +2110,8 @@
           "url": "https://weightspacelabs.ai/theta/",
           "hn_url": "https://news.ycombinator.com/item?id=50823377",
           "date": "2026-12-09",
-          "points": 605,
-          "comments": 209
+          "points": 606,
+          "comments": 212
         }
       ],
       "official": {
@@ -1939,7 +2474,7 @@
           "hn_url": "https://news.ycombinator.com/item?id=50829443",
           "date": "2026-12-09",
           "points": 161,
-          "comments": 124
+          "comments": 125
         },
         {
           "id": "hn:50826993",
@@ -1956,7 +2491,7 @@
           "url": "https://claude.ai/artifact/Cy2d8Vn63CnzCtonA1LSah",
           "hn_url": "https://news.ycombinator.com/item?id=50829626",
           "date": "2026-12-09",
-          "points": 89,
+          "points": 90,
           "comments": 85
         }
       ],

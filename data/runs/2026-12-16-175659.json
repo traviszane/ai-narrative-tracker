@@ -1,0 +1,152 @@
+{
+  "run_date": "2026-12-16",
+  "days": [
+    "2026-12-15"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-12-16T17:56:59+00:00",
+  "gemini_requests": 119,
+  "request_cap": 200,
+  "daily_cap": 200,
+  "used_today_before_run": 81,
+  "classification": {
+    "batches_ok": 4,
+    "batches_failed": 17,
+    "stopped": null,
+    "errors": [
+      "bubble/2026-12-15: rate limited after retries",
+      "slop/2026-12-15: rate limited after retries",
+      "bubble/2026-12-15: rate limited after retries",
+      "slop/2026-12-15: rate limited after retries",
+      "bubble/2026-12-15: rate limited after retries",
+      "slop/2026-12-15: rate limited after retries",
+      "bubble/2026-12-15: rate limited after retries",
+      "bubble/2026-12-15: rate limited after retries",
+      "slop/2026-12-15: rate limited after retries",
+      "slop/2026-12-15: rate limited after retries",
+      "bubble/2026-12-15: rate limited after retries",
+      "slop/2026-12-15: rate limited after retries",
+      "bubble/2026-12-15: rate limited after retries",
+      "slop/2026-12-15: rate limited after retries",
+      "slop/2026-12-15: rate limited after retries",
+      "slop/2026-12-15: rate limited after retries",
+      "slop/2026-12-15: rate limited after retries"
+    ]
+  },
+  "sources": {
+    "bluesky": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    },
+    "gdelt": {
+      "status": "down",
+      "ok_queries": 5,
+      "errors": [
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429"
+      ],
+      "error_count": 3
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [
+    {
+      "key": "bubble/2026-12-15",
+      "collected": 399,
+      "sampled": 399,
+      "classified": 50,
+      "off_topic": 0,
+      "by_source": {
+        "bluesky": 376,
+        "gdelt": 4,
+        "hn": 19
+      }
+    },
+    {
+      "key": "slop/2026-12-15",
+      "collected": 618,
+      "sampled": 618,
+      "classified": 118,
+      "off_topic": 1,
+      "by_source": {
+        "bluesky": 513,
+        "hn": 105
+      }
+    }
+  ],
+  "off_topic_rate": {
+    "bluesky": {
+      "labeled": 168,
+      "off_topic": 1,
+      "rate": 0.006
+    }
+  },
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-12-15.json"
+  ],
+  "mood": {
+    "sample_size": 40,
+    "days": [
+      {
+        "date": "2026-12-15",
+        "sample_size": 40,
+        "total_items": 245,
+        "doom_share": 0.0898,
+        "utopia_share": 0.0571,
+        "doom_utopia_balance": 0.0327
+      }
+    ],
+    "queued": [],
+    "requests": 24,
+    "batches_failed": 3,
+    "stopped": null,
+    "kept_previous": []
+  },
+  "launches": {
+    "errors": {},
+    "candidates": 64,
+    "stories": 160,
+    "feed_posts": 37,
+    "triage": {
+      "requests": 2,
+      "failed": 0,
+      "stopped": null
+    },
+    "changed": [
+      "anthropic-advancing-the-model-hardware-standard-with-arm",
+      "anthropic-disrupting-claude-s-use-in-a-deceptive-recruitment",
+      "anthropic-evidence-from-scaling-agents",
+      "anthropic-make-your-own-phone-widgets-with-claude",
+      "anthropic-policy-principles-for-embedding-independent-evalua",
+      "google-gemini-decision-2-model-release",
+      "google-gemini-titanium-frontier-cyber-defense-model",
+      "google-google-flow-agent-preview",
+      "google-lyria-4-music-generation",
+      "meta-muse-expansion-to-india",
+      "nubank-mcp-server-for-ai-agents",
+      "openai-beal-s-conjecture-proof",
+      "openai-chat-work-and-codex-shared-usage-limits",
+      "perplexity-browser-in-the-agent-api"
+    ],
+    "listed": 62,
+    "analyzed": [
+      "deepseek-deepseek-v4-1-flash-1214-model-release (early)",
+      "google-gemini-decision-2-model-release (early)"
+    ],
+    "analysis_failed": [
+      "weightspace-labs-theta-neural-network-weight-foundation-mode",
+      "anthropic-explore-claude-artifacts-app-store"
+    ],
+    "stopped": "daily budget used",
+    "requests": 16
+  }
+}

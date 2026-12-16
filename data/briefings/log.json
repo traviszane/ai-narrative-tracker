@@ -21,6 +21,12 @@
       "file": "2026-12-15-spike.md",
       "finding": "spike:2026-12-14:slop:sentiment:positive",
       "draft": "template"
+    },
+    {
+      "date": "2026-12-16",
+      "file": "2026-12-16-spike.md",
+      "finding": "spike:2026-12-15:bubble:subject:capex",
+      "draft": "template"
     }
   ]
 }
