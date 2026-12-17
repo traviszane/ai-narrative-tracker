@@ -1,6 +1,37 @@
 {
-  "updated": "2026-12-16T18:12:02+00:00",
+  "updated": "2026-12-17T15:32:28+00:00",
   "launches": {
+    "meta-muse-image-2-and-muse-video-2-features": {
+      "id": "meta-muse-image-2-and-muse-video-2-features",
+      "company": "Meta",
+      "name": "Muse Image 2 and Muse Video 2 features",
+      "kind": "feature",
+      "keywords": [
+        "Muse Image 2",
+        "Muse Video 2"
+      ],
+      "members": [
+        {
+          "id": "feed:https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features",
+          "source": "feed",
+          "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+          "hn_url": null,
+          "date": "2026-12-16",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+        "date": "2026-12-16"
+      },
+      "found": "2026-12-17",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-16",
+      "attention": 0,
+      "listed": false
+    },
     "meta-muse-expansion-to-india": {
       "id": "meta-muse-expansion-to-india",
       "company": "Meta",
@@ -40,6 +71,36 @@
       "attention": 0,
       "listed": false
     },
+    "meta-muse-ember-1-1-model-release": {
+      "id": "meta-muse-ember-1-1-model-release",
+      "company": "Meta",
+      "name": "Muse Ember 1.1 model release",
+      "kind": "model",
+      "keywords": [
+        "Muse Ember 1.1"
+      ],
+      "members": [
+        {
+          "id": "hn:50925648",
+          "source": "hn",
+          "url": "https://dev.meta.ai/models/muse-ember",
+          "hn_url": "https://news.ycombinator.com/item?id=50925648",
+          "date": "2026-12-16",
+          "points": 214,
+          "comments": 85
+        }
+      ],
+      "official": {
+        "url": "https://dev.meta.ai/models/muse-ember",
+        "date": "2026-12-16"
+      },
+      "found": "2026-12-17",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-16",
+      "attention": 214,
+      "listed": true
+    },
     "google-gemini-titanium-frontier-cyber-defense-model": {
       "id": "google-gemini-titanium-frontier-cyber-defense-model",
       "company": "Google",
@@ -66,6 +127,15 @@
           "date": "2026-12-16",
           "points": 0,
           "comments": 0
+        },
+        {
+          "id": "hn:50921547",
+          "source": "hn",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+          "hn_url": "https://news.ycombinator.com/item?id=50921547",
+          "date": "2026-12-16",
+          "points": 728,
+          "comments": 300
         }
       ],
       "official": {
@@ -73,6 +143,76 @@
         "date": "2026-12-16"
       },
       "found": "2026-12-16",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-16",
+      "attention": 728,
+      "listed": true
+    },
+    "google-gemini-live-1-and-gemini-live-duplex-1": {
+      "id": "google-gemini-live-1-and-gemini-live-duplex-1",
+      "company": "Google",
+      "name": "Gemini Live 1 and Gemini Live Duplex 1",
+      "kind": "model",
+      "keywords": [
+        "Gemini Live 1",
+        "Gemini Live Duplex 1"
+      ],
+      "members": [
+        {
+          "id": "feed:https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1",
+          "source": "feed",
+          "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+          "hn_url": null,
+          "date": "2026-12-16",
+          "points": 0,
+          "comments": 0
+        },
+        {
+          "id": "hn:50925298",
+          "source": "hn",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "hn_url": "https://news.ycombinator.com/item?id=50925298",
+          "date": "2026-12-16",
+          "points": 341,
+          "comments": 132
+        }
+      ],
+      "official": {
+        "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+        "date": "2026-12-16"
+      },
+      "found": "2026-12-17",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-16",
+      "attention": 340,
+      "listed": true
+    },
+    "apple-photopeel-layer-decomposition-research": {
+      "id": "apple-photopeel-layer-decomposition-research",
+      "company": "Apple",
+      "name": "PhotoPeel layer decomposition research",
+      "kind": "research",
+      "keywords": [
+        "PhotoPeel"
+      ],
+      "members": [
+        {
+          "id": "feed:https://machinelearning.apple.com/research/photopeel-layer-decomposition",
+          "source": "feed",
+          "url": "https://machinelearning.apple.com/research/photopeel-layer-decomposition",
+          "hn_url": null,
+          "date": "2026-12-16",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://machinelearning.apple.com/research/photopeel-layer-decomposition",
+        "date": "2026-12-16"
+      },
+      "found": "2026-12-17",
       "summary": null,
       "analysis": null,
       "date": "2026-12-16",
@@ -124,7 +264,7 @@
           "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
           "hn_url": "https://news.ycombinator.com/item?id=50907830",
           "date": "2026-12-16",
-          "points": 47,
+          "points": 48,
           "comments": 9
         }
       ],
@@ -133,6 +273,117 @@
         "date": "2026-12-16"
       },
       "found": "2026-12-16",
+      "summary": "Anthropic, OpenAI, and Meta disrupted a deceptive recruitment operation that used their services to lure vulnerable job seekers into fighting for Russia in Ukraine. The network used social media to target individuals and leveraged Claude for administrative tasks, scriptwriting, and tracking software. In response, the companies banned the accounts involved and shared threat indicators to prevent future operations.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-17",
+        "window": [
+          "2026-12-16",
+          "2026-12-16"
+        ],
+        "collected": 179,
+        "sent": 120,
+        "labeled": 114,
+        "off_topic": 6,
+        "by_source": {
+          "bluesky": 110,
+          "hn": 4
+        },
+        "counts": {
+          "positive": 14,
+          "negative": 21,
+          "mixed": 79
+        },
+        "shares": {
+          "positive": 0.1228,
+          "negative": 0.1842,
+          "mixed": 0.693
+        },
+        "verdict": "Leaning negative",
+        "reaction_summary": "People focused on the alarming nature of deceptive recruitment campaigns and the involvement of digital platforms. The reaction was a mix of support for disrupting such malicious operations and general commentary on AI safety and usage.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-16",
+      "attention": 48,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50907830",
+          "points": 48,
+          "comments": 9
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/merlinogames.bsky.social/post/3n4t3rok4ac2c",
+          "points": 83
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/razzball.bsky.social/post/3n4syjnrh422m",
+          "points": 33
+        }
+      ],
+      "page": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+    },
+    "anthropic-claude-s-constitution-update": {
+      "id": "anthropic-claude-s-constitution-update",
+      "company": "Anthropic",
+      "name": "Claude's Constitution update",
+      "kind": "feature",
+      "keywords": [
+        "Claude's Constitution"
+      ],
+      "members": [
+        {
+          "id": "hn:50923923",
+          "source": "hn",
+          "url": "https://www.anthropic.com/constitution",
+          "hn_url": "https://news.ycombinator.com/item?id=50923923",
+          "date": "2026-12-16",
+          "points": 19,
+          "comments": 18
+        }
+      ],
+      "official": {
+        "url": "https://www.anthropic.com/constitution",
+        "date": "2026-12-16"
+      },
+      "found": "2026-12-17",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-16",
+      "attention": 19,
+      "listed": false
+    },
+    "anthropic-anthropic-economic-index-report-undercurrents": {
+      "id": "anthropic-anthropic-economic-index-report-undercurrents",
+      "company": "Anthropic",
+      "name": "Anthropic Economic Index report Undercurrents",
+      "kind": "research",
+      "keywords": [
+        "Economic Index",
+        "Undercurrents"
+      ],
+      "members": [
+        {
+          "id": "hn:50923471",
+          "source": "hn",
+          "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+          "hn_url": "https://news.ycombinator.com/item?id=50923471",
+          "date": "2026-12-16",
+          "points": 47,
+          "comments": 63
+        }
+      ],
+      "official": {
+        "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+        "date": "2026-12-16"
+      },
+      "found": "2026-12-17",
       "summary": null,
       "analysis": null,
       "date": "2026-12-16",
@@ -184,7 +435,7 @@
           "url": "https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api",
           "hn_url": "https://news.ycombinator.com/item?id=50905922",
           "date": "2026-12-15",
-          "points": 97,
+          "points": 98,
           "comments": 58
         }
       ],
@@ -193,11 +444,51 @@
         "date": "2026-12-15"
       },
       "found": "2026-12-16",
-      "summary": null,
-      "analysis": null,
+      "summary": "Perplexity announced the Browser in the Agent API, enabling AI agents to interact with web pages through browser-based actions. This functionality allows developers to integrate browser capabilities into automated workflows for tasks that require web navigation and data retrieval.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-17",
+        "window": [
+          "2026-12-15",
+          "2026-12-16"
+        ],
+        "collected": 59,
+        "sent": 59,
+        "labeled": 59,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 1,
+          "hn": 58
+        },
+        "counts": {
+          "positive": 12,
+          "negative": 23,
+          "mixed": 24
+        },
+        "shares": {
+          "positive": 0.2034,
+          "negative": 0.3898,
+          "mixed": 0.4068
+        },
+        "verdict": "Mostly negative",
+        "reaction_summary": "Commenters expressed skepticism regarding the long-term viability of browser-based automation, noting existing limitations like site blocks and captchas. Many also questioned the company's unique value proposition and monetization strategy in a crowded market.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
       "date": "2026-12-15",
-      "attention": 97,
-      "listed": true
+      "attention": 98,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50905922",
+          "points": 98,
+          "comments": 58
+        }
+      ],
+      "page": null
     },
     "openai-chat-work-and-codex-shared-usage-limits": {
       "id": "openai-chat-work-and-codex-shared-usage-limits",
@@ -214,8 +505,8 @@
           "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
           "hn_url": "https://news.ycombinator.com/item?id=50906936",
           "date": "2026-12-15",
-          "points": 155,
-          "comments": 108
+          "points": 159,
+          "comments": 109
         }
       ],
       "official": {
@@ -223,11 +514,56 @@
         "date": "2026-12-15"
       },
       "found": "2026-12-16",
-      "summary": null,
-      "analysis": null,
+      "summary": "OpenAI has updated its platform by merging the separate Chat and Work tabs into a single unified conversation experience across multiple tiers. Additionally, ChatGPT and Codex now share a combined usage allowance, meaning heavier reasoning tasks or coding activities draw from the same pool. While standard instant text chats remain unlimited even after reaching limits, users will notice that intensive features impact their overall remaining quota.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-17",
+        "window": [
+          "2026-12-15",
+          "2026-12-16"
+        ],
+        "collected": 266,
+        "sent": 120,
+        "labeled": 42,
+        "off_topic": 78,
+        "by_source": {
+          "bluesky": 8,
+          "hn": 34
+        },
+        "counts": {
+          "positive": 4,
+          "negative": 21,
+          "mixed": 17
+        },
+        "shares": {
+          "positive": 0.0952,
+          "negative": 0.5,
+          "mixed": 0.4048
+        },
+        "verdict": "Mostly negative",
+        "reaction_summary": "Users expressed significant frustration over the shared token limits, noting that heavy coding tasks quickly lock them out of everyday research and chat functions. While a few appreciated the simplified interface, many felt concerned that this change forces them toward competitors or more expensive subscription plans.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
       "date": "2026-12-15",
-      "attention": 155,
-      "listed": true
+      "attention": 159,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50906936",
+          "points": 159,
+          "comments": 109
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/haz.dev/post/3n4sntm42ts2v",
+          "points": 13
+        }
+      ],
+      "page": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
     },
     "openai-beal-s-conjecture-proof": {
       "id": "openai-beal-s-conjecture-proof",
@@ -245,7 +581,7 @@
           "hn_url": "https://news.ycombinator.com/item?id=50905945",
           "date": "2026-12-15",
           "points": 91,
-          "comments": 9
+          "comments": 5
         },
         {
           "id": "hn:50902382",
@@ -253,8 +589,8 @@
           "url": "https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
           "hn_url": "https://news.ycombinator.com/item?id=50902382",
           "date": "2026-12-15",
-          "points": 171,
-          "comments": 195
+          "points": 175,
+          "comments": 179
         }
       ],
       "official": {
@@ -265,7 +601,7 @@
       "summary": null,
       "analysis": null,
       "date": "2026-12-15",
-      "attention": 262,
+      "attention": 266,
       "listed": true
     },
     "nubank-mcp-server-for-ai-agents": {
@@ -283,17 +619,57 @@
           "url": "https://nu-mcp.nubank.com.br/?lang=en",
           "hn_url": "https://news.ycombinator.com/item?id=50899739",
           "date": "2026-12-15",
-          "points": 131,
+          "points": 132,
           "comments": 64
         }
       ],
       "official": null,
       "found": "2026-12-16",
-      "summary": null,
-      "analysis": null,
+      "summary": "Nubank announced the launch of an MCP server that allows customers to connect artificial intelligence agents to their accounts. Users can authorize their AI to check balances, review transactions, and draft Pix purchases while retaining final confirmation control inside the bank's mobile application. The integration is currently rolling out via a waiting list for individual account holders in Brazil.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-17",
+        "window": [
+          "2026-12-15",
+          "2026-12-16"
+        ],
+        "collected": 65,
+        "sent": 65,
+        "labeled": 64,
+        "off_topic": 1,
+        "by_source": {
+          "bluesky": 2,
+          "hn": 62
+        },
+        "counts": {
+          "positive": 12,
+          "negative": 16,
+          "mixed": 36
+        },
+        "shares": {
+          "positive": 0.1875,
+          "negative": 0.25,
+          "mixed": 0.5625
+        },
+        "verdict": "Leaning negative",
+        "reaction_summary": "Commentators engaged in a broad debate regarding the security risks and potential liabilities of linking financial accounts to language models, while also discussing the broader implications of API access for personal banking.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
       "date": "2026-12-15",
-      "attention": 131,
-      "listed": true
+      "attention": 132,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50899739",
+          "points": 132,
+          "comments": 64
+        }
+      ],
+      "page": "https://nu-mcp.nubank.com.br/?lang=en"
     },
     "google-lyria-4-music-generation": {
       "id": "google-lyria-4-music-generation",
@@ -310,8 +686,8 @@
           "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
           "hn_url": "https://news.ycombinator.com/item?id=50908817",
           "date": "2026-12-15",
-          "points": 125,
-          "comments": 125
+          "points": 129,
+          "comments": 132
         }
       ],
       "official": {
@@ -322,7 +698,7 @@
       "summary": null,
       "analysis": null,
       "date": "2026-12-15",
-      "attention": 125,
+      "attention": 129,
       "listed": true
     },
     "google-google-flow-agent-preview": {
@@ -370,8 +746,8 @@
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
           "hn_url": "https://news.ycombinator.com/item?id=50911482",
           "date": "2026-12-15",
-          "points": 573,
-          "comments": 168
+          "points": 612,
+          "comments": 184
         }
       ],
       "official": {
@@ -413,7 +789,7 @@
         }
       },
       "date": "2026-12-15",
-      "attention": 573,
+      "attention": 612,
       "listed": true,
       "conversations": [
         {
@@ -440,7 +816,7 @@
           "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
           "hn_url": "https://news.ycombinator.com/item?id=50890044",
           "date": "2026-12-14",
-          "points": 188,
+          "points": 191,
           "comments": 79
         },
         {
@@ -449,8 +825,8 @@
           "url": "https://api-docs.deepseek.com/zh-cn/updates/",
           "hn_url": "https://news.ycombinator.com/item?id=50889013",
           "date": "2026-12-14",
-          "points": 2353,
-          "comments": 1006
+          "points": 2364,
+          "comments": 1010
         },
         {
           "id": "feed:https://api-docs.deepseek.com/news/news261214",
@@ -501,7 +877,7 @@
         }
       },
       "date": "2026-12-15",
-      "attention": 2541,
+      "attention": 2555,
       "listed": true,
       "conversations": [
         {
@@ -539,7 +915,7 @@
           "url": "https://claude.com/resources/articles/make-widgets",
           "hn_url": "https://news.ycombinator.com/item?id=50900415",
           "date": "2026-12-15",
-          "points": 32,
+          "points": 33,
           "comments": 11
         }
       ],
@@ -551,7 +927,7 @@
       "summary": null,
       "analysis": null,
       "date": "2026-12-15",
-      "attention": 32,
+      "attention": 33,
       "listed": false
     },
     "anthropic-evidence-from-scaling-agents": {
@@ -569,7 +945,7 @@
           "url": "https://www.anthropic.com/institute/scaling-agents",
           "hn_url": "https://news.ycombinator.com/item?id=50902486",
           "date": "2026-12-15",
-          "points": 38,
+          "points": 39,
           "comments": 9
         }
       ],
@@ -581,7 +957,7 @@
       "summary": null,
       "analysis": null,
       "date": "2026-12-15",
-      "attention": 38,
+      "attention": 39,
       "listed": false
     },
     "openai-skydive-release": {
@@ -599,8 +975,8 @@
           "url": "https://openai.com/index/meet-skydive/",
           "hn_url": "https://news.ycombinator.com/item?id=50895017",
           "date": "2026-12-14",
-          "points": 1686,
-          "comments": 1468
+          "points": 1694,
+          "comments": 1477
         }
       ],
       "official": {
@@ -642,7 +1018,7 @@
         }
       },
       "date": "2026-12-14",
-      "attention": 1686,
+      "attention": 1694,
       "listed": true,
       "conversations": [
         {
@@ -739,8 +1115,8 @@
           "url": "https://gemini.google/overview/agent/",
           "hn_url": "https://news.ycombinator.com/item?id=50893169",
           "date": "2026-12-14",
-          "points": 630,
-          "comments": 324
+          "points": 634,
+          "comments": 325
         }
       ],
       "official": {
@@ -782,7 +1158,7 @@
         }
       },
       "date": "2026-12-14",
-      "attention": 630,
+      "attention": 634,
       "listed": true,
       "conversations": [
         {
@@ -1410,7 +1786,7 @@
           "url": "https://github.com/QwenLM/Qwen-SVG",
           "hn_url": "https://news.ycombinator.com/item?id=50837516",
           "date": "2026-12-10",
-          "points": 762,
+          "points": 768,
           "comments": 109
         }
       ],
@@ -1419,48 +1795,53 @@
         "date": "2026-12-10"
       },
       "found": "2026-12-11",
-      "summary": "Qwen has announced Qwen-SVG, a multimodal framework that generates images, animations, text, and audio entirely in code within a single SVG file. It uses structured vector primitives, gradients, transforms, and a JavaScript decoder to render visual elements and synthesize sound. The release includes a technical report, README documentation, and output samples.",
+      "summary": "Alibaba's Qwen team announced Qwen-SVG, an AI project that generates images, animations, text, and audio within a single SVG file using pure code representation. Instead of using implicit latent spaces, it utilizes structured vector elements and a JavaScript decoder to make all components explicitly defined and editable. Currently, technical reports and demos are available, but model weights and inference code have not been released.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-11",
+        "status": "final",
+        "analyzed": "2026-12-17",
         "window": [
           "2026-12-10",
-          "2026-12-10"
+          "2026-12-16"
         ],
-        "collected": 95,
-        "sent": 95,
-        "labeled": 95,
-        "off_topic": 0,
+        "collected": 138,
+        "sent": 120,
+        "labeled": 119,
+        "off_topic": 1,
         "by_source": {
-          "bluesky": 8,
-          "hn": 87
+          "bluesky": 26,
+          "hn": 93
         },
         "counts": {
-          "positive": 29,
-          "negative": 11,
-          "mixed": 55
+          "positive": 45,
+          "negative": 12,
+          "mixed": 62
         },
         "shares": {
-          "positive": 0.3053,
-          "negative": 0.1158,
-          "mixed": 0.5789
+          "positive": 0.3782,
+          "negative": 0.1008,
+          "mixed": 0.521
         },
         "verdict": "Mostly positive",
-        "reaction_summary": "Commenters reacted with a mix of curiosity, excitement, and skepticism. Many discussed the technical implications of using code-based representations for multiple modalities and noted the absence of downloadable model weights.",
+        "reaction_summary": "Commenters discussed the impressive ability to encode multiple modalities into a single vector file and debated the utility of code-based generation compared to traditional formats. Many expressed curiosity and eagerness to test the model themselves, while noting that downloadable weights or code are not yet available.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-10",
-      "attention": 762,
+      "attention": 768,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50837516",
-          "points": 630,
-          "comments": 88
+          "points": 768,
+          "comments": 109
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/sungkim.bsky.social/post/3n4e7346k7k2y",
+          "points": 53
         }
       ],
       "page": "https://github.com/QwenLM/Qwen-SVG"
@@ -1510,8 +1891,8 @@
           "url": "https://github.com/facebookresearch/universal-brain",
           "hn_url": "https://news.ycombinator.com/item?id=50832741",
           "date": "2026-12-10",
-          "points": 338,
-          "comments": 224
+          "points": 339,
+          "comments": 225
         }
       ],
       "official": {
@@ -1615,7 +1996,7 @@
           "url": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/",
           "hn_url": "https://news.ycombinator.com/item?id=50843120",
           "date": "2026-12-10",
-          "points": 353,
+          "points": 354,
           "comments": 28
         }
       ],
@@ -1624,43 +2005,47 @@
         "date": "2026-12-10"
       },
       "found": "2026-12-11",
-      "summary": "Grafana announced open-weight models designed for observability applications. The release utilizes established base models and standard infrastructure providers to make advanced observability tooling more accessible.",
+      "summary": "Grafana Labs has introduced two specialized open-weight AI models for observability: Grafana O11y-1 Flash, which runs locally to build dashboards, write queries, and investigate incidents, and Grafana Gavel-1, a family of decision models designed to evaluate whether AI agent actions match user intent. These models aim to help teams securely manage their observability data on their own infrastructure while controlling costs and monitoring AI performance. The releases provide practical, self-hosted tools for operations teams looking to integrate artificial intelligence into their telemetry workflows.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-11",
+        "status": "final",
+        "analyzed": "2026-12-17",
         "window": [
           "2026-12-10",
-          "2026-12-10"
+          "2026-12-16"
         ],
-        "collected": 9,
-        "sent": 9,
-        "labeled": 9,
+        "collected": 28,
+        "sent": 28,
+        "labeled": 28,
         "off_topic": 0,
         "by_source": {
-          "hn": 9
+          "hn": 28
         },
         "counts": {
-          "positive": 3,
-          "negative": 0,
-          "mixed": 6
+          "positive": 9,
+          "negative": 4,
+          "mixed": 15
         },
-        "shares": null,
-        "verdict": null,
-        "reaction_summary": null,
+        "shares": {
+          "positive": 0.3214,
+          "negative": 0.1429,
+          "mixed": 0.5357
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "Commenters discussed technical implementation details, the cost and practicality of running specific parameter sizes on local infrastructure, and comparisons with existing general-purpose solutions. Overall sentiment leaned mixed, with participants expressing both curiosity about local control and skepticism regarding real-world performance against established models.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-10",
-      "attention": 353,
+      "attention": 354,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50843120",
-          "points": 144,
-          "comments": 9
+          "points": 354,
+          "comments": 28
         }
       ],
       "page": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/"
@@ -1771,8 +2156,8 @@
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
           "hn_url": "https://news.ycombinator.com/item?id=50841026",
           "date": "2026-12-10",
-          "points": 587,
-          "comments": 297
+          "points": 591,
+          "comments": 300
         }
       ],
       "official": {
@@ -1841,8 +2226,8 @@
           "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
           "hn_url": "https://news.ycombinator.com/item?id=50838361",
           "date": "2026-12-10",
-          "points": 322,
-          "comments": 54
+          "points": 323,
+          "comments": 56
         }
       ],
       "official": {
@@ -1850,58 +2235,58 @@
         "date": "2026-12-10"
       },
       "found": "2026-12-11",
-      "summary": "Google has released AlphaFold Kinome, a molecular biology model built on AlphaFold 3 that predicts how cellular signaling enzymes called kinases switch target proteins on and off. Developed with EMBL-EBI, the release includes more than 150 million kinase signaling predictions across six species integrated into the AlphaFold Database, along with confidence scores to help researchers prioritize candidates for laboratory testing.",
+      "summary": "Google has announced AlphaFold Kinome, a molecular biology model built on AlphaFold 3 that predicts how cellular signaling enzymes known as kinases switch proteins on and off. The release includes over 150 million kinase signaling predictions across six species made available in the AlphaFold Database, along with tools to help researchers narrow down candidate interactions and evaluate confidence scores.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-11",
+        "status": "final",
+        "analyzed": "2026-12-17",
         "window": [
           "2026-12-10",
-          "2026-12-10"
+          "2026-12-16"
         ],
-        "collected": 57,
-        "sent": 57,
-        "labeled": 57,
+        "collected": 94,
+        "sent": 94,
+        "labeled": 94,
         "off_topic": 0,
         "by_source": {
-          "bluesky": 18,
-          "hn": 39
+          "bluesky": 39,
+          "hn": 55
         },
         "counts": {
-          "positive": 18,
-          "negative": 8,
-          "mixed": 31
+          "positive": 47,
+          "negative": 15,
+          "mixed": 32
         },
         "shares": {
-          "positive": 0.3158,
-          "negative": 0.1404,
-          "mixed": 0.5439
+          "positive": 0.5,
+          "negative": 0.1596,
+          "mixed": 0.3404
         },
         "verdict": "Mostly positive",
-        "reaction_summary": "Observers engaged in widespread discussion about the technical utility of the new model for narrowing down experimental targets, while also debating broader industry leadership, corporate motivations, and the realistic timeline for achieving fully automated biological simulation.",
+        "reaction_summary": "Commenters reacted with strong interest and appreciation for the new tool's potential to streamline biological research and map cellular signaling. Discussions also branched into broader debates about scientific leadership, the role of commercial AI labs in medical research, and the long-term feasibility of simulating complex biological systems.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-10",
-      "attention": 322,
+      "attention": 323,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50838361",
-          "points": 265,
-          "comments": 41
+          "points": 323,
+          "comments": 56
         },
         {
           "source": "bluesky",
           "url": "https://bsky.app/profile/ebi.embl.org/post/3n4d2cevme224",
-          "points": 21
+          "points": 31
         },
         {
           "source": "bluesky",
           "url": "https://bsky.app/profile/pedrobeltrao.bsky.social/post/3n4d2wi5iwc2l",
-          "points": 19
+          "points": 22
         }
       ],
       "page": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
@@ -2042,7 +2427,7 @@
           "hn_url": "https://news.ycombinator.com/item?id=50840859",
           "date": "2026-12-10",
           "points": 97,
-          "comments": 157
+          "comments": 156
         }
       ],
       "official": {
@@ -2119,34 +2504,34 @@
         "date": "2026-12-09"
       },
       "found": "2026-12-11",
-      "summary": "Weight Space Labs announced Theta, a three-billion-parameter foundation model trained directly on the weights of 50,000 open-source neural networks. The model maps neural network weights into a latent space where networks can be embedded, reconstructed, compressed, and optimized through latent-space operations. For practitioners, this introduces a new method to analyze model lineage, compress existing architectures, and potentially streamline training processes.",
+      "summary": "Weight Space Labs introduced Theta, a 3B-parameter foundation model trained directly on 50,000 open-weight neural networks to treat network weights as a data modality. The model compresses networks into a smooth latent space where users can embed, reconstruct, refine, and optimize neural models more efficiently than traditional text-based weight editing. This approach aims to streamline how neural network training, adaptation, and storage are handled.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-11",
+        "status": "final",
+        "analyzed": "2026-12-17",
         "window": [
           "2026-12-09",
-          "2026-12-10"
+          "2026-12-15"
         ],
-        "collected": 286,
+        "collected": 374,
         "sent": 120,
-        "labeled": 97,
-        "off_topic": 23,
+        "labeled": 81,
+        "off_topic": 39,
         "by_source": {
-          "bluesky": 15,
-          "hn": 82
+          "bluesky": 14,
+          "hn": 67
         },
         "counts": {
-          "positive": 25,
-          "negative": 10,
-          "mixed": 62
+          "positive": 19,
+          "negative": 8,
+          "mixed": 54
         },
         "shares": {
-          "positive": 0.2577,
-          "negative": 0.1031,
-          "mixed": 0.6392
+          "positive": 0.2346,
+          "negative": 0.0988,
+          "mixed": 0.6667
         },
         "verdict": "Mostly positive",
-        "reaction_summary": "Commenters had mixed reactions, ranging from genuine fascination with treating model weights as a data modality to skepticism about its practical performance, lossy reconstruction, and limitations with larger architectures. Many users also became distracted by completely unrelated products sharing the same name.",
+        "reaction_summary": "Commenters focused heavily on the technical feasibility and implications of treating neural network weights as a data modality, discussing potential gains in training efficiency alongside skepticism about lossy reconstruction and cross-architecture generalization. Many users also expressed initial confusion or mixed up the announcement with unrelated platforms sharing the same name.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
@@ -2159,8 +2544,13 @@
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50823377",
-          "points": 596,
-          "comments": 197
+          "points": 606,
+          "comments": 212
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/quitte.dk/post/3n4cst67i2k2i",
+          "points": 47
         }
       ],
       "page": "https://weightspacelabs.ai/theta/"
@@ -2221,8 +2611,8 @@
           "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
           "hn_url": "https://news.ycombinator.com/item?id=50828791",
           "date": "2026-12-09",
-          "points": 265,
-          "comments": 283
+          "points": 268,
+          "comments": 284
         }
       ],
       "official": {
@@ -2230,58 +2620,58 @@
         "date": "2026-12-09"
       },
       "found": "2026-12-09",
-      "summary": "OpenAI published a report estimating the water consumption, electricity usage, and carbon emissions required to answer ChatGPT and Codex queries in July 2026. The data breaks down resources per prompt into median, average, and 90th percentile figures to show how different types of requests impact data center efficiency. The findings are intended to provide transparency on the environmental resource costs associated with running AI models.",
+      "summary": "OpenAI published a report detailing the electricity and water consumption required to answer ChatGPT and Codex queries in July 2026. The findings show that resource use varies significantly depending on the complexity of the query, contrasting typical daily tasks with high-demand workloads. The company hopes to provide transparency by breaking down median, average, and 90th-percentile figures for data center operations.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-11",
+        "status": "final",
+        "analyzed": "2026-12-17",
         "window": [
           "2026-12-09",
-          "2026-12-10"
+          "2026-12-15"
         ],
-        "collected": 377,
+        "collected": 494,
         "sent": 120,
-        "labeled": 113,
-        "off_topic": 7,
+        "labeled": 105,
+        "off_topic": 15,
         "by_source": {
-          "bluesky": 23,
-          "hn": 90
+          "bluesky": 33,
+          "hn": 72
         },
         "counts": {
-          "positive": 5,
-          "negative": 46,
-          "mixed": 62
+          "positive": 27,
+          "negative": 40,
+          "mixed": 38
         },
         "shares": {
-          "positive": 0.0442,
-          "negative": 0.4071,
-          "mixed": 0.5487
+          "positive": 0.2571,
+          "negative": 0.381,
+          "mixed": 0.3619
         },
-        "verdict": "Mostly negative",
-        "reaction_summary": "Commentators debated the environmental impact of data centers, comparing their resource consumption to other industries like agriculture and sports while raising concerns about local grid stability and the transparency of overall usage.",
+        "verdict": "Leaning negative",
+        "reaction_summary": "Commentators debated the environmental impact and utility costs of data centers, with many comparing the resource figures to household habits while others questioned the report's methodology and the omission of model training.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-09",
-      "attention": 265,
+      "attention": 268,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50828791",
-          "points": 259,
-          "comments": 277
+          "points": 268,
+          "comments": 284
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/implausibleblog.bsky.social/post/3n4aqn2hpys2d",
-          "points": 627
+          "url": "https://bsky.app/profile/subwayyum.bsky.social/post/3n4cvaqzndc26",
+          "points": 44
         },
         {
           "source": "bluesky",
           "url": "https://bsky.app/profile/larryneufeldsk.bsky.social/post/3n4d2xa6s4c2y",
-          "points": 29
+          "points": 30
         }
       ],
       "page": "https://openai.com/index/how-much-water-and-electricity-does-ai-use"
@@ -2373,8 +2763,8 @@
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
           "hn_url": "https://news.ycombinator.com/item?id=50830140",
           "date": "2026-12-09",
-          "points": 95,
-          "comments": 107
+          "points": 96,
+          "comments": 108
         }
       ],
       "official": {

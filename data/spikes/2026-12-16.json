@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-16",
+  "rule": {
+    "baseline_days": 14,
+    "min_baseline_days": 5,
+    "min_count": 10,
+    "ratio": 2.0,
+    "z": 3.0
+  },
+  "checked": {
+    "bubble": {
+      "baseline_days": 14,
+      "enough_history": true
+    },
+    "slop": {
+      "baseline_days": 14,
+      "enough_history": true
+    }
+  },
+  "spikes": [
+    {
+      "field": "framing",
+      "label": "utopia",
+      "count": 39,
+      "baseline_mean": 15.69,
+      "baseline_stdev": 5.63,
+      "ratio": 2.49,
+      "module": "bubble",
+      "links": [
+        {
+          "url": "https://bsky.app/profile/whstancil.bsky.social/post/3n4syjuxt6c22",
+          "source": "bluesky",
+          "score": 580
+        },
+        {
+          "url": "https://bsky.app/profile/stephangeering.bsky.social/post/3n4s27atxp22h",
+          "source": "bluesky",
+          "score": 16
+        },
+        {
+          "url": "https://bsky.app/profile/girl.northsky.social/post/3n4r2by7ttc27",
+          "source": "bluesky",
+          "score": 7
+        },
+        {
+          "url": "https://bsky.app/profile/anlomedad.bsky.social/post/3n4rygvgar22r",
+          "source": "bluesky",
+          "score": 1
+        },
+        {
+          "url": "https://bsky.app/profile/ankitsethy.bsky.social/post/3n4rc56ui3s2f",
+          "source": "bluesky",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "field": "stance",
+      "label": "joke",
+      "count": 46,
+      "baseline_mean": 20.46,
+      "baseline_stdev": 5.36,
+      "ratio": 2.25,
+      "module": "bubble",
+      "links": [
+        {
+          "url": "https://bsky.app/profile/todepond.com/post/3n4ri2jpluc2v",
+          "source": "bluesky",
+          "score": 105
+        },
+        {
+          "url": "https://bsky.app/profile/danhon.com/post/3n4r72whhzk24",
+          "source": "bluesky",
+          "score": 31
+        },
+        {
+          "url": "https://bsky.app/profile/astrra.space/post/3n4resohm2c2n",
+          "source": "bluesky",
+          "score": 25
+        },
+        {
+          "url": "https://bsky.app/profile/eriskii.net/post/3n4skrm2ld22n",
+          "source": "bluesky",
+          "score": 21
+        },
+        {
+          "url": "https://bsky.app/profile/danhon.com/post/3n4rcxxowps24",
+          "source": "bluesky",
+          "score": 10
+        }
+      ]
+    }
+  ]
+}
