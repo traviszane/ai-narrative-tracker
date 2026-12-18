@@ -1,6 +1,245 @@
 {
-  "updated": "2026-12-17T15:32:28+00:00",
+  "updated": "2026-12-18T14:49:16+00:00",
   "launches": {
+    "openai-global-post-election-report": {
+      "id": "openai-global-post-election-report",
+      "company": "OpenAI",
+      "name": "Global post-election report",
+      "kind": "research",
+      "keywords": [
+        "Global post-election report"
+      ],
+      "members": [
+        {
+          "id": "feed:https://openai.com/index/global-post-election-report",
+          "source": "feed",
+          "url": "https://openai.com/index/global-post-election-report",
+          "hn_url": null,
+          "date": "2026-12-17",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/global-post-election-report",
+        "date": "2026-12-17"
+      },
+      "found": "2026-12-18",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-17",
+      "attention": 0,
+      "listed": false
+    },
+    "mistral-mistral-5-nano-and-flash-model-release": {
+      "id": "mistral-mistral-5-nano-and-flash-model-release",
+      "company": "Mistral",
+      "name": "Mistral 5 Nano and Flash model release",
+      "kind": "model",
+      "keywords": [
+        "Mistral 5 Nano",
+        "Mistral 5 Flash"
+      ],
+      "members": [
+        {
+          "id": "hn:50940325",
+          "source": "hn",
+          "url": "https://mistral.ai/news/mistral-5/",
+          "hn_url": "https://news.ycombinator.com/item?id=50940325",
+          "date": "2026-12-17",
+          "points": 1512,
+          "comments": 300
+        },
+        {
+          "id": "hn:50937919",
+          "source": "hn",
+          "url": "https://huggingnews.com/ai/mistral-ai-releases-mistral-5-flash-and-nano-models-with-1m-context-wind-ad8fdff7",
+          "hn_url": "https://news.ycombinator.com/item?id=50937919",
+          "date": "2026-12-17",
+          "points": 309,
+          "comments": 9
+        },
+        {
+          "id": "hn:50939643",
+          "source": "hn",
+          "url": "https://docs.mistral.ai/models/mistral-5-flash",
+          "hn_url": "https://news.ycombinator.com/item?id=50939643",
+          "date": "2026-12-17",
+          "points": 83,
+          "comments": 10
+        },
+        {
+          "id": "hn:50937281",
+          "source": "hn",
+          "url": "https://twitter.com/MistralAI/status/2133584867233268201",
+          "hn_url": "https://news.ycombinator.com/item?id=50937281",
+          "date": "2026-12-17",
+          "points": 134,
+          "comments": 26
+        }
+      ],
+      "official": {
+        "url": "https://mistral.ai/news/mistral-5/",
+        "date": "2026-12-17"
+      },
+      "found": "2026-12-18",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-17",
+      "attention": 2035,
+      "listed": true
+    },
+    "google-litert-accelerators-for-gemma-4": {
+      "id": "google-litert-accelerators-for-gemma-4",
+      "company": "Google",
+      "name": "LiteRT accelerators for Gemma 4",
+      "kind": "feature",
+      "keywords": [
+        "LiteRT"
+      ],
+      "members": [
+        {
+          "id": "hn:50944031",
+          "source": "hn",
+          "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/",
+          "hn_url": "https://news.ycombinator.com/item?id=50944031",
+          "date": "2026-12-17",
+          "points": 19,
+          "comments": 1
+        }
+      ],
+      "official": {
+        "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/",
+        "date": "2026-12-17"
+      },
+      "found": "2026-12-18",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-17",
+      "attention": 19,
+      "listed": false
+    },
+    "google-embeddinggemma-for-biomedicine": {
+      "id": "google-embeddinggemma-for-biomedicine",
+      "company": "Google",
+      "name": "EmbeddingGemma for Biomedicine",
+      "kind": "model",
+      "keywords": [
+        "EmbeddingGemma"
+      ],
+      "members": [
+        {
+          "id": "feed:https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed",
+          "source": "feed",
+          "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+          "hn_url": null,
+          "date": "2026-12-17",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+        "date": "2026-12-17"
+      },
+      "found": "2026-12-18",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-17",
+      "attention": 0,
+      "listed": false
+    },
+    "apple-relevance-gated-personalization-for-apple-music-search": {
+      "id": "apple-relevance-gated-personalization-for-apple-music-search",
+      "company": "Apple",
+      "name": "Relevance-Gated Personalization for Apple Music Search",
+      "kind": "research",
+      "keywords": [
+        "Relevance-Gated Personalization"
+      ],
+      "members": [
+        {
+          "id": "feed:https://machinelearning.apple.com/research/relevance-gated-personalization",
+          "source": "feed",
+          "url": "https://machinelearning.apple.com/research/relevance-gated-personalization",
+          "hn_url": null,
+          "date": "2026-12-17",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://machinelearning.apple.com/research/relevance-gated-personalization",
+        "date": "2026-12-17"
+      },
+      "found": "2026-12-18",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-17",
+      "attention": 0,
+      "listed": false
+    },
+    "apple-efficient-mixture-of-experts-with-speculative-decoding": {
+      "id": "apple-efficient-mixture-of-experts-with-speculative-decoding",
+      "company": "Apple",
+      "name": "Efficient Mixture-of-Experts with Speculative Decoding",
+      "kind": "research",
+      "keywords": [
+        "Expert Coactivation",
+        "Speculative Decoding"
+      ],
+      "members": [
+        {
+          "id": "feed:https://machinelearning.apple.com/research/efficient-mixture-experts-speculative-decoding",
+          "source": "feed",
+          "url": "https://machinelearning.apple.com/research/efficient-mixture-experts-speculative-decoding",
+          "hn_url": null,
+          "date": "2026-12-17",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://machinelearning.apple.com/research/efficient-mixture-experts-speculative-decoding",
+        "date": "2026-12-17"
+      },
+      "found": "2026-12-18",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-17",
+      "attention": 0,
+      "listed": false
+    },
+    "anthropic-claude-conjectures-research-release": {
+      "id": "anthropic-claude-conjectures-research-release",
+      "company": "Anthropic",
+      "name": "Claude Conjectures research release",
+      "kind": "research",
+      "keywords": [
+        "Claude Conjectures"
+      ],
+      "members": [
+        {
+          "id": "hn:50938868",
+          "source": "hn",
+          "url": "https://www.anthropic.com/conjectures",
+          "hn_url": "https://news.ycombinator.com/item?id=50938868",
+          "date": "2026-12-17",
+          "points": 634,
+          "comments": 300
+        }
+      ],
+      "official": {
+        "url": "https://www.anthropic.com/conjectures",
+        "date": "2026-12-17"
+      },
+      "found": "2026-12-18",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-17",
+      "attention": 634,
+      "listed": true
+    },
     "meta-muse-image-2-and-muse-video-2-features": {
       "id": "meta-muse-image-2-and-muse-video-2-features",
       "company": "Meta",
@@ -86,8 +325,8 @@
           "url": "https://dev.meta.ai/models/muse-ember",
           "hn_url": "https://news.ycombinator.com/item?id=50925648",
           "date": "2026-12-16",
-          "points": 214,
-          "comments": 85
+          "points": 226,
+          "comments": 91
         }
       ],
       "official": {
@@ -95,11 +334,56 @@
         "date": "2026-12-16"
       },
       "found": "2026-12-17",
-      "summary": null,
-      "analysis": null,
+      "summary": "Meta released Muse Ember 1.1, its smallest and most cost-efficient multimodal model designed for high-volume agentic workflows. It supports text, images, audio, and video inputs to handle tasks like coding subtasks, tool calls, and document extraction at scale. The model aims to provide fast, economical execution for developers and enterprise applications.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-18",
+        "window": [
+          "2026-12-16",
+          "2026-12-17"
+        ],
+        "collected": 102,
+        "sent": 102,
+        "labeled": 102,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 11,
+          "hn": 91
+        },
+        "counts": {
+          "positive": 30,
+          "negative": 19,
+          "mixed": 53
+        },
+        "shares": {
+          "positive": 0.2941,
+          "negative": 0.1863,
+          "mixed": 0.5196
+        },
+        "verdict": "Leaning positive",
+        "reaction_summary": "Users extensively discussed the model's speed, pricing, and performance in multi-agent coding workflows, often comparing it to competing models. While many praised its cost-efficiency and capability during testing, others expressed frustration over rate limits, account bans, and the lack of open weights.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
       "date": "2026-12-16",
-      "attention": 214,
-      "listed": true
+      "attention": 226,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50925648",
+          "points": 226,
+          "comments": 91
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/saintvibes.bsky.social/post/3n4rdwgxw7s2r",
+          "points": 6
+        }
+      ],
+      "page": "https://dev.meta.ai/models/muse-ember"
     },
     "google-gemini-titanium-frontier-cyber-defense-model": {
       "id": "google-gemini-titanium-frontier-cyber-defense-model",
@@ -134,7 +418,7 @@
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
           "hn_url": "https://news.ycombinator.com/item?id=50921547",
           "date": "2026-12-16",
-          "points": 728,
+          "points": 741,
           "comments": 300
         }
       ],
@@ -146,7 +430,7 @@
       "summary": null,
       "analysis": null,
       "date": "2026-12-16",
-      "attention": 728,
+      "attention": 741,
       "listed": true
     },
     "google-gemini-live-1-and-gemini-live-duplex-1": {
@@ -174,8 +458,8 @@
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
           "hn_url": "https://news.ycombinator.com/item?id=50925298",
           "date": "2026-12-16",
-          "points": 341,
-          "comments": 132
+          "points": 360,
+          "comments": 142
         }
       ],
       "official": {
@@ -183,11 +467,51 @@
         "date": "2026-12-16"
       },
       "found": "2026-12-17",
-      "summary": null,
-      "analysis": null,
+      "summary": "Google has announced Gemini Live 1 and Gemini Live Duplex 1, two new models designed for real-time audio and video conversation. Gemini Live Duplex 1 allows full-duplex interaction so users can see, listen, and talk simultaneously, while Gemini Live 1 upgrades the production engine for global scale. Users can access both models in Google AI Studio or use Gemini Live 1 in the mobile app.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-18",
+        "window": [
+          "2026-12-16",
+          "2026-12-17"
+        ],
+        "collected": 225,
+        "sent": 120,
+        "labeled": 120,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 43,
+          "hn": 77
+        },
+        "counts": {
+          "positive": 33,
+          "negative": 37,
+          "mixed": 50
+        },
+        "shares": {
+          "positive": 0.275,
+          "negative": 0.3083,
+          "mixed": 0.4167
+        },
+        "verdict": "Split",
+        "reaction_summary": "Commenters focused on confusing product naming conventions, API rate limits, and technical performance comparisons against competing models. Opinions were divided between excitement over full-duplex capabilities and skepticism regarding assistant behaviors and privacy concerns.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
       "date": "2026-12-16",
-      "attention": 340,
-      "listed": true
+      "attention": 360,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50925298",
+          "points": 360,
+          "comments": 142
+        }
+      ],
+      "page": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
     },
     "apple-photopeel-layer-decomposition-research": {
       "id": "apple-photopeel-layer-decomposition-research",
@@ -264,7 +588,7 @@
           "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
           "hn_url": "https://news.ycombinator.com/item?id=50907830",
           "date": "2026-12-16",
-          "points": 48,
+          "points": 50,
           "comments": 9
         }
       ],
@@ -307,7 +631,7 @@
         }
       },
       "date": "2026-12-16",
-      "attention": 48,
+      "attention": 50,
       "listed": true,
       "conversations": [
         {
@@ -375,8 +699,8 @@
           "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
           "hn_url": "https://news.ycombinator.com/item?id=50923471",
           "date": "2026-12-16",
-          "points": 47,
-          "comments": 63
+          "points": 48,
+          "comments": 66
         }
       ],
       "official": {
@@ -387,7 +711,7 @@
       "summary": null,
       "analysis": null,
       "date": "2026-12-16",
-      "attention": 47,
+      "attention": 48,
       "listed": true
     },
     "anthropic-advancing-the-model-hardware-standard-with-arm": {
@@ -436,7 +760,7 @@
           "hn_url": "https://news.ycombinator.com/item?id=50905922",
           "date": "2026-12-15",
           "points": 98,
-          "comments": 58
+          "comments": 55
         }
       ],
       "official": {
@@ -505,7 +829,7 @@
           "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
           "hn_url": "https://news.ycombinator.com/item?id=50906936",
           "date": "2026-12-15",
-          "points": 159,
+          "points": 160,
           "comments": 109
         }
       ],
@@ -548,7 +872,7 @@
         }
       },
       "date": "2026-12-15",
-      "attention": 159,
+      "attention": 160,
       "listed": true,
       "conversations": [
         {
@@ -589,8 +913,8 @@
           "url": "https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
           "hn_url": "https://news.ycombinator.com/item?id=50902382",
           "date": "2026-12-15",
-          "points": 175,
-          "comments": 179
+          "points": 176,
+          "comments": 182
         }
       ],
       "official": {
@@ -598,11 +922,67 @@
         "date": "2026-12-15"
       },
       "found": "2026-12-16",
-      "summary": null,
-      "analysis": null,
+      "summary": "OpenAI announced a proof for Beal's conjecture along with a machine-checked Lean proof. For users and researchers, this demonstrates an automated approach to solving long-standing mathematical problems using AI systems.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-18",
+        "window": [
+          "2026-12-15",
+          "2026-12-17"
+        ],
+        "collected": 221,
+        "sent": 120,
+        "labeled": 120,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 22,
+          "hn": 98
+        },
+        "counts": {
+          "positive": 20,
+          "negative": 12,
+          "mixed": 88
+        },
+        "shares": {
+          "positive": 0.1667,
+          "negative": 0.1,
+          "mixed": 0.7333
+        },
+        "verdict": "Leaning positive",
+        "reaction_summary": "Commenters focused heavily on the implications of automated machine-checked proofs for mathematics and the future role of human researchers, expressing a mix of awe, skepticism, and anxiety about rapid technological progress.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
       "date": "2026-12-15",
-      "attention": 266,
-      "listed": true
+      "attention": 267,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50902382",
+          "points": 176,
+          "comments": 182
+        },
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50905945",
+          "points": 91,
+          "comments": 5
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/richardelwes.bsky.social/post/3n4qhx5dths2g",
+          "points": 34
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/pekka.bsky.social/post/3n4pdxif6r22l",
+          "points": 27
+        }
+      ],
+      "page": null
     },
     "nubank-mcp-server-for-ai-agents": {
       "id": "nubank-mcp-server-for-ai-agents",
@@ -619,8 +999,8 @@
           "url": "https://nu-mcp.nubank.com.br/?lang=en",
           "hn_url": "https://news.ycombinator.com/item?id=50899739",
           "date": "2026-12-15",
-          "points": 132,
-          "comments": 64
+          "points": 133,
+          "comments": 66
         }
       ],
       "official": null,
@@ -659,7 +1039,7 @@
         }
       },
       "date": "2026-12-15",
-      "attention": 132,
+      "attention": 133,
       "listed": true,
       "conversations": [
         {
@@ -686,8 +1066,8 @@
           "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
           "hn_url": "https://news.ycombinator.com/item?id=50908817",
           "date": "2026-12-15",
-          "points": 129,
-          "comments": 132
+          "points": 131,
+          "comments": 113
         }
       ],
       "official": {
@@ -695,11 +1075,51 @@
         "date": "2026-12-15"
       },
       "found": "2026-12-16",
-      "summary": null,
-      "analysis": null,
+      "summary": "Google has announced Lyria 4, its newest music generation model designed to function as a collaborative studio partner. The tool allows users to map out structured song plans with timestamps before generating audio, build tracks around personal audio recordings, and perform targeted edits like section rewrites and stem swaps.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-18",
+        "window": [
+          "2026-12-15",
+          "2026-12-17"
+        ],
+        "collected": 265,
+        "sent": 120,
+        "labeled": 120,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 62,
+          "hn": 58
+        },
+        "counts": {
+          "positive": 27,
+          "negative": 16,
+          "mixed": 77
+        },
+        "shares": {
+          "positive": 0.225,
+          "negative": 0.1333,
+          "mixed": 0.6417
+        },
+        "verdict": "Leaning positive",
+        "reaction_summary": "People discussed the new architecture for structured song planning and section editing, while debating the broader artistic and ethical implications of generative AI in music.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
       "date": "2026-12-15",
-      "attention": 129,
-      "listed": true
+      "attention": 131,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50908817",
+          "points": 131,
+          "comments": 113
+        }
+      ],
+      "page": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
     },
     "google-google-flow-agent-preview": {
       "id": "google-google-flow-agent-preview",
@@ -746,7 +1166,7 @@
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
           "hn_url": "https://news.ycombinator.com/item?id=50911482",
           "date": "2026-12-15",
-          "points": 612,
+          "points": 616,
           "comments": 184
         }
       ],
@@ -789,7 +1209,7 @@
         }
       },
       "date": "2026-12-15",
-      "attention": 612,
+      "attention": 616,
       "listed": true,
       "conversations": [
         {
@@ -1511,8 +1931,8 @@
           "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
           "hn_url": "https://news.ycombinator.com/item?id=50857431",
           "date": "2026-12-11",
-          "points": 1740,
-          "comments": 994
+          "points": 1779,
+          "comments": 300
         },
         {
           "id": "hn:50859326",
@@ -1520,8 +1940,8 @@
           "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
           "hn_url": "https://news.ycombinator.com/item?id=50859326",
           "date": "2026-12-11",
-          "points": 520,
-          "comments": 242
+          "points": 531,
+          "comments": 244
         }
       ],
       "official": {
@@ -1606,8 +2026,8 @@
           "url": "https://developers.googleblog.com/whats-new-in-tensorflow-222/",
           "hn_url": "https://news.ycombinator.com/item?id=50860741",
           "date": "2026-12-11",
-          "points": 178,
-          "comments": 47
+          "points": 181,
+          "comments": 44
         }
       ],
       "official": {
@@ -1615,43 +2035,53 @@
         "date": "2026-12-11"
       },
       "found": "2026-12-12",
-      "summary": "Google released TensorFlow 2.22, introducing support for Python 3.14, NVIDIA tensorflow-cuda13 packages, cuDNN upgrades, and Intel oneDNN v3.14.1. The release maintains a focus on critical bug fixes and dependency updates while encouraging users to adopt alternative frameworks like Keras 3, JAX, and LiteRT for new generative AI and on-device workloads.",
+      "summary": "Google has released TensorFlow 2.22, bringing support for Python 3.14 alongside updated libraries for NVIDIA and Intel hardware. The developers announced that future updates will focus exclusively on security, critical bug fixes, and dependency maintenance. Users building new generative AI projects are encouraged to transition to alternative tools such as Keras 3, JAX, or LiteRT.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-12",
+        "status": "final",
+        "analyzed": "2026-12-18",
         "window": [
           "2026-12-11",
-          "2026-12-11"
+          "2026-12-17"
         ],
-        "collected": 1,
-        "sent": 1,
-        "labeled": 1,
+        "collected": 52,
+        "sent": 52,
+        "labeled": 52,
         "off_topic": 0,
         "by_source": {
-          "bluesky": 1
+          "bluesky": 8,
+          "hn": 44
         },
         "counts": {
-          "positive": 0,
-          "negative": 1,
-          "mixed": 0
+          "positive": 6,
+          "negative": 16,
+          "mixed": 30
         },
-        "shares": null,
-        "verdict": null,
-        "reaction_summary": null,
+        "shares": {
+          "positive": 0.1154,
+          "negative": 0.3077,
+          "mixed": 0.5769
+        },
+        "verdict": "Mostly negative",
+        "reaction_summary": "Commenters largely discussed the platform's shift toward maintenance status and compared its historical design choices and ecosystem challenges with competing frameworks like PyTorch.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-11",
-      "attention": 178,
+      "attention": 181,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50860741",
-          "points": 175,
-          "comments": 43
+          "points": 181,
+          "comments": 44
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/alternativeto.net/post/3n4n5nuy3yx2i",
+          "points": 10
         }
       ],
       "page": "https://developers.googleblog.com/whats-new-in-tensorflow-222/"
@@ -1690,8 +2120,8 @@
           "url": "https://www.anthropic.com/news/risk-report-updates",
           "hn_url": "https://news.ycombinator.com/item?id=50850547",
           "date": "2026-12-11",
-          "points": 126,
-          "comments": 110
+          "points": 127,
+          "comments": 112
         },
         {
           "id": "hn:50846449",
@@ -1699,7 +2129,7 @@
           "url": "https://www.anthropic.com/research/working-papers/2026-04",
           "hn_url": "https://news.ycombinator.com/item?id=50846449",
           "date": "2026-12-10",
-          "points": 18,
+          "points": 19,
           "comments": 2
         }
       ],
@@ -1708,65 +2138,65 @@
         "date": "2026-12-11"
       },
       "found": "2026-12-11",
-      "summary": "Anthropic published updates to its August 2026 Risk Report, revising its assessments on AI alignment and automated R&D based on newer internal models. The company now rates catastrophic risk from misalignment as low but increasing, while the risk from automated AI research and development is classified as uncertain due to security limits and advancing model capabilities. To address these risks, Anthropic announced plans to pace frontier model development, delay pretraining, and invest further in model-weight security and rigorous internal evaluations.",
+      "summary": "Anthropic released updates to its Risk Report, adjusting its assessments on catastrophic risks regarding AI alignment and automated research and development. The company reports that misalignment risk is now considered low but has increased due to more capable models, while automated R&D risk has shifted from low to uncertain because models are beginning to produce production-ready improvements and security remains vulnerable to sophisticated actors. To mitigate these risks, Anthropic is pausing pretraining for its next frontier model until January while enhancing security and alignment measures.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-12",
+        "status": "final",
+        "analyzed": "2026-12-18",
         "window": [
           "2026-12-11",
-          "2026-12-11"
+          "2026-12-17"
         ],
-        "collected": 447,
+        "collected": 493,
         "sent": 120,
-        "labeled": 69,
-        "off_topic": 51,
+        "labeled": 62,
+        "off_topic": 58,
         "by_source": {
           "bluesky": 9,
-          "hn": 60
+          "hn": 53
         },
         "counts": {
           "positive": 1,
-          "negative": 18,
-          "mixed": 50
+          "negative": 13,
+          "mixed": 48
         },
         "shares": {
-          "positive": 0.0145,
-          "negative": 0.2609,
-          "mixed": 0.7246
+          "positive": 0.0161,
+          "negative": 0.2097,
+          "mixed": 0.7742
         },
         "verdict": "Mostly negative",
-        "reaction_summary": "Commenters expressed a range of skepticism, viewing the reports as clever marketing or preposterously vague hype designed to influence regulation. Others debated the technical realities of recursive self-improvement, alignment vulnerabilities, and the broader safety implications of deploying advanced systems.",
+        "reaction_summary": "Commentators expressed skepticism regarding the motives behind the risk disclosures, viewing them as potential marketing ploys or regulatory maneuvers to favor monopolies, while others voiced anxiety over the accelerating capabilities and safety implications of advanced AI systems.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-11",
-      "attention": 395,
+      "attention": 397,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50847451",
-          "points": 246,
-          "comments": 180
+          "points": 251,
+          "comments": 187
         },
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50850547",
-          "points": 120,
-          "comments": 105
+          "points": 127,
+          "comments": 112
         },
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50846449",
-          "points": 18,
+          "points": 19,
           "comments": 2
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/anthropicai.xmirror.bot/post/3n4e5s2kx7f23",
-          "points": 10
+          "url": "https://bsky.app/profile/timfduffy.com/post/3n4nvggo3dc2g",
+          "points": 7
         }
       ],
       "page": "https://www.anthropic.com/news/risk-report-updates"
@@ -1900,53 +2330,53 @@
         "date": "2026-12-10"
       },
       "found": "2026-12-11",
-      "summary": "Meta released the Universal Brain Model, an open-weights foundation model that acts as a shared encoder for five different brain-recording devices including EEG, MEG, iEEG, fMRI, and fNIRS. Pretrained on 113,000 hours of public recordings by reconstructing masked signals and predicting stimuli, it adapts to 74 benchmark tasks across multiple domains. For researchers and developers, the release provides model checkpoints, code, and tutorials to process brain recordings and evaluate neural data representations.",
+      "summary": "Meta released the Universal Brain Model, a single open-weight foundation model designed to process and combine recordings from five different brain-sensing devices including EEG, MEG, iEEG, fMRI, and fNIRS. Pretrained on over 113,000 hours of data, the model achieves strong performance across 74 diverse benchmark tasks. The release provides researchers with code, weights, and tutorials to facilitate neural data analysis and decoding tasks.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-11",
+        "status": "final",
+        "analyzed": "2026-12-18",
         "window": [
           "2026-12-10",
-          "2026-12-10"
+          "2026-12-16"
         ],
-        "collected": 231,
+        "collected": 244,
         "sent": 120,
         "labeled": 119,
         "off_topic": 1,
         "by_source": {
-          "bluesky": 8,
-          "hn": 111
+          "bluesky": 11,
+          "hn": 108
         },
         "counts": {
-          "positive": 14,
-          "negative": 51,
-          "mixed": 54
+          "positive": 16,
+          "negative": 48,
+          "mixed": 55
         },
         "shares": {
-          "positive": 0.1176,
-          "negative": 0.4286,
-          "mixed": 0.4538
+          "positive": 0.1345,
+          "negative": 0.4034,
+          "mixed": 0.4622
         },
         "verdict": "Mostly negative",
-        "reaction_summary": "Commenters expressed a mix of technical curiosity and deep apprehension regarding neural data collection, corporate surveillance, and dystopian implications. While some neuroscientists and developers discussed the model's architecture and practical applications as a feature extractor, many users worried about potential privacy violations, targeted advertising based on cognitive states, and the broader societal risks of brain-computer interfaces.",
+        "reaction_summary": "Commenters expressed deep unease regarding the privacy implications, corporate governance, and potential for abuse of brain-decoding technology, while technical observers debated the practical capabilities and physical limitations of reading brain signals.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-10",
-      "attention": 338,
+      "attention": 339,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50832741",
-          "points": 329,
-          "comments": 218
+          "points": 339,
+          "comments": 225
         },
         {
           "source": "bluesky",
           "url": "https://bsky.app/profile/jeanremiking.bsky.social/post/3n4cw6dpdrc2u",
-          "points": 83
+          "points": 109
         }
       ],
       "page": "https://github.com/facebookresearch/universal-brain"
@@ -2165,48 +2595,53 @@
         "date": "2026-12-10"
       },
       "found": "2026-12-11",
-      "summary": "Google announced the Gemini Transcribe 1 and Gemini Transcribe Live 1 models for speech-to-text processing. The batch model supports pre-recorded audio up to eight hours long with word-level timestamps, while the live model is designed for real-time streaming and noisy phone calls.",
+      "summary": "Google has launched Gemini Transcribe 1 and Gemini Transcribe Live 1, two new speech-to-text models designed for pre-recorded audio and real-time streaming workflows. The models offer higher accuracy across dozens of languages, handle background noise on phone calls, and support custom vocabulary along with long-form transcriptions.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-11",
+        "status": "final",
+        "analyzed": "2026-12-18",
         "window": [
           "2026-12-10",
-          "2026-12-10"
+          "2026-12-16"
         ],
-        "collected": 237,
+        "collected": 372,
         "sent": 120,
-        "labeled": 119,
-        "off_topic": 1,
+        "labeled": 117,
+        "off_topic": 3,
         "by_source": {
-          "bluesky": 11,
-          "hn": 108
+          "bluesky": 22,
+          "hn": 95
         },
         "counts": {
-          "positive": 31,
-          "negative": 32,
-          "mixed": 56
+          "positive": 47,
+          "negative": 26,
+          "mixed": 44
         },
         "shares": {
-          "positive": 0.2605,
-          "negative": 0.2689,
-          "mixed": 0.4706
+          "positive": 0.4017,
+          "negative": 0.2222,
+          "mixed": 0.3761
         },
-        "verdict": "Split",
-        "reaction_summary": "People discussed performance benchmarks, pricing, and latency compared to open source alternatives, while raising privacy concerns about pervasive conversation recording.",
+        "verdict": "Leaning positive",
+        "reaction_summary": "Commentators discussed pricing details, performance benchmarks, and alternative transcription tools while expressing concerns about the implications of pervasive audio recording and data privacy.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-10",
-      "attention": 587,
+      "attention": 591,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50841026",
-          "points": 403,
-          "comments": 224
+          "points": 591,
+          "comments": 300
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/alternativeto.net/post/3n4o3iqnw6a25",
+          "points": 6
         }
       ],
       "page": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
@@ -2435,15 +2870,15 @@
         "date": "2026-12-10"
       },
       "found": "2026-12-11",
-      "summary": "Anthropic published the results of a global preference survey gathering public feedback on artificial intelligence. The findings show that while users in higher-income regions primarily requested stronger safety measures, respondents in developing nations prioritized broader access and affordability. The report also highlights widespread public tension regarding economic outcomes and the protection of jobs, relationships, and creative fields.",
+      "summary": "Anthropic released the results of a global preference survey examining how people view artificial intelligence, safety, and access. The findings show that while higher-income regions prioritized safer AI development, lower-income regions focused primarily on better access and affordability.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-11",
+        "status": "final",
+        "analyzed": "2026-12-18",
         "window": [
           "2026-12-10",
-          "2026-12-10"
+          "2026-12-16"
         ],
-        "collected": 136,
+        "collected": 156,
         "sent": 120,
         "labeled": 120,
         "off_topic": 0,
@@ -2451,17 +2886,17 @@
           "hn": 120
         },
         "counts": {
-          "positive": 5,
-          "negative": 48,
-          "mixed": 67
+          "positive": 9,
+          "negative": 45,
+          "mixed": 66
         },
         "shares": {
-          "positive": 0.0417,
-          "negative": 0.4,
-          "mixed": 0.5583
+          "positive": 0.075,
+          "negative": 0.375,
+          "mixed": 0.55
         },
         "verdict": "Mostly negative",
-        "reaction_summary": "Commenters reacted with heavy skepticism toward the company's motives, viewing the survey as a polished public relations campaign. Many expressed deep unease over dystopian user responses and argued that the findings served to push a regulatory agenda.",
+        "reaction_summary": "Commenters expressed widespread skepticism toward the findings, arguing that the report functions primarily as corporate public relations or fear-mongering to push for heavy regulation. Many focused on the unsettling user quotes and the broader socioeconomic impacts, such as job security and personal dependency on technology.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
@@ -2474,8 +2909,8 @@
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50840859",
-          "points": 87,
-          "comments": 137
+          "points": 97,
+          "comments": 156
         }
       ],
       "page": "https://institute.anthropic.com/your-thoughts-on-ai/"
@@ -2772,48 +3207,48 @@
         "date": "2026-12-09"
       },
       "found": "2026-12-09",
-      "summary": "Google launched a 30-day pilot allowing personal Google AI Ultra subscribers to use Gemini 4 models within specific third-party coding agents. Subscribers receive a separate monthly allowance for these apps through January 9, 2027, without impacting their existing Google Antigravity or Gemini app limits.",
+      "summary": "Google has launched a pilot program allowing Google AI Ultra subscribers to use Gemini 4 models directly inside several third-party coding agents. Subscribers receive a separate monthly allowance for these apps through January 9, 2027, without impacting their existing usage limits in official Google applications.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-11",
+        "status": "final",
+        "analyzed": "2026-12-18",
         "window": [
           "2026-12-09",
-          "2026-12-10"
+          "2026-12-15"
         ],
-        "collected": 136,
+        "collected": 158,
         "sent": 120,
-        "labeled": 120,
-        "off_topic": 0,
+        "labeled": 117,
+        "off_topic": 3,
         "by_source": {
-          "bluesky": 30,
-          "hn": 90
+          "bluesky": 36,
+          "hn": 81
         },
         "counts": {
-          "positive": 18,
-          "negative": 24,
-          "mixed": 78
+          "positive": 32,
+          "negative": 21,
+          "mixed": 64
         },
         "shares": {
-          "positive": 0.15,
-          "negative": 0.2,
-          "mixed": 0.65
+          "positive": 0.2735,
+          "negative": 0.1795,
+          "mixed": 0.547
         },
-        "verdict": "Leaning negative",
-        "reaction_summary": "People debated the restrictions and short timeframe of the pilot, with some expressing frustration over rigid terms of service and others appreciating the ability to use preferred developer tools.",
+        "verdict": "Leaning positive",
+        "reaction_summary": "Commenters expressed mixed feelings, welcoming the flexibility to use preferred coding tools without extra fees while criticizing the restrictions, lack of a usage meter, and the temporary nature of the pilot.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-09",
-      "attention": 95,
+      "attention": 96,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50830140",
-          "points": 94,
-          "comments": 102
+          "points": 96,
+          "comments": 108
         }
       ],
       "page": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"

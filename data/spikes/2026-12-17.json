@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-17",
+  "rule": {
+    "baseline_days": 14,
+    "min_baseline_days": 5,
+    "min_count": 10,
+    "ratio": 2.0,
+    "z": 3.0
+  },
+  "checked": {
+    "bubble": {
+      "baseline_days": 14,
+      "enough_history": true
+    },
+    "slop": {
+      "baseline_days": 14,
+      "enough_history": true
+    }
+  },
+  "spikes": [
+    {
+      "field": "framing",
+      "label": "utopia",
+      "count": 16,
+      "baseline_mean": 3.57,
+      "baseline_stdev": 1.95,
+      "ratio": 4.48,
+      "module": "slop",
+      "links": [
+        {
+          "url": "https://bsky.app/profile/amberying.com/post/3n4vbuhfsls22",
+          "source": "bluesky",
+          "score": 148
+        },
+        {
+          "url": "https://bsky.app/profile/arrianna-planey.bsky.social/post/3n4vj3sedls2d",
+          "source": "bluesky",
+          "score": 24
+        },
+        {
+          "url": "https://bsky.app/profile/theoraclescut.bsky.social/post/3n4veqlvgyw2y",
+          "source": "bluesky",
+          "score": 2
+        },
+        {
+          "url": "https://bsky.app/profile/ai-news.at.thenote.app/post/3n4vobu35rs2r",
+          "source": "bluesky",
+          "score": 1
+        },
+        {
+          "url": "https://bsky.app/profile/brainaddiction.bsky.social/post/3n4vhqvqa7q2x",
+          "source": "bluesky",
+          "score": 1
+        }
+      ]
+    }
+  ]
+}

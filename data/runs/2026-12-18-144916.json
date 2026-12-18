@@ -1,0 +1,157 @@
+{
+  "run_date": "2026-12-18",
+  "days": [
+    "2026-12-17"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-12-18T14:49:16+00:00",
+  "gemini_requests": 112,
+  "request_cap": 200,
+  "daily_cap": 200,
+  "used_today_before_run": 0,
+  "classification": {
+    "batches_ok": 17,
+    "batches_failed": 5,
+    "stopped": null,
+    "errors": [
+      "slop/2026-12-17: rate limited after retries",
+      "bubble/2026-12-17: rate limited after retries",
+      "bubble/2026-12-17: rate limited after retries",
+      "slop/2026-12-17: rate limited after retries",
+      "slop/2026-12-17: rate limited after retries"
+    ]
+  },
+  "sources": {
+    "bluesky": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    },
+    "gdelt": {
+      "status": "partial",
+      "ok_queries": 7,
+      "errors": [
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429"
+      ],
+      "error_count": 5
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [
+    {
+      "key": "bubble/2026-12-17",
+      "collected": 360,
+      "sampled": 360,
+      "classified": 260,
+      "off_topic": 13,
+      "by_source": {
+        "bluesky": 323,
+        "hn": 37
+      }
+    },
+    {
+      "key": "slop/2026-12-17",
+      "collected": 653,
+      "sampled": 653,
+      "classified": 503,
+      "off_topic": 1,
+      "by_source": {
+        "bluesky": 533,
+        "gdelt": 1,
+        "hn": 119
+      }
+    }
+  ],
+  "off_topic_rate": {
+    "bluesky": {
+      "labeled": 656,
+      "off_topic": 14,
+      "rate": 0.0213
+    },
+    "gdelt": {
+      "labeled": 1,
+      "off_topic": 0,
+      "rate": 0.0
+    },
+    "hn": {
+      "labeled": 106,
+      "off_topic": 0,
+      "rate": 0.0
+    }
+  },
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-12-17.json"
+  ],
+  "mood": {
+    "sample_size": 40,
+    "days": [
+      {
+        "date": "2026-12-17",
+        "sample_size": 40,
+        "total_items": 389,
+        "doom_share": 0.0617,
+        "utopia_share": 0.0334,
+        "doom_utopia_balance": 0.0283
+      }
+    ],
+    "queued": [],
+    "requests": 13,
+    "batches_failed": 0,
+    "stopped": null,
+    "kept_previous": []
+  },
+  "launches": {
+    "errors": {},
+    "candidates": 41,
+    "stories": 174,
+    "feed_posts": 36,
+    "triage": {
+      "requests": 2,
+      "failed": 0,
+      "stopped": null
+    },
+    "changed": [
+      "anthropic-claude-conjectures-research-release",
+      "apple-efficient-mixture-of-experts-with-speculative-decoding",
+      "apple-relevance-gated-personalization-for-apple-music-search",
+      "google-embeddinggemma-for-biomedicine",
+      "google-litert-accelerators-for-gemma-4",
+      "mistral-mistral-5-nano-and-flash-model-release",
+      "openai-global-post-election-report"
+    ],
+    "listed": 68,
+    "analyzed": [
+      "google-gemini-transcribe-1-speech-recognition-model (final)",
+      "anthropic-risk-report-alignment-and-r-d-updates (final)",
+      "google-gemini-live-1-and-gemini-live-duplex-1 (early)",
+      "meta-universal-brain-model-open-weights-release (final)",
+      "openai-beal-s-conjecture-proof (early)",
+      "meta-muse-ember-1-1-model-release (early)",
+      "google-tensorflow-2-22-release (final)",
+      "google-lyria-4-music-generation (early)",
+      "anthropic-anthropic-public-ai-preference-survey-results (final)",
+      "google-google-ai-ultra-plan-in-eligible-coding-agents (final)"
+    ],
+    "analysis_failed": [
+      "openai-gpt-6-3-astra-model-release",
+      "mistral-mistral-5-nano-and-flash-model-release",
+      "google-gemini-titanium-frontier-cyber-defense-model",
+      "anthropic-claude-conjectures-research-release",
+      "anthropic-explore-claude-artifacts-app-store",
+      "anthropic-anthropic-economic-index-report-undercurrents"
+    ],
+    "stopped": null,
+    "requests": 50
+  }
+}
