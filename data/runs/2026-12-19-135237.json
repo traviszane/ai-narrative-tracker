@@ -1,0 +1,143 @@
+{
+  "run_date": "2026-12-19",
+  "days": [
+    "2026-12-18"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-12-19T13:52:37+00:00",
+  "gemini_requests": 50,
+  "request_cap": 200,
+  "daily_cap": 200,
+  "used_today_before_run": 0,
+  "classification": {
+    "batches_ok": 21,
+    "batches_failed": 0,
+    "stopped": null,
+    "errors": []
+  },
+  "sources": {
+    "bluesky": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    },
+    "gdelt": {
+      "status": "partial",
+      "ok_queries": 7,
+      "errors": [
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429"
+      ],
+      "error_count": 5
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [
+    {
+      "key": "bubble/2026-12-18",
+      "collected": 379,
+      "sampled": 379,
+      "classified": 379,
+      "off_topic": 10,
+      "by_source": {
+        "bluesky": 352,
+        "hn": 27
+      }
+    },
+    {
+      "key": "slop/2026-12-18",
+      "collected": 637,
+      "sampled": 637,
+      "classified": 637,
+      "off_topic": 3,
+      "by_source": {
+        "bluesky": 550,
+        "hn": 87
+      }
+    }
+  ],
+  "off_topic_rate": {
+    "bluesky": {
+      "labeled": 902,
+      "off_topic": 13,
+      "rate": 0.0144
+    },
+    "hn": {
+      "labeled": 114,
+      "off_topic": 0,
+      "rate": 0.0
+    }
+  },
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-12-18.json"
+  ],
+  "mood": {
+    "sample_size": 40,
+    "days": [
+      {
+        "date": "2026-12-18",
+        "sample_size": 40,
+        "total_items": 393,
+        "doom_share": 0.056,
+        "utopia_share": 0.0204,
+        "doom_utopia_balance": 0.0356
+      }
+    ],
+    "queued": [],
+    "requests": 8,
+    "batches_failed": 0,
+    "stopped": null,
+    "kept_previous": []
+  },
+  "launches": {
+    "errors": {},
+    "candidates": 52,
+    "stories": 192,
+    "feed_posts": 33,
+    "triage": {
+      "requests": 3,
+      "failed": 1,
+      "stopped": null
+    },
+    "changed": [
+      "anthropic-expanding-safeguards-on-ai-research",
+      "anthropic-rattle-programming-language-release",
+      "apple-scaling-laws-for-speech-only-language-models",
+      "google-gemini-helium-model-and-documentation",
+      "meta-muse-glimmer-1-5-release",
+      "openai-faster-inference-partnership-with-etched",
+      "openai-gpt-live-1-2-full-duplex-video-release",
+      "openai-measuring-human-oversight-of-agent-mediated-ai-resear"
+    ],
+    "listed": 72,
+    "analyzed": [
+      "openai-gpt-6-3-astra-model-release (final)",
+      "mistral-mistral-5-nano-and-flash-model-release (early)",
+      "anthropic-rattle-programming-language-release (early)",
+      "google-gemini-helium-model-and-documentation (early)",
+      "google-gemini-titanium-frontier-cyber-defense-model (early)",
+      "anthropic-claude-conjectures-research-release (early)",
+      "meta-muse-glimmer-1-5-release (early)",
+      "openai-the-abc-conjecture-proof (final)",
+      "openai-gpt-live-1-2-full-duplex-video-release (early)",
+      "anthropic-explore-claude-artifacts-app-store (final)",
+      "openai-schanuel-s-conjecture-proof (final)",
+      "anthropic-claude-ultra-plan-price-adjustment (final)",
+      "openai-algebraic-independence-of-odd-zeta-values (final)",
+      "anthropic-anthropic-economic-index-report-undercurrents (early)"
+    ],
+    "analysis_failed": [],
+    "stopped": null,
+    "requests": 20
+  }
+}

@@ -1,6 +1,484 @@
 {
-  "updated": "2026-12-18T14:49:16+00:00",
+  "updated": "2026-12-19T13:52:37+00:00",
   "launches": {
+    "anthropic-expanding-safeguards-on-ai-research": {
+      "id": "anthropic-expanding-safeguards-on-ai-research",
+      "company": "Anthropic",
+      "name": "Expanding safeguards on AI research",
+      "kind": "other",
+      "keywords": [
+        "AI research safeguards"
+      ],
+      "members": [
+        {
+          "id": "feed:https://anthropic.com/news/expanding-safeguards-ai-research",
+          "source": "feed",
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "hn_url": null,
+          "date": "2026-12-19",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+        "date": "2026-12-19"
+      },
+      "found": "2026-12-19",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-19",
+      "attention": 0,
+      "listed": false
+    },
+    "openai-measuring-human-oversight-of-agent-mediated-ai-resear": {
+      "id": "openai-measuring-human-oversight-of-agent-mediated-ai-resear",
+      "company": "OpenAI",
+      "name": "Measuring human oversight of agent-mediated AI research",
+      "kind": "research",
+      "keywords": [
+        "human oversight",
+        "agent-mediated AI research"
+      ],
+      "members": [
+        {
+          "id": "feed:https://openai.com/index/human-oversight-of-ai-research",
+          "source": "feed",
+          "url": "https://openai.com/index/human-oversight-of-ai-research",
+          "hn_url": null,
+          "date": "2026-12-18",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/human-oversight-of-ai-research",
+        "date": "2026-12-18"
+      },
+      "found": "2026-12-19",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-18",
+      "attention": 0,
+      "listed": false
+    },
+    "openai-gpt-live-1-2-full-duplex-video-release": {
+      "id": "openai-gpt-live-1-2-full-duplex-video-release",
+      "company": "OpenAI",
+      "name": "GPT-Live-1.2 full-duplex video release",
+      "kind": "model",
+      "keywords": [
+        "GPT-Live-1.2"
+      ],
+      "members": [
+        {
+          "id": "hn:50953208",
+          "source": "hn",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+          "hn_url": "https://news.ycombinator.com/item?id=50953208",
+          "date": "2026-12-18",
+          "points": 454,
+          "comments": 201
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+        "date": "2026-12-18"
+      },
+      "found": "2026-12-19",
+      "summary": "OpenAI announced GPT-Live-1.2, a voice model featuring native full-duplex video capabilities that allows ChatGPT to listen, speak, and see simultaneously. The update is rolling out as the default voice model for paid subscription tiers across mobile and desktop, while also becoming available for developers through the API.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-19",
+        "window": [
+          "2026-12-18",
+          "2026-12-18"
+        ],
+        "collected": 232,
+        "sent": 120,
+        "labeled": 118,
+        "off_topic": 2,
+        "by_source": {
+          "bluesky": 39,
+          "hn": 79
+        },
+        "counts": {
+          "positive": 29,
+          "negative": 24,
+          "mixed": 65
+        },
+        "shares": {
+          "positive": 0.2458,
+          "negative": 0.2034,
+          "mixed": 0.5508
+        },
+        "verdict": "Split",
+        "reaction_summary": "Commenters focused heavily on the practical applications and technical implications of real-time video processing, discussing potential use cases in gaming and daily tasks while debating the marketing choices and limitations of multimodal AI features.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-18",
+      "attention": 454,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50953208",
+          "points": 454,
+          "comments": 201
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/timkellogg.me/post/3n4xl75r5qc2g",
+          "points": 38
+        }
+      ],
+      "page": "https://openai.com/index/introducing-gpt-live-1-2/"
+    },
+    "openai-faster-inference-partnership-with-etched": {
+      "id": "openai-faster-inference-partnership-with-etched",
+      "company": "OpenAI",
+      "name": "Faster inference partnership with Etched",
+      "kind": "other",
+      "keywords": [
+        "Etched inference"
+      ],
+      "members": [
+        {
+          "id": "feed:https://openai.com/index/faster-inference-with-etched",
+          "source": "feed",
+          "url": "https://openai.com/index/faster-inference-with-etched",
+          "hn_url": null,
+          "date": "2026-12-18",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/faster-inference-with-etched",
+        "date": "2026-12-18"
+      },
+      "found": "2026-12-19",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-18",
+      "attention": 0,
+      "listed": false
+    },
+    "meta-muse-glimmer-1-5-release": {
+      "id": "meta-muse-glimmer-1-5-release",
+      "company": "Meta",
+      "name": "Muse Glimmer 1.5 release",
+      "kind": "model",
+      "keywords": [
+        "Muse Glimmer 1.5",
+        "Glimmer 1.5 30B"
+      ],
+      "members": [
+        {
+          "id": "hn:50957517",
+          "source": "hn",
+          "url": "https://dev.meta.ai/models/muse-glimmer",
+          "hn_url": "https://news.ycombinator.com/item?id=50957517",
+          "date": "2026-12-18",
+          "points": 620,
+          "comments": 172
+        },
+        {
+          "id": "hn:50957324",
+          "source": "hn",
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "hn_url": "https://news.ycombinator.com/item?id=50957324",
+          "date": "2026-12-18",
+          "points": 33,
+          "comments": 6
+        }
+      ],
+      "official": {
+        "url": "https://dev.meta.ai/models/muse-glimmer",
+        "date": "2026-12-18"
+      },
+      "found": "2026-12-19",
+      "summary": "Meta released Muse Glimmer 1.5, a thirty-billion-parameter open-weights multimodal language model built for local execution on consumer hardware. The model is designed to support long context windows and agentic coding workflows while running efficiently on single GPUs and compatible Macs. Users can download the weights under the Apache 2.0 license for deployment and fine-tuning.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-19",
+        "window": [
+          "2026-12-18",
+          "2026-12-18"
+        ],
+        "collected": 87,
+        "sent": 87,
+        "labeled": 87,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 15,
+          "hn": 72
+        },
+        "counts": {
+          "positive": 28,
+          "negative": 6,
+          "mixed": 53
+        },
+        "shares": {
+          "positive": 0.3218,
+          "negative": 0.069,
+          "mixed": 0.6092
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "Users expressed strong enthusiasm for the new model's efficiency, context handling, and coding capabilities, while discussing the hardware and memory requirements needed to run it locally.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-18",
+      "attention": 653,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50957517",
+          "points": 620,
+          "comments": 172
+        },
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50957324",
+          "points": 33,
+          "comments": 6
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/timkellogg.me/post/3n4xygz5b5k2g",
+          "points": 74
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/unsloth.ai/post/3n4y3bnjgfs2e",
+          "points": 35
+        }
+      ],
+      "page": "https://dev.meta.ai/models/muse-glimmer"
+    },
+    "google-gemini-helium-model-and-documentation": {
+      "id": "google-gemini-helium-model-and-documentation",
+      "company": "Google",
+      "name": "Gemini Helium model and documentation",
+      "kind": "model",
+      "keywords": [
+        "Gemini Helium"
+      ],
+      "members": [
+        {
+          "id": "hn:50953587",
+          "source": "hn",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+          "hn_url": "https://news.ycombinator.com/item?id=50953587",
+          "date": "2026-12-18",
+          "points": 743,
+          "comments": 300
+        },
+        {
+          "id": "hn:50953462",
+          "source": "hn",
+          "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/helium",
+          "hn_url": "https://news.ycombinator.com/item?id=50953462",
+          "date": "2026-12-18",
+          "points": 90,
+          "comments": 22
+        }
+      ],
+      "official": {
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+        "date": "2026-12-18"
+      },
+      "found": "2026-12-19",
+      "summary": "Google has introduced Gemini Helium, a new AI model designed for speed, efficiency, and high-volume tasks. It delivers strong performance at a lower latency and cost compared to Gemini Hydrogen, while using significantly fewer output tokens. Users can access the model across the Gemini API, Google AI Studio, the Gemini app, and Google Search.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-19",
+        "window": [
+          "2026-12-18",
+          "2026-12-18"
+        ],
+        "collected": 401,
+        "sent": 120,
+        "labeled": 120,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 31,
+          "hn": 89
+        },
+        "counts": {
+          "positive": 26,
+          "negative": 38,
+          "mixed": 56
+        },
+        "shares": {
+          "positive": 0.2167,
+          "negative": 0.3167,
+          "mixed": 0.4667
+        },
+        "verdict": "Leaning negative",
+        "reaction_summary": "Commenters focused heavily on the confusing element-based naming scheme and frequent model updates, while expressing mixed views on the practical performance and cost savings of the new release.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-18",
+      "attention": 833,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50953587",
+          "points": 743,
+          "comments": 300
+        },
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50953462",
+          "points": 90,
+          "comments": 22
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/noz.am/post/3n4xfheuccg2k",
+          "points": 8
+        }
+      ],
+      "page": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+    },
+    "apple-scaling-laws-for-speech-only-language-models": {
+      "id": "apple-scaling-laws-for-speech-only-language-models",
+      "company": "Apple",
+      "name": "Scaling laws for speech-only language models",
+      "kind": "research",
+      "keywords": [
+        "speech-only language models",
+        "Scaling Laws"
+      ],
+      "members": [
+        {
+          "id": "feed:https://machinelearning.apple.com/research/scaling-laws-speech-models",
+          "source": "feed",
+          "url": "https://machinelearning.apple.com/research/scaling-laws-speech-models",
+          "hn_url": null,
+          "date": "2026-12-18",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://machinelearning.apple.com/research/scaling-laws-speech-models",
+        "date": "2026-12-18"
+      },
+      "found": "2026-12-19",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-18",
+      "attention": 0,
+      "listed": false
+    },
+    "anthropic-rattle-programming-language-release": {
+      "id": "anthropic-rattle-programming-language-release",
+      "company": "Anthropic",
+      "name": "Rattle programming language release",
+      "kind": "product",
+      "keywords": [
+        "Rattle"
+      ],
+      "members": [
+        {
+          "id": "hn:50953345",
+          "source": "hn",
+          "url": "https://github.com/anthropics/rattle",
+          "hn_url": "https://news.ycombinator.com/item?id=50953345",
+          "date": "2026-12-18",
+          "points": 712,
+          "comments": 300
+        },
+        {
+          "id": "hn:50958822",
+          "source": "hn",
+          "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+          "hn_url": "https://news.ycombinator.com/item?id=50958822",
+          "date": "2026-12-18",
+          "points": 509,
+          "comments": 129
+        }
+      ],
+      "official": {
+        "url": "https://github.com/anthropics/rattle",
+        "date": "2026-12-18"
+      },
+      "found": "2026-12-19",
+      "summary": "Anthropic released Rattle, a Rust-like, dependently-typed programming language designed for formal verification and end-to-end program correctness down to x86 executable bytes. It aims for extremely fast compilation to reduce bottlenecks during automated code iteration by AI models. The research preview includes a proof assistant, a formal x86 processor model, and verified compilers and libraries.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-19",
+        "window": [
+          "2026-12-18",
+          "2026-12-18"
+        ],
+        "collected": 377,
+        "sent": 120,
+        "labeled": 96,
+        "off_topic": 24,
+        "by_source": {
+          "bluesky": 12,
+          "hn": 84
+        },
+        "counts": {
+          "positive": 29,
+          "negative": 10,
+          "mixed": 57
+        },
+        "shares": {
+          "positive": 0.3021,
+          "negative": 0.1042,
+          "mixed": 0.5938
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "Commentators extensively discussed the implications of creating an AI-optimized programming language rather than relying on human-centric tools, debating compilation speed bottlenecks, formal verification challenges, and the broader strategic motives behind the release. While some developers expressed excitement over the technological ambition, others raised concerns regarding security caveats and ecosystem fragmentation.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-18",
+      "attention": 1221,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50953345",
+          "points": 712,
+          "comments": 300
+        },
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50958822",
+          "points": 509,
+          "comments": 129
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/eriskii.net/post/3n4xmtlnmw22r",
+          "points": 34
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/autistic.af/post/3n4xg5on7x22g",
+          "points": 13
+        }
+      ],
+      "page": "https://github.com/anthropics/rattle"
+    },
     "openai-global-post-election-report": {
       "id": "openai-global-post-election-report",
       "company": "OpenAI",
@@ -47,7 +525,7 @@
           "url": "https://mistral.ai/news/mistral-5/",
           "hn_url": "https://news.ycombinator.com/item?id=50940325",
           "date": "2026-12-17",
-          "points": 1512,
+          "points": 1663,
           "comments": 300
         },
         {
@@ -74,7 +552,7 @@
           "url": "https://twitter.com/MistralAI/status/2133584867233268201",
           "hn_url": "https://news.ycombinator.com/item?id=50937281",
           "date": "2026-12-17",
-          "points": 134,
+          "points": 135,
           "comments": 26
         }
       ],
@@ -83,11 +561,73 @@
         "date": "2026-12-17"
       },
       "found": "2026-12-18",
-      "summary": null,
-      "analysis": null,
+      "summary": "Mistral has announced the preview release of the Mistral 5 model family, consisting of Nano and Flash, developed in partnership with NVIDIA. These open-weight models deliver high efficiency and performance across various workloads while maintaining a relatively small parameter footprint. Users can access the models through multiple platforms, including Hugging Face, OpenRouter, and the Mistral ecosystem.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-19",
+        "window": [
+          "2026-12-17",
+          "2026-12-18"
+        ],
+        "collected": 487,
+        "sent": 120,
+        "labeled": 117,
+        "off_topic": 3,
+        "by_source": {
+          "bluesky": 37,
+          "hn": 80
+        },
+        "counts": {
+          "positive": 32,
+          "negative": 5,
+          "mixed": 80
+        },
+        "shares": {
+          "positive": 0.2735,
+          "negative": 0.0427,
+          "mixed": 0.6838
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "The public discussed hardware compatibility, benchmark comparisons against other open models, and the licensing terms. Many users expressed enthusiasm for the performance-to-size ratio and local execution potential, while others debated active parameter counts and licensing restrictions.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
       "date": "2026-12-17",
-      "attention": 2035,
-      "listed": true
+      "attention": 2190,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50940325",
+          "points": 1663,
+          "comments": 300
+        },
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50937919",
+          "points": 309,
+          "comments": 9
+        },
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50937281",
+          "points": 135,
+          "comments": 26
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/bruceandy.bsky.social/post/3n4wyh2ryz22f",
+          "points": 55
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/ramikrispin.bsky.social/post/3n4xafmlzj226",
+          "points": 42
+        }
+      ],
+      "page": "https://mistral.ai/news/mistral-5/"
     },
     "google-litert-accelerators-for-gemma-4": {
       "id": "google-litert-accelerators-for-gemma-4",
@@ -104,7 +644,7 @@
           "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/",
           "hn_url": "https://news.ycombinator.com/item?id=50944031",
           "date": "2026-12-17",
-          "points": 19,
+          "points": 24,
           "comments": 1
         }
       ],
@@ -116,7 +656,7 @@
       "summary": null,
       "analysis": null,
       "date": "2026-12-17",
-      "attention": 19,
+      "attention": 24,
       "listed": false
     },
     "google-embeddinggemma-for-biomedicine": {
@@ -225,7 +765,7 @@
           "url": "https://www.anthropic.com/conjectures",
           "hn_url": "https://news.ycombinator.com/item?id=50938868",
           "date": "2026-12-17",
-          "points": 634,
+          "points": 670,
           "comments": 300
         }
       ],
@@ -234,11 +774,61 @@
         "date": "2026-12-17"
       },
       "found": "2026-12-18",
-      "summary": null,
-      "analysis": null,
+      "summary": "Anthropic launched Claude Conjectures, an open catalog containing hundreds of biology hypotheses generated by Claude agents and refined by human scientists. The release is accompanied by a grant program offering up to $100 million in funding for researchers to conduct experimental validation in wet labs. For scientists, it provides a new source of candidate ideas and financial support to explore genomic data patterns.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-19",
+        "window": [
+          "2026-12-17",
+          "2026-12-18"
+        ],
+        "collected": 407,
+        "sent": 120,
+        "labeled": 120,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 35,
+          "hn": 85
+        },
+        "counts": {
+          "positive": 11,
+          "negative": 34,
+          "mixed": 75
+        },
+        "shares": {
+          "positive": 0.0917,
+          "negative": 0.2833,
+          "mixed": 0.625
+        },
+        "verdict": "Mostly negative",
+        "reaction_summary": "Commentators expressed a mix of curiosity, skepticism, and concern regarding the scientific value of AI-generated biology hypotheses and the motivations behind the grant program. Many discussed the practical challenges of experimental verification, laboratory bottlenecks, and corporate centralization in scientific research.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
       "date": "2026-12-17",
-      "attention": 634,
-      "listed": true
+      "attention": 670,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50938868",
+          "points": 670,
+          "comments": 300
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/mjcrockett.bsky.social/post/3n4xb7kxmjk24",
+          "points": 1225
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/gracekind.net/post/3n4vnjgbbjcyo",
+          "points": 116
+        }
+      ],
+      "page": "https://www.anthropic.com/conjectures"
     },
     "meta-muse-image-2-and-muse-video-2-features": {
       "id": "meta-muse-image-2-and-muse-video-2-features",
@@ -325,7 +915,7 @@
           "url": "https://dev.meta.ai/models/muse-ember",
           "hn_url": "https://news.ycombinator.com/item?id=50925648",
           "date": "2026-12-16",
-          "points": 226,
+          "points": 227,
           "comments": 91
         }
       ],
@@ -368,7 +958,7 @@
         }
       },
       "date": "2026-12-16",
-      "attention": 226,
+      "attention": 227,
       "listed": true,
       "conversations": [
         {
@@ -418,7 +1008,7 @@
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
           "hn_url": "https://news.ycombinator.com/item?id=50921547",
           "date": "2026-12-16",
-          "points": 741,
+          "points": 742,
           "comments": 300
         }
       ],
@@ -427,11 +1017,51 @@
         "date": "2026-12-16"
       },
       "found": "2026-12-16",
-      "summary": null,
-      "analysis": null,
+      "summary": "Google announced Gemini Titanium, a frontier cybersecurity model designed for advanced cyber defense and vulnerability testing. The model is available exclusively to vetted partners through a new secure access tier called Fairwind Beacon.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-19",
+        "window": [
+          "2026-12-16",
+          "2026-12-18"
+        ],
+        "collected": 458,
+        "sent": 120,
+        "labeled": 120,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 39,
+          "hn": 81
+        },
+        "counts": {
+          "positive": 16,
+          "negative": 30,
+          "mixed": 74
+        },
+        "shares": {
+          "positive": 0.1333,
+          "negative": 0.25,
+          "mixed": 0.6167
+        },
+        "verdict": "Mostly negative",
+        "reaction_summary": "Commenters expressed frustration over the restricted, invite-only access to powerful security models, viewing it as gatekeeping that favors large enterprises over small developers and startups.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
       "date": "2026-12-16",
-      "attention": 741,
-      "listed": true
+      "attention": 742,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50921547",
+          "points": 742,
+          "comments": 300
+        }
+      ],
+      "page": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/"
     },
     "google-gemini-live-1-and-gemini-live-duplex-1": {
       "id": "google-gemini-live-1-and-gemini-live-duplex-1",
@@ -458,7 +1088,7 @@
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
           "hn_url": "https://news.ycombinator.com/item?id=50925298",
           "date": "2026-12-16",
-          "points": 360,
+          "points": 362,
           "comments": 142
         }
       ],
@@ -501,7 +1131,7 @@
         }
       },
       "date": "2026-12-16",
-      "attention": 360,
+      "attention": 362,
       "listed": true,
       "conversations": [
         {
@@ -700,7 +1330,7 @@
           "hn_url": "https://news.ycombinator.com/item?id=50923471",
           "date": "2026-12-16",
           "points": 48,
-          "comments": 66
+          "comments": 68
         }
       ],
       "official": {
@@ -708,11 +1338,51 @@
         "date": "2026-12-16"
       },
       "found": "2026-12-17",
-      "summary": null,
-      "analysis": null,
+      "summary": "Anthropic published an Economic Index report examining the current labor market impacts of artificial intelligence. The findings show that labor productivity has grown faster in industries heavily exposed to AI, while overall unemployment and wages have remained stable. At the same time, workers report higher task completion capabilities using AI, and enrollment in college computing programs has declined.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-19",
+        "window": [
+          "2026-12-16",
+          "2026-12-18"
+        ],
+        "collected": 95,
+        "sent": 95,
+        "labeled": 78,
+        "off_topic": 17,
+        "by_source": {
+          "bluesky": 12,
+          "hn": 66
+        },
+        "counts": {
+          "positive": 19,
+          "negative": 22,
+          "mixed": 37
+        },
+        "shares": {
+          "positive": 0.2436,
+          "negative": 0.2821,
+          "mixed": 0.4744
+        },
+        "verdict": "Split",
+        "reaction_summary": "Commentators debated whether current productivity gains are genuine or tied to broader macroeconomic shifts, while expressing various views on how automation might alter future employment and education.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
       "date": "2026-12-16",
       "attention": 48,
-      "listed": true
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50923471",
+          "points": 48,
+          "comments": 68
+        }
+      ],
+      "page": "https://www.anthropic.com/research/economic-index-december-2026-report"
     },
     "anthropic-advancing-the-model-hardware-standard-with-arm": {
       "id": "anthropic-advancing-the-model-hardware-standard-with-arm",
@@ -1635,8 +2305,8 @@
           "url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
           "hn_url": "https://news.ycombinator.com/item?id=50867875",
           "date": "2026-12-12",
-          "points": 633,
-          "comments": 596
+          "points": 634,
+          "comments": 300
         }
       ],
       "official": {
@@ -1644,53 +2314,53 @@
         "date": "2026-12-12"
       },
       "found": "2026-12-13",
-      "summary": "OpenAI released a research preprint addressing the abc conjecture. The publication provides raw automated research data rather than a polished academic paper, offering new mathematical insights for researchers to examine.",
+      "summary": "OpenAI announced the release of 12 mathematical preprints containing computer-verified proofs for several major open problems in number theory, including the abc conjecture and Schanuel's conjecture. The proofs were generated by an internal AI model and checked using the Lean proof assistant. This release provides researchers with raw formal research data that can be independently checked by computer.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-13",
+        "status": "final",
+        "analyzed": "2026-12-19",
         "window": [
           "2026-12-12",
-          "2026-12-12"
+          "2026-12-18"
         ],
-        "collected": 292,
+        "collected": 370,
         "sent": 120,
         "labeled": 120,
         "off_topic": 0,
         "by_source": {
-          "bluesky": 11,
-          "hn": 109
+          "bluesky": 29,
+          "hn": 91
         },
         "counts": {
-          "positive": 37,
+          "positive": 26,
           "negative": 19,
-          "mixed": 64
+          "mixed": 75
         },
         "shares": {
-          "positive": 0.3083,
+          "positive": 0.2167,
           "negative": 0.1583,
-          "mixed": 0.5333
+          "mixed": 0.625
         },
-        "verdict": "Mostly positive",
-        "reaction_summary": "Commentators expressed a mix of awe, skepticism, and concern regarding automated mathematical breakthroughs. Many focused on the rivalry between research groups, the implications for human mathematicians, and debates over whether machine-generated proofs represent genuine conceptual advancement.",
+        "verdict": "Leaning positive",
+        "reaction_summary": "People expressed a wide mixture of awe, skepticism, and anxiety regarding the capability of AI models to solve historic mathematical problems. While some focused on the technical verification details and the speed of mathematical discovery, others worried about the societal impact on researchers and the energy costs involved.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-12",
-      "attention": 633,
+      "attention": 634,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50867875",
-          "points": 613,
+          "points": 634,
           "comments": 300
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/publicfrenemy.bsky.social/post/3n4huac6sy22e",
-          "points": 33
+          "url": "https://bsky.app/profile/rbd.bsky.social/post/3n4iabcd7c22w",
+          "points": 57
         },
         {
           "source": "bluesky",
@@ -1724,34 +2394,34 @@
         "date": "2026-12-12"
       },
       "found": "2026-12-13",
-      "summary": "OpenAI announced a mathematical proof of Schanuel's conjecture, addressing a long-standing problem concerning transcendental numbers. For researchers and users, the release provides verified proof data and manuscripts that settle foundational questions in number theory.",
+      "summary": "OpenAI announced a formal proof of Schanuel's conjecture, a long-standing and difficult problem in transcendental number theory. The proof was verified using the Lean theorem prover as part of a broader release of mathematical manuscripts.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-13",
+        "status": "final",
+        "analyzed": "2026-12-19",
         "window": [
           "2026-12-12",
-          "2026-12-12"
+          "2026-12-18"
         ],
-        "collected": 67,
-        "sent": 67,
-        "labeled": 66,
+        "collected": 126,
+        "sent": 120,
+        "labeled": 119,
         "off_topic": 1,
         "by_source": {
-          "bluesky": 12,
-          "hn": 54
+          "bluesky": 35,
+          "hn": 84
         },
         "counts": {
-          "positive": 20,
-          "negative": 17,
-          "mixed": 29
+          "positive": 29,
+          "negative": 26,
+          "mixed": 64
         },
         "shares": {
-          "positive": 0.303,
-          "negative": 0.2576,
-          "mixed": 0.4394
+          "positive": 0.2437,
+          "negative": 0.2185,
+          "mixed": 0.5378
         },
         "verdict": "Split",
-        "reaction_summary": "Commenters expressed a mix of astonishment, excitement, and skepticism regarding the rapid pace of automated breakthroughs. Many debated whether unverified machine outputs provide genuine intellectual insight or merely add unreadable complexity to the field.",
+        "reaction_summary": "People expressed a mixture of awe, surprise, and philosophical concern regarding the rapid pace of mathematical discovery by AI. While some marveled at the breakthrough, others debated its impact on human understanding, creativity, and the future of mathematical research.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
@@ -1764,18 +2434,18 @@
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50869920",
-          "points": 121,
-          "comments": 87
+          "points": 124,
+          "comments": 90
         },
         {
           "source": "bluesky",
           "url": "https://bsky.app/profile/sunshowers.io/post/3n4ilfda7a22i",
-          "points": 118
+          "points": 120
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/sunshowers.io/post/3n4illfcmms2i",
-          "points": 51
+          "url": "https://bsky.app/profile/johncarlosbaez.bsky.social/post/3n4kd7ulafs2a",
+          "points": 54
         }
       ],
       "page": null
@@ -1795,7 +2465,7 @@
           "url": "https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf",
           "hn_url": "https://news.ycombinator.com/item?id=50870425",
           "date": "2026-12-12",
-          "points": 69,
+          "points": 71,
           "comments": 25
         }
       ],
@@ -1804,44 +2474,53 @@
         "date": "2026-12-12"
       },
       "found": "2026-12-13",
-      "summary": "OpenAI released a research paper regarding the algebraic independence of odd zeta values. This development proves that these values are all irrational and algebraically independent from one another and from pi.",
+      "summary": "OpenAI announced a breakthrough regarding the algebraic independence of odd zeta values. The development provides verified mathematical proofs that significantly expand current understanding in number theory.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-13",
+        "status": "final",
+        "analyzed": "2026-12-19",
         "window": [
           "2026-12-12",
-          "2026-12-12"
+          "2026-12-18"
         ],
-        "collected": 3,
-        "sent": 3,
-        "labeled": 3,
-        "off_topic": 0,
+        "collected": 31,
+        "sent": 31,
+        "labeled": 27,
+        "off_topic": 4,
         "by_source": {
-          "bluesky": 2,
-          "hn": 1
+          "bluesky": 6,
+          "hn": 21
         },
         "counts": {
-          "positive": 2,
-          "negative": 0,
-          "mixed": 1
+          "positive": 10,
+          "negative": 2,
+          "mixed": 15
         },
-        "shares": null,
-        "verdict": null,
-        "reaction_summary": null,
+        "shares": {
+          "positive": 0.3704,
+          "negative": 0.0741,
+          "mixed": 0.5556
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "People expressed astonishment and excitement over the rapid pace of mathematical proofs, while debating the broader implications of automated reasoning on the future of human research.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-12",
-      "attention": 69,
+      "attention": 71,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50870425",
-          "points": 67,
-          "comments": 23
+          "points": 71,
+          "comments": 25
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/johncarlosbaez.bsky.social/post/3n4kwvcvdu22a",
+          "points": 5
         }
       ],
       "page": null
@@ -1870,34 +2549,34 @@
         "date": "2026-12-12"
       },
       "found": "2026-12-13",
-      "summary": "Anthropic adjusted the pricing and terms for its high-tier Claude plan, clarifying usage limits and removing the 5-hour restriction while formalizing the weekly multiplier. This change redefines how heavy users access the model and manage their subscription costs.",
+      "summary": "Anthropic introduced the Claude Ultra tier priced at $200 per month, offering ten times the weekly usage of the Pro plan along with the removal of the five-hour limit for verified accounts. The update consolidates web, desktop, and mobile usage into a shared pool. For users, it provides higher capacity for extensive tasks, though intensive automated workflows can rapidly exhaust available tokens.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-13",
+        "status": "final",
+        "analyzed": "2026-12-19",
         "window": [
           "2026-12-12",
-          "2026-12-12"
+          "2026-12-18"
         ],
-        "collected": 59,
-        "sent": 59,
-        "labeled": 59,
+        "collected": 79,
+        "sent": 79,
+        "labeled": 79,
         "off_topic": 0,
         "by_source": {
-          "bluesky": 1,
-          "hn": 58
+          "bluesky": 6,
+          "hn": 73
         },
         "counts": {
-          "positive": 9,
-          "negative": 15,
-          "mixed": 35
+          "positive": 8,
+          "negative": 18,
+          "mixed": 53
         },
         "shares": {
-          "positive": 0.1525,
-          "negative": 0.2542,
-          "mixed": 0.5932
+          "positive": 0.1013,
+          "negative": 0.2278,
+          "mixed": 0.6709
         },
-        "verdict": "Leaning negative",
-        "reaction_summary": "Users discussed how the plan changes reflect previous limitations and marketing claims, with many expressing frustration over costs and considering alternative providers.",
+        "verdict": "Mostly negative",
+        "reaction_summary": "Commenters focused heavily on value comparisons with competing AI services, usage limits, and past pricing transparency. Many expressed frustration over token consumption rates and considered switching providers.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
@@ -1910,7 +2589,7 @@
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50869666",
-          "points": 68,
+          "points": 70,
           "comments": 73
         }
       ],
@@ -1949,63 +2628,63 @@
         "date": "2026-12-11"
       },
       "found": "2026-12-12",
-      "summary": "OpenAI has announced GPT-6.3 Astra, its new flagship model designed for advanced coding, visual design, and professional tasks. The release features improved performance on key benchmarks, direct native understanding of audio and video, and longer autonomous work sessions. Additionally, OpenAI is increasing usage limits for subscribers and boosting API speeds.",
+      "summary": "OpenAI announced GPT-6.3 Astra, its new flagship model designed for advanced coding, visual design, and professional workflows. The model features native audio and video perception, higher benchmark performance, and increased usage limits for subscribers along with faster API speeds.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-12",
+        "status": "final",
+        "analyzed": "2026-12-19",
         "window": [
           "2026-12-11",
-          "2026-12-11"
+          "2026-12-17"
         ],
-        "collected": 493,
+        "collected": 654,
         "sent": 120,
         "labeled": 120,
         "off_topic": 0,
         "by_source": {
-          "bluesky": 40,
-          "hn": 80
+          "bluesky": 22,
+          "hn": 98
         },
         "counts": {
-          "positive": 35,
-          "negative": 18,
+          "positive": 26,
+          "negative": 27,
           "mixed": 67
         },
         "shares": {
-          "positive": 0.2917,
-          "negative": 0.15,
+          "positive": 0.2167,
+          "negative": 0.225,
           "mixed": 0.5583
         },
-        "verdict": "Mostly positive",
-        "reaction_summary": "Users expressed a wide range of reactions, with many praising the model's impressive capabilities in coding and multimedia handling, while others voiced frustrations over strict safety guardrails, previous model limitations, and shifting usage quotas.",
+        "verdict": "Split",
+        "reaction_summary": "Users expressed significant interest in the model's new multimodal capabilities and improved reasoning, though discussions frequently broadened into comparisons with competing models and broader debates over platform safety policies and pricing.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-11",
-      "attention": 2260,
+      "attention": 2310,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50857431",
-          "points": 1067,
+          "points": 1779,
           "comments": 300
         },
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50859326",
-          "points": 200,
-          "comments": 72
+          "points": 531,
+          "comments": 244
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/emollick.bsky.social/post/3n4g5bqqvvs2n",
-          "points": 97
+          "url": "https://bsky.app/profile/aidigest.bsky.social/post/3n4v3lmxm4w2e",
+          "points": 6
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/openai.xmirror.bot/post/3n4g3zsr5452d",
+          "url": "https://bsky.app/profile/cookdandbombd.bsky.social/post/3n4stptjr3c2q",
           "points": 6
         }
       ],
@@ -3325,34 +4004,34 @@
         "date": "2026-12-09"
       },
       "found": "2026-12-11",
-      "summary": "Anthropic introduced Explore, a beta feature on web and desktop that lets users discover, share, and customize AI-generated artifacts created by colleagues or featured creators. Team and Enterprise accounts receive a dedicated company page, while a public gallery showcases select applications ranging from dashboards to interactive tools. Users can examine existing tools and build personalized versions using prompts without starting from scratch or requiring traditional coding skills.",
+      "summary": "Anthropic has launched the Claude Explore page in beta for web and desktop, allowing users to discover, reuse, and adapt AI tools and artifacts created by coworkers or creators. Team and Enterprise accounts receive a dedicated internal page, while a public page features curated creations from Anthropic and invited creators. Users can browse creations without logging in and use the make your own feature to modify private copies of these tools.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-11",
+        "status": "final",
+        "analyzed": "2026-12-19",
         "window": [
           "2026-12-09",
-          "2026-12-10"
+          "2026-12-15"
         ],
-        "collected": 217,
+        "collected": 233,
         "sent": 120,
-        "labeled": 49,
-        "off_topic": 71,
+        "labeled": 118,
+        "off_topic": 2,
         "by_source": {
-          "bluesky": 8,
-          "hn": 41
+          "bluesky": 7,
+          "hn": 111
         },
         "counts": {
-          "positive": 17,
-          "negative": 18,
-          "mixed": 14
+          "positive": 26,
+          "negative": 32,
+          "mixed": 60
         },
         "shares": {
-          "positive": 0.3469,
-          "negative": 0.3673,
-          "mixed": 0.2857
+          "positive": 0.2203,
+          "negative": 0.2712,
+          "mixed": 0.5085
         },
-        "verdict": "Split",
-        "reaction_summary": "Commenters engaged in broad discussions about AI capabilities, user experience friction with animations, and the long-term viability of proprietary app ecosystems versus open formats. While some appreciated the collaborative utility of sharing internal tools, others expressed skepticism regarding software quality and platform lock-in.",
+        "verdict": "Leaning negative",
+        "reaction_summary": "Commenters focused heavily on the broader implications of AI-generated applications, platform ecosystems, and enterprise sharing. Reactions ranged from enthusiasm for collaborative tool-building to skepticism about proprietary formats, corporate lock-in, and design trends.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
@@ -3365,13 +4044,13 @@
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50829443",
-          "points": 157,
-          "comments": 115
+          "points": 161,
+          "comments": 125
         },
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50829626",
-          "points": 87,
+          "points": 90,
           "comments": 85
         },
         {
@@ -3379,6 +4058,11 @@
           "url": "https://news.ycombinator.com/item?id=50826993",
           "points": 19,
           "comments": 8
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/juliangoldie.bsky.social/post/3n4lptoorb22b",
+          "points": 5
         }
       ],
       "page": "https://claude.com/resources/articles/explore-artifacts"
