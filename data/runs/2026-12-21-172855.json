@@ -1,0 +1,134 @@
+{
+  "run_date": "2026-12-21",
+  "days": [
+    "2026-12-20"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-12-21T17:28:55+00:00",
+  "gemini_requests": 70,
+  "request_cap": 200,
+  "daily_cap": 200,
+  "used_today_before_run": 0,
+  "classification": {
+    "batches_ok": 17,
+    "batches_failed": 3,
+    "stopped": null,
+    "errors": [
+      "bubble/2026-12-20: rate limited after retries",
+      "bubble/2026-12-20: rate limited after retries",
+      "bubble/2026-12-20: rate limited after retries"
+    ]
+  },
+  "sources": {
+    "bluesky": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    },
+    "gdelt": {
+      "status": "partial",
+      "ok_queries": 9,
+      "errors": [
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429"
+      ],
+      "error_count": 3
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [
+    {
+      "key": "bubble/2026-12-20",
+      "collected": 309,
+      "sampled": 309,
+      "classified": 159,
+      "off_topic": 2,
+      "by_source": {
+        "bluesky": 262,
+        "gdelt": 1,
+        "hn": 46
+      }
+    },
+    {
+      "key": "slop/2026-12-20",
+      "collected": 630,
+      "sampled": 630,
+      "classified": 630,
+      "off_topic": 4,
+      "by_source": {
+        "bluesky": 532,
+        "hn": 98
+      }
+    }
+  ],
+  "off_topic_rate": {
+    "bluesky": {
+      "labeled": 644,
+      "off_topic": 5,
+      "rate": 0.0078
+    },
+    "gdelt": {
+      "labeled": 1,
+      "off_topic": 1,
+      "rate": 1.0
+    },
+    "hn": {
+      "labeled": 144,
+      "off_topic": 0,
+      "rate": 0.0
+    }
+  },
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-12-20.json"
+  ],
+  "mood": {
+    "sample_size": 40,
+    "days": [
+      {
+        "date": "2026-12-20",
+        "sample_size": 40,
+        "total_items": 341,
+        "doom_share": 0.0762,
+        "utopia_share": 0.0528,
+        "doom_utopia_balance": 0.0235
+      }
+    ],
+    "queued": [],
+    "requests": 16,
+    "batches_failed": 1,
+    "stopped": null,
+    "kept_previous": []
+  },
+  "launches": {
+    "errors": {},
+    "candidates": 37,
+    "stories": 182,
+    "feed_posts": 13,
+    "triage": {
+      "requests": 1,
+      "failed": 0,
+      "stopped": null
+    },
+    "changed": [
+      "openai-gpt-ada-physics-research-progress",
+      "openai-next-generation-of-game-development",
+      "openai-openai-voyager-introduction"
+    ],
+    "listed": 73,
+    "analyzed": [
+      "openai-skydive-release (final)",
+      "google-gemini-agent-release (final)"
+    ],
+    "analysis_failed": [],
+    "stopped": null,
+    "requests": 6
+  }
+}

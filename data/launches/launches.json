@@ -1,6 +1,96 @@
 {
-  "updated": "2026-12-20T13:58:30+00:00",
+  "updated": "2026-12-21T17:28:55+00:00",
   "launches": {
+    "openai-openai-voyager-introduction": {
+      "id": "openai-openai-voyager-introduction",
+      "company": "OpenAI",
+      "name": "OpenAI Voyager introduction",
+      "kind": "model",
+      "keywords": [
+        "Voyager"
+      ],
+      "members": [
+        {
+          "id": "feed:https://openai.com/index/voyager",
+          "source": "feed",
+          "url": "https://openai.com/index/voyager",
+          "hn_url": null,
+          "date": "2026-12-21",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/voyager",
+        "date": "2026-12-21"
+      },
+      "found": "2026-12-21",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-21",
+      "attention": 0,
+      "listed": false
+    },
+    "openai-next-generation-of-game-development": {
+      "id": "openai-next-generation-of-game-development",
+      "company": "OpenAI",
+      "name": "Next generation of game development",
+      "kind": "product",
+      "keywords": [
+        "Game development"
+      ],
+      "members": [
+        {
+          "id": "feed:https://openai.com/index/next-generation-game-development",
+          "source": "feed",
+          "url": "https://openai.com/index/next-generation-game-development",
+          "hn_url": null,
+          "date": "2026-12-21",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/next-generation-game-development",
+        "date": "2026-12-21"
+      },
+      "found": "2026-12-21",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-21",
+      "attention": 0,
+      "listed": false
+    },
+    "openai-gpt-ada-physics-research-progress": {
+      "id": "openai-gpt-ada-physics-research-progress",
+      "company": "OpenAI",
+      "name": "GPT-Ada physics research progress",
+      "kind": "research",
+      "keywords": [
+        "GPT-Ada"
+      ],
+      "members": [
+        {
+          "id": "feed:https://openai.com/index/gpt-ada-physics",
+          "source": "feed",
+          "url": "https://openai.com/index/gpt-ada-physics",
+          "hn_url": null,
+          "date": "2026-12-21",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/gpt-ada-physics",
+        "date": "2026-12-21"
+      },
+      "found": "2026-12-21",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-21",
+      "attention": 0,
+      "listed": false
+    },
     "anthropic-expanding-safeguards-on-ai-research": {
       "id": "anthropic-expanding-safeguards-on-ai-research",
       "company": "Anthropic",
@@ -26,8 +116,8 @@
           "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
           "hn_url": "https://news.ycombinator.com/item?id=50960304",
           "date": "2026-12-19",
-          "points": 789,
-          "comments": 300
+          "points": 821,
+          "comments": 824
         }
       ],
       "official": {
@@ -69,7 +159,7 @@
         }
       },
       "date": "2026-12-19",
-      "attention": 789,
+      "attention": 821,
       "listed": true,
       "conversations": [
         {
@@ -137,7 +227,7 @@
           "url": "https://openai.com/index/introducing-gpt-live-1-2/",
           "hn_url": "https://news.ycombinator.com/item?id=50953208",
           "date": "2026-12-18",
-          "points": 477,
+          "points": 480,
           "comments": 213
         }
       ],
@@ -180,7 +270,7 @@
         }
       },
       "date": "2026-12-18",
-      "attention": 477,
+      "attention": 480,
       "listed": true,
       "conversations": [
         {
@@ -243,8 +333,8 @@
           "url": "https://dev.meta.ai/models/muse-glimmer",
           "hn_url": "https://news.ycombinator.com/item?id=50957517",
           "date": "2026-12-18",
-          "points": 755,
-          "comments": 242
+          "points": 775,
+          "comments": 246
         },
         {
           "id": "hn:50957324",
@@ -252,7 +342,7 @@
           "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
           "hn_url": "https://news.ycombinator.com/item?id=50957324",
           "date": "2026-12-18",
-          "points": 34,
+          "points": 35,
           "comments": 6
         }
       ],
@@ -295,7 +385,7 @@
         }
       },
       "date": "2026-12-18",
-      "attention": 789,
+      "attention": 810,
       "listed": true,
       "conversations": [
         {
@@ -338,8 +428,8 @@
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
           "hn_url": "https://news.ycombinator.com/item?id=50953587",
           "date": "2026-12-18",
-          "points": 818,
-          "comments": 671
+          "points": 827,
+          "comments": 672
         },
         {
           "id": "hn:50953462",
@@ -390,7 +480,7 @@
         }
       },
       "date": "2026-12-18",
-      "attention": 910,
+      "attention": 919,
       "listed": true,
       "conversations": [
         {
@@ -459,8 +549,8 @@
           "url": "https://github.com/anthropics/rattle",
           "hn_url": "https://news.ycombinator.com/item?id=50953345",
           "date": "2026-12-18",
-          "points": 806,
-          "comments": 449
+          "points": 811,
+          "comments": 467
         },
         {
           "id": "hn:50958822",
@@ -468,8 +558,8 @@
           "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
           "hn_url": "https://news.ycombinator.com/item?id=50958822",
           "date": "2026-12-18",
-          "points": 573,
-          "comments": 152
+          "points": 583,
+          "comments": 156
         }
       ],
       "official": {
@@ -511,7 +601,7 @@
         }
       },
       "date": "2026-12-18",
-      "attention": 1379,
+      "attention": 1394,
       "listed": true,
       "conversations": [
         {
@@ -2125,8 +2215,8 @@
           "url": "https://openai.com/index/meet-skydive/",
           "hn_url": "https://news.ycombinator.com/item?id=50895017",
           "date": "2026-12-14",
-          "points": 1694,
-          "comments": 1477
+          "points": 1705,
+          "comments": 300
         }
       ],
       "official": {
@@ -2134,58 +2224,58 @@
         "date": "2026-12-14"
       },
       "found": "2026-12-15",
-      "summary": "OpenAI announced Skydive, a new macOS desktop application interface for ChatGPT that lets users control their computer using voice or text. Powered by the GPT-6 model family, it streams a live desktop video feed and audio tokens to execute actions significantly faster than previous computer use tools. It is currently rolling out to Pro users outside certain regions and to Business Premium users globally.",
+      "summary": "OpenAI announced Skydive, a new computer use interface available in the ChatGPT desktop app for macOS and Windows. Skydive streams a live video feed of the desktop and processes audio input to perform tasks like clicking, typing, and navigating applications significantly faster than previous versions. It is designed to let users control their computers via voice or text while maintaining real-time interaction and oversight.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-15",
+        "status": "final",
+        "analyzed": "2026-12-21",
         "window": [
           "2026-12-14",
-          "2026-12-14"
+          "2026-12-20"
         ],
-        "collected": 451,
+        "collected": 466,
         "sent": 120,
-        "labeled": 119,
-        "off_topic": 1,
+        "labeled": 118,
+        "off_topic": 2,
         "by_source": {
-          "bluesky": 45,
-          "hn": 74
+          "bluesky": 33,
+          "hn": 85
         },
         "counts": {
-          "positive": 39,
-          "negative": 33,
-          "mixed": 47
+          "positive": 32,
+          "negative": 45,
+          "mixed": 41
         },
         "shares": {
-          "positive": 0.3277,
-          "negative": 0.2773,
-          "mixed": 0.395
+          "positive": 0.2712,
+          "negative": 0.3814,
+          "mixed": 0.3475
         },
-        "verdict": "Split",
-        "reaction_summary": "Commenters discussed the impressive performance gains and potential for accessibility alongside heavy skepticism regarding privacy, constant audio-visual streaming, and the practicality of voice-driven workflows.",
+        "verdict": "Leaning negative",
+        "reaction_summary": "Commentators expressed a mix of technical admiration for the high operating speed and strong concerns regarding privacy, security, and the practicality of voice interaction in shared workspaces. Many noted its potential benefits for accessibility while questioning the overall utility and safety of granting an AI agent extensive control over personal devices.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-14",
-      "attention": 1694,
+      "attention": 1705,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50895017",
-          "points": 1182,
+          "points": 1705,
           "comments": 300
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/dominicervolina.com/post/3n4nypseqacuy",
-          "points": 36
+          "url": "https://bsky.app/profile/kedr.lol/post/3n52fzjjp5s2g",
+          "points": 77
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/turbo.bsky.social/post/3n4nt2oxt322i",
-          "points": 5
+          "url": "https://bsky.app/profile/hosnibelfeki.bsky.social/post/3n4zzdkcij22h",
+          "points": 7
         }
       ],
       "page": "https://openai.com/index/meet-skydive/"
@@ -2265,8 +2355,8 @@
           "url": "https://gemini.google/overview/agent/",
           "hn_url": "https://news.ycombinator.com/item?id=50893169",
           "date": "2026-12-14",
-          "points": 634,
-          "comments": 325
+          "points": 637,
+          "comments": 300
         }
       ],
       "official": {
@@ -2274,48 +2364,53 @@
         "date": "2026-12-14"
       },
       "found": "2026-12-15",
-      "summary": "Google has announced the release of a new Gemini agent that combines continuous conversation with proactive assistance across devices and supported Google apps. It is designed to handle multiple background tasks, manage schedules, and interact with the web and local services under user supervision. The service is rolling out free of charge to eligible personal accounts in select countries.",
+      "summary": "Google has announced the release of the new Gemini agent, an AI assistant built to handle multi-step and background tasks across Google apps and the web within a single continuous conversation. It integrates with tools like Gmail and Calendar to provide proactive updates, manage schedules, and assist with actions such as price comparison and shopping under user supervision. The service is available for free to eligible personal account holders across mobile, web, and desktop in select countries.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-15",
+        "status": "final",
+        "analyzed": "2026-12-21",
         "window": [
           "2026-12-14",
-          "2026-12-14"
+          "2026-12-20"
         ],
-        "collected": 274,
+        "collected": 464,
         "sent": 120,
-        "labeled": 118,
-        "off_topic": 2,
+        "labeled": 119,
+        "off_topic": 1,
         "by_source": {
-          "bluesky": 31,
-          "hn": 87
+          "bluesky": 37,
+          "hn": 82
         },
         "counts": {
-          "positive": 18,
-          "negative": 29,
-          "mixed": 71
+          "positive": 17,
+          "negative": 37,
+          "mixed": 65
         },
         "shares": {
-          "positive": 0.1525,
-          "negative": 0.2458,
-          "mixed": 0.6017
+          "positive": 0.1429,
+          "negative": 0.3109,
+          "mixed": 0.5462
         },
-        "verdict": "Leaning negative",
-        "reaction_summary": "Commenters primarily discussed fears of losing access to their primary email accounts due to automated bans and debated the utility of integrated assistants compared to self-hosted alternatives. Reactions ranged from cautious interest in its capabilities to strong skepticism regarding privacy and data lock-in.",
+        "verdict": "Mostly negative",
+        "reaction_summary": "Commenters focused heavily on regional availability limits, account integration concerns, and comparison with competing assistants. Reactions were largely mixed, balancing excitement over native Google integration with skepticism regarding account bans, data privacy, and Google's product naming history.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-14",
-      "attention": 634,
+      "attention": 637,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50893169",
-          "points": 455,
-          "comments": 228
+          "points": 637,
+          "comments": 300
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/amysundberg.bsky.social/post/3n4pum4u6vc2r",
+          "points": 20
         }
       ],
       "page": "https://gemini.google/overview/agent/"
