@@ -1,6 +1,97 @@
 {
-  "updated": "2026-12-21T17:28:55+00:00",
+  "updated": "2026-12-22T15:45:21+00:00",
   "launches": {
+    "mistral-mistral-discovery-frontier-ai-for-scientists": {
+      "id": "mistral-mistral-discovery-frontier-ai-for-scientists",
+      "company": "Mistral",
+      "name": "Mistral Discovery: Frontier AI for scientists",
+      "kind": "other",
+      "keywords": [
+        "Mistral Discovery"
+      ],
+      "members": [
+        {
+          "id": "feed:https://mistral.ai/news/mistral-discovery",
+          "source": "feed",
+          "url": "https://mistral.ai/news/mistral-discovery/",
+          "hn_url": null,
+          "date": "2026-12-22",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://mistral.ai/news/mistral-discovery/",
+        "date": "2026-12-22"
+      },
+      "found": "2026-12-22",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-22",
+      "attention": 0,
+      "listed": false
+    },
+    "google-bringing-real-time-security-oversight-to-ai-agents": {
+      "id": "google-bringing-real-time-security-oversight-to-ai-agents",
+      "company": "Google",
+      "name": "Bringing real-time security oversight to AI agents",
+      "kind": "feature",
+      "keywords": [
+        "security oversight"
+      ],
+      "members": [
+        {
+          "id": "feed:https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
+          "source": "feed",
+          "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+          "hn_url": null,
+          "date": "2026-12-22",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+        "date": "2026-12-22"
+      },
+      "found": "2026-12-22",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-22",
+      "attention": 0,
+      "listed": false
+    },
+    "anthropic-piloting-a-speed-limit-on-ai-self-improvement": {
+      "id": "anthropic-piloting-a-speed-limit-on-ai-self-improvement",
+      "company": "Anthropic",
+      "name": "Piloting a speed limit on AI self-improvement",
+      "kind": "research",
+      "keywords": [
+        "speed limit",
+        "self-improvement"
+      ],
+      "members": [
+        {
+          "id": "feed:https://anthropic.com/news/piloting-a-speed-limit",
+          "source": "feed",
+          "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+          "hn_url": null,
+          "date": "2026-12-22",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+        "date": "2026-12-22"
+      },
+      "found": "2026-12-22",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-22",
+      "attention": 0,
+      "listed": false
+    },
     "openai-openai-voyager-introduction": {
       "id": "openai-openai-voyager-introduction",
       "company": "OpenAI",
@@ -18,6 +109,15 @@
           "date": "2026-12-21",
           "points": 0,
           "comments": 0
+        },
+        {
+          "id": "hn:50990681",
+          "source": "hn",
+          "url": "https://openai.com/index/voyager/",
+          "hn_url": "https://news.ycombinator.com/item?id=50990681",
+          "date": "2026-12-21",
+          "points": 633,
+          "comments": 300
         }
       ],
       "official": {
@@ -25,11 +125,61 @@
         "date": "2026-12-21"
       },
       "found": "2026-12-21",
-      "summary": null,
-      "analysis": null,
+      "summary": "OpenAI has announced Voyager, a new program designed to provide select companies and research organizations with early access to emerging frontier AI capabilities. The first model introduced through this initiative is GPT-Ada, which has demonstrated advanced performance on complex technical tasks such as custom silicon chip design and software engineering. The program uses iterative deployments with partners to refine models before making them more broadly available.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-22",
+        "window": [
+          "2026-12-21",
+          "2026-12-21"
+        ],
+        "collected": 436,
+        "sent": 120,
+        "labeled": 108,
+        "off_topic": 12,
+        "by_source": {
+          "bluesky": 26,
+          "hn": 82
+        },
+        "counts": {
+          "positive": 20,
+          "negative": 42,
+          "mixed": 46
+        },
+        "shares": {
+          "positive": 0.1852,
+          "negative": 0.3889,
+          "mixed": 0.4259
+        },
+        "verdict": "Mostly negative",
+        "reaction_summary": "Commenters expressed significant concern over the restricted, invite-only nature of the new models, debating whether limiting advanced AI to corporate partners creates unfair societal inequality or mirrors standard historical resource gating. Others focused on the impressive technical achievements demonstrated in chip design and automation, while discussing the broader implications for the future of tech startups and labor.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
       "date": "2026-12-21",
-      "attention": 0,
-      "listed": false
+      "attention": 633,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50990681",
+          "points": 633,
+          "comments": 300
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/eleanor.lockhart.contact/post/3n57jgvcbz2ag",
+          "points": 14
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/esqueer.net/post/3n574vglevk2r",
+          "points": 7
+        }
+      ],
+      "page": "https://openai.com/index/voyager"
     },
     "openai-next-generation-of-game-development": {
       "id": "openai-next-generation-of-game-development",
@@ -37,7 +187,8 @@
       "name": "Next generation of game development",
       "kind": "product",
       "keywords": [
-        "Game development"
+        "Game development",
+        "game development"
       ],
       "members": [
         {
@@ -48,6 +199,15 @@
           "date": "2026-12-21",
           "points": 0,
           "comments": 0
+        },
+        {
+          "id": "hn:50990964",
+          "source": "hn",
+          "url": "https://openai.com/index/next-generation-game-development/",
+          "hn_url": "https://news.ycombinator.com/item?id=50990964",
+          "date": "2026-12-21",
+          "points": 55,
+          "comments": 95
         }
       ],
       "official": {
@@ -55,11 +215,61 @@
         "date": "2026-12-21"
       },
       "found": "2026-12-21",
-      "summary": null,
-      "analysis": null,
+      "summary": "OpenAI announced its new Voyager program and GPT-Ada model, designed to help game developers test ideas faster and build fully editable 3D worlds. The technology was used to recreate an animated film's world into a playable game and to prototype an original game in Unreal Engine within two weeks. For creators, this aims to streamline technical workflows and enable faster prototyping across disciplines.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-22",
+        "window": [
+          "2026-12-21",
+          "2026-12-21"
+        ],
+        "collected": 160,
+        "sent": 120,
+        "labeled": 117,
+        "off_topic": 3,
+        "by_source": {
+          "bluesky": 63,
+          "hn": 54
+        },
+        "counts": {
+          "positive": 5,
+          "negative": 44,
+          "mixed": 68
+        },
+        "shares": {
+          "positive": 0.0427,
+          "negative": 0.3761,
+          "mixed": 0.5812
+        },
+        "verdict": "Mostly negative",
+        "reaction_summary": "Commenters expressed widespread concern over the impact of automated generation on human artistry, originality, and developer careers, with many worrying about a flood of low-quality clones. Others debated whether players ultimately care about production methods as long as a title remains entertaining.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
       "date": "2026-12-21",
-      "attention": 0,
-      "listed": false
+      "attention": 55,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50990964",
+          "points": 55,
+          "comments": 95
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/michelchartrand.bsky.social/post/3n55hfzgm7c2a",
+          "points": 59
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/mrtalida.bsky.social/post/3n55tdlw2f223",
+          "points": 54
+        }
+      ],
+      "page": "https://openai.com/index/next-generation-game-development"
     },
     "openai-gpt-ada-physics-research-progress": {
       "id": "openai-gpt-ada-physics-research-progress",
@@ -78,6 +288,15 @@
           "date": "2026-12-21",
           "points": 0,
           "comments": 0
+        },
+        {
+          "id": "hn:50990663",
+          "source": "hn",
+          "url": "https://openai.com/index/gpt-ada-physics/",
+          "hn_url": "https://news.ycombinator.com/item?id=50990663",
+          "date": "2026-12-21",
+          "points": 358,
+          "comments": 165
         }
       ],
       "official": {
@@ -86,10 +305,282 @@
       },
       "found": "2026-12-21",
       "summary": null,
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-22",
+        "window": [
+          "2026-12-21",
+          "2026-12-21"
+        ],
+        "collected": 310,
+        "sent": 120,
+        "labeled": 120,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 63,
+          "hn": 57
+        },
+        "counts": {
+          "positive": 36,
+          "negative": 15,
+          "mixed": 69
+        },
+        "shares": {
+          "positive": 0.3,
+          "negative": 0.125,
+          "mixed": 0.575
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "Commenters focused heavily on the exclusive, partner-only release of the new model, expressing frustration over restricted access and the concentration of advanced technology. Others discussed the technical implications of the physics preprints and the broader performance capabilities of the system.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-21",
+      "attention": 358,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50990663",
+          "points": 358,
+          "comments": 165
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/timkellogg.me/post/3n57pz3cycd2x",
+          "points": 150
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/timkellogg.me/post/3n56qknvsit2x",
+          "points": 53
+        }
+      ],
+      "page": "https://openai.com/index/gpt-ada-physics"
+    },
+    "openai-gpt-6-2-cyber-model-release": {
+      "id": "openai-gpt-6-2-cyber-model-release",
+      "company": "OpenAI",
+      "name": "GPT-6.2 Cyber model release",
+      "kind": "model",
+      "keywords": [
+        "GPT-6.2 Cyber"
+      ],
+      "members": [
+        {
+          "id": "hn:50996913",
+          "source": "hn",
+          "url": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+          "hn_url": "https://news.ycombinator.com/item?id=50996913",
+          "date": "2026-12-21",
+          "points": 27,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+        "date": "2026-12-21"
+      },
+      "found": "2026-12-22",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-21",
+      "attention": 27,
+      "listed": false
+    },
+    "meta-muse-network-connect-your-muses-and-get-more-done-toget": {
+      "id": "meta-muse-network-connect-your-muses-and-get-more-done-toget",
+      "company": "Meta",
+      "name": "Muse Network Connect Your Muses and Get More Done Together",
+      "kind": "feature",
+      "keywords": [
+        "Muse Network"
+      ],
+      "members": [
+        {
+          "id": "feed:https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together",
+          "source": "feed",
+          "url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
+          "hn_url": null,
+          "date": "2026-12-21",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
+        "date": "2026-12-21"
+      },
+      "found": "2026-12-22",
+      "summary": null,
       "analysis": null,
       "date": "2026-12-21",
       "attention": 0,
       "listed": false
+    },
+    "anthropic-tokenizer-refusal-response-post": {
+      "id": "anthropic-tokenizer-refusal-response-post",
+      "company": "Anthropic",
+      "name": "Tokenizer refusal response post",
+      "kind": "other",
+      "keywords": [
+        "tokenizer"
+      ],
+      "members": [
+        {
+          "id": "hn:50999227",
+          "source": "hn",
+          "url": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1",
+          "hn_url": "https://news.ycombinator.com/item?id=50999227",
+          "date": "2026-12-21",
+          "points": 2549,
+          "comments": 300
+        }
+      ],
+      "official": {
+        "url": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1",
+        "date": "2026-12-21"
+      },
+      "found": "2026-12-22",
+      "summary": "Anthropic updated its safety guardrails to restrict certain types of technical requests. Users reported that the model now refuses to write basic data processing components like tokenizers.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-22",
+        "window": [
+          "2026-12-21",
+          "2026-12-21"
+        ],
+        "collected": 17,
+        "sent": 17,
+        "labeled": 12,
+        "off_topic": 5,
+        "by_source": {
+          "bluesky": 2,
+          "hn": 10
+        },
+        "counts": {
+          "positive": 0,
+          "negative": 9,
+          "mixed": 3
+        },
+        "shares": null,
+        "verdict": null,
+        "reaction_summary": null,
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-21",
+      "attention": 2549,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50999227",
+          "points": 2549,
+          "comments": 300
+        }
+      ],
+      "page": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1"
+    },
+    "anthropic-opus-5-6-and-sonnet-5-6-release": {
+      "id": "anthropic-opus-5-6-and-sonnet-5-6-release",
+      "company": "Anthropic",
+      "name": "Opus 5.6 and Sonnet 5.6 release",
+      "kind": "model",
+      "keywords": [
+        "Opus 5.6",
+        "Sonnet 5.6"
+      ],
+      "members": [
+        {
+          "id": "hn:50995718",
+          "source": "hn",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "hn_url": "https://news.ycombinator.com/item?id=50995718",
+          "date": "2026-12-21",
+          "points": 1253,
+          "comments": 300
+        },
+        {
+          "id": "hn:50995436",
+          "source": "hn",
+          "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
+          "hn_url": "https://news.ycombinator.com/item?id=50995436",
+          "date": "2026-12-21",
+          "points": 176,
+          "comments": 1
+        }
+      ],
+      "official": {
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "date": "2026-12-21"
+      },
+      "found": "2026-12-22",
+      "summary": "Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6, two improved models featuring enhanced capabilities for coding, analysis, and design, along with new 3D modeling support. The company kept API pricing unchanged, made Sonnet 5.6 the new default on the Free plan, and implemented strict safety safeguards restricting certain high-risk research areas like AI pretraining and cryptography.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-22",
+        "window": [
+          "2026-12-21",
+          "2026-12-21"
+        ],
+        "collected": 505,
+        "sent": 120,
+        "labeled": 120,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 52,
+          "hn": 68
+        },
+        "counts": {
+          "positive": 30,
+          "negative": 46,
+          "mixed": 44
+        },
+        "shares": {
+          "positive": 0.25,
+          "negative": 0.3833,
+          "mixed": 0.3667
+        },
+        "verdict": "Leaning negative",
+        "reaction_summary": "Public reaction was heavily focused on Anthropic's new safety safeguards and restrictions, with many users expressing frustration over false positives and limitations on technical tasks. While some praised the models' performance improvements in coding and visual tasks, others voiced strong dissatisfaction and considered switching to competing services.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-21",
+      "attention": 1429,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50995718",
+          "points": 1253,
+          "comments": 300
+        },
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50995436",
+          "points": 176,
+          "comments": 1
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/timkellogg.me/post/3n57f3a3kdd2x",
+          "points": 70
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/anthropicai.xmirror.bot/post/3n57cg24qd423",
+          "points": 57
+        }
+      ],
+      "page": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
     },
     "anthropic-expanding-safeguards-on-ai-research": {
       "id": "anthropic-expanding-safeguards-on-ai-research",
@@ -116,8 +607,8 @@
           "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
           "hn_url": "https://news.ycombinator.com/item?id=50960304",
           "date": "2026-12-19",
-          "points": 821,
-          "comments": 824
+          "points": 826,
+          "comments": 826
         }
       ],
       "official": {
@@ -159,7 +650,7 @@
         }
       },
       "date": "2026-12-19",
-      "attention": 821,
+      "attention": 826,
       "listed": true,
       "conversations": [
         {
@@ -1439,7 +1930,8 @@
       "name": "Claude's Constitution update",
       "kind": "feature",
       "keywords": [
-        "Claude's Constitution"
+        "Claude's Constitution",
+        "Constitution"
       ],
       "members": [
         {
@@ -1450,6 +1942,15 @@
           "date": "2026-12-16",
           "points": 19,
           "comments": 18
+        },
+        {
+          "id": "hn:50994192",
+          "source": "hn",
+          "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+          "hn_url": "https://news.ycombinator.com/item?id=50994192",
+          "date": "2026-12-22",
+          "points": 38,
+          "comments": 4
         }
       ],
       "official": {
@@ -1457,11 +1958,67 @@
         "date": "2026-12-16"
       },
       "found": "2026-12-17",
-      "summary": null,
-      "analysis": null,
+      "summary": "Anthropic updated Claude's constitution, which outlines the guiding principles, values, and behavioral boundaries for its general-access AI models. The document emphasizes cultivating AI judgment and core values like honesty and safety rather than relying solely on rigid rules, while also addressing multi-agent collaboration and the company's approach to moral uncertainty. For users, this update shapes how Claude interacts, collaborates, and adheres to ethical and safety norms.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-22",
+        "window": [
+          "2026-12-16",
+          "2026-12-21"
+        ],
+        "collected": 212,
+        "sent": 120,
+        "labeled": 22,
+        "off_topic": 98,
+        "by_source": {
+          "bluesky": 9,
+          "hn": 13
+        },
+        "counts": {
+          "positive": 3,
+          "negative": 9,
+          "mixed": 10
+        },
+        "shares": {
+          "positive": 0.1364,
+          "negative": 0.4091,
+          "mixed": 0.4545
+        },
+        "verdict": "Mostly negative",
+        "reaction_summary": "Most social media users discussed unrelated political topics involving national constitutions, but tech-focused commenters debated Anthropic's new rules, expressing skepticism toward corporate AI governance, lengthy policy documents, and specific behavioural updates.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
       "date": "2026-12-16",
-      "attention": 19,
-      "listed": false
+      "attention": 57,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50994192",
+          "points": 38,
+          "comments": 4
+        },
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=50923923",
+          "points": 19,
+          "comments": 18
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/timfduffy.com/post/3n57d6cmbok27",
+          "points": 16
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/postscript.dizzywolf.house/post/3n57fsfufh225",
+          "points": 5
+        }
+      ],
+      "page": "https://www.anthropic.com/constitution"
     },
     "anthropic-anthropic-economic-index-report-undercurrents": {
       "id": "anthropic-anthropic-economic-index-report-undercurrents",
@@ -1588,34 +2145,34 @@
         "date": "2026-12-15"
       },
       "found": "2026-12-16",
-      "summary": "Perplexity announced the Browser in the Agent API, enabling AI agents to interact with web pages through browser-based actions. This functionality allows developers to integrate browser capabilities into automated workflows for tasks that require web navigation and data retrieval.",
+      "summary": "Perplexity has announced a browser tool integrated into its agent application programming interface. The feature allows automated systems to interact with web pages through browser actions. Observers noted that similar capabilities are already widely available.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-17",
+        "status": "final",
+        "analyzed": "2026-12-22",
         "window": [
           "2026-12-15",
-          "2026-12-16"
+          "2026-12-21"
         ],
-        "collected": 59,
-        "sent": 59,
-        "labeled": 59,
+        "collected": 56,
+        "sent": 56,
+        "labeled": 56,
         "off_topic": 0,
         "by_source": {
           "bluesky": 1,
-          "hn": 58
+          "hn": 55
         },
         "counts": {
-          "positive": 12,
-          "negative": 23,
-          "mixed": 24
+          "positive": 11,
+          "negative": 20,
+          "mixed": 25
         },
         "shares": {
-          "positive": 0.2034,
-          "negative": 0.3898,
-          "mixed": 0.4068
+          "positive": 0.1964,
+          "negative": 0.3571,
+          "mixed": 0.4464
         },
-        "verdict": "Mostly negative",
-        "reaction_summary": "Commenters expressed skepticism regarding the long-term viability of browser-based automation, noting existing limitations like site blocks and captchas. Many also questioned the company's unique value proposition and monetization strategy in a crowded market.",
+        "verdict": "Leaning negative",
+        "reaction_summary": "Commenters expressed skepticism regarding the announcement, noting that equivalent capabilities are already widely available from competitors and existing developer tools. Many questioned the novelty of the feature and debated the long-term viability of browser-based automation given growing site restrictions and technical hurdles.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
@@ -1629,7 +2186,7 @@
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50905922",
           "points": 98,
-          "comments": 58
+          "comments": 55
         }
       ],
       "page": null
@@ -1649,8 +2206,8 @@
           "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
           "hn_url": "https://news.ycombinator.com/item?id=50906936",
           "date": "2026-12-15",
-          "points": 160,
-          "comments": 109
+          "points": 161,
+          "comments": 110
         }
       ],
       "official": {
@@ -1658,53 +2215,58 @@
         "date": "2026-12-15"
       },
       "found": "2026-12-16",
-      "summary": "OpenAI has updated its platform by merging the separate Chat and Work tabs into a single unified conversation experience across multiple tiers. Additionally, ChatGPT and Codex now share a combined usage allowance, meaning heavier reasoning tasks or coding activities draw from the same pool. While standard instant text chats remain unlimited even after reaching limits, users will notice that intensive features impact their overall remaining quota.",
+      "summary": "OpenAI announced that ChatGPT and Codex now share a single usage allowance, merging previous separate limits. While text chats on Instant remain unlimited, heavy users worry that intensive coding tasks will drain their overall quota faster.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-17",
+        "status": "final",
+        "analyzed": "2026-12-22",
         "window": [
           "2026-12-15",
-          "2026-12-16"
+          "2026-12-21"
         ],
         "collected": 266,
         "sent": 120,
-        "labeled": 42,
-        "off_topic": 78,
+        "labeled": 96,
+        "off_topic": 24,
         "by_source": {
-          "bluesky": 8,
-          "hn": 34
+          "bluesky": 43,
+          "hn": 53
         },
         "counts": {
-          "positive": 4,
-          "negative": 21,
-          "mixed": 17
+          "positive": 16,
+          "negative": 26,
+          "mixed": 54
         },
         "shares": {
-          "positive": 0.0952,
-          "negative": 0.5,
-          "mixed": 0.4048
+          "positive": 0.1667,
+          "negative": 0.2708,
+          "mixed": 0.5625
         },
-        "verdict": "Mostly negative",
-        "reaction_summary": "Users expressed significant frustration over the shared token limits, noting that heavy coding tasks quickly lock them out of everyday research and chat functions. While a few appreciated the simplified interface, many felt concerned that this change forces them toward competitors or more expensive subscription plans.",
+        "verdict": "Leaning negative",
+        "reaction_summary": "People expressed frustration over the combined quotas, worrying that heavy coding tasks would drain allowances needed for general questions. Many discussed alternative providers or strategies to monitor usage before hitting limits.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-15",
-      "attention": 160,
+      "attention": 161,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50906936",
-          "points": 159,
-          "comments": 109
+          "points": 161,
+          "comments": 110
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/haz.dev/post/3n4sntm42ts2v",
-          "points": 13
+          "url": "https://bsky.app/profile/addforcegaming.bsky.social/post/3n57bwv6rff2j",
+          "points": 6
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/tjb.dev/post/3n56tlleuqs2u",
+          "points": 5
         }
       ],
       "page": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
@@ -1733,8 +2295,8 @@
           "url": "https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
           "hn_url": "https://news.ycombinator.com/item?id=50902382",
           "date": "2026-12-15",
-          "points": 176,
-          "comments": 182
+          "points": 177,
+          "comments": 184
         }
       ],
       "official": {
@@ -1742,48 +2304,48 @@
         "date": "2026-12-15"
       },
       "found": "2026-12-16",
-      "summary": "OpenAI announced a proof for Beal's conjecture along with a machine-checked Lean proof. For users and researchers, this demonstrates an automated approach to solving long-standing mathematical problems using AI systems.",
+      "summary": "OpenAI announced that its AI model has generated a formal proof of Beal's conjecture, a long-standing mathematical problem with a cash prize. The release includes machine-checked Lean proofs and new arguments that also yield a new proof of Fermat's Last Theorem. This development provides researchers with advanced automated tools for tackling complex number theory problems.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-18",
+        "status": "final",
+        "analyzed": "2026-12-22",
         "window": [
           "2026-12-15",
-          "2026-12-17"
+          "2026-12-21"
         ],
-        "collected": 221,
+        "collected": 227,
         "sent": 120,
-        "labeled": 120,
-        "off_topic": 0,
+        "labeled": 119,
+        "off_topic": 1,
         "by_source": {
-          "bluesky": 22,
-          "hn": 98
+          "bluesky": 24,
+          "hn": 95
         },
         "counts": {
-          "positive": 20,
-          "negative": 12,
-          "mixed": 88
+          "positive": 26,
+          "negative": 21,
+          "mixed": 72
         },
         "shares": {
-          "positive": 0.1667,
-          "negative": 0.1,
-          "mixed": 0.7333
+          "positive": 0.2185,
+          "negative": 0.1765,
+          "mixed": 0.605
         },
         "verdict": "Leaning positive",
-        "reaction_summary": "Commenters focused heavily on the implications of automated machine-checked proofs for mathematics and the future role of human researchers, expressing a mix of awe, skepticism, and anxiety about rapid technological progress.",
+        "reaction_summary": "Commenters focused heavily on the implications of AI solving major mathematical problems and whether such proofs hold value without full human comprehension. While some expressed excitement over technological progress, others raised concerns regarding verification, the role of brute force, and the future relevance of human mathematicians.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-15",
-      "attention": 267,
+      "attention": 268,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50902382",
-          "points": 176,
-          "comments": 182
+          "points": 177,
+          "comments": 184
         },
         {
           "source": "hn",
@@ -1794,12 +2356,12 @@
         {
           "source": "bluesky",
           "url": "https://bsky.app/profile/richardelwes.bsky.social/post/3n4qhx5dths2g",
-          "points": 34
+          "points": 35
         },
         {
           "source": "bluesky",
           "url": "https://bsky.app/profile/pekka.bsky.social/post/3n4pdxif6r22l",
-          "points": 27
+          "points": 28
         }
       ],
       "page": null
@@ -1825,34 +2387,34 @@
       ],
       "official": null,
       "found": "2026-12-16",
-      "summary": "Nubank announced the launch of an MCP server that allows customers to connect artificial intelligence agents to their accounts. Users can authorize their AI to check balances, review transactions, and draft Pix purchases while retaining final confirmation control inside the bank's mobile application. The integration is currently rolling out via a waiting list for individual account holders in Brazil.",
+      "summary": "Nubank announced an integration that allows customers to connect artificial intelligence agents via an MCP server to check account and card details and initiate Pix purchases. Users must authorize the connection and explicitly approve each payment inside the bank's mobile application. The feature is currently available through a waitlist for individual customers in Brazil.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-17",
+        "status": "final",
+        "analyzed": "2026-12-22",
         "window": [
           "2026-12-15",
-          "2026-12-16"
+          "2026-12-21"
         ],
-        "collected": 65,
-        "sent": 65,
-        "labeled": 64,
-        "off_topic": 1,
+        "collected": 68,
+        "sent": 68,
+        "labeled": 61,
+        "off_topic": 7,
         "by_source": {
           "bluesky": 2,
-          "hn": 62
+          "hn": 59
         },
         "counts": {
-          "positive": 12,
-          "negative": 16,
-          "mixed": 36
+          "positive": 11,
+          "negative": 12,
+          "mixed": 38
         },
         "shares": {
-          "positive": 0.1875,
-          "negative": 0.25,
-          "mixed": 0.5625
+          "positive": 0.1803,
+          "negative": 0.1967,
+          "mixed": 0.623
         },
-        "verdict": "Leaning negative",
-        "reaction_summary": "Commentators engaged in a broad debate regarding the security risks and potential liabilities of linking financial accounts to language models, while also discussing the broader implications of API access for personal banking.",
+        "verdict": "Split",
+        "reaction_summary": "Commenters expressed a mix of fascination and deep security concerns regarding AI agents handling financial transactions. Many focused on the risks of prompt injection, liability for hallucinated actions, and the paradox of a company offering an AI protocol after previously withholding traditional APIs.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
@@ -1865,8 +2427,8 @@
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50899739",
-          "points": 132,
-          "comments": 64
+          "points": 133,
+          "comments": 66
         }
       ],
       "page": "https://nu-mcp.nubank.com.br/?lang=en"
@@ -1886,8 +2448,8 @@
           "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
           "hn_url": "https://news.ycombinator.com/item?id=50908817",
           "date": "2026-12-15",
-          "points": 131,
-          "comments": 113
+          "points": 132,
+          "comments": 114
         }
       ],
       "official": {
@@ -1895,48 +2457,53 @@
         "date": "2026-12-15"
       },
       "found": "2026-12-16",
-      "summary": "Google has announced Lyria 4, its newest music generation model designed to function as a collaborative studio partner. The tool allows users to map out structured song plans with timestamps before generating audio, build tracks around personal audio recordings, and perform targeted edits like section rewrites and stem swaps.",
+      "summary": "Google announced Lyria 4, a music generation model designed to act as a studio collaborator. The model plans structured song outlines, builds around user audio recordings, and allows users to edit specific sections, lyrics, or individual instrument stems without regenerating entire tracks. It is rolling out across Google Flow Music, the Gemini API, Google AI Studio, and the Gemini app for eligible subscribers.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-18",
+        "status": "final",
+        "analyzed": "2026-12-22",
         "window": [
           "2026-12-15",
-          "2026-12-17"
+          "2026-12-21"
         ],
-        "collected": 265,
+        "collected": 283,
         "sent": 120,
-        "labeled": 120,
-        "off_topic": 0,
+        "labeled": 119,
+        "off_topic": 1,
         "by_source": {
-          "bluesky": 62,
-          "hn": 58
+          "bluesky": 68,
+          "hn": 51
         },
         "counts": {
           "positive": 27,
-          "negative": 16,
-          "mixed": 77
+          "negative": 22,
+          "mixed": 70
         },
         "shares": {
-          "positive": 0.225,
-          "negative": 0.1333,
-          "mixed": 0.6417
+          "positive": 0.2269,
+          "negative": 0.1849,
+          "mixed": 0.5882
         },
         "verdict": "Leaning positive",
-        "reaction_summary": "People discussed the new architecture for structured song planning and section editing, while debating the broader artistic and ethical implications of generative AI in music.",
+        "reaction_summary": "Commenters were heavily divided between technical appreciation for the new section and stem-editing capabilities and deep frustration regarding generative music models potentially replacing human artists and devaluing the creative process.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-15",
-      "attention": 131,
+      "attention": 132,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50908817",
-          "points": 131,
-          "comments": 113
+          "points": 132,
+          "comments": 114
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/alternativeto.net/post/3n4tvzktm4a2s",
+          "points": 9
         }
       ],
       "page": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
@@ -1986,7 +2553,7 @@
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
           "hn_url": "https://news.ycombinator.com/item?id=50911482",
           "date": "2026-12-15",
-          "points": 616,
+          "points": 617,
           "comments": 184
         }
       ],
@@ -1995,48 +2562,48 @@
         "date": "2026-12-15"
       },
       "found": "2026-12-16",
-      "summary": "Google released Gemini Decision 2, an updated model that provides faster speeds and higher accuracy for multimodal and long-context tasks. The model analyzes text, images, audio, video, and PDFs to deliver probability scores and answers in milliseconds without output-token fees. It is available now in Google AI Studio and Gemini for business at $0.10 per 1 million input tokens.",
+      "summary": "Google released Gemini Decision 2, a new decision model that provides probability scores for fixed questions based on multimodal inputs instead of generating text word by word. It offers improved speed, lower latency, and higher accuracy across text, image, audio, video, and PDF tasks while maintaining a price of $0.10 per million input tokens with no output token fees. The model is available now in Google AI Studio and through public preview in Gemini for business.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-16",
+        "status": "final",
+        "analyzed": "2026-12-22",
         "window": [
           "2026-12-15",
-          "2026-12-15"
+          "2026-12-21"
         ],
-        "collected": 51,
-        "sent": 51,
-        "labeled": 51,
+        "collected": 282,
+        "sent": 120,
+        "labeled": 120,
         "off_topic": 0,
         "by_source": {
-          "bluesky": 17,
-          "hn": 34
+          "bluesky": 41,
+          "hn": 79
         },
         "counts": {
-          "positive": 28,
-          "negative": 2,
-          "mixed": 21
+          "positive": 42,
+          "negative": 15,
+          "mixed": 63
         },
         "shares": {
-          "positive": 0.549,
-          "negative": 0.0392,
-          "mixed": 0.4118
+          "positive": 0.35,
+          "negative": 0.125,
+          "mixed": 0.525
         },
         "verdict": "Mostly positive",
-        "reaction_summary": "People discussed technical benchmark scores, speed improvements, and potential use cases like verification and content filtering, with generally positive or inquisitive reactions.",
+        "reaction_summary": "People discussed how decision models differ from traditional text-generating tools by focusing on speed, probability scoring, and cost efficiency for classification tasks. While many were intrigued by the low latency and practical utility for automation, others debated pricing comparisons and raised concerns about broader platform ecosystem issues.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-15",
-      "attention": 616,
+      "attention": 617,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50911482",
-          "points": 567,
-          "comments": 166
+          "points": 617,
+          "comments": 184
         }
       ],
       "page": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
@@ -2056,8 +2623,8 @@
           "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
           "hn_url": "https://news.ycombinator.com/item?id=50890044",
           "date": "2026-12-14",
-          "points": 191,
-          "comments": 79
+          "points": 193,
+          "comments": 83
         },
         {
           "id": "hn:50889013",
@@ -2065,8 +2632,8 @@
           "url": "https://api-docs.deepseek.com/zh-cn/updates/",
           "hn_url": "https://news.ycombinator.com/item?id=50889013",
           "date": "2026-12-14",
-          "points": 2364,
-          "comments": 1010
+          "points": 2373,
+          "comments": 300
         },
         {
           "id": "feed:https://api-docs.deepseek.com/news/news261214",
@@ -2083,59 +2650,64 @@
         "date": "2026-12-15"
       },
       "found": "2026-12-15",
-      "summary": "DeepSeek has released the V4.1-Flash-1214 model across Web, App, and API platforms, featuring improved agentic capabilities, faster task completion times through parallel tool calls, and better long-horizon computer use. The update aims to address limitations of its predecessor and improve performance on coding and self-training tasks while keeping API call structures unchanged. For users, it provides a faster and more efficient open-weight option for development, coding assistants, and automated workflows.",
+      "summary": "DeepSeek has released the V4.1-Flash-1214 model across its web, app, and API platforms at unchanged pricing. The update introduces stronger agentic capabilities, parallel tool calls, and improvements in long-horizon computer use and coding tasks to reduce end-to-end task completion times. It is also available as an open-source release on Hugging Face and ModelScope.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-16",
+        "status": "final",
+        "analyzed": "2026-12-22",
         "window": [
           "2026-12-15",
-          "2026-12-15"
+          "2026-12-21"
         ],
-        "collected": 408,
+        "collected": 441,
         "sent": 120,
-        "labeled": 118,
-        "off_topic": 2,
+        "labeled": 120,
+        "off_topic": 0,
         "by_source": {
-          "bluesky": 10,
-          "hn": 108
+          "bluesky": 19,
+          "hn": 101
         },
         "counts": {
-          "positive": 38,
-          "negative": 14,
-          "mixed": 66
+          "positive": 50,
+          "negative": 18,
+          "mixed": 52
         },
         "shares": {
-          "positive": 0.322,
-          "negative": 0.1186,
-          "mixed": 0.5593
+          "positive": 0.4167,
+          "negative": 0.15,
+          "mixed": 0.4333
         },
         "verdict": "Mostly positive",
-        "reaction_summary": "Users expressed a mix of excitement, skepticism, and technical curiosity regarding the speed, cost-effectiveness, and hardware requirements of the new release. While many praised its impressive performance benchmarks and value compared to proprietary alternatives, others debated its real-world reliability and the implications of open-weight scaling.",
+        "reaction_summary": "Users expressed a mix of enthusiasm for the model's high speed and cost efficiency in coding tasks, alongside skepticism regarding benchmark validity, censorship policies, and hardware setup requirements for self-hosting.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-15",
-      "attention": 2555,
+      "attention": 2566,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50889013",
-          "points": 2353,
+          "points": 2373,
           "comments": 300
         },
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50890044",
-          "points": 188,
-          "comments": 79
+          "points": 193,
+          "comments": 83
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/trustlist.bsky.social/post/3n4ow4o64de2a",
-          "points": 5
+          "url": "https://bsky.app/profile/saritharai.bsky.social/post/3n4ohm26fu22q",
+          "points": 24
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/7778777.online/post/3n4pidlizm2ui",
+          "points": 9
         }
       ],
       "page": "https://api-docs.deepseek.com/news/news261214/"

@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-21",
+  "rule": {
+    "baseline_days": 14,
+    "min_baseline_days": 5,
+    "min_count": 10,
+    "ratio": 2.0,
+    "z": 3.0
+  },
+  "checked": {
+    "bubble": {
+      "baseline_days": 14,
+      "enough_history": true
+    },
+    "slop": {
+      "baseline_days": 14,
+      "enough_history": true
+    }
+  },
+  "spikes": [
+    {
+      "field": "framing",
+      "label": "doom",
+      "count": 25,
+      "baseline_mean": 10.14,
+      "baseline_stdev": 3.29,
+      "ratio": 2.46,
+      "module": "slop",
+      "links": [
+        {
+          "url": "https://bsky.app/profile/robmccallum.bsky.social/post/3n57ox7v6pc27",
+          "source": "bluesky",
+          "score": 187
+        },
+        {
+          "url": "https://bsky.app/profile/bruces.bsky.social/post/3n57frazguk2i",
+          "source": "bluesky",
+          "score": 151
+        },
+        {
+          "url": "https://bsky.app/profile/danielloxton.bsky.social/post/3n57ktygdq22k",
+          "source": "bluesky",
+          "score": 17
+        },
+        {
+          "url": "https://bsky.app/profile/sadtheimpaler.bsky.social/post/3n57nae3p5s27",
+          "source": "bluesky",
+          "score": 3
+        },
+        {
+          "url": "https://bsky.app/profile/shriekingvoid.bsky.social/post/3n57myb3iis2l",
+          "source": "bluesky",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "field": "framing",
+      "label": "doom",
+      "count": 46,
+      "baseline_mean": 20.08,
+      "baseline_stdev": 7.24,
+      "ratio": 2.29,
+      "module": "bubble",
+      "links": [
+        {
+          "url": "https://bsky.app/profile/readyuser.one/post/3n57c2g6lh22k",
+          "source": "bluesky",
+          "score": 8
+        },
+        {
+          "url": "https://bsky.app/profile/perrinsnose.bsky.social/post/3n575ujpsf22q",
+          "source": "bluesky",
+          "score": 5
+        },
+        {
+          "url": "https://bsky.app/profile/maccoinich.bsky.social/post/3n55jkvq3gc2c",
+          "source": "bluesky",
+          "score": 5
+        },
+        {
+          "url": "https://bsky.app/profile/richardhowes.tech/post/3n55x53zee223",
+          "source": "bluesky",
+          "score": 4
+        },
+        {
+          "url": "https://bsky.app/profile/bobburgess.bsky.social/post/3n57azw2jm22w",
+          "source": "bluesky",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "field": "framing",
+      "label": "everyday",
+      "count": 130,
+      "baseline_mean": 63.23,
+      "baseline_stdev": 15.95,
+      "ratio": 2.06,
+      "module": "bubble",
+      "links": [
+        {
+          "url": "https://bsky.app/profile/skippysbonezone.bsky.social/post/3n57aa7zbzk2y",
+          "source": "bluesky",
+          "score": 69
+        },
+        {
+          "url": "https://bsky.app/profile/kotaku.com/post/3n57ezycllr2o",
+          "source": "bluesky",
+          "score": 15
+        },
+        {
+          "url": "https://bsky.app/profile/sethabramson.bsky.social/post/3n57dho5uws2x",
+          "source": "bluesky",
+          "score": 15
+        },
+        {
+          "url": "https://bsky.app/profile/esqueer.net/post/3n575fsud7c2r",
+          "source": "bluesky",
+          "score": 15
+        },
+        {
+          "url": "https://bsky.app/profile/powflip.bsky.social/post/3n55k5t4s6k23",
+          "source": "bluesky",
+          "score": 12
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "run_date": "2026-12-22",
+  "days": [
+    "2026-12-21"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-12-22T15:45:21+00:00",
+  "gemini_requests": 63,
+  "request_cap": 200,
+  "daily_cap": 200,
+  "used_today_before_run": 0,
+  "classification": {
+    "batches_ok": 24,
+    "batches_failed": 1,
+    "stopped": null,
+    "errors": [
+      "bubble/2026-12-21: rate limited after retries"
+    ]
+  },
+  "sources": {
+    "bluesky": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    },
+    "gdelt": {
+      "status": "partial",
+      "ok_queries": 7,
+      "errors": [
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429"
+      ],
+      "error_count": 5
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [
+    {
+      "key": "bubble/2026-12-21",
+      "collected": 505,
+      "sampled": 505,
+      "classified": 455,
+      "off_topic": 11,
+      "by_source": {
+        "bluesky": 382,
+        "gdelt": 10,
+        "hn": 113
+      }
+    },
+    {
+      "key": "slop/2026-12-21",
+      "collected": 681,
+      "sampled": 681,
+      "classified": 681,
+      "off_topic": 3,
+      "by_source": {
+        "bluesky": 565,
+        "hn": 116
+      }
+    }
+  ],
+  "off_topic_rate": {
+    "bluesky": {
+      "labeled": 902,
+      "off_topic": 12,
+      "rate": 0.0133
+    },
+    "gdelt": {
+      "labeled": 5,
+      "off_topic": 2,
+      "rate": 0.4
+    },
+    "hn": {
+      "labeled": 229,
+      "off_topic": 0,
+      "rate": 0.0
+    }
+  },
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-12-21.json"
+  ],
+  "mood": {
+    "sample_size": 40,
+    "days": [
+      {
+        "date": "2026-12-21",
+        "sample_size": 40,
+        "total_items": 387,
+        "doom_share": 0.1214,
+        "utopia_share": 0.0207,
+        "doom_utopia_balance": 0.1008
+      }
+    ],
+    "queued": [],
+    "requests": 10,
+    "batches_failed": 0,
+    "stopped": null,
+    "kept_previous": []
+  },
+  "launches": {
+    "errors": {},
+    "candidates": 55,
+    "stories": 158,
+    "feed_posts": 12,
+    "triage": {
+      "requests": 2,
+      "failed": 0,
+      "stopped": null
+    },
+    "changed": [
+      "anthropic-claude-s-constitution-update",
+      "anthropic-opus-5-6-and-sonnet-5-6-release",
+      "anthropic-piloting-a-speed-limit-on-ai-self-improvement",
+      "anthropic-tokenizer-refusal-response-post",
+      "google-bringing-real-time-security-oversight-to-ai-agents",
+      "meta-muse-network-connect-your-muses-and-get-more-done-toget",
+      "mistral-mistral-discovery-frontier-ai-for-scientists",
+      "openai-gpt-6-2-cyber-model-release",
+      "openai-gpt-ada-physics-research-progress",
+      "openai-next-generation-of-game-development",
+      "openai-openai-voyager-introduction"
+    ],
+    "listed": 79,
+    "analyzed": [
+      "deepseek-deepseek-v4-1-flash-1214-model-release (final)",
+      "anthropic-tokenizer-refusal-response-post (early)",
+      "anthropic-opus-5-6-and-sonnet-5-6-release (early)",
+      "openai-openai-voyager-introduction (early)",
+      "google-gemini-decision-2-model-release (final)",
+      "openai-gpt-ada-physics-research-progress (early)",
+      "openai-beal-s-conjecture-proof (final)",
+      "openai-chat-work-and-codex-shared-usage-limits (final)",
+      "nubank-mcp-server-for-ai-agents (final)",
+      "google-lyria-4-music-generation (final)",
+      "perplexity-browser-in-the-agent-api (final)",
+      "anthropic-claude-s-constitution-update (early)",
+      "openai-next-generation-of-game-development (early)"
+    ],
+    "analysis_failed": [],
+    "stopped": null,
+    "requests": 18
+  }
+}
