@@ -1,6 +1,277 @@
 {
-  "updated": "2026-12-22T15:45:21+00:00",
+  "updated": "2026-12-23T15:41:01+00:00",
   "launches": {
+    "openrouter-verified-zdr-routing-feature": {
+      "id": "openrouter-verified-zdr-routing-feature",
+      "company": "OpenRouter",
+      "name": "Verified ZDR routing feature",
+      "kind": "feature",
+      "keywords": [
+        "Verified ZDR"
+      ],
+      "members": [
+        {
+          "id": "hn:51012951",
+          "source": "hn",
+          "url": "https://openrouter.ai/blog/announcements/verified-zdr/",
+          "hn_url": "https://news.ycombinator.com/item?id=51012951",
+          "date": "2026-12-22",
+          "points": 511,
+          "comments": 221
+        }
+      ],
+      "official": {
+        "url": "https://openrouter.ai/blog/announcements/verified-zdr/",
+        "date": "2026-12-22"
+      },
+      "found": "2026-12-23",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-22",
+      "attention": 511,
+      "listed": true
+    },
+    "openai-safety-cases-update": {
+      "id": "openai-safety-cases-update",
+      "company": "OpenAI",
+      "name": "Safety cases update",
+      "kind": "research",
+      "keywords": [
+        "safety cases"
+      ],
+      "members": [
+        {
+          "id": "hn:51015090",
+          "source": "hn",
+          "url": "https://openai.com/index/openai-safety-cases-update/",
+          "hn_url": "https://news.ycombinator.com/item?id=51015090",
+          "date": "2026-12-22",
+          "points": 76,
+          "comments": 25
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/openai-safety-cases-update/",
+        "date": "2026-12-22"
+      },
+      "found": "2026-12-23",
+      "summary": "OpenAI announced that it now requires approved safety cases for all research jobs involving inference to better manage training and deployment risks. These structured safety cases address alignment, perimeter security, and monitoring, and are enforced automatically across research infrastructure. The company also published a redacted safety case from a recent frontier training run to provide transparency into its review process.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-23",
+        "window": [
+          "2026-12-22",
+          "2026-12-22"
+        ],
+        "collected": 6,
+        "sent": 6,
+        "labeled": 5,
+        "off_topic": 1,
+        "by_source": {
+          "bluesky": 5
+        },
+        "counts": {
+          "positive": 0,
+          "negative": 0,
+          "mixed": 5
+        },
+        "shares": null,
+        "verdict": null,
+        "reaction_summary": null,
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-22",
+      "attention": 76,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=51015090",
+          "points": 76,
+          "comments": 25
+        }
+      ],
+      "page": "https://openai.com/index/openai-safety-cases-update/"
+    },
+    "openai-chatgpt-for-financial-services-updates": {
+      "id": "openai-chatgpt-for-financial-services-updates",
+      "company": "OpenAI",
+      "name": "ChatGPT for Financial Services updates",
+      "kind": "product",
+      "keywords": [
+        "ChatGPT for Financial Services"
+      ],
+      "members": [
+        {
+          "id": "feed:https://openai.com/index/chatgpt-financial-services-updates",
+          "source": "feed",
+          "url": "https://openai.com/index/chatgpt-financial-services-updates",
+          "hn_url": null,
+          "date": "2026-12-22",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/chatgpt-financial-services-updates",
+        "date": "2026-12-22"
+      },
+      "found": "2026-12-23",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-22",
+      "attention": 0,
+      "listed": false
+    },
+    "moonshot-kimi-k3-2-flash-model-release": {
+      "id": "moonshot-kimi-k3-2-flash-model-release",
+      "company": "Moonshot",
+      "name": "Kimi K3.2 Flash model release",
+      "kind": "model",
+      "keywords": [
+        "Kimi K3.2 Flash"
+      ],
+      "members": [
+        {
+          "id": "hn:51000756",
+          "source": "hn",
+          "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+          "hn_url": "https://news.ycombinator.com/item?id=51000756",
+          "date": "2026-12-22",
+          "points": 920,
+          "comments": 183
+        }
+      ],
+      "official": {
+        "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+        "date": "2026-12-22"
+      },
+      "found": "2026-12-23",
+      "summary": "Moonshot AI has released Kimi K3.2 Flash, a smaller, speed-optimized model designed for high-volume workloads and cost efficiency. It features a 1-million-token context window with native image and video input support, and is available across multiple Kimi platforms with API access and open weights planned for the coming weeks.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-23",
+        "window": [
+          "2026-12-22",
+          "2026-12-22"
+        ],
+        "collected": 225,
+        "sent": 120,
+        "labeled": 119,
+        "off_topic": 1,
+        "by_source": {
+          "bluesky": 27,
+          "hn": 92
+        },
+        "counts": {
+          "positive": 28,
+          "negative": 6,
+          "mixed": 85
+        },
+        "shares": {
+          "positive": 0.2353,
+          "negative": 0.0504,
+          "mixed": 0.7143
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "Commentators discussed the model's low pricing, speed, and hardware optimization, while debating the broader landscape of competing mid-tier and open-weight models.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-22",
+      "attention": 920,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=51000756",
+          "points": 920,
+          "comments": 183
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/kimi-moonshot.xmirror.bot/post/3n57zwo6mnx2i",
+          "points": 70
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/jrw14.whnc.me/post/3n5aogginbs2w",
+          "points": 37
+        }
+      ],
+      "page": "https://www.kimi.ai/blog/kimi-k3-2-flash"
+    },
+    "mistral-mistral-max-tier-pricing-and-vibe-usage": {
+      "id": "mistral-mistral-max-tier-pricing-and-vibe-usage",
+      "company": "Mistral",
+      "name": "Mistral Max-Tier pricing and Vibe usage",
+      "kind": "pricing_policy",
+      "keywords": [
+        "Max-Tier"
+      ],
+      "members": [
+        {
+          "id": "hn:51014479",
+          "source": "hn",
+          "url": "https://mistral.ai/pricing/",
+          "hn_url": "https://news.ycombinator.com/item?id=51014479",
+          "date": "2026-12-22",
+          "points": 390,
+          "comments": 111
+        }
+      ],
+      "official": {
+        "url": "https://mistral.ai/pricing/",
+        "date": "2026-12-22"
+      },
+      "found": "2026-12-23",
+      "summary": "Mistral has introduced new pricing tiers for Vibe, featuring free, Pro, Max, and Team options alongside pay-as-you-go API pricing. The plans provide access to Mistral 5 Flash and Nano models with varying usage limits, storage capacities, and tools across web, mobile, CLI, and IDE interfaces. The announcement outlines features such as automated task scheduling, document uploads, and spreadsheet creation capabilities for different subscription levels.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-23",
+        "window": [
+          "2026-12-22",
+          "2026-12-22"
+        ],
+        "collected": 14,
+        "sent": 14,
+        "labeled": 14,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 1,
+          "hn": 13
+        },
+        "counts": {
+          "positive": 2,
+          "negative": 3,
+          "mixed": 9
+        },
+        "shares": null,
+        "verdict": null,
+        "reaction_summary": null,
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-22",
+      "attention": 390,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=51014479",
+          "points": 390,
+          "comments": 111
+        }
+      ],
+      "page": "https://mistral.ai/pricing/"
+    },
     "mistral-mistral-discovery-frontier-ai-for-scientists": {
       "id": "mistral-mistral-discovery-frontier-ai-for-scientists",
       "company": "Mistral",
@@ -18,6 +289,15 @@
           "date": "2026-12-22",
           "points": 0,
           "comments": 0
+        },
+        {
+          "id": "hn:51008586",
+          "source": "hn",
+          "url": "https://mistral.ai/news/mistral-discovery/",
+          "hn_url": "https://news.ycombinator.com/item?id=51008586",
+          "date": "2026-12-22",
+          "points": 1538,
+          "comments": 300
         }
       ],
       "official": {
@@ -25,11 +305,51 @@
         "date": "2026-12-22"
       },
       "found": "2026-12-22",
-      "summary": null,
-      "analysis": null,
+      "summary": "Mistral has announced Mistral Discovery, a dedicated research team focused on advancing scientific progress through open, sovereign AI models. The initiative brings together scientists and engineers to tackle fundamental challenges and build novel simulation and reasoning tools for researchers. The company stated that these efforts are designed to provide accessible computational instruments that can run efficiently on standard academic hardware.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-23",
+        "window": [
+          "2026-12-22",
+          "2026-12-22"
+        ],
+        "collected": 264,
+        "sent": 120,
+        "labeled": 120,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 11,
+          "hn": 109
+        },
+        "counts": {
+          "positive": 45,
+          "negative": 19,
+          "mixed": 56
+        },
+        "shares": {
+          "positive": 0.375,
+          "negative": 0.1583,
+          "mixed": 0.4667
+        },
+        "verdict": "Mostly positive",
+        "reaction_summary": "Commenters discussed the broader geopolitical and competitive landscape of AI development, sharing mixed perspectives on the organization's open-weight approach relative to larger labs. Many expressed enthusiasm for the new models and tools, while others debated the firm's historical momentum and market positioning.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
       "date": "2026-12-22",
-      "attention": 0,
-      "listed": false
+      "attention": 1538,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=51008586",
+          "points": 1538,
+          "comments": 300
+        }
+      ],
+      "page": "https://mistral.ai/news/mistral-discovery/"
     },
     "google-bringing-real-time-security-oversight-to-ai-agents": {
       "id": "google-bringing-real-time-security-oversight-to-ai-agents",
@@ -55,6 +375,36 @@
         "date": "2026-12-22"
       },
       "found": "2026-12-22",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-22",
+      "attention": 0,
+      "listed": false
+    },
+    "apple-co-evolving-generative-retriever-with-reinforcement-le": {
+      "id": "apple-co-evolving-generative-retriever-with-reinforcement-le",
+      "company": "Apple",
+      "name": "Co-Evolving Generative Retriever with Reinforcement Learning",
+      "kind": "research",
+      "keywords": [
+        "Generative Retriever"
+      ],
+      "members": [
+        {
+          "id": "feed:https://machinelearning.apple.com/research/co-evolving-generative-retriever",
+          "source": "feed",
+          "url": "https://machinelearning.apple.com/research/co-evolving-generative-retriever",
+          "hn_url": null,
+          "date": "2026-12-22",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://machinelearning.apple.com/research/co-evolving-generative-retriever",
+        "date": "2026-12-22"
+      },
+      "found": "2026-12-23",
       "summary": null,
       "analysis": null,
       "date": "2026-12-22",
@@ -92,6 +442,45 @@
       "attention": 0,
       "listed": false
     },
+    "anthropic-mandatory-data-retention-policy-on-claude-plans": {
+      "id": "anthropic-mandatory-data-retention-policy-on-claude-plans",
+      "company": "Anthropic",
+      "name": "Mandatory data retention policy on Claude plans",
+      "kind": "pricing_policy",
+      "keywords": [
+        "data retention"
+      ],
+      "members": [
+        {
+          "id": "hn:51012824",
+          "source": "hn",
+          "url": "https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models",
+          "hn_url": "https://news.ycombinator.com/item?id=51012824",
+          "date": "2026-12-22",
+          "points": 31,
+          "comments": 1
+        },
+        {
+          "id": "hn:51009951",
+          "source": "hn",
+          "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+          "hn_url": "https://news.ycombinator.com/item?id=51009951",
+          "date": "2026-12-22",
+          "points": 654,
+          "comments": 274
+        }
+      ],
+      "official": {
+        "url": "https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models",
+        "date": "2026-12-22"
+      },
+      "found": "2026-12-23",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-22",
+      "attention": 685,
+      "listed": true
+    },
     "openai-openai-voyager-introduction": {
       "id": "openai-openai-voyager-introduction",
       "company": "OpenAI",
@@ -116,8 +505,8 @@
           "url": "https://openai.com/index/voyager/",
           "hn_url": "https://news.ycombinator.com/item?id=50990681",
           "date": "2026-12-21",
-          "points": 633,
-          "comments": 300
+          "points": 644,
+          "comments": 421
         }
       ],
       "official": {
@@ -159,7 +548,7 @@
         }
       },
       "date": "2026-12-21",
-      "attention": 633,
+      "attention": 644,
       "listed": true,
       "conversations": [
         {
@@ -206,8 +595,8 @@
           "url": "https://openai.com/index/next-generation-game-development/",
           "hn_url": "https://news.ycombinator.com/item?id=50990964",
           "date": "2026-12-21",
-          "points": 55,
-          "comments": 95
+          "points": 57,
+          "comments": 98
         }
       ],
       "official": {
@@ -249,7 +638,7 @@
         }
       },
       "date": "2026-12-21",
-      "attention": 55,
+      "attention": 57,
       "listed": true,
       "conversations": [
         {
@@ -295,8 +684,8 @@
           "url": "https://openai.com/index/gpt-ada-physics/",
           "hn_url": "https://news.ycombinator.com/item?id=50990663",
           "date": "2026-12-21",
-          "points": 358,
-          "comments": 165
+          "points": 361,
+          "comments": 170
         }
       ],
       "official": {
@@ -338,7 +727,7 @@
         }
       },
       "date": "2026-12-21",
-      "attention": 358,
+      "attention": 361,
       "listed": true,
       "conversations": [
         {
@@ -375,7 +764,7 @@
           "url": "https://openai.com/index/introducing-gpt-6-2-cyber/",
           "hn_url": "https://news.ycombinator.com/item?id=50996913",
           "date": "2026-12-21",
-          "points": 27,
+          "points": 28,
           "comments": 0
         }
       ],
@@ -387,7 +776,7 @@
       "summary": null,
       "analysis": null,
       "date": "2026-12-21",
-      "attention": 27,
+      "attention": 28,
       "listed": false
     },
     "meta-muse-network-connect-your-muses-and-get-more-done-toget": {
@@ -435,8 +824,8 @@
           "url": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1",
           "hn_url": "https://news.ycombinator.com/item?id=50999227",
           "date": "2026-12-21",
-          "points": 2549,
-          "comments": 300
+          "points": 2863,
+          "comments": 796
         }
       ],
       "official": {
@@ -474,7 +863,7 @@
         }
       },
       "date": "2026-12-21",
-      "attention": 2549,
+      "attention": 2863,
       "listed": true,
       "conversations": [
         {
@@ -502,8 +891,8 @@
           "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
           "hn_url": "https://news.ycombinator.com/item?id=50995718",
           "date": "2026-12-21",
-          "points": 1253,
-          "comments": 300
+          "points": 1289,
+          "comments": 1388
         },
         {
           "id": "hn:50995436",
@@ -511,7 +900,7 @@
           "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
           "hn_url": "https://news.ycombinator.com/item?id=50995436",
           "date": "2026-12-21",
-          "points": 176,
+          "points": 177,
           "comments": 1
         }
       ],
@@ -554,7 +943,7 @@
         }
       },
       "date": "2026-12-21",
-      "attention": 1429,
+      "attention": 1466,
       "listed": true,
       "conversations": [
         {
@@ -1556,8 +1945,8 @@
           "url": "https://dev.meta.ai/models/muse-ember",
           "hn_url": "https://news.ycombinator.com/item?id=50925648",
           "date": "2026-12-16",
-          "points": 227,
-          "comments": 91
+          "points": 229,
+          "comments": 92
         }
       ],
       "official": {
@@ -1565,53 +1954,53 @@
         "date": "2026-12-16"
       },
       "found": "2026-12-17",
-      "summary": "Meta released Muse Ember 1.1, its smallest and most cost-efficient multimodal model designed for high-volume agentic workflows. It supports text, images, audio, and video inputs to handle tasks like coding subtasks, tool calls, and document extraction at scale. The model aims to provide fast, economical execution for developers and enterprise applications.",
+      "summary": "Meta released Muse Ember 1.1, a small and cost-efficient multimodal model designed for high-volume agentic workflows. It supports native multimodal inputs and provides fast, low-cost execution for coding tasks, tool calls, and document extraction at scale.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-18",
+        "status": "final",
+        "analyzed": "2026-12-23",
         "window": [
           "2026-12-16",
-          "2026-12-17"
+          "2026-12-22"
         ],
-        "collected": 102,
-        "sent": 102,
-        "labeled": 102,
-        "off_topic": 0,
+        "collected": 111,
+        "sent": 111,
+        "labeled": 110,
+        "off_topic": 1,
         "by_source": {
-          "bluesky": 11,
+          "bluesky": 19,
           "hn": 91
         },
         "counts": {
-          "positive": 30,
-          "negative": 19,
-          "mixed": 53
+          "positive": 31,
+          "negative": 17,
+          "mixed": 62
         },
         "shares": {
-          "positive": 0.2941,
-          "negative": 0.1863,
-          "mixed": 0.5196
+          "positive": 0.2818,
+          "negative": 0.1545,
+          "mixed": 0.5636
         },
         "verdict": "Leaning positive",
-        "reaction_summary": "Users extensively discussed the model's speed, pricing, and performance in multi-agent coding workflows, often comparing it to competing models. While many praised its cost-efficiency and capability during testing, others expressed frustration over rate limits, account bans, and the lack of open weights.",
+        "reaction_summary": "Users discussed the model's speed, cost efficiency, and utility for automated coding and subagent tasks. While many were impressed by its value and performance compared to rival models, others expressed frustration over strict rate limits, pricing transitions, and account management policies.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-16",
-      "attention": 227,
+      "attention": 229,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50925648",
-          "points": 226,
-          "comments": 91
+          "points": 229,
+          "comments": 92
         },
         {
           "source": "bluesky",
           "url": "https://bsky.app/profile/saintvibes.bsky.social/post/3n4rdwgxw7s2r",
-          "points": 6
+          "points": 7
         }
       ],
       "page": "https://dev.meta.ai/models/muse-ember"
@@ -1649,7 +2038,7 @@
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
           "hn_url": "https://news.ycombinator.com/item?id=50921547",
           "date": "2026-12-16",
-          "points": 742,
+          "points": 744,
           "comments": 300
         }
       ],
@@ -1658,48 +2047,53 @@
         "date": "2026-12-16"
       },
       "found": "2026-12-16",
-      "summary": "Google announced Gemini Titanium, a frontier cybersecurity model designed for advanced cyber defense and vulnerability testing. The model is available exclusively to vetted partners through a new secure access tier called Fairwind Beacon.",
+      "summary": "Google announced Gemini Titanium, a frontier cybersecurity model designed for cyber defense and vulnerability discovery. It is available only to vetted partners through a new strict access tier called Fairwind Beacon. Testing showed the model can rapidly identify vulnerabilities, generate patches, and assist in security analysis for organizations.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-19",
+        "status": "final",
+        "analyzed": "2026-12-23",
         "window": [
           "2026-12-16",
-          "2026-12-18"
+          "2026-12-22"
         ],
-        "collected": 458,
+        "collected": 460,
         "sent": 120,
         "labeled": 120,
         "off_topic": 0,
         "by_source": {
-          "bluesky": 39,
-          "hn": 81
+          "bluesky": 31,
+          "hn": 89
         },
         "counts": {
-          "positive": 16,
-          "negative": 30,
-          "mixed": 74
+          "positive": 15,
+          "negative": 33,
+          "mixed": 72
         },
         "shares": {
-          "positive": 0.1333,
-          "negative": 0.25,
-          "mixed": 0.6167
+          "positive": 0.125,
+          "negative": 0.275,
+          "mixed": 0.6
         },
         "verdict": "Mostly negative",
-        "reaction_summary": "Commenters expressed frustration over the restricted, invite-only access to powerful security models, viewing it as gatekeeping that favors large enterprises over small developers and startups.",
+        "reaction_summary": "Commenters focused heavily on the restricted availability of the model, expressing frustration that advanced defense tools are gated behind approval processes while discussing the broader implications of AI security capabilities.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-16",
-      "attention": 742,
+      "attention": 744,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50921547",
-          "points": 742,
+          "points": 744,
           "comments": 300
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/alternativeto.net/post/3n4v67d4kuf2u",
+          "points": 7
         }
       ],
       "page": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/"
@@ -1738,34 +2132,34 @@
         "date": "2026-12-16"
       },
       "found": "2026-12-17",
-      "summary": "Google has announced Gemini Live 1 and Gemini Live Duplex 1, two new models designed for real-time audio and video conversation. Gemini Live Duplex 1 allows full-duplex interaction so users can see, listen, and talk simultaneously, while Gemini Live 1 upgrades the production engine for global scale. Users can access both models in Google AI Studio or use Gemini Live 1 in the mobile app.",
+      "summary": "Google announced Gemini Live 1 and Gemini Live Duplex 1, new models designed for real-time audio and video conversations. Gemini Live Duplex 1 allows users to speak, listen, and share video simultaneously without traditional turn-taking, while Gemini Live 1 provides an upgraded production engine scaling across multiple languages and voices. Both models are available to try in Google AI Studio, with Gemini Live 1 also accessible on mobile.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-18",
+        "status": "final",
+        "analyzed": "2026-12-23",
         "window": [
           "2026-12-16",
-          "2026-12-17"
+          "2026-12-22"
         ],
-        "collected": 225,
+        "collected": 246,
         "sent": 120,
-        "labeled": 120,
-        "off_topic": 0,
+        "labeled": 109,
+        "off_topic": 11,
         "by_source": {
-          "bluesky": 43,
-          "hn": 77
+          "bluesky": 49,
+          "hn": 60
         },
         "counts": {
-          "positive": 33,
-          "negative": 37,
-          "mixed": 50
+          "positive": 22,
+          "negative": 17,
+          "mixed": 70
         },
         "shares": {
-          "positive": 0.275,
-          "negative": 0.3083,
-          "mixed": 0.4167
+          "positive": 0.2018,
+          "negative": 0.156,
+          "mixed": 0.6422
         },
-        "verdict": "Split",
-        "reaction_summary": "Commenters focused on confusing product naming conventions, API rate limits, and technical performance comparisons against competing models. Opinions were divided between excitement over full-duplex capabilities and skepticism regarding assistant behaviors and privacy concerns.",
+        "verdict": "Leaning positive",
+        "reaction_summary": "Commenters focused heavily on the technical implications of simultaneous full-duplex interaction, pricing details, and the rapid pace of competitive releases. While many expressed excitement over improved latency and cost efficiencies, others criticized the confusing version numbering and raised concerns about constant interruptions and surveillance.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
@@ -1778,7 +2172,7 @@
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50925298",
-          "points": 360,
+          "points": 362,
           "comments": 142
         }
       ],
@@ -1868,34 +2262,29 @@
         "date": "2026-12-16"
       },
       "found": "2026-12-16",
-      "summary": "Anthropic, OpenAI, and Meta disrupted a deceptive recruitment operation that used their services to lure vulnerable job seekers into fighting for Russia in Ukraine. The network used social media to target individuals and leveraged Claude for administrative tasks, scriptwriting, and tracking software. In response, the companies banned the accounts involved and shared threat indicators to prevent future operations.",
+      "summary": "Anthropic, OpenAI, and Meta disrupted a deceptive recruitment operation that used their platforms to lure foreign nationals into fighting for Russia. The actors used Claude for administrative tasks, script drafting, travel planning, and building a tracking app. The companies banned the associated accounts and shared intelligence to help detect similar networks.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-17",
+        "status": "final",
+        "analyzed": "2026-12-23",
         "window": [
           "2026-12-16",
-          "2026-12-16"
+          "2026-12-22"
         ],
-        "collected": 179,
+        "collected": 182,
         "sent": 120,
-        "labeled": 114,
-        "off_topic": 6,
+        "labeled": 6,
+        "off_topic": 114,
         "by_source": {
-          "bluesky": 110,
-          "hn": 4
+          "hn": 6
         },
         "counts": {
-          "positive": 14,
-          "negative": 21,
-          "mixed": 79
+          "positive": 3,
+          "negative": 2,
+          "mixed": 1
         },
-        "shares": {
-          "positive": 0.1228,
-          "negative": 0.1842,
-          "mixed": 0.693
-        },
-        "verdict": "Leaning negative",
-        "reaction_summary": "People focused on the alarming nature of deceptive recruitment campaigns and the involvement of digital platforms. The reaction was a mix of support for disrupting such malicious operations and general commentary on AI safety and usage.",
+        "shares": null,
+        "verdict": null,
+        "reaction_summary": null,
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
@@ -1908,18 +2297,8 @@
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50907830",
-          "points": 48,
+          "points": 50,
           "comments": 9
-        },
-        {
-          "source": "bluesky",
-          "url": "https://bsky.app/profile/merlinogames.bsky.social/post/3n4t3rok4ac2c",
-          "points": 83
-        },
-        {
-          "source": "bluesky",
-          "url": "https://bsky.app/profile/razzball.bsky.social/post/3n4syjnrh422m",
-          "points": 33
         }
       ],
       "page": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
@@ -1950,7 +2329,7 @@
           "hn_url": "https://news.ycombinator.com/item?id=50994192",
           "date": "2026-12-22",
           "points": 38,
-          "comments": 4
+          "comments": 5
         }
       ],
       "official": {
@@ -2037,7 +2416,7 @@
           "hn_url": "https://news.ycombinator.com/item?id=50923471",
           "date": "2026-12-16",
           "points": 48,
-          "comments": 68
+          "comments": 76
         }
       ],
       "official": {
@@ -2045,34 +2424,34 @@
         "date": "2026-12-16"
       },
       "found": "2026-12-17",
-      "summary": "Anthropic published an Economic Index report examining the current labor market impacts of artificial intelligence. The findings show that labor productivity has grown faster in industries heavily exposed to AI, while overall unemployment and wages have remained stable. At the same time, workers report higher task completion capabilities using AI, and enrollment in college computing programs has declined.",
+      "summary": "Anthropic published its Economic Index report, titled Undercurrents, examining how artificial intelligence impacts the United States labor market and economy. The report indicates that labor productivity has grown faster in industries with higher AI exposure, while overall unemployment and wages have remained stable so far. Additionally, the findings show a decline in college enrollments for computing majors alongside rising productivity reports from users.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-19",
+        "status": "final",
+        "analyzed": "2026-12-23",
         "window": [
           "2026-12-16",
-          "2026-12-18"
+          "2026-12-22"
         ],
-        "collected": 95,
-        "sent": 95,
-        "labeled": 78,
-        "off_topic": 17,
+        "collected": 115,
+        "sent": 115,
+        "labeled": 92,
+        "off_topic": 23,
         "by_source": {
-          "bluesky": 12,
-          "hn": 66
+          "bluesky": 16,
+          "hn": 76
         },
         "counts": {
-          "positive": 19,
-          "negative": 22,
-          "mixed": 37
+          "positive": 17,
+          "negative": 26,
+          "mixed": 49
         },
         "shares": {
-          "positive": 0.2436,
-          "negative": 0.2821,
-          "mixed": 0.4744
+          "positive": 0.1848,
+          "negative": 0.2826,
+          "mixed": 0.5326
         },
-        "verdict": "Split",
-        "reaction_summary": "Commentators debated whether current productivity gains are genuine or tied to broader macroeconomic shifts, while expressing various views on how automation might alter future employment and education.",
+        "verdict": "Leaning negative",
+        "reaction_summary": "Commenters focused heavily on the broader economic implications, debating whether productivity gains are genuinely driven by AI or tied to shifting capital markets. Many expressed skepticism about long-term job security, while others discussed how software development and higher education are adapting to these technological shifts.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
@@ -2086,7 +2465,7 @@
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50923471",
           "points": 48,
-          "comments": 68
+          "comments": 76
         }
       ],
       "page": "https://www.anthropic.com/research/economic-index-december-2026-report"

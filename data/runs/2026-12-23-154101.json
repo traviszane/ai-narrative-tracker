@@ -1,0 +1,148 @@
+{
+  "run_date": "2026-12-23",
+  "days": [
+    "2026-12-22"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-12-23T15:41:01+00:00",
+  "gemini_requests": 104,
+  "request_cap": 200,
+  "daily_cap": 200,
+  "used_today_before_run": 0,
+  "classification": {
+    "batches_ok": 20,
+    "batches_failed": 1,
+    "stopped": null,
+    "errors": [
+      "slop/2026-12-22: rate limited after retries"
+    ]
+  },
+  "sources": {
+    "bluesky": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    },
+    "gdelt": {
+      "status": "partial",
+      "ok_queries": 9,
+      "errors": [
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429"
+      ],
+      "error_count": 3
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [
+    {
+      "key": "bubble/2026-12-22",
+      "collected": 387,
+      "sampled": 387,
+      "classified": 387,
+      "off_topic": 12,
+      "by_source": {
+        "bluesky": 321,
+        "gdelt": 4,
+        "hn": 62
+      }
+    },
+    {
+      "key": "slop/2026-12-22",
+      "collected": 624,
+      "sampled": 624,
+      "classified": 574,
+      "off_topic": 0,
+      "by_source": {
+        "bluesky": 543,
+        "hn": 81
+      }
+    }
+  ],
+  "off_topic_rate": {
+    "bluesky": {
+      "labeled": 814,
+      "off_topic": 12,
+      "rate": 0.0147
+    },
+    "gdelt": {
+      "labeled": 4,
+      "off_topic": 0,
+      "rate": 0.0
+    },
+    "hn": {
+      "labeled": 143,
+      "off_topic": 0,
+      "rate": 0.0
+    }
+  },
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-12-22.json"
+  ],
+  "mood": {
+    "sample_size": 40,
+    "days": [
+      {
+        "date": "2026-12-22",
+        "sample_size": 40,
+        "total_items": 281,
+        "doom_share": 0.1068,
+        "utopia_share": 0.0391,
+        "doom_utopia_balance": 0.0676
+      }
+    ],
+    "queued": [],
+    "requests": 24,
+    "batches_failed": 2,
+    "stopped": null,
+    "kept_previous": []
+  },
+  "launches": {
+    "errors": {},
+    "candidates": 64,
+    "stories": 235,
+    "feed_posts": 13,
+    "triage": {
+      "requests": 2,
+      "failed": 0,
+      "stopped": null
+    },
+    "changed": [
+      "anthropic-mandatory-data-retention-policy-on-claude-plans",
+      "apple-co-evolving-generative-retriever-with-reinforcement-le",
+      "mistral-mistral-discovery-frontier-ai-for-scientists",
+      "mistral-mistral-max-tier-pricing-and-vibe-usage",
+      "moonshot-kimi-k3-2-flash-model-release",
+      "openai-chatgpt-for-financial-services-updates",
+      "openai-safety-cases-update",
+      "openrouter-verified-zdr-routing-feature"
+    ],
+    "listed": 85,
+    "analyzed": [
+      "mistral-mistral-discovery-frontier-ai-for-scientists (early)",
+      "moonshot-kimi-k3-2-flash-model-release (early)",
+      "google-gemini-titanium-frontier-cyber-defense-model (final)",
+      "mistral-mistral-max-tier-pricing-and-vibe-usage (early)",
+      "google-gemini-live-1-and-gemini-live-duplex-1 (final)",
+      "meta-muse-ember-1-1-model-release (final)",
+      "openai-safety-cases-update (early)",
+      "anthropic-disrupting-claude-s-use-in-a-deceptive-recruitment (final)",
+      "anthropic-anthropic-economic-index-report-undercurrents (final)"
+    ],
+    "analysis_failed": [
+      "anthropic-mandatory-data-retention-policy-on-claude-plans",
+      "openrouter-verified-zdr-routing-feature",
+      "anthropic-claude-s-constitution-update"
+    ],
+    "stopped": null,
+    "requests": 34
+  }
+}
