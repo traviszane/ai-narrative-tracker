@@ -1,0 +1,142 @@
+{
+  "run_date": "2026-12-24",
+  "days": [
+    "2026-12-23"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-12-24T15:23:09+00:00",
+  "gemini_requests": 59,
+  "request_cap": 200,
+  "daily_cap": 200,
+  "used_today_before_run": 0,
+  "classification": {
+    "batches_ok": 20,
+    "batches_failed": 0,
+    "stopped": null,
+    "errors": []
+  },
+  "sources": {
+    "bluesky": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    },
+    "gdelt": {
+      "status": "down",
+      "ok_queries": 2,
+      "errors": [
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429"
+      ],
+      "error_count": 4
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 80,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [
+    {
+      "key": "bubble/2026-12-23",
+      "collected": 371,
+      "sampled": 371,
+      "classified": 371,
+      "off_topic": 11,
+      "by_source": {
+        "bluesky": 320,
+        "hn": 51
+      }
+    },
+    {
+      "key": "slop/2026-12-23",
+      "collected": 594,
+      "sampled": 594,
+      "classified": 594,
+      "off_topic": 3,
+      "by_source": {
+        "bluesky": 506,
+        "gdelt": 2,
+        "hn": 86
+      }
+    }
+  ],
+  "off_topic_rate": {
+    "bluesky": {
+      "labeled": 826,
+      "off_topic": 12,
+      "rate": 0.0145
+    },
+    "gdelt": {
+      "labeled": 2,
+      "off_topic": 1,
+      "rate": 0.5
+    },
+    "hn": {
+      "labeled": 137,
+      "off_topic": 1,
+      "rate": 0.0073
+    }
+  },
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-12-23.json"
+  ],
+  "mood": {
+    "sample_size": 40,
+    "days": [
+      {
+        "date": "2026-12-23",
+        "sample_size": 40,
+        "total_items": 393,
+        "doom_share": 0.0941,
+        "utopia_share": 0.0229,
+        "doom_utopia_balance": 0.0712
+      }
+    ],
+    "queued": [],
+    "requests": 11,
+    "batches_failed": 0,
+    "stopped": null,
+    "kept_previous": []
+  },
+  "launches": {
+    "errors": {},
+    "candidates": 60,
+    "stories": 252,
+    "feed_posts": 15,
+    "triage": {
+      "requests": 3,
+      "failed": 0,
+      "stopped": null
+    },
+    "changed": [
+      "anthropic-opus-5-6-and-sonnet-5-6-release",
+      "anthropic-oss-scanner-results-and-updates",
+      "moonshot-kimi-k3-2-flash-model-release",
+      "nvidia-dory2-0-4b-looped-language-model-release",
+      "openai-animating-worlds",
+      "openai-surprising-agent-behavior-in-eim1",
+      "perplexity-perplexity-for-engineering",
+      "thinking-machines-new-inkling-interaction-model"
+    ],
+    "listed": 88,
+    "analyzed": [
+      "mistral-mistral-5-nano-and-flash-model-release (final)",
+      "anthropic-mandatory-data-retention-policy-on-claude-plans (early)",
+      "anthropic-claude-conjectures-research-release (final)",
+      "openrouter-verified-zdr-routing-feature (early)",
+      "thinking-machines-new-inkling-interaction-model (early)",
+      "perplexity-perplexity-for-engineering (early)",
+      "anthropic-claude-s-constitution-update (final)",
+      "anthropic-oss-scanner-results-and-updates (early)"
+    ],
+    "analysis_failed": [],
+    "stopped": null,
+    "requests": 15
+  }
+}

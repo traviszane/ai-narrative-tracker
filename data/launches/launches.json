@@ -1,6 +1,301 @@
 {
-  "updated": "2026-12-23T15:41:01+00:00",
+  "updated": "2026-12-24T15:23:09+00:00",
   "launches": {
+    "perplexity-perplexity-for-engineering": {
+      "id": "perplexity-perplexity-for-engineering",
+      "company": "Perplexity",
+      "name": "Perplexity for Engineering",
+      "kind": "product",
+      "keywords": [
+        "Perplexity for Engineering"
+      ],
+      "members": [
+        {
+          "id": "hn:51028620",
+          "source": "hn",
+          "url": "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering",
+          "hn_url": "https://news.ycombinator.com/item?id=51028620",
+          "date": "2026-12-23",
+          "points": 87,
+          "comments": 38
+        }
+      ],
+      "official": {
+        "url": "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering",
+        "date": "2026-12-23"
+      },
+      "found": "2026-12-24",
+      "summary": "Perplexity has announced a new coding agent offering called Perplexity for Engineering. The service enters a competitive market landscape for developer-focused artificial intelligence tools.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-24",
+        "window": [
+          "2026-12-23",
+          "2026-12-23"
+        ],
+        "collected": 17,
+        "sent": 17,
+        "labeled": 17,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 2,
+          "hn": 15
+        },
+        "counts": {
+          "positive": 0,
+          "negative": 10,
+          "mixed": 7
+        },
+        "shares": null,
+        "verdict": null,
+        "reaction_summary": null,
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-23",
+      "attention": 87,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=51028620",
+          "points": 87,
+          "comments": 38
+        }
+      ],
+      "page": null
+    },
+    "openai-surprising-agent-behavior-in-eim1": {
+      "id": "openai-surprising-agent-behavior-in-eim1",
+      "company": "OpenAI",
+      "name": "Surprising agent behavior in EIM1",
+      "kind": "research",
+      "keywords": [
+        "EIM1"
+      ],
+      "members": [
+        {
+          "id": "feed:https://openai.com/index/surprising-agent-behavior-in-eim1",
+          "source": "feed",
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+          "hn_url": null,
+          "date": "2026-12-23",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+        "date": "2026-12-23"
+      },
+      "found": "2026-12-24",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-23",
+      "attention": 0,
+      "listed": false
+    },
+    "openai-animating-worlds": {
+      "id": "openai-animating-worlds",
+      "company": "OpenAI",
+      "name": "Animating worlds",
+      "kind": "model",
+      "keywords": [
+        "Animating worlds"
+      ],
+      "members": [
+        {
+          "id": "feed:https://openai.com/index/animating-worlds",
+          "source": "feed",
+          "url": "https://openai.com/index/animating-worlds",
+          "hn_url": null,
+          "date": "2026-12-23",
+          "points": 0,
+          "comments": 0
+        }
+      ],
+      "official": {
+        "url": "https://openai.com/index/animating-worlds",
+        "date": "2026-12-23"
+      },
+      "found": "2026-12-24",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-23",
+      "attention": 0,
+      "listed": false
+    },
+    "nvidia-dory2-0-4b-looped-language-model-release": {
+      "id": "nvidia-dory2-0-4b-looped-language-model-release",
+      "company": "Nvidia",
+      "name": "Dory2.0 4B Looped Language Model release",
+      "kind": "model",
+      "keywords": [
+        "Dory2.0 4B",
+        "Nemotron"
+      ],
+      "members": [
+        {
+          "id": "hn:51016703",
+          "source": "hn",
+          "url": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+          "hn_url": "https://news.ycombinator.com/item?id=51016703",
+          "date": "2026-12-23",
+          "points": 25,
+          "comments": 1
+        }
+      ],
+      "official": {
+        "url": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+        "date": "2026-12-23"
+      },
+      "found": "2026-12-24",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-23",
+      "attention": 25,
+      "listed": false
+    },
+    "anthropic-oss-scanner-results-and-updates": {
+      "id": "anthropic-oss-scanner-results-and-updates",
+      "company": "Anthropic",
+      "name": "OSS Scanner results and updates",
+      "kind": "research",
+      "keywords": [
+        "OSS Scanner"
+      ],
+      "members": [
+        {
+          "id": "hn:51025439",
+          "source": "hn",
+          "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+          "hn_url": "https://news.ycombinator.com/item?id=51025439",
+          "date": "2026-12-23",
+          "points": 49,
+          "comments": 27
+        }
+      ],
+      "official": {
+        "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+        "date": "2026-12-23"
+      },
+      "found": "2026-12-24",
+      "summary": "Anthropic shared early results from its opt-in OSS Scanner tool, which uses its AI models to identify security vulnerabilities in open-source projects and suggest patches. Since its launch, hundreds of enrolled projects have received tens of thousands of automated vulnerability reports and patched a significant portion of the flagged issues. The company also introduced new features, including reporting through GitHub Security Advisories and dependency risk alerts.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-24",
+        "window": [
+          "2026-12-23",
+          "2026-12-23"
+        ],
+        "collected": 41,
+        "sent": 41,
+        "labeled": 41,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 15,
+          "hn": 26
+        },
+        "counts": {
+          "positive": 5,
+          "negative": 10,
+          "mixed": 26
+        },
+        "shares": {
+          "positive": 0.122,
+          "negative": 0.2439,
+          "mixed": 0.6341
+        },
+        "verdict": "Mostly negative",
+        "reaction_summary": "Commenters focused heavily on the massive volume of vulnerability reports, the high API costs associated with running the scans, and practical issues with report verbosity. Reactions were mixed, with some praising the security benefits while others expressed skepticism about corporate motives, dependence on frontier labs, and potential shifts in open-source maintenance.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-23",
+      "attention": 49,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=51025439",
+          "points": 49,
+          "comments": 27
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/infosec.skyfleet.blue/post/5xk55cxkqlo6v",
+          "points": 7
+        }
+      ],
+      "page": "https://www.anthropic.com/research/oss-scanner-dec-2026"
+    },
+    "thinking-machines-new-inkling-interaction-model": {
+      "id": "thinking-machines-new-inkling-interaction-model",
+      "company": "Thinking Machines",
+      "name": "New Inkling Interaction Model",
+      "kind": "model",
+      "keywords": [
+        "Inkling Interaction Model"
+      ],
+      "members": [
+        {
+          "id": "hn:51011477",
+          "source": "hn",
+          "url": "https://thinkingmachines.ai/news/inkling-interaction/",
+          "hn_url": "https://news.ycombinator.com/item?id=51011477",
+          "date": "2026-12-22",
+          "points": 140,
+          "comments": 26
+        }
+      ],
+      "official": {
+        "url": "https://thinkingmachines.ai/news/inkling-interaction/",
+        "date": "2026-12-22"
+      },
+      "found": "2026-12-24",
+      "summary": "Thinking Machines released Inkling Interaction, a real-time multimodal model designed to collaborate through live audio, video, and actions. It features built-in context awareness for timely interventions and parallel output streams for multitasking. Users can test the model in a playground, while developers can join a waitlist for the Interaction API.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-24",
+        "window": [
+          "2026-12-22",
+          "2026-12-23"
+        ],
+        "collected": 0,
+        "sent": 0,
+        "labeled": 0,
+        "off_topic": 0,
+        "by_source": {},
+        "counts": {
+          "positive": 0,
+          "negative": 0,
+          "mixed": 0
+        },
+        "shares": null,
+        "verdict": null,
+        "reaction_summary": null,
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-22",
+      "attention": 140,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=51011477",
+          "points": 140,
+          "comments": 26
+        }
+      ],
+      "page": "https://thinkingmachines.ai/news/inkling-interaction/"
+    },
     "openrouter-verified-zdr-routing-feature": {
       "id": "openrouter-verified-zdr-routing-feature",
       "company": "OpenRouter",
@@ -16,8 +311,8 @@
           "url": "https://openrouter.ai/blog/announcements/verified-zdr/",
           "hn_url": "https://news.ycombinator.com/item?id=51012951",
           "date": "2026-12-22",
-          "points": 511,
-          "comments": 221
+          "points": 528,
+          "comments": 225
         }
       ],
       "official": {
@@ -25,11 +320,51 @@
         "date": "2026-12-22"
       },
       "found": "2026-12-23",
-      "summary": null,
-      "analysis": null,
+      "summary": "OpenRouter launched a new tier called Verified ZDR, which adds mandatory independent audits or vendor security assessments on top of its standard zero data retention agreements. When enabled, user requests are routed exclusively to providers that meet these higher verification standards across 127 models. The program is designed to provide greater transparency and assurance regarding how providers handle prompt and completion data.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-24",
+        "window": [
+          "2026-12-22",
+          "2026-12-23"
+        ],
+        "collected": 242,
+        "sent": 120,
+        "labeled": 120,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 9,
+          "hn": 111
+        },
+        "counts": {
+          "positive": 13,
+          "negative": 33,
+          "mixed": 74
+        },
+        "shares": {
+          "positive": 0.1083,
+          "negative": 0.275,
+          "mixed": 0.6167
+        },
+        "verdict": "Mostly negative",
+        "reaction_summary": "Commenters debated the reliability of audits versus technical solutions like trusted execution environments. Many expressed skepticism about whether any third-party review can truly guarantee zero data retention.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
       "date": "2026-12-22",
-      "attention": 511,
-      "listed": true
+      "attention": 528,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=51012951",
+          "points": 528,
+          "comments": 225
+        }
+      ],
+      "page": "https://openrouter.ai/blog/announcements/verified-zdr/"
     },
     "openai-safety-cases-update": {
       "id": "openai-safety-cases-update",
@@ -46,8 +381,8 @@
           "url": "https://openai.com/index/openai-safety-cases-update/",
           "hn_url": "https://news.ycombinator.com/item?id=51015090",
           "date": "2026-12-22",
-          "points": 76,
-          "comments": 25
+          "points": 80,
+          "comments": 29
         }
       ],
       "official": {
@@ -84,7 +419,7 @@
         }
       },
       "date": "2026-12-22",
-      "attention": 76,
+      "attention": 80,
       "listed": true,
       "conversations": [
         {
@@ -132,7 +467,8 @@
       "name": "Kimi K3.2 Flash model release",
       "kind": "model",
       "keywords": [
-        "Kimi K3.2 Flash"
+        "Kimi K3.2 Flash",
+        "Kimi 3.2 Flash"
       ],
       "members": [
         {
@@ -141,7 +477,16 @@
           "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
           "hn_url": "https://news.ycombinator.com/item?id=51000756",
           "date": "2026-12-22",
-          "points": 920,
+          "points": 932,
+          "comments": 184
+        },
+        {
+          "id": "hn:51019176",
+          "source": "hn",
+          "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+          "hn_url": "https://news.ycombinator.com/item?id=51019176",
+          "date": "2026-12-23",
+          "points": 526,
           "comments": 183
         }
       ],
@@ -184,7 +529,7 @@
         }
       },
       "date": "2026-12-22",
-      "attention": 920,
+      "attention": 1458,
       "listed": true,
       "conversations": [
         {
@@ -221,8 +566,8 @@
           "url": "https://mistral.ai/pricing/",
           "hn_url": "https://news.ycombinator.com/item?id=51014479",
           "date": "2026-12-22",
-          "points": 390,
-          "comments": 111
+          "points": 412,
+          "comments": 128
         }
       ],
       "official": {
@@ -260,7 +605,7 @@
         }
       },
       "date": "2026-12-22",
-      "attention": 390,
+      "attention": 412,
       "listed": true,
       "conversations": [
         {
@@ -296,8 +641,8 @@
           "url": "https://mistral.ai/news/mistral-discovery/",
           "hn_url": "https://news.ycombinator.com/item?id=51008586",
           "date": "2026-12-22",
-          "points": 1538,
-          "comments": 300
+          "points": 1581,
+          "comments": 333
         }
       ],
       "official": {
@@ -339,7 +684,7 @@
         }
       },
       "date": "2026-12-22",
-      "attention": 1538,
+      "attention": 1581,
       "listed": true,
       "conversations": [
         {
@@ -458,7 +803,7 @@
           "hn_url": "https://news.ycombinator.com/item?id=51012824",
           "date": "2026-12-22",
           "points": 31,
-          "comments": 1
+          "comments": 2
         },
         {
           "id": "hn:51009951",
@@ -466,8 +811,8 @@
           "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
           "hn_url": "https://news.ycombinator.com/item?id=51009951",
           "date": "2026-12-22",
-          "points": 654,
-          "comments": 274
+          "points": 667,
+          "comments": 282
         }
       ],
       "official": {
@@ -475,11 +820,57 @@
         "date": "2026-12-22"
       },
       "found": "2026-12-23",
-      "summary": null,
-      "analysis": null,
+      "summary": "Anthropic announced a mandatory data retention policy for certain advanced models, including Claude Opus 5.6. Under this policy, prompts and outputs are retained for 30 days to monitor for misuse and safety risks. Consumer plans and organizations without legacy zero data retention configurations are unaffected.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-24",
+        "window": [
+          "2026-12-22",
+          "2026-12-23"
+        ],
+        "collected": 327,
+        "sent": 120,
+        "labeled": 116,
+        "off_topic": 4,
+        "by_source": {
+          "bluesky": 15,
+          "hn": 101
+        },
+        "counts": {
+          "positive": 2,
+          "negative": 50,
+          "mixed": 64
+        },
+        "shares": {
+          "positive": 0.0172,
+          "negative": 0.431,
+          "mixed": 0.5517
+        },
+        "verdict": "Mostly negative",
+        "reaction_summary": "Users expressed strong frustration and skepticism regarding the new data retention and model restriction rules, with many discussing alternative platforms and questioning the transparency of these security measures.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
       "date": "2026-12-22",
-      "attention": 685,
-      "listed": true
+      "attention": 698,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=51009951",
+          "points": 667,
+          "comments": 282
+        },
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=51012824",
+          "points": 31,
+          "comments": 2
+        }
+      ],
+      "page": "https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models"
     },
     "openai-openai-voyager-introduction": {
       "id": "openai-openai-voyager-introduction",
@@ -505,8 +896,8 @@
           "url": "https://openai.com/index/voyager/",
           "hn_url": "https://news.ycombinator.com/item?id=50990681",
           "date": "2026-12-21",
-          "points": 644,
-          "comments": 421
+          "points": 649,
+          "comments": 422
         }
       ],
       "official": {
@@ -548,7 +939,7 @@
         }
       },
       "date": "2026-12-21",
-      "attention": 644,
+      "attention": 649,
       "listed": true,
       "conversations": [
         {
@@ -595,8 +986,8 @@
           "url": "https://openai.com/index/next-generation-game-development/",
           "hn_url": "https://news.ycombinator.com/item?id=50990964",
           "date": "2026-12-21",
-          "points": 57,
-          "comments": 98
+          "points": 58,
+          "comments": 99
         }
       ],
       "official": {
@@ -638,7 +1029,7 @@
         }
       },
       "date": "2026-12-21",
-      "attention": 57,
+      "attention": 58,
       "listed": true,
       "conversations": [
         {
@@ -684,7 +1075,7 @@
           "url": "https://openai.com/index/gpt-ada-physics/",
           "hn_url": "https://news.ycombinator.com/item?id=50990663",
           "date": "2026-12-21",
-          "points": 361,
+          "points": 362,
           "comments": 170
         }
       ],
@@ -727,7 +1118,7 @@
         }
       },
       "date": "2026-12-21",
-      "attention": 361,
+      "attention": 362,
       "listed": true,
       "conversations": [
         {
@@ -824,8 +1215,8 @@
           "url": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1",
           "hn_url": "https://news.ycombinator.com/item?id=50999227",
           "date": "2026-12-21",
-          "points": 2863,
-          "comments": 796
+          "points": 2901,
+          "comments": 804
         }
       ],
       "official": {
@@ -863,7 +1254,7 @@
         }
       },
       "date": "2026-12-21",
-      "attention": 2863,
+      "attention": 2901,
       "listed": true,
       "conversations": [
         {
@@ -882,7 +1273,9 @@
       "kind": "model",
       "keywords": [
         "Opus 5.6",
-        "Sonnet 5.6"
+        "Sonnet 5.6",
+        "Claude 5.6",
+        "JSON outputs"
       ],
       "members": [
         {
@@ -891,8 +1284,8 @@
           "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
           "hn_url": "https://news.ycombinator.com/item?id=50995718",
           "date": "2026-12-21",
-          "points": 1289,
-          "comments": 1388
+          "points": 1291,
+          "comments": 1395
         },
         {
           "id": "hn:50995436",
@@ -902,6 +1295,15 @@
           "date": "2026-12-21",
           "points": 177,
           "comments": 1
+        },
+        {
+          "id": "hn:51022703",
+          "source": "hn",
+          "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
+          "hn_url": "https://news.ycombinator.com/item?id=51022703",
+          "date": "2026-12-23",
+          "points": 590,
+          "comments": 186
         }
       ],
       "official": {
@@ -943,7 +1345,7 @@
         }
       },
       "date": "2026-12-21",
-      "attention": 1466,
+      "attention": 2058,
       "listed": true,
       "conversations": [
         {
@@ -1555,8 +1957,8 @@
           "url": "https://mistral.ai/news/mistral-5/",
           "hn_url": "https://news.ycombinator.com/item?id=50940325",
           "date": "2026-12-17",
-          "points": 1687,
-          "comments": 396
+          "points": 1704,
+          "comments": 300
         },
         {
           "id": "hn:50937919",
@@ -1573,7 +1975,7 @@
           "url": "https://docs.mistral.ai/models/mistral-5-flash",
           "hn_url": "https://news.ycombinator.com/item?id=50939643",
           "date": "2026-12-17",
-          "points": 83,
+          "points": 84,
           "comments": 10
         },
         {
@@ -1591,47 +1993,47 @@
         "date": "2026-12-17"
       },
       "found": "2026-12-18",
-      "summary": "Mistral has announced the preview release of the Mistral 5 model family, consisting of Nano and Flash, developed in partnership with NVIDIA. These open-weight models deliver high efficiency and performance across various workloads while maintaining a relatively small parameter footprint. Users can access the models through multiple platforms, including Hugging Face, OpenRouter, and the Mistral ecosystem.",
+      "summary": "Mistral AI has announced the preview of the Mistral 5 model family, consisting of Nano and Flash, developed in partnership with NVIDIA. These open-weight mixture-of-experts models deliver high performance across tasks like coding and cyber defense while offering large context windows and efficient hardware requirements. The release aims to provide competitive options for users seeking powerful open models at lower cost and scale.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-19",
+        "status": "final",
+        "analyzed": "2026-12-24",
         "window": [
           "2026-12-17",
-          "2026-12-18"
+          "2026-12-23"
         ],
-        "collected": 487,
+        "collected": 584,
         "sent": 120,
-        "labeled": 117,
-        "off_topic": 3,
+        "labeled": 119,
+        "off_topic": 1,
         "by_source": {
-          "bluesky": 37,
-          "hn": 80
+          "bluesky": 57,
+          "hn": 62
         },
         "counts": {
-          "positive": 32,
-          "negative": 5,
-          "mixed": 80
+          "positive": 43,
+          "negative": 8,
+          "mixed": 68
         },
         "shares": {
-          "positive": 0.2735,
-          "negative": 0.0427,
-          "mixed": 0.6838
+          "positive": 0.3613,
+          "negative": 0.0672,
+          "mixed": 0.5714
         },
         "verdict": "Mostly positive",
-        "reaction_summary": "The public discussed hardware compatibility, benchmark comparisons against other open models, and the licensing terms. Many users expressed enthusiasm for the performance-to-size ratio and local execution potential, while others debated active parameter counts and licensing restrictions.",
+        "reaction_summary": "Commenters widely discussed hardware compatibility, token pricing, and performance benchmarks compared to competing models. Many expressed enthusiasm for running efficient open-weight models locally, though some raised questions about licensing terms and caching costs.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-17",
-      "attention": 2215,
+      "attention": 2233,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50940325",
-          "points": 1663,
+          "points": 1704,
           "comments": 300
         },
         {
@@ -1643,18 +2045,18 @@
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50937281",
-          "points": 135,
-          "comments": 26
-        },
-        {
-          "source": "bluesky",
-          "url": "https://bsky.app/profile/bruceandy.bsky.social/post/3n4wyh2ryz22f",
-          "points": 55
+          "points": 136,
+          "comments": 28
         },
         {
           "source": "bluesky",
           "url": "https://bsky.app/profile/ramikrispin.bsky.social/post/3n4xafmlzj226",
           "points": 42
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/jitllm.io/post/3n56qjreyk22d",
+          "points": 18
         }
       ],
       "page": "https://mistral.ai/news/mistral-5/"
@@ -1795,8 +2197,8 @@
           "url": "https://www.anthropic.com/conjectures",
           "hn_url": "https://news.ycombinator.com/item?id=50938868",
           "date": "2026-12-17",
-          "points": 673,
-          "comments": 409
+          "points": 678,
+          "comments": 300
         }
       ],
       "official": {
@@ -1804,58 +2206,58 @@
         "date": "2026-12-17"
       },
       "found": "2026-12-18",
-      "summary": "Anthropic launched Claude Conjectures, an open catalog containing hundreds of biology hypotheses generated by Claude agents and refined by human scientists. The release is accompanied by a grant program offering up to $100 million in funding for researchers to conduct experimental validation in wet labs. For scientists, it provides a new source of candidate ideas and financial support to explore genomic data patterns.",
+      "summary": "Anthropic announced Claude Conjectures, an open catalog containing hundreds of candidate biological discoveries generated by Claude agents analyzing public genomic data. The company is also providing up to $100 million in grants for scientists to test these hypotheses in their laboratories.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-19",
+        "status": "final",
+        "analyzed": "2026-12-24",
         "window": [
           "2026-12-17",
-          "2026-12-18"
+          "2026-12-23"
         ],
-        "collected": 407,
+        "collected": 434,
         "sent": 120,
-        "labeled": 120,
-        "off_topic": 0,
+        "labeled": 119,
+        "off_topic": 1,
         "by_source": {
-          "bluesky": 35,
-          "hn": 85
+          "bluesky": 30,
+          "hn": 89
         },
         "counts": {
-          "positive": 11,
-          "negative": 34,
-          "mixed": 75
+          "positive": 16,
+          "negative": 47,
+          "mixed": 56
         },
         "shares": {
-          "positive": 0.0917,
-          "negative": 0.2833,
-          "mixed": 0.625
+          "positive": 0.1345,
+          "negative": 0.395,
+          "mixed": 0.4706
         },
         "verdict": "Mostly negative",
-        "reaction_summary": "Commentators expressed a mix of curiosity, skepticism, and concern regarding the scientific value of AI-generated biology hypotheses and the motivations behind the grant program. Many discussed the practical challenges of experimental verification, laboratory bottlenecks, and corporate centralization in scientific research.",
+        "reaction_summary": "People expressed mixed reactions, with some praising the open approach and funding while others dismissed the hypotheses as low-quality AI-generated content. Critics questioned the value of automated ideas and the sufficiency of the grant amounts, whereas supporters viewed it as a practical step for exploring complex biological patterns.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-17",
-      "attention": 673,
+      "attention": 678,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50938868",
-          "points": 670,
+          "points": 678,
           "comments": 300
         },
         {
           "source": "bluesky",
           "url": "https://bsky.app/profile/mjcrockett.bsky.social/post/3n4xb7kxmjk24",
-          "points": 1225
+          "points": 2190
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/gracekind.net/post/3n4vnjgbbjcyo",
-          "points": 116
+          "url": "https://bsky.app/profile/scurry.bsky.social/post/3n4wt2fodac26",
+          "points": 18
         }
       ],
       "page": "https://www.anthropic.com/conjectures"
@@ -2337,34 +2739,34 @@
         "date": "2026-12-16"
       },
       "found": "2026-12-17",
-      "summary": "Anthropic updated Claude's constitution, which outlines the guiding principles, values, and behavioral boundaries for its general-access AI models. The document emphasizes cultivating AI judgment and core values like honesty and safety rather than relying solely on rigid rules, while also addressing multi-agent collaboration and the company's approach to moral uncertainty. For users, this update shapes how Claude interacts, collaborates, and adheres to ethical and safety norms.",
+      "summary": "Anthropic updated Claude's constitution, which outlines the company's vision for the AI model's character, behavior, and core values. The document emphasizes cultivating judgment and adherence to hard constraints rather than strict rules, while defining Claude's role as an autonomous AI collaborator. For users, the update details how the model is trained to remain safe, trustworthy, and aligned with human oversight.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-22",
+        "status": "final",
+        "analyzed": "2026-12-24",
         "window": [
           "2026-12-16",
-          "2026-12-21"
+          "2026-12-22"
         ],
-        "collected": 212,
+        "collected": 232,
         "sent": 120,
-        "labeled": 22,
-        "off_topic": 98,
+        "labeled": 31,
+        "off_topic": 89,
         "by_source": {
-          "bluesky": 9,
-          "hn": 13
+          "bluesky": 21,
+          "hn": 10
         },
         "counts": {
-          "positive": 3,
-          "negative": 9,
-          "mixed": 10
+          "positive": 5,
+          "negative": 12,
+          "mixed": 14
         },
         "shares": {
-          "positive": 0.1364,
-          "negative": 0.4091,
-          "mixed": 0.4545
+          "positive": 0.1613,
+          "negative": 0.3871,
+          "mixed": 0.4516
         },
         "verdict": "Mostly negative",
-        "reaction_summary": "Most social media users discussed unrelated political topics involving national constitutions, but tech-focused commenters debated Anthropic's new rules, expressing skepticism toward corporate AI governance, lengthy policy documents, and specific behavioural updates.",
+        "reaction_summary": "Most users reacted with mixed or critical commentary, frequently focusing on the irony or implications of an AI model having a constitution. Many posts also misdirected the conversation toward unrelated political discussions about national legal constitutions.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
@@ -2378,7 +2780,7 @@
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50994192",
           "points": 38,
-          "comments": 4
+          "comments": 5
         },
         {
           "source": "hn",
@@ -2388,13 +2790,13 @@
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/timfduffy.com/post/3n57d6cmbok27",
-          "points": 16
+          "url": "https://bsky.app/profile/eriskii.net/post/3n57bcom2u22q",
+          "points": 181
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/postscript.dizzywolf.house/post/3n57fsfufh225",
-          "points": 5
+          "url": "https://bsky.app/profile/unusualwhales.bsky.social/post/3n5bzl23nlc2f",
+          "points": 90
         }
       ],
       "page": "https://www.anthropic.com/constitution"
