@@ -34,6 +34,7 @@ We publish counts and links, never quotes from posts. See the
 | `data/spikes/<date>.json` | Labels well above their 14-day baseline, with top links |
 | `data/series/mood.json` | Mood Index per topic, plus daily doom share, utopia share and balance |
 | `briefings/YYYY-MM-DD.md` | Briefings: automatic ones (weeks when something moved), spike notes (`-spike.md`) and your own |
+| `labeling/`, `src/tracker/human_check.py` | A private, local page for labeling 100 random posts by hand, blind (`make label`) |
 | `data/audit/second-rater.json` | 190 posts labeled again, blind, by a second model (labels only) |
 | `data/briefings/log.json` | Every weekly check (published, quiet, yours, taken down) and spike note |
 | `data/launches/launches.json` | Launches: announcements, summaries, reaction counts and conversation links (no post text) |

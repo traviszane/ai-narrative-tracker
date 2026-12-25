@@ -19,8 +19,13 @@ def summary(data: Path) -> dict:
     if not path.is_file():
         return {}
     raw = json.loads(path.read_text())
+    return {"rater": raw["rater"], "days": raw["days"], "posts": len(raw["posts"]), "fields": compare(raw["posts"])}
+
+
+def compare(posts: list[dict]) -> dict:
+    """{field: {n, agree, kappa, first, second}} for posts that carry both readers' labels."""
     pairs: dict[str, list[tuple[str, str]]] = {}
-    for r in raw["posts"]:
+    for r in posts:
         for fld, second in r["second"].items():
             pairs.setdefault(fld, []).append((r["first"][fld], second))
     fields = {}
@@ -31,7 +36,7 @@ def summary(data: Path) -> dict:
         chance = sum(first[k] * second[k] for k in first) / n ** 2
         fields[fld] = {"n": n, "agree": agree, "kappa": (agree - chance) / (1 - chance) if chance < 1 else 1.0,
                        "first": {k: v / n for k, v in first.items()}, "second": {k: v / n for k, v in second.items()}}
-    return {"rater": raw["rater"], "days": raw["days"], "posts": len(raw["posts"]), "fields": fields}
+    return fields
 
 
 def shift(audit: dict, fld: str, label: str) -> float:

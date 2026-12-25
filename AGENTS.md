@@ -27,6 +27,7 @@ make backfill  # one-time: the last 7 full days
 .venv/bin/python -m tracker.daily --backfill 7 --only mood   # one module only
 make eval      # score the classifier prompts against evals/examples.jsonl
 make mcp       # start the MCP server on stdio
+make label     # open the private labeling page (or double-click "Label posts.command")
 make site      # build the website into _site/ (make serve: build + preview on :8766)
 ```
 
@@ -60,6 +61,7 @@ TRACKER_PROVIDER=gemini make eval
 | `src/tracker/stats.py` | Margins of error: day-clustered shares, differences, paired differences, Benjamini-Hochberg, Wilson |
 | `src/tracker/claims.py` | "Test a claim": the counts table (`/data/claims.json`), the test, its robustness checks, the standing claims |
 | `src/tracker/agreement.py` | Second-rater label check from `data/audit/second-rater.json` |
+| `src/tracker/human_check.py`, `labeling/` | Private page (127.0.0.1 only) where the owner labels 100 random posts blind. Text and progress stay in `data/raw/human-check/`; `--publish` writes `data/audit/human.json` and the marked block in `docs/methodology.md`, only when the owner asks |
 | `src/tracker/aggregate.py` | Public item records (no text), daily totals, series |
 | `src/tracker/spikes.py` | Spike rule and top links |
 | `src/tracker/feeds.py` | Official company feeds (RSS/Atom, news pages) |

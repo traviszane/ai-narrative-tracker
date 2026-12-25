@@ -88,7 +88,7 @@ The tester doesn't correct for that, because it can't know how many you tried.
 On December 24, 2026 we drew 190 labeled posts at random from November 21 to 28 (110 from the Mood
 Index, 40 from the Bubble Meter, 40 from the Slop Index). A second model, Claude Opus 5.6, labeled
 them from the same definitions without seeing the first labels. **This measures whether two models
-agree, not whether either is right.** No person has labeled a sample yet.
+agree, not whether either is right.**
 
 | Question | Posts | Same label | Kappa |
 |---|---|---|---|
@@ -105,6 +105,12 @@ themselves rough (give or take about 15 points).
 
 The labels for every post, from both models, are in
 [`data/audit/second-rater.json`](../data/audit/second-rater.json).
+
+### Checked by a person
+
+<!-- human-check:start -->
+No person has labeled a sample yet. When one has, the results will be here.
+<!-- human-check:end -->
 
 ## Modules and keywords
 
