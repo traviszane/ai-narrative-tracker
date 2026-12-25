@@ -20,4 +20,4 @@ and an interactive way to test ideas against the data. Impressive to a top AI st
 5. [x] "Test a claim" page (free text + builder, permalinks, robustness checks, sample posts)
 6. [x] Menu, home, module pages, launches list
 7. [x] Copy pass, Method, About, README, AGENTS
-8. [ ] Push and verify live (tests and browser checks passed 2026-12-25)
+8. [x] Shipped and verified live 2026-12-25. To watch: the nightly run fills Nov 30, Dec 3, 9, 13 one per night.
