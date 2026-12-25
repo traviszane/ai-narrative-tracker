@@ -118,7 +118,7 @@ def test_run_lists_summarizes_and_reads_reaction(project, scripted):
     a = ex["analysis"]
     assert a["status"] == "early" and a["labeled"] == 49 and a["off_topic"] == 1
     assert a["counts"] == {"positive": 39, "negative": 10, "mixed": 0}
-    assert a["verdict"] == "Mostly positive" and a["reaction_summary"] == "People liked the speed."
+    assert a["verdict"] == "Leans positive" and a["reaction_summary"] == "People liked the speed."
     assert ex["conversations"][0] == {"source": "hn", "url": "https://news.ycombinator.com/item?id=2",
                                       "points": 250, "comments": 25}
     # Twitter link: listed (90 points), but its page is never fetched.
@@ -169,10 +169,10 @@ def test_no_quotes_allows_page_text():
 
 
 @pytest.mark.parametrize("counts,expected", [
-    ({"positive": 30, "negative": 5, "mixed": 50}, "Mostly positive"),
-    ({"positive": 5, "negative": 30, "mixed": 50}, "Mostly negative"),
-    ({"positive": 20, "negative": 21, "mixed": 50}, "Split"),
-    ({"positive": 24, "negative": 16, "mixed": 50}, "Leaning positive"),
+    ({"positive": 30, "negative": 5, "mixed": 50}, "Leans positive"),
+    ({"positive": 5, "negative": 30, "mixed": 50}, "Leans negative"),
+    ({"positive": 20, "negative": 21, "mixed": 50}, "No clear lean"),
+    ({"positive": 24, "negative": 16, "mixed": 50}, "No clear lean"),
     ({"positive": 3, "negative": 4, "mixed": 90}, "Mostly neutral"),
 ])
 def test_verdict(counts, expected):

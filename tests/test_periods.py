@@ -88,7 +88,7 @@ def test_site_builds_every_time_frame(project, tmp_path):
             assert 'aria-label="Time frame"' in html and 'aria-current="page"' in html
     assert (out / "launches" / "index.html").exists() and (out / "launches" / "past-7-days" / "index.html").exists()
     week = (out / "mood" / weeks[0].slug / "index.html").read_text()
-    assert "What changed" in week and "pts" in week
+    assert "What changed since" in week and "pts" in week and "margin of error" in week
     assert "in the week of" in week
     unavailable = [r for r in ranges if not r.available]
     for r in unavailable:

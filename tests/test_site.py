@@ -9,12 +9,13 @@ import pytest
 from PIL import Image
 
 from tracker.web import build as site_build
-from tracker.web import charts, findings
+from tracker.web import charts
 
 from conftest import REPO
 
 PAGES = ["index.html", "mood/index.html", "bubble/index.html", "slop/index.html", "launches/index.html",
-         "briefing/index.html", "methodology/index.html", "about/index.html", "404.html"]
+         "briefing/index.html", "claims/index.html", "methodology/index.html", "about/index.html", "404.html"]
+SCRIPTS = ['<script src="/assets/theme.js">', '<script src="/assets/claims.js" defer>']
 SECRET = "SECRET-POST-TEXT-must-never-appear"
 
 
@@ -47,7 +48,7 @@ def test_builds_with_real_data(project, repo, tmp_path):
         assert "Eyes on AI" in html and "<h1" in html, page
     home = (out / "index.html").read_text()
     assert 'property="og:image" content="https://eyesonai.traviszane.com/og/home.png"' in home
-    assert "Doom" in home and "<svg" in home
+    assert "Test it" in home and "<svg" in home and 'class="pill' in home
     assert (out / "CNAME").read_text().strip() == "eyesonai.traviszane.com"
     assert Image.open(out / "favicon.ico").size == (256, 256) and '<link rel="icon" href="/favicon.ico"' in home
     assert Image.open(out / "apple-touch-icon.png").size == (180, 180)
@@ -57,7 +58,9 @@ def test_builds_with_real_data(project, repo, tmp_path):
         assert f'<link rel="preload" href="/fonts/{font}.woff2" as="font"' in home
         assert (out / "fonts" / f"{font}.woff2").stat().st_size < 150_000
     assert not list((out / "fonts").glob("*.ttf")) and ".ttf" not in (out / "assets" / "tokens.css").read_text()
-    assert home.count("<script") == 1 and '<script src="/assets/theme.js">' in home  # no trackers
+    assert re.findall(r"<script\b[^>]*>", home) == SCRIPTS                     # no trackers
+    mood = (out / "mood" / "index.html").read_text()
+    assert re.findall(r"<script\b[^>]*>", mood) == SCRIPTS[:1]
 
 
 def test_builds_with_empty_data(project, repo, tmp_path):
@@ -74,7 +77,7 @@ def test_builds_with_empty_data(project, repo, tmp_path):
 
 
 def topic_block(html: str, name: str) -> str:
-    return next(b for b in html.split('<div class="topic">')[1:] if f"<h3>{name} " in b)
+    return next(b.split("</tr>")[0] for b in html.split('<tr class="topic">')[1:] if f'<th scope="row">{name}</th>' in b)
 
 
 def mood_day(day: str, labeled: dict[str, int]) -> dict:
@@ -105,11 +108,11 @@ def test_topics_under_minimum_show_not_enough_data(project, repo, tmp_path):
     (data / "series" / "mood.json").write_text(json.dumps({"days": days}))
     html = (build(repo, data, tmp_path) / "mood" / "index.html").read_text()
     anthropic = topic_block(html, "Anthropic")
-    assert "Not enough data: 14 labeled posts this week, 20 needed." in anthropic
-    assert "Negative <b>" not in anthropic  # no shares for a small sample
+    assert "Not enough data (20 posts needed)" in anthropic
+    assert "%" not in anthropic  # no shares for a small sample
     openai = topic_block(html, "Openai")
-    assert "Negative <b>50%</b>" in openai
-    assert "not rankings" in html
+    assert "50.0% (±" in openai
+    assert "not a ranking" in html
 
 
 def test_no_post_text_anywhere(project, repo, tmp_path):
@@ -157,22 +160,6 @@ def test_og_image_is_light_even_in_dark_mode(project, repo, tmp_path):
     assert img.getpixel((5, 5)) == (0xFA, 0xFA, 0xFC)  # light background token
 
 
-def test_headline_wording_with_history():
-    def day(d, doom, total=100):
-        return {"date": d, "total_items": total,
-                "counts": {"framing": {"doom": doom, "utopia": 5, "economic": 0, "everyday": total - doom - 5,
-                                       "regulation_ethics": 0},
-                           "sentiment": {"positive": 0, "negative": 0, "neutral": total}}}
-    from datetime import date, timedelta
-    start = date(2026, 8, 1)
-    rows = [day((start + timedelta(days=k)).isoformat(), 5) for k in range(7 * 13)]
-    rows += [day((start + timedelta(days=7 * 13 + k)).isoformat(), 20) for k in range(7)]
-    f = findings.mood_headline({"days": rows})
-    assert f.sentence.startswith("Doom talk about AI hit a 3-month high this week: 20%")
-    short_hist = {"days": rows[-14:]}
-    assert "from 5.0% the week before" in findings.mood_headline(short_hist).sentence
-
-
 def test_charts_are_accessible():
     svg = charts.line([charts.Series("Doom", [0.1, 0.2], True)], ["a", "b"], label="Doom rose to 20%")
     assert 'role="img" aria-label="Doom rose to 20%"' in svg and "Show the data" in svg
@@ -211,7 +198,7 @@ def test_hostile_content_never_runs(project, repo, tmp_path):
         text = html.read_text()
         assert ("Content-Security-Policy" in text and "script-src 'self'" in text
                 and "object-src 'none'" in text), html
-        assert re.findall(r"<script\b[^>]*>", text) in ([], ['<script src="/assets/theme.js">']), html
+        assert re.findall(r"<script\b[^>]*>", text) in ([], SCRIPTS[:1], SCRIPTS), html
 
 
 @pytest.mark.parametrize("url,safe", [
@@ -222,3 +209,25 @@ def test_hostile_content_never_runs(project, repo, tmp_path):
 def test_safe_urls(url, safe):
     html = site_build.safe_urls(f'<a href="{url}">x</a>')
     assert (html == f'<a href="{url}">x</a>') is safe and (safe or html == '<a href="#">x</a>')
+
+
+def test_charts_leave_missing_days_blank():
+    from tracker.web import periods
+    rows = periods.on_calendar([{"date": "2026-12-01"}, {"date": "2026-12-02"}, {"date": "2026-12-04"}, {"date": "2026-12-05"}])
+    assert [r["date"][-2:] for r in rows] == ["01", "02", "03", "04", "05"]
+    svg = charts.line([charts.Series("Doom", [0.1, 0.2, None, 0.2, 0.1], True)], list("abcde"), label="x")
+    assert svg.count("<polyline") == 4            # two stretches, drawn wide and narrow
+
+
+def test_internal_links_point_at_pages_that_exist(project, repo, tmp_path):
+    out = build(repo, REPO / "data", tmp_path)
+    ids = {}
+    for page in out.rglob("*.html"):
+        for href in re.findall(r'href="(/[^"]*)"', page.read_text()):
+            path, _, frag = href.partition("#")
+            target = out / path.lstrip("/")
+            target = target / "index.html" if path.endswith("/") else target
+            assert target.is_file(), (page, href)
+            if frag and "/claims/" not in path:
+                ids.setdefault(target, set(re.findall(r'id="([^"]+)"', target.read_text())))
+                assert frag in ids[target], (page, href)

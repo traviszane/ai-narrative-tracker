@@ -2,8 +2,9 @@
 {% block main %}
 <header class="page-head">
   <p class="kicker">{{ kicker or title }}</p>
-  <h1>{{ title }}</h1>
-  <p class="lede">{{ description }}</p>
+  <h1>{{ question or title }}</h1>
+  <p class="lede">{{ answer or description }}</p>
+  {% if caution %}<p class="callout">{{ caution }} <a href="/methodology/#how-reliable-are-the-labels">More on label reliability</a></p>{% endif %}
 </header>
 {% include "_period.html" %}
 {% if empty %}
@@ -16,5 +17,10 @@
   {{ chart | safe }}
 </section>
 {% endfor %}
+{% include "_changes.html" %}
+<section class="block" aria-labelledby="tests">
+  <h2 id="tests">Test a claim on this data</h2>
+  <p class="examples">{% for text, slug in tests %}<a href="/claims/#{{ slug }}">{{ text }}</a>{% endfor %}</p>
+</section>
 {% endif %}
 {% endblock %}

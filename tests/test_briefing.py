@@ -93,7 +93,7 @@ LAUNCHES = {"launches": {
     "ex-good": {"id": "ex-good", "company": "ExampleAI", "name": "Ex Shield", "kind": "open_source",
                 "date": "2026-11-26", "listed": True, "attention": 300, "summary": "An open-source shield.",
                 "official": {"url": "https://example-ai.test/shield", "date": "2026-11-26"}, "members": [],
-                "analysis": {"verdict": "Mostly positive", "labeled": 40,
+                "analysis": {"verdict": "Leans positive", "labeled": 40,
                              "counts": {"positive": 20, "negative": 5, "mixed": 15},
                              "shares": {"positive": 0.5, "negative": 0.125, "mixed": 0.375},
                              "reaction_summary": "People liked the design."}},

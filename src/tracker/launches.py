@@ -36,6 +36,7 @@ from .items import clean, normalize_url
 from .modules import matches
 from .providers import QuotaExhaustedError
 from .sources.text import clean_html, iso
+from .stats import wilson
 
 log = logging.getLogger(__name__)
 HN_SEARCH = "https://hn.algolia.com/api/v1/search"
@@ -368,19 +369,15 @@ def analyze(rec: dict, status: str, settings: dict, config: Config, client: Http
 
 
 def verdict(counts: dict[str, int], min_opinions: int = 10) -> str:
-    """From the posts that take a side (most comments are neutral discussion, labeled mixed):
-    the positive share among positive + negative."""
+    """From the posts that take a side (most comments are neutral discussion, labeled mixed): a
+    side is named only when the 95% interval of the positive share leaves out an even split."""
     sided = counts["positive"] + counts["negative"]
     if sided < min_opinions:
         return "Mostly neutral"
-    pos = counts["positive"] / sided
-    if pos >= 0.65:
-        return "Mostly positive"
-    if pos <= 0.35:
-        return "Mostly negative"
-    if 0.45 <= pos <= 0.55:
-        return "Split"
-    return "Leaning positive" if pos > 0.5 else "Leaning negative"
+    lo, hi = wilson(counts["positive"], sided)
+    if lo > 0.5:
+        return "Leans positive"
+    return "Leans negative" if hi < 0.5 else "No clear lean"
 
 
 def _no_quotes(text: str, posts: list[str], allowed: str = "", n: int = 12,

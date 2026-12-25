@@ -1,7 +1,6 @@
 """Read the engine's data files and turn them into findings: sentences with their numbers.
 
-"This week" is the last 7 days that have data. Wording stays honest about short history: a
-"3-month high" is only claimed with at least 12 earlier weeks of data.
+"This week" is the last 7 days that have data.
 """
 
 from __future__ import annotations
@@ -79,57 +78,6 @@ def mood_summary(week: list[dict]) -> dict | None:
             "utopia": framing["utopia"] / total if total else None}
 
 
-def weekly_doom_history(series: dict) -> list[float]:
-    """Doom share for each complete 7-day block before the latest week, oldest first."""
-    rows = series.get("days", []) if series else []
-    if not rows:
-        return []
-    end = date.fromisoformat(rows[-1]["date"])
-    out = []
-    for k in range(1, 53):
-        lo, hi = end - timedelta(days=7 * k + 6), end - timedelta(days=7 * k)
-        block = [r for r in rows if lo.isoformat() <= r["date"] <= hi.isoformat()]
-        if len(block) < 4:
-            break
-        tot = sum(r.get("total_items") or 0 for r in block)
-        if tot:
-            out.append(sum(r["counts"]["framing"]["doom"] for r in block) / tot)
-    return list(reversed(out))
-
-
-def mood_headline(series: dict) -> Finding | None:
-    wk = mood_week(series)
-    if not wk or not wk["total"]:
-        return None
-    doom, utopia = wk["doom"], wk["utopia"]
-    hist = weekly_doom_history(series)
-    when = span(wk["days"])
-    kicker = f"AI Mood Index · {when}"
-    detail = (f"Share of {wk['total']:,} sampled AI posts and headlines framed as doom vs. utopia, "
-              f"Hacker News, Bluesky and news.")
-    if len(hist) >= 12 and doom > max(hist[-12:]):
-        return Finding(f"Doom talk about AI hit a 3-month high this week: {doom:.0%} of AI talk",
-                       f"{doom:.0%}", kicker, detail)
-    if len(hist) >= 4 and doom > max(hist):
-        return Finding(f"Doom talk about AI reached its highest share in {len(hist) + 1} weeks: {doom:.0%}",
-                       f"{doom:.0%}", kicker, detail)
-    if hist:
-        prev = hist[-1]
-        verb = "rose" if doom > prev else ("fell" if doom < prev else "held")
-        return Finding(f"Doom talk about AI {verb} to {doom:.1%} of AI talk this week, "
-                       f"from {prev:.1%} the week before", f"{doom:.1%}", kicker, detail)
-    ratio = doom / utopia if utopia else None
-    if ratio and ratio >= 1.15:
-        sentence = (f"Doom talk outweighed utopian talk about AI this week: "
-                    f"{doom:.1%} of posts vs. {utopia:.1%}")
-    elif ratio and ratio <= 0.87:
-        sentence = (f"Utopian talk outweighed doom talk about AI this week: "
-                    f"{utopia:.1%} of posts vs. {doom:.1%}")
-    else:
-        sentence = f"Doom and utopian talk about AI ran close this week: {doom:.1%} vs. {utopia:.1%}"
-    return Finding(sentence, f"{doom:.1%}", kicker, detail)
-
-
 def top_framing(wk: dict) -> tuple[str, float]:
     name = max(wk["framing"], key=wk["framing"].get)
     return name, wk["framing"][name] / wk["total"] if wk["total"] else 0.0
@@ -172,9 +120,9 @@ def bubble_sentence(wk: dict | None, phrase: str) -> Finding | None:
     sk, bo = wk["stance"]["skeptic"], wk["stance"]["booster"]
     n = wk["labeled"]
     if bo and sk / bo >= 2:
-        s = f"Skeptics outnumbered boosters {sk / bo:.0f} to 1 in AI bubble talk {phrase}"
+        s = f"Skeptical posts outnumbered boosters {sk / bo:.0f} to 1 in AI bubble talk {phrase}"
     elif sk and bo / sk >= 2:
-        s = f"Boosters outnumbered skeptics {bo / sk:.0f} to 1 in AI bubble talk {phrase}"
+        s = f"Booster posts outnumbered skeptics {bo / sk:.0f} to 1 in AI bubble talk {phrase}"
     else:
         s = f"Skeptics made up {sk / n:.0%} of AI bubble talk {phrase}, boosters {bo / n:.0%}"
     return Finding(s, f"{sk / n:.0%}", f"Bubble Meter · {span(wk['days'])}")
@@ -203,12 +151,5 @@ def slop_sentence(wk: dict | None, phrase: str) -> Finding | None:
     named = {k: v for k, v in wk["where"].items() if k != "other"}
     top = max(named, key=named.get)
     share = named[top] / wk["labeled"]
-    return Finding(f"{WHERE_NAMES[top]} drew the most AI slop complaints {phrase}: {share:.0%}",
+    return Finding(f"{WHERE_NAMES[top]} came up most in posts about AI slop {phrase}: {share:.0%}",
                    f"{share:.0%}", f"Slop Index · {span(wk['days'])}", extra={"top": top})
-
-
-def home_headline(mood: dict, bubble: dict, slop: dict) -> Finding:
-    for f in (mood_headline(mood), bubble_finding(bubble), slop_finding(slop)):
-        if f:
-            return f
-    return Finding("Eyes on AI is collecting its first week of data", "", "Starting up")

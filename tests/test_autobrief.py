@@ -29,7 +29,7 @@ def cfg(project):
     return project
 
 
-def write_series(root, module, weekly_shares, per_day=30, field="stance", label="skeptic", other="analysis"):
+def write_series(root, module, weekly_shares, per_day=100, field="stance", label="skeptic", other="analysis"):
     """weekly_shares: oldest week first, the last one ends on END. Each day has per_day labeled posts."""
     days = []
     weeks = len(weekly_shares)
@@ -75,7 +75,7 @@ def scripted(monkeypatch):
                 text = f"On {f['date']}, {f['measure']} reached {f['count']} posts on the {f['page']}."
             else:
                 text = f"On the {f['page']}, {f['measure']} {move} this week."
-            paras.append({"finding_id": f["id"], "text": text + filler * (2 if facts["kind"] == "spike note" else max(1, round(6 / len(facts["findings"]))))
+            paras.append({"finding_id": f["id"], "text": text + filler * max(1, round(3 / len(facts["findings"])))
                           + state["extra"]})
         top = facts["findings"][0]
         number = top.get("this_week") or top.get("count")
@@ -104,11 +104,14 @@ def test_rule_change_needs_100_items_both_weeks(cfg):
 
 
 def test_rule_baseline_needs_four_weeks(cfg):
-    write_series(cfg, "bubble", [0.5, 0.52, 0.5, 0.52, 0.5, 0.54], per_day=100)  # +2-4 points: under the change rule
+    write_series(cfg, "bubble", [0.50, 0.51, 0.50, 0.51, 0.50, 0.545], per_day=1000)  # under the change rule
     found = A.find(load_config(), END)
     assert found and {f.rule for f in found} == {"baseline"}
     assert found[0].facts["baseline_weeks"] == "5"
-    write_series(cfg, "bubble", [0.5, 0.52, 0.5, 0.54], per_day=100)  # only 3 earlier weeks
+    # Four alike weeks don't make an ordinary wobble remarkable: the week's own sampling error counts.
+    write_series(cfg, "bubble", [0.50, 0.51, 0.50, 0.51, 0.50, 0.54], per_day=40)
+    assert A.find(load_config(), END) == []
+    write_series(cfg, "bubble", [0.50, 0.51, 0.50, 0.545], per_day=1000)  # only 3 earlier weeks
     assert all(f.rule != "baseline" for f in A.find(load_config(), END))
 
 
@@ -118,7 +121,7 @@ def test_rule_launch_final_read_this_week(cfg):
 
     def save(points):
         rec = {"id": "x-model", "company": "ExampleAI", "name": "Example-9", "date": "2026-12-01", "listed": True, "attention": points,
-               "analysis": {"status": "final", "analyzed": "2026-12-08", "labeled": 80, "verdict": "Mostly positive",
+               "analysis": {"status": "final", "analyzed": "2026-12-08", "labeled": 80, "verdict": "Leans positive",
                             "counts": {"positive": 50, "negative": 10, "mixed": 20}, "shares": {"positive": 0.625}}}
         (folder / "launches.json").write_text(json.dumps({"launches": {"x-model": rec}}))
     save(600)
@@ -279,11 +282,11 @@ def test_spike_notes_one_a_day_three_a_week(cfg, scripted):
     out = A.run(load_config(), date(2026, 12, 8))
     assert [n["status"] for n in out["notes"]] == ["published", "over_limit"]
     note = out["notes"][0]
-    assert note["finding"].endswith(":booster") and note["draft"] == "ai"   # the bigger one first
+    assert note["finding"].endswith(":booster") and note["draft"] == "template"   # the bigger one first
+    assert scripted["calls"] == 0                     # one number needs no model
     text = (cfg / "briefings" / "2026-12-08-spike.md").read_text()
     assert A.meta(cfg / "briefings" / "2026-12-08-spike.md")["type"] == "spike"
-    words = len(re.findall(r"\b[\w'.,%-]+\b", text.split("-->", 1)[1].split("\n\nSee ")[0]))
-    assert 60 <= words <= 100
+    assert text.startswith("# Booster takes: 60 posts on Dec 7") and "One busy day is not a trend" in text
     for day in ("2026-12-08", "2026-12-09", "2026-12-10"):
         write_spike(cfg, day, 50)
     results = [A.run(load_config(), date.fromisoformat(d) + timedelta(days=1))["notes"]
@@ -291,11 +294,15 @@ def test_spike_notes_one_a_day_three_a_week(cfg, scripted):
     assert [r[0]["status"] for r in results] == ["published", "published", "over_limit"]  # 3 in 7 days
 
 
-def test_spike_note_template_when_the_draft_is_wrong(cfg, scripted):
-    write_spike(cfg, "2026-12-07", 40)
-    scripted["extra"] = " It was 41 posts."
-    [note] = A.run(load_config(), date(2026, 12, 8))["notes"]
-    assert note["draft"] == "template" and "number 41 not in the data" in note["problems"]
+def test_a_move_inside_the_noise_is_quiet(cfg):
+    """10 points on 210 posts a week is under two standard errors: not a finding."""
+    write_series(cfg, "bubble", [0.5, 0.6], per_day=30)
+    assert A.find(load_config(), END) == []
+
+
+def test_post_counts_and_uncharted_labels_are_never_findings(cfg):
+    write_spike(cfg, "2026-12-07", 90, label="other")
+    assert A.find(load_config(), END) == []
 
 
 # ---------------------------------------------------------------- takedown and the site
@@ -335,18 +342,18 @@ def test_site_shows_auto_briefing_with_label_chart_and_quiet_weeks(cfg, scripted
     (cfg / "briefings" / "2026-11-20.md").write_text("# Owner piece\n\nHand written.\n")
     out = _site(cfg, tmp_path, monkeypatch)
     page = (out / "briefing" / "2026-12-11" / "index.html").read_text()
-    assert "Auto-generated from Eyes on AI data" in page and "/methodology/#briefings" in page
+    assert "Written automatically from Eyes on AI data" in page and "/methodology/#briefings" in page
     assert "<svg" in page and "og/briefing-2026-12-11.png" in page and "eyesonai:" not in page
     index = (out / "briefing" / "index.html").read_text()
-    assert "Quiet week: no measure moved beyond its usual range" in index and "Owner piece" in index
-    assert index.index("Auto briefing") < index.index("Quiet week:") < index.index("Owner piece")
+    assert "Quiet week: nothing moved by more than its margin of error" in index and "Owner piece" in index
+    assert index.index("Weekly briefing") < index.index("Quiet week:") < index.index("Owner piece")
     assert ">Briefings<" in index
     assert (out / "og" / "briefing-2026-12-11.png").exists()
     methodology = (out / "methodology" / "index.html").read_text()
-    assert 'id="briefings"' in methodology and "number check" in methodology.lower()
+    assert 'id="briefings"' in methodology and "every\nnumber in the draft matches the data" in methodology
 
 
-def test_home_headline_comes_from_a_recent_briefing(cfg, scripted, tmp_path, monkeypatch):
+def test_home_page_shows_the_latest_uncorrected_briefing(cfg, scripted, tmp_path, monkeypatch):
     write_series(cfg, "bubble", [0.5, 0.6])
     A.run(load_config(), FRIDAY)
 
@@ -355,8 +362,11 @@ def test_home_headline_comes_from_a_recent_briefing(cfg, scripted, tmp_path, mon
         def now(cls, tz=None):
             return datetime(2026, 12, 12, tzinfo=timezone.utc)
     monkeypatch.setattr(site_build, "datetime", Day)
+    (cfg / "briefings" / "2026-12-12-spike.md").write_text('# A spike\n\n<!-- eyesonai: {"type": "spike"} -->\n\nOne day.\n')
+    (cfg / "briefings" / "2026-12-13.md").write_text("# Withdrawn\n\n> **Correction, December 14.** It was noise.\n")
     home = (_site(cfg, tmp_path, monkeypatch) / "index.html").read_text()
     assert "Skeptical takes reached 60.0%" in home and 'href="/briefing/2026-12-11/"' in home
+    assert "A spike" not in home and "Withdrawn" not in home
 
 
 # ---------------------------------------------------------------- notification issues

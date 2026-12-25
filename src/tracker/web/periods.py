@@ -12,6 +12,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date, timedelta
 
+from .. import stats
 from .findings import short, span
 
 # slug, picker label, length in days (None = all), days back from the latest day, phrase
@@ -145,7 +146,31 @@ def _mood_week(day: str, rs: list[dict]) -> dict:
             "doom_utopia_balance": (doom - utopia) / total if total else None}
 
 
+def on_calendar(rows: list[dict]) -> list[dict]:
+    """Rows on a true calendar: a missing day becomes a row with only its date, so a chart leaves a
+    gap there instead of drawing through it."""
+    if not rows:
+        return []
+    have = {r["date"]: r for r in rows}
+    first, last = date.fromisoformat(rows[0]["date"]), date.fromisoformat(rows[-1]["date"])
+    days = [(first + timedelta(days=n)).isoformat() for n in range((last - first).days + 1)]
+    return [have.get(d, {"date": d}) for d in days]
+
+
 # ---------------------------------------------------------------- what changed
+def share_change(name: str, now: list[tuple[int, int]], before: list[tuple[int, int]]) -> dict:
+    """A "What changed" line from daily (hits, posts), saying whether the move clears its margin."""
+    def value(rows):
+        n = sum(r[1] for r in rows)
+        return sum(r[0] for r in rows) / n if n else None
+    row = change_row(name, value(now), value(before))
+    d = stats.difference(stats.share(now), stats.share(before))
+    if row["change"] and d:
+        row["margin"] = f"± {d.margin() * 100:.1f}"
+        row["clear"] = abs(d.value) > d.margin()
+    return row
+
+
 def change_row(name: str, now: float | None, before: float | None, *, kind: str = "share") -> dict:
     """One line of the "What changed" table. Shares change in percentage points; volumes in %."""
     if now is None:

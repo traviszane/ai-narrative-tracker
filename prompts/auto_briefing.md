@@ -1,6 +1,6 @@
 You are writing a short {kind_hint} for "Eyes on AI", a public tracker of how people talk about AI
-on Hacker News, Bluesky and in the news. It is published automatically and labeled
-"Auto-generated from Eyes on AI data". Then you draft a LinkedIn post the site's owner, Travis
+on Bluesky and Hacker News, plus some news headlines. It is published automatically and labeled
+"Written automatically from Eyes on AI data". Then you draft a LinkedIn post the site's owner, Travis
 Zane, may post himself.
 
 THE FACTS
@@ -20,14 +20,12 @@ its name (no "this measure tracks pessimistic sentiment"): name it and give its 
 THE PUBLISHED TEXT (house style: neutral, like a good wire-service data story)
 - headline: one sentence under 110 characters that states the biggest finding (the first one)
   with its number. No dates in the headline.
-- paragraphs: {paragraphs} short paragraphs, {words} words in total counting the headline (stay
-  inside that range: count before you answer). Each paragraph is about one finding; set its
-  finding_id. Use only that finding's numbers in it (and the period).
-- Make the length useful, not padded: give each finding's before and after, the size of the
-  move, and how many labeled posts it rests on, then one sentence of context the facts support
-  (what the measure counts, which page tracks it, whether findings moved the same way). Never
-  repeat a phrase like "of labeled posts" twice in a sentence, and never restate the period in
-  every paragraph.
+- paragraphs: exactly {paragraphs}, one per finding, {words} words in total counting the headline.
+  Set each paragraph's finding_id and use only that finding's numbers in it (and the period).
+- Each paragraph gives the before and after, the size of the move with its margin ("8.4 points,
+  give or take 4.1"), and how many labeled posts it rests on. Then stop. Two or three sentences
+  is enough. Never add a sentence that only names the page again or explains what a measure
+  "tracks", and never repeat a phrase like "of labeled posts" twice in a sentence.
 - Say what moved and by how much. Do not guess at causes: no "because", "due to", "driven by",
   "thanks to", "led to", "sparked", "in response to". Do not rank companies or name winners or
   losers ("best", "worst", "beat", "ahead of", "leads"). Use the same wording for every company.
@@ -38,8 +36,8 @@ THE PUBLISHED TEXT (house style: neutral, like a good wire-service data story)
   marks, no links, no headings, no lists, no emoji.
 
 Example of the register (made-up numbers; never reuse them): "Skeptical takes made up 61.2% of
-labeled posts on the Bubble Meter this week, up from 52.0% the week before. The 9.2-point move
-rests on 1,410 labeled posts this week and 1,388 last week."
+labeled posts on the Bubble Meter this week, up from 52.0% the week before. That is a 9.2-point
+move, give or take 3.8, from 1,410 labeled posts this week and 1,388 last week."
 
 THE LINKEDIN DRAFT (linkedin)
 Travis's voice: plain, specific, a little wry, first person, like a smart friend texting you a

@@ -6,9 +6,12 @@ Run: python -m tracker.autobrief [--date YYYY-MM-DD] [--dry-run] [--history] [--
 Weekly (on `[briefings].weekday`, after the nightly run), for the 7 days ending yesterday:
 1. Significance check (thresholds in config.toml [briefings]). A week qualifies if ANY:
    A. a share moved >= share_change_pp points week over week, with >= min_items_change labeled
-      items in both weeks;
-   B. a measure is >= z_baseline standard deviations from its baseline of up to baseline_weeks
-      earlier weeks (only with >= min_baseline_weeks of history);
+      items in both weeks, AND the move clears its sampling noise after allowing for every share
+      checked that week (Benjamini-Hochberg at change_fdr; day-clustered errors, see stats.py);
+   B. a share is >= z_baseline standard deviations from its baseline of up to baseline_weeks
+      earlier weeks (only with >= min_baseline_weeks of history), with p <= baseline_p for a new
+      week from the same distribution;
+   Post counts are never a finding: the sources cap results per query (see the Method page).
    C. a launch finished its 7-day reaction read this week with >= launch_min_points HN points;
    D. a spike this week was >= spike_z standard deviations above its baseline, >= spike_min_count.
    Findings are ranked by size (how many times over their threshold); the top max_findings stay.
@@ -18,8 +21,8 @@ Weekly (on `[briefings].weekday`, after the nightly run), for the 7 days ending 
    numbers is published instead. Quiet week: a one-line entry in data/briefings/log.json.
 3. A briefing for the same week written by hand (briefings/*.md without auto metadata) wins.
 
-Daily: a spike >= spike_z sd and >= spike_min_count gets a spike note (ask("spike_note")), at most
-notes_per_day per day and notes_per_week per week, checked the same way.
+Daily: a spike >= spike_z sd and >= spike_min_count gets a spike note from a fixed template (one
+number needs no AI prose), at most notes_per_day per day and notes_per_week per week.
 
 Each publish is written to briefings/ with an HTML-comment metadata line (type, findings, charts)
 and listed in a notify file; tracker.notify opens the GitHub issue after the commit is pushed.
@@ -39,7 +42,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from . import ai, usage
+from . import ai, stats, usage
 from .aggregate import read_json, write_json
 from .config import Config, load_config
 from .launches import read_state
@@ -55,12 +58,15 @@ PAGES = {"bubble": ("Bubble Meter", "/bubble/"), "slop": ("Slop Index", "/slop/"
 LABEL_NAMES = {
     "bubble": {"stance": {"skeptic": "skeptical takes", "booster": "booster takes", "analysis": "analysis",
                           "joke": "jokes"},
-               "subject": {"valuations": "talk of valuations", "capex": "talk of AI spending (capex)",
-                           "jobs": "talk of jobs", "capabilities": "talk of capabilities"}},
-    "slop": {"where": {k: f"slop complaints about {v.lower()}" for k, v in WHERE_NAMES.items() if k != "other"}},
+               "subject": {"valuations": "talk of valuations", "capex": "talk of AI spending",
+                           "jobs": "talk of jobs", "capabilities": "talk of what AI can do"}},
+    "slop": {"where": {k: f"slop in {v.lower()}" for k, v in WHERE_NAMES.items() if k != "other"}},
     "mood": {"sentiment": {"negative": "negative posts", "positive": "positive posts"},
              "framing": {k: f"{v.lower()} framing" for k, v in FRAMING_NAMES.items()}},
 }
+
+LEANS = {"Leans positive": "more positive than negative", "Leans negative": "more negative than positive",
+         "No clear lean": "no clear lean either way", "Mostly neutral": "mostly neutral"}
 
 # Style rules for anything published automatically (house style: neutral, no causes, no ranking).
 HYPE = ["delve", "tapestry", "testament", "game-changer", "game changer", "revolutionary", "revolutionize",
@@ -68,7 +74,8 @@ HYPE = ["delve", "tapestry", "testament", "game-changer", "game changer", "revol
         "plummet", "plummeted", "massive", "staggering", "stunning", "shocking", "huge", "incredible",
         "incredibly", "truly", "seismic", "landscape", "paradigm", "transformative", "pivotal", "crucial",
         "unlock", "unleash", "supercharge", "fast-paced", "in a world where", "it's not just", "not just",
-        "buckle up", "let's dive", "here's the thing"]
+        "buckle up", "let's dive", "here's the thing", "this measure tracks", "is tracked on", "underscores",
+        "highlights the", "notably", "delving", "sheds light"]
 CAUSAL = ["because", "due to", "driven by", "thanks to", "caused", "as a result", "fueled", "fuelled",
           "triggered", "in response to", "led to", "sparked", "behind the", "the reason"]
 RANKING = ["winner", "winners", "loser", "losers", "winning", "losing", "beat", "beats", "best", "worst",
@@ -83,8 +90,8 @@ NUMBER = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?")
 def settings(config: Config) -> dict:
     s = {"enabled": True, "auto_publish": False, "weekday": "friday", "share_change_pp": 5.0,
          "min_items_change": 100, "z_baseline": 2.0, "baseline_weeks": 8, "min_baseline_weeks": 4,
-         "min_items_z": 100, "spike_z": 3.0, "spike_min_count": 30, "launch_min_points": 500,
-         "max_findings": 3, "briefing_words": [150, 250], "note_words": [60, 100], "notes_per_day": 1,
+         "min_items_z": 100, "change_fdr": 0.10, "baseline_p": 0.01, "spike_z": 3.0, "spike_min_count": 30, "launch_min_points": 500,
+         "max_findings": 3, "briefing_words": [60, 160], "notes_per_day": 1,
          "notes_per_week": 3, "issue_days_open": 7}
     s.update(config.section("briefings"))
     return s
@@ -122,7 +129,7 @@ def _week(rows: list[dict], end: date, weeks_back: int = 0) -> list[dict]:
 
 
 def weekly_values(data: Path, end: date, weeks: int, min_labeled: int) -> dict[str, list[dict | None]]:
-    """measure id -> [this week, 1 week back, ...]: {"value", "n", "label", "module", "chart"}.
+    """measure id -> [this week, 1 week back, ...]: {"value", "n", "days", "label", "module", "chart"}.
     Shares need min_labeled items in a week (the minimum-sample rule); weeks without data are None."""
     out: dict[str, list[dict | None]] = {}
 
@@ -135,18 +142,14 @@ def weekly_values(data: Path, end: date, weeks: int, min_labeled: int) -> dict[s
             wk = _week(rows, end, k)
             if not wk:
                 continue
-            volume = sum((r.get("on_topic") if r.get("on_topic") is not None else r.get("collected") or 0) for r in wk)
-            put(f"{module}:volume", k, {"value": volume, "n": volume, "kind": "volume", "module": module,
-                                        "label": f"{PAGES[module][0]} posts",
-                                        "chart": {"module": module, "kind": "volume"}})
             for fld, names in LABEL_NAMES[module].items():
-                counts = {lab: sum(((r.get("labels") or {}).get(fld) or {}).get(lab, 0) for r in wk)
-                          for lab in ((wk[-1].get("labels") or {}).get(fld) or {})}
-                n = sum(counts.values())
+                got = [(r.get("labels") or {}).get(fld) or {} for r in wk]
+                n = sum(sum(c.values()) for c in got)
                 if n < min_labeled:
                     continue
                 for lab, name in names.items():
-                    put(f"{module}:{fld}:{lab}", k, {"value": counts.get(lab, 0) / n, "n": n, "kind": "share",
+                    put(f"{module}:{fld}:{lab}", k, {"value": sum(c.get(lab, 0) for c in got) / n, "n": n,
+                                                     "days": [(c.get(lab, 0), sum(c.values())) for c in got],
                                                      "module": module, "label": name,
                                                      "chart": {"module": module, "kind": "share", "field": fld, "label": lab}})
     rows = (read_json(data / "series" / "mood.json", {}) or {}).get("days", [])
@@ -158,7 +161,8 @@ def weekly_values(data: Path, end: date, weeks: int, min_labeled: int) -> dict[s
         for fld, names in LABEL_NAMES["mood"].items():
             for lab, name in names.items():
                 c = sum(r["counts"][fld].get(lab, 0) for r in wk)
-                put(f"mood:{fld}:{lab}", k, {"value": c / n, "n": n, "kind": "share", "module": "mood", "label": name,
+                put(f"mood:{fld}:{lab}", k, {"value": c / n, "n": n, "module": "mood", "label": name,
+                                             "days": [(r["counts"][fld].get(lab, 0), r.get("total_items") or 0) for r in wk],
                                              "chart": {"module": "mood", "kind": "share", "field": fld, "label": lab}})
         topics = wk[-1].get("topics", {})
         for tid, t in topics.items():
@@ -166,8 +170,9 @@ def weekly_values(data: Path, end: date, weeks: int, min_labeled: int) -> dict[s
             if tn < min_labeled:
                 continue
             for fld, lab, what in (("sentiment", "negative", "negative posts"), ("framing", "doom", "doom framing")):
-                c = sum(((((r.get("topics") or {}).get(tid) or {}).get("counts") or {}).get(fld) or {}).get(lab, 0) for r in wk)
-                put(f"mood:{tid}:{lab}", k, {"value": c / tn, "n": tn, "kind": "share", "module": "mood",
+                got = [(r.get("topics") or {}).get(tid) or {} for r in wk]
+                daily = [(((t.get("counts") or {}).get(fld) or {}).get(lab, 0), t.get("labeled", 0)) for t in got]
+                put(f"mood:{tid}:{lab}", k, {"value": sum(x for x, _ in daily) / tn, "n": tn, "days": daily, "module": "mood",
                                              "label": f"{what} about {_in_sentence(t['name'])}",
                                              "chart": {"module": "mood", "kind": "topic", "topic": tid, "field": fld, "label": lab}})
     return out
@@ -192,39 +197,51 @@ def find(config: Config, end: date) -> list[Finding]:
         if f.id not in found or f.size > found[f.id].size:
             found[f.id] = f
 
+    moves = {}
+    for mid, weeks in values.items():
+        now, prev = weeks[0], weeks[1]
+        if now and prev and min(now["n"], prev["n"]) >= int(s["min_items_change"]):
+            d = stats.difference(stats.share(now["days"]), stats.share(prev["days"]))
+            if d:
+                moves[mid] = d
+    real = stats.discoveries({mid: d.p for mid, d in moves.items()}, float(s["change_fdr"]))
+
     for mid, weeks in values.items():
         now, prev = weeks[0], weeks[1]
         if not now:
             continue
         page = PAGES[now["module"]][0]
-        # A. week-over-week share change
-        if now["kind"] == "share" and prev and min(now["n"], prev["n"]) >= int(s["min_items_change"]):
-            delta = now["value"] - prev["value"]
-            if abs(delta) * 100 >= float(s["share_change_pp"]):
-                d = "up" if delta > 0 else "down"
-                facts = {"measure": now["label"], "page": page, "this_week": _pct(now["value"]),
-                         "last_week": _pct(prev["value"]), "change_points": _pts(delta),
-                         "labeled_this_week": f"{now['n']:,}", "labeled_last_week": f"{prev['n']:,}"}
-                keep(Finding(mid, "change", now["module"], abs(delta) * 100 / float(s["share_change_pp"]), facts,
-                             now["chart"], d, (
-                    f"On the {page}, {now['label']} {'rose' if d == 'up' else 'fell'} from {facts['last_week']} to "
-                    f"{facts['this_week']} of labeled posts, a change of {facts['change_points']} points "
-                    f"({facts['labeled_this_week']} labeled posts this week, {facts['labeled_last_week']} last week).")))
+        # A. week-over-week share change, larger than the noise
+        if mid in real and abs(moves[mid].value) * 100 >= float(s["share_change_pp"]):
+            delta = moves[mid].value
+            d = "up" if delta > 0 else "down"
+            facts = {"measure": now["label"], "page": page, "this_week": _pct(now["value"]),
+                     "last_week": _pct(prev["value"]), "change_points": _pts(delta),
+                     "margin_points": _pts(moves[mid].margin()),
+                     "labeled_this_week": f"{now['n']:,}", "labeled_last_week": f"{prev['n']:,}"}
+            keep(Finding(mid, "change", now["module"], abs(delta) * 100 / float(s["share_change_pp"]), facts,
+                         now["chart"], d, (
+                f"On the {page}, {now['label']} {'rose' if d == 'up' else 'fell'} from {facts['last_week']} to "
+                f"{facts['this_week']} of labeled posts, a change of {facts['change_points']} points, give or take "
+                f"{facts['margin_points']} ({facts['labeled_this_week']} posts this week, "
+                f"{facts['labeled_last_week']} last week).")))
         # B. distance from the baseline of earlier weeks
         base = [w["value"] for w in weeks[1:] if w]
-        if len(base) >= int(s["min_baseline_weeks"]) and (now["kind"] == "volume" or now["n"] >= int(s["min_items_z"])):
-            sd = statistics.pstdev(base)
+        if len(base) >= int(s["min_baseline_weeks"]) and now["n"] >= int(s["min_items_z"]):
+            # Four similar weeks can look steadier than any one week can be measured, so the spread
+            # is never taken as smaller than this week's own sampling error.
+            this_week = stats.share(now["days"])
+            sd = max(statistics.stdev(base), this_week.se) if this_week else 0
             if sd > 0:
                 z = (now["value"] - statistics.mean(base)) / sd
-                if abs(z) >= float(s["z_baseline"]):
+                p = stats.t_two_sided(z / math.sqrt(1 + 1 / len(base)), len(base) - 1)
+                if abs(z) >= float(s["z_baseline"]) and p <= float(s["baseline_p"]):
                     d = "up" if z > 0 else "down"
-                    fmt = (lambda v: f"{round(v):,}") if now["kind"] == "volume" else _pct
-                    facts = {"measure": now["label"], "page": page, "this_week": fmt(now["value"]),
-                             "baseline_average": fmt(statistics.mean(base)), "baseline_weeks": str(len(base)),
+                    facts = {"measure": now["label"], "page": page, "this_week": _pct(now["value"]),
+                             "baseline_average": _pct(statistics.mean(base)), "baseline_weeks": str(len(base)),
                              "standard_deviations": f"{abs(z):.1f}"}
-                    unit = "posts" if now["kind"] == "volume" else "of labeled posts"
                     keep(Finding(mid, "baseline", now["module"], abs(z) / float(s["z_baseline"]), facts, now["chart"], d, (
-                        f"On the {page}, {now['label']} came to {facts['this_week']} {unit} this week, "
+                        f"On the {page}, {now['label']} came to {facts['this_week']} of labeled posts this week, "
                         f"{facts['standard_deviations']} standard deviations {'above' if d == 'up' else 'below'} "
                         f"the average of the previous {facts['baseline_weeks']} weeks ({facts['baseline_average']}).")))
     # C. launches that finished their 7-day read this week
@@ -242,13 +259,19 @@ def find(config: Config, end: date) -> list[Finding]:
                  "neutral_or_mixed": f"{c['mixed']:,}", "hacker_news_points": f"{rec['attention']:,}"}
         keep(Finding(f"launch:{rec['id']}", "launch", "launches", min(rec["attention"] / int(s["launch_min_points"]), 3.0),
                      facts, {"module": "launches", "kind": "launch", "id": rec["id"]}, "", (
-            f"On Launches, {rec['company']}'s {rec['name']} (announced {facts['announced']}) finished its 7-day reaction read: "
-            f"{a['verdict'].lower()}, with {facts['positive']} positive and {facts['negative']} negative "
+            f"On Launches, {launch_name(rec)} (announced {facts['announced']}) finished its 7-day reaction read: "
+            f"{LEANS.get(a['verdict'], a['verdict'].lower())}, with {facts['positive']} positive and {facts['negative']} negative "
             f"among {facts['labeled']} labeled posts.")))
     # D. spikes this week
     for f in spike_findings(config, end - timedelta(days=6), end):
         keep(f)
     return sorted(found.values(), key=lambda f: (-f.size, f.direction != "up", f.id))
+
+
+def launch_name(rec: dict) -> str:
+    """"Anthropic's Claude Ship", but "Amazon Ergo" when the name already carries the company."""
+    name, company = rec["name"], rec["company"]
+    return name if name.lower().startswith(company.lower()) else f"{company}'s {name}"
 
 
 def top(ranked: list[Finding], n: int) -> list[Finding]:
@@ -280,15 +303,18 @@ def spike_findings(config: Config, start: date, end: date) -> list[Finding]:
                 continue
             module, fld, lab = sp["module"], sp["field"], sp["label"]
             page = PAGES.get(module, (module, "/"))[0]
-            name = LABEL_NAMES.get(module, {}).get(fld, {}).get(lab) or f"{fld} {lab}".replace("_", " ")
+            name = LABEL_NAMES.get(module, {}).get(fld, {}).get(lab)
+            if not name:     # total counts (capped by the sources) and side labels no page charts
+                continue
             facts = {"measure": name, "page": page, "date": short(path.stem), "count": f"{sp['count']:,}",
                      "baseline_average": f"{float(sp.get('baseline_mean') or 0):.1f}",
                      "standard_deviations": f"{z:.1f}"}
             out.append(Finding(f"spike:{path.stem}:{module}:{fld}:{lab}", "spike", module, z / float(s["spike_z"]), facts,
                                {"module": module, "kind": "spike", "field": fld, "label": lab, "date": path.stem}, "up", (
-                f"On {facts['date']}, {name} on the {page} reached {facts['count']} posts, "
-                f"{facts['standard_deviations']} standard deviations above its recent daily average of "
-                f"{facts['baseline_average']}.")))
+                f"{name[0].upper() + name[1:]} on the {page} came to {facts['count']} posts on {facts['date']}. The daily "
+                f"average over the days before was {facts['baseline_average']}, which puts this one "
+                f"{facts['standard_deviations']} standard deviations above normal. One busy day is not a trend; a "
+                f"single thread or news story can do it.")))
     return out
 
 
@@ -364,7 +390,8 @@ def template(kind: str, findings: list[Finding], period: str, url: str) -> Draft
     top = findings[0]
     if kind == "spike":
         m = top.facts["measure"]
-        title = f"{m[0].upper() + m[1:]} reached {top.facts['count']} posts on {top.facts['date']}"
+        title = (f"{m[0].upper() + m[1:]}: {top.facts['count']} posts on {top.facts['date']}, "
+                 f"against a daily average of {top.facts['baseline_average']}")
     else:
         title = top.sentence.rstrip(".")
         title = re.sub(r"^On (the )?[A-Z][\w ]+?, ", "", title)
@@ -373,27 +400,27 @@ def template(kind: str, findings: list[Finding], period: str, url: str) -> Draft
     paras = [f.sentence for f in findings]
     body = "\n\n".join(paras) + f"\n\nSee {_links(findings)}."
     more = [re.sub(r" \(.*\)\.$", ".", p) for p in paras[1:3]]
-    li = (f"{title}.\n\nThat's from Eyes on AI, the tracker I keep on how people talk about AI on Hacker "
-          f"News, Bluesky and in the news ({period})." + ("\n\nAlso this week:\n\n" + "\n\n".join(more) if more else "") +
+    li = (f"{title}.\n\nThat's from Eyes on AI, the tracker I keep on how people talk about AI, mostly on "
+          f"Bluesky and Hacker News ({period})." + ("\n\nAlso this week:\n\n" + "\n\n".join(more) if more else "") +
           "\n\nCounts, not quotes, and the method is public. Link in the first comment.")
     return Draft(title, body, "template", linkedin=li, first_comment=url)
 
 
 def draft(kind: str, findings: list[Finding], period: str, url: str, s: dict) -> Draft:
     """ask() for a draft; the template if the reply fails the number, claim or style check."""
-    words = tuple(s["note_words"] if kind == "spike" else s["briefing_words"])
-    facts = {"kind": "spike note" if kind == "spike" else "weekly briefing", "period": period,
+    if kind == "spike":
+        return template(kind, findings, period, url)
+    words = tuple(s["briefing_words"])
+    facts = {"kind": "weekly briefing", "period": period,
              "findings": [{"id": f.id, "rule": f.rule, "direction": f.direction, **f.facts} for f in findings]}
     by_id = {f.id: f for f in findings}
     feedback, problems, rejected = "", [], ""
-    # A weekly briefing gets one second try with the check's findings; a spike note doesn't
-    # (budget: about 5 requests a week in all).
-    for attempt in range(2 if kind == "weekly" else 1):
+    for attempt in range(2):   # one second try, with the check's findings
         try:
             reply = ai.ask("auto_briefing", {"kind_hint": facts["kind"],
                                              "facts": json.dumps(facts, ensure_ascii=False, indent=1),
                                              "words": f"{words[0]}-{words[1]}",
-                                             "paragraphs": "1" if kind == "spike" else f"2-{min(3, len(findings) + 1)}",
+                                             "paragraphs": str(len(findings)),
                                              "feedback": feedback}, "auto_briefing")
         except Exception as exc:  # cap reached, quota, bad reply, server error: the template still publishes
             log.warning("autobrief: no draft (%s); using the template", str(exc).splitlines()[0][:200])

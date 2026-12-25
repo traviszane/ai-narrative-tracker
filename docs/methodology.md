@@ -1,8 +1,16 @@
 # Methodology
 
-Eyes on AI (built on the AI Narrative Tracker engine) measures how people talk about AI in public, every day, with one
-method applied the same way to every company and every topic. This page explains what we
-collect, how it is labeled, what counts as a spike, and what the numbers can and cannot tell you.
+Every day we collect posts about AI, have a language model label each one, and count the labels.
+Every company and topic gets the same treatment.
+
+**The three things to know before you quote a number from this site:**
+
+1. **It describes posts on a few sites, not public opinion.** About three in four of the posts behind
+   the Mood Index come from Bluesky and one in five from Hacker News. News headlines are about 2%.
+2. **A machine did the labeling.** A second model, working blind, agreed with it on 62% to 82% of
+   posts depending on the question. [The results](#how-reliable-are-the-labels) are below.
+3. **Every comparison has a margin of error.** If a change is inside it, we say so and don't report
+   it as a change.
 
 ## What we publish
 
@@ -32,6 +40,71 @@ naming this project and respects each source's published rate limit. GDELT gets 
 (we use 6), counted from the end of the previous request, and after an HTTP 429 we wait 15, 30,
 then 60 seconds, or longer if the server asks. If a source fails, the run continues with the others and records the failure in
 that day's totals (`sources`) and the run log (`data/runs/`, one file per run).
+
+## Margins of error
+
+A plain margin of error assumes every post is a separate piece of evidence. Ours aren't: one news
+story can fill a day with similar posts. So we treat the **day** as the unit. For a share over a
+period, the variance is that of a ratio clustered by day, and never less than the plain sampling
+variance for that many posts. Intervals are 95%, from Student's t with one fewer degree of freedom
+than there are days. With fewer than 4 days there is no interval and no verdict.
+
+Comparing two topics or two periods uses the difference between the shares and Welch's degrees of
+freedom. Comparing two labels on the same posts (doom against utopia, say) uses the paired
+difference. The code is short: [`stats.py`](../src/tracker/stats.py).
+
+What this doesn't cover: whether the posts we can find represent the posts we can't, and whether
+the labels are right. The margins are about chance only.
+
+## Testing a claim
+
+The [claim tester](https://eyesonai.traviszane.com/claims/) turns a sentence into a comparison: one
+label's share of one topic's posts, against another topic, the period before, another label, or a
+fixed share such as half. Simple word rules in your browser do the reading (no AI, and nothing you
+type is sent anywhere), and the sentence shows how it was read so you can correct it.
+
+- **Yes** or **No:** the 95% interval of the gap leaves out zero. Each side needs at least 100
+  labeled posts.
+- **Too close to call:** the interval includes zero. There may still be a difference too small
+  for this many posts to show.
+- **Unsettled:** the second model's labels would move the number to the other side of the line. Only
+  claims about a level ("more than half") or about two labels can be unsettled, since a steady lean
+  in the labels mostly cancels out when topics or weeks are compared.
+
+Then the same test runs again on Bluesky alone, on Hacker News alone, on one post per Bluesky
+account per day (so a prolific account counts once), and without the single day that matters most
+to the result. If one of those points the other way, the answer says so.
+
+The posts linked under a result are a spread of recent ones carrying that label, one per account
+per day, chosen by post id and not by popularity. Accounts with more than 20 posts on a topic, which
+are often ads, are counted but not linked. The home page repeats eight fixed claims every
+night, whatever they show.
+
+If you try many claims, about 1 in 20 will come out "yes" or "no" by chance when nothing is there.
+The tester doesn't correct for that, because it can't know how many you tried.
+
+## How reliable are the labels?
+
+On December 24, 2026 we drew 190 labeled posts at random from November 21 to 28 (110 from the Mood
+Index, 40 from the Bubble Meter, 40 from the Slop Index). A second model, Claude Opus 5.6, labeled
+them from the same definitions without seeing the first labels. **This measures whether two models
+agree, not whether either is right.** No person has labeled a sample yet.
+
+| Question | Posts | Same label | Kappa |
+|---|---|---|---|
+| Mood: positive, negative or neutral | 109 | 78% | 0.63 |
+| Framing: doom, utopia, economic, everyday, rules | 109 | 82% | 0.74 |
+| Bubble: skeptic, booster, analysis, joke | 40 | 62% | 0.38 |
+| Slop: where it shows up | 39 | 69% | 0.58 |
+
+Kappa is agreement beyond what luck would give: 0 is luck, 1 is perfect. The Bubble Meter's stance
+label is the weak one. Our labels called 27 of its 40 posts skeptical and the second model called 18,
+spreading the rest across analysis, jokes and “other”. So treat the skeptical share as an upper
+estimate and trust its changes more than its level. With 40 posts, these agreement rates are
+themselves rough (give or take about 15 points).
+
+The labels for every post, from both models, are in
+[`data/audit/second-rater.json`](../data/audit/second-rater.json).
 
 ## Modules and keywords
 
@@ -149,11 +222,11 @@ Each daily file reports:
 - `collected`: posts that matched the keywords;
 - `off_topic`: posts the model marked as not about AI;
 - `on_topic`: collected minus off-topic. Posts not labeled because of the request cap are
-  assumed off-topic at the same rate as the labeled ones. This is the count the charts use;
+  assumed off-topic at the same rate as the labeled ones. It is capped by the sources, so no chart or finding uses it;
 - `classified`: on-topic posts with valid labels;
 - `labels`: counts among the classified posts;
 - `shares`: those counts divided by `classified`;
-- `estimated`: share × on_topic. The charts and the spike rule use these estimates.
+- `estimated`: share × on_topic. The spike rule uses these estimates.
 
 ## Spike rule
 
@@ -165,6 +238,9 @@ number is flagged as a spike when **all** of these hold:
 - it is at least **2×** the baseline mean;
 - it is at least the baseline mean plus **3** standard deviations.
 
+A spike says one day was unusual. It is often a single thread, which is why each one links to its
+top posts.
+
 The spike rule covers the Bubble Meter and Slop Index. Each spike lists its top links, the
 highest-scoring on-topic posts behind it, in
 `data/spikes/<date>.json`.
@@ -172,43 +248,38 @@ These settings are in the `[spikes]` section of `config.toml`.
 
 ## Briefings
 
-Briefings are published **only when the data shows something important**, and they are written
-from aggregated numbers alone. Every Friday, after the nightly run, we check the 7 days ending
-Thursday. A week qualifies when **any** of these holds:
+Every Friday, after the nightly run, we check the 7 days ending Thursday. A briefing is published
+only if at least one of these holds:
 
-- **Change:** a share on any page (Bubble Meter stance and subject, Slop Index "where", Mood
-  Index sentiment and framing, overall and per topic) moved **5 percentage points or more**
-  from the week before, with at least **100** labeled posts in both weeks.
-- **Baseline:** a share or a weekly post count is **2 or more standard deviations** from its
-  average over up to **8** earlier weeks. This rule waits until **4** earlier weeks exist, and
-  shares need **100** labeled posts in the week.
-- **Launch:** an announcement with at least **500** Hacker News points finished its 7-day
-  reaction read that week.
-- **Spike:** a spike that week (see the spike rule) was **3 or more standard deviations** above
-  its baseline, with at least **30** posts.
+- **Change:** a share moved **5 points or more** from the week before, with at least **100** labeled
+  posts in both weeks, **and** the move clears its margin of error after allowing for how many
+  shares were checked. We check about 60 a week, so a few will look unusual by luck; the
+  Benjamini-Hochberg procedure keeps the expected share of false alarms among reported moves
+  to 10%.
+- **Baseline:** a share is **2 or more standard deviations** from its average over up to **8** earlier
+  weeks and unlikely to be an ordinary week (p of 0.01 or less). This needs **4** earlier weeks.
+- **Launch:** an announcement with at least **500** Hacker News points finished its 7-day reaction
+  read.
+- **Spike:** a label ran **3 or more standard deviations** above its baseline on one day, with at
+  least **30** posts.
 
-Findings are ranked by how many times over its threshold each one is (a 10-point move counts as
-2×, a 3-standard-deviation baseline move as 1.5×) and the top **1 to 3** are kept. In a quiet
-week nothing is published; the Briefings page lists the week as "Quiet week: no measure moved
-beyond its usual range". The minimum-sample rule applies throughout, and every company topic
-is measured the same way.
+The top 1 to 3 findings are kept, ranked by how far past the bar they are. Otherwise the week is
+listed as quiet. Post counts are never a finding, because the sources cap them (see
+[Limits](#limits)).
 
-**Drafting.** Gemini gets only the findings' numbers, pre-formatted (never post text), and
-writes a headline with the main number and 2-3 short paragraphs (150-250 words) in a neutral
-style: what moved and by how much, no guesses at causes, no company rankings or winners and
-losers, no hype words. A **spike note** covers one unusual day the same way in 60-100 words, at
-most 1 a day and 3 a week.
+**Who writes them.** Gemini gets the findings' numbers, already formatted, and never any post text. It
+writes 60 to 160 words: what moved, by how much, give or take what. Code then checks that every
+number in the draft matches the data, that "rose" and "fell" point the right way, and that there
+are no claims about causes, rankings, quotes or hype words. If a second try also fails, a plain
+template is published instead. **Spike notes** always use the template, at most 1 a day and 3 a week.
+Automatic pieces are labeled. If Travis writes one for a week, nothing is generated.
 
-**The number check.** Before anything is published, every number in the draft is extracted and
-compared with the computed findings: each paragraph may use only its own finding's numbers, and
-its direction words (rose, fell) must agree with the data. The wording is checked for causal
-claims, rankings, hype words, quotes and links, and the length is checked. If anything fails,
-the draft is thrown away and a plain template built only from the numbers is published instead.
+**Corrections.** Until December 25, 2026 the change rule had no margin of error. Six of the moves
+reported in the briefings of December 7, 11 and 18 don't pass the current rule. Each of those pages
+carries a correction, and the original text is still there.
 
-Every automatic briefing and note is labeled "Auto-generated from Eyes on AI data" and links
-here. If the site's owner writes a briefing for a week, his is published and nothing is
-generated. The thresholds are in the `[briefings]` section of `config.toml`; every weekly check
-is recorded in `data/briefings/log.json`.
+The thresholds are in the `[briefings]` section of `config.toml`; every weekly check is recorded in
+`data/briefings/log.json`.
 
 ## Time windows
 
@@ -222,13 +293,14 @@ differently:
   publication time.
 
 **Choosing a time frame.** Every page can show the past 7 days (the default), the 7 days
-before that, the past 30 or 90 days, the past year, all time, or any calendar week (Monday to
-Sunday). Each period is compared with the period of the same length just before it, in a
-"What changed" table: shares change in percentage points, post counts as a per-day average in
-percent. A comparison is shown only when at least half of the earlier period has data, and a
-range is offered only once at least half of it has data. Mood Index topics appear in the table
-only when both periods have at least 20 labeled posts. Periods longer than 120 days are charted
-as weekly points (counts summed, shares recomputed from the sums).
+before that, longer ranges once at least half of the range has data, or any calendar week (Monday to
+Sunday). Each is compared with the period of the same length just before it, with a margin of
+error on every change. Periods longer than 120 days are charted as weekly points.
+
+**Missing days.** GitHub sometimes starts the nightly job hours late. When it ran past midnight UTC,
+a day was skipped: November 30 and December 3, 9 and 13. The job now goes back for one missed day a
+night until none are left. Bluesky and Hacker News still return old posts; GDELT may return fewer.
+Until a day is filled, charts show a gap.
 
 ## Launches
 
@@ -251,11 +323,10 @@ the company published. No person picks them. Settings: [`launches/sources.toml`]
    **positive**, **negative** or **mixed** (both, neutral, or a plain question), and writes one or
    two sentences on what people focused on. After 7 days it does this once more for the whole
    window ("final").
-5. **Verdict.** Most comments are neutral discussion, so the verdict compares only the posts that
-   take a side: "Mostly positive" when at least 65% of them are positive, "Mostly negative" at
-   35% or less, "Split" between 45% and 55%, "Leaning" otherwise, and "Mostly neutral" when
-   fewer than 10 take a side. With fewer than 20 labeled reactions we show no shares, verdict or
-   reaction summary.
+5. **Verdict.** Most comments are neutral, so the verdict looks only at the posts that take a side. It
+   says "Leans positive" or "Leans negative" when the 95% (Wilson) interval of the positive share
+   leaves out an even split, "No clear lean" when it doesn't, and "Mostly neutral" when fewer than
+   10 take a side. With fewer than 20 labeled reactions we show no shares, verdict or summary.
 
 We never quote posts: a summary that repeats twelve or more words of any post in a row (other
 than words from the announcement itself) is thrown away. The "main conversations" are links to
@@ -269,15 +340,21 @@ counts.
 - **Keyword-based sampling.** We only see posts that use our keywords. A post that says "this
   will end like 2000" without saying "bubble" is invisible. Keywords also catch some
   off-topic posts; the "other" label absorbs most of them.
-- **Not a census.** Each source returns a limited number of results per query per day (Hacker
-  News up to 500, Bluesky up to 300, GDELT up to 250 articles per module). On very busy days the
-  counts are capped, so read them as trends within a source, not as totals.
-- **Sources differ.** Hacker News leans technical, Bluesky leans toward some communities, and
-  GDELT measures news coverage rather than public opinion. We report counts per source so they
-  can be read separately.
-- **Machine labels make mistakes.** Sarcasm, jokes and mixed posts are hard to label. We check the
-  prompts against a set of hand-labeled examples (`evals/examples.jsonl`). Labels show patterns
-  across many posts, not judgments about any one post.
+- **We can't tell you how much people talk about AI.** Each source returns a limited number of
+  results per query per day (Hacker News up to 500, Bluesky up to 300, GDELT up to 250 articles per
+  module). The Slop Index hits Bluesky's limit nearly every day. So post counts are not volume, and
+  we only compare shares.
+- **The sites are different crowds.** Hacker News is technical and discusses products; Bluesky is
+  more skeptical in bubble talk; news headlines are more neutral. An overall share partly reflects the mix,
+  so each page breaks its main number down by site.
+- **The Mood Index is an even mix of ten topics.** Each gets the same sample size, however much
+  people talk about it. It answers "how negative is talk about these topics", not "how negative is
+  the average AI post".
+- **Machine labels make mistakes,** most of all on sarcasm, jokes and mixed posts. Changes to a prompt are checked
+  against made-up examples with known answers (`evals/examples.jsonl`). Labels show patterns
+  across many posts and say little about any one post.
+- **Some spam and non-English posts get through.** A few accounts post dozens of times a day. The
+  claim tester's one-post-per-account check shows whether that changes an answer.
 - **Short history.** Spikes need at least 5 earlier days, so the first days after launch have
   none.
 - **Launches depend on Hacker News attention.** An announcement is listed only when its Hacker

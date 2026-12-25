@@ -13,6 +13,7 @@ from datetime import datetime, timedelta, timezone
 from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 
+from . import claims
 from .aggregate import read_json
 from .config import load_config
 from .launches import listed, read_state
@@ -154,6 +155,32 @@ def get_ai_mood(days: int = 7, topic: str | None = None) -> dict:
         "topics": mood_period(rows, ids, min_labeled),
         "daily": daily,
     }
+
+
+@mcp.tool(annotations=READ_ONLY)
+def test_claim(measure: str, subject: str = "all", more: bool = True, against: str = "share:50", days: int = 30) -> dict:
+    """Test a claim about how people talk about AI, with a margin of error. It reads: `measure` makes up
+    more (or less, more=False) of the talk about `subject` than `against`. `against` is
+    "topic:<subject>", "measure:<measure>", "before" (the period just before) or "share:<percent>".
+    `days` is 7, 30 or 0 (all). Subjects: all, ai_general, agi, ai_startups, data_centers, ai_jobs,
+    openai, anthropic, google_gemini, meta_ai, xai_grok, bubble, slop. Measures: negative, positive,
+    neutral, doom, utopia, economic, everyday, regulation; for bubble also skeptic, booster, analysis,
+    joke, valuations, capex, jobs, capabilities; for slop also art, feeds, marketing, code, search,
+    support. Verdicts: yes, no, unclear (could be chance), unsettled (depends on the labeling model),
+    none (too few posts). It describes posts on a few sites, not public opinion or product quality."""
+    tab, _ = claims.table(load_config().path("data"))
+    c = claims.Claim("", measure, subject, more, against, days)
+    problem = claims.problem(tab, c)
+    if problem:
+        return {"error": problem}
+    r = claims.test(tab, c)
+    if r["verdict"] == "none":
+        return {"verdict": "none", "why": f"needs {tab['min_posts']} labeled posts on each side"}
+    gap = lambda d: d and {"gap_points": round(d.value * 100, 1), "margin_points": round(d.margin() * 100, 1)}
+    return {"verdict": claims.shown(r), "answer": claims.sentence(tab, c, r), **gap(r["d"]),
+            "posts": [r["a"].n, r["b"].n],
+            "checks": [{"on": k["name"], "verdict": k["verdict"], **(gap(k["d"]) or {})} for k in r["checks"]],
+            "link": f"https://eyesonai.traviszane.com/claims/#{c.slug}"}
 
 
 def _compact(day: dict, *fields: str) -> dict:

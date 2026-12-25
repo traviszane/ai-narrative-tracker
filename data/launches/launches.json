@@ -208,7 +208,7 @@
           "negative": 0.2439,
           "mixed": 0.6341
         },
-        "verdict": "Mostly negative",
+        "verdict": "No clear lean",
         "reaction_summary": "Commenters focused heavily on the massive volume of vulnerability reports, the high API costs associated with running the scans, and practical issues with report verbosity. Reactions were mixed, with some praising the security benefits while others expressed skepticism about corporate motives, dependence on frontier labs, and potential shifts in open-source maintenance.",
         "sources": {
           "hn": "ok",
@@ -346,7 +346,7 @@
           "negative": 0.275,
           "mixed": 0.6167
         },
-        "verdict": "Mostly negative",
+        "verdict": "Leans negative",
         "reaction_summary": "Commenters debated the reliability of audits versus technical solutions like trusted execution environments. Many expressed skepticism about whether any third-party review can truly guarantee zero data retention.",
         "sources": {
           "hn": "ok",
@@ -521,7 +521,7 @@
           "negative": 0.0504,
           "mixed": 0.7143
         },
-        "verdict": "Mostly positive",
+        "verdict": "Leans positive",
         "reaction_summary": "Commentators discussed the model's low pricing, speed, and hardware optimization, while debating the broader landscape of competing mid-tier and open-weight models.",
         "sources": {
           "hn": "ok",
@@ -676,7 +676,7 @@
           "negative": 0.1583,
           "mixed": 0.4667
         },
-        "verdict": "Mostly positive",
+        "verdict": "Leans positive",
         "reaction_summary": "Commenters discussed the broader geopolitical and competitive landscape of AI development, sharing mixed perspectives on the organization's open-weight approach relative to larger labs. Many expressed enthusiasm for the new models and tools, while others debated the firm's historical momentum and market positioning.",
         "sources": {
           "hn": "ok",
@@ -846,7 +846,7 @@
           "negative": 0.431,
           "mixed": 0.5517
         },
-        "verdict": "Mostly negative",
+        "verdict": "Leans negative",
         "reaction_summary": "Users expressed strong frustration and skepticism regarding the new data retention and model restriction rules, with many discussing alternative platforms and questioning the transparency of these security measures.",
         "sources": {
           "hn": "ok",
@@ -931,7 +931,7 @@
           "negative": 0.3889,
           "mixed": 0.4259
         },
-        "verdict": "Mostly negative",
+        "verdict": "Leans negative",
         "reaction_summary": "Commenters expressed significant concern over the restricted, invite-only nature of the new models, debating whether limiting advanced AI to corporate partners creates unfair societal inequality or mirrors standard historical resource gating. Others focused on the impressive technical achievements demonstrated in chip design and automation, while discussing the broader implications for the future of tech startups and labor.",
         "sources": {
           "hn": "ok",
@@ -1021,7 +1021,7 @@
           "negative": 0.3761,
           "mixed": 0.5812
         },
-        "verdict": "Mostly negative",
+        "verdict": "Leans negative",
         "reaction_summary": "Commenters expressed widespread concern over the impact of automated generation on human artistry, originality, and developer careers, with many worrying about a flood of low-quality clones. Others debated whether players ultimately care about production methods as long as a title remains entertaining.",
         "sources": {
           "hn": "ok",
@@ -1110,7 +1110,7 @@
           "negative": 0.125,
           "mixed": 0.575
         },
-        "verdict": "Mostly positive",
+        "verdict": "Leans positive",
         "reaction_summary": "Commenters focused heavily on the exclusive, partner-only release of the new model, expressing frustration over restricted access and the concentration of advanced technology. Others discussed the technical implications of the physics preprints and the broader performance capabilities of the system.",
         "sources": {
           "hn": "ok",
@@ -1337,7 +1337,7 @@
           "negative": 0.3833,
           "mixed": 0.3667
         },
-        "verdict": "Leaning negative",
+        "verdict": "No clear lean",
         "reaction_summary": "Public reaction was heavily focused on Anthropic's new safety safeguards and restrictions, with many users expressing frustration over false positives and limitations on technical tasks. While some praised the models' performance improvements in coding and visual tasks, others voiced strong dissatisfaction and considered switching to competing services.",
         "sources": {
           "hn": "ok",
@@ -1433,7 +1433,7 @@
           "negative": 0.6061,
           "mixed": 0.3333
         },
-        "verdict": "Mostly negative",
+        "verdict": "Leans negative",
         "reaction_summary": "Commenters expressed widespread anger and frustration over the new restrictions, viewing them as anti-competitive gatekeeping disguised as safety. Many users reported canceling their subscriptions and switching to open-weights models or competitors.",
         "sources": {
           "hn": "ok",
@@ -1544,7 +1544,7 @@
           "negative": 0.2034,
           "mixed": 0.5508
         },
-        "verdict": "Split",
+        "verdict": "No clear lean",
         "reaction_summary": "Commenters focused heavily on the practical applications and technical implications of real-time video processing, discussing potential use cases in gaming and daily tasks while debating the marketing choices and limitations of multimodal AI features.",
         "sources": {
           "hn": "ok",
@@ -1659,7 +1659,7 @@
           "negative": 0.069,
           "mixed": 0.6092
         },
-        "verdict": "Mostly positive",
+        "verdict": "Leans positive",
         "reaction_summary": "Users expressed strong enthusiasm for the new model's efficiency, context handling, and coding capabilities, while discussing the hardware and memory requirements needed to run it locally.",
         "sources": {
           "hn": "ok",
@@ -1754,7 +1754,7 @@
           "negative": 0.3167,
           "mixed": 0.4667
         },
-        "verdict": "Leaning negative",
+        "verdict": "No clear lean",
         "reaction_summary": "Commenters focused heavily on the confusing element-based naming scheme and frequent model updates, while expressing mixed views on the practical performance and cost savings of the new release.",
         "sources": {
           "hn": "ok",
@@ -1875,7 +1875,7 @@
           "negative": 0.1042,
           "mixed": 0.5938
         },
-        "verdict": "Mostly positive",
+        "verdict": "Leans positive",
         "reaction_summary": "Commentators extensively discussed the implications of creating an AI-optimized programming language rather than relying on human-centric tools, debating compilation speed bottlenecks, formal verification challenges, and the broader strategic motives behind the release. While some developers expressed excitement over the technological ambition, others raised concerns regarding security caveats and ecosystem fragmentation.",
         "sources": {
           "hn": "ok",
@@ -2019,7 +2019,7 @@
           "negative": 0.0672,
           "mixed": 0.5714
         },
-        "verdict": "Mostly positive",
+        "verdict": "Leans positive",
         "reaction_summary": "Commenters widely discussed hardware compatibility, token pricing, and performance benchmarks compared to competing models. Many expressed enthusiasm for running efficient open-weight models locally, though some raised questions about licensing terms and caching costs.",
         "sources": {
           "hn": "ok",
@@ -2232,7 +2232,7 @@
           "negative": 0.395,
           "mixed": 0.4706
         },
-        "verdict": "Mostly negative",
+        "verdict": "Leans negative",
         "reaction_summary": "People expressed mixed reactions, with some praising the open approach and funding while others dismissed the hypotheses as low-quality AI-generated content. Critics questioned the value of automated ideas and the sufficiency of the grant amounts, whereas supporters viewed it as a practical step for exploring complex biological patterns.",
         "sources": {
           "hn": "ok",
@@ -2382,7 +2382,7 @@
           "negative": 0.1545,
           "mixed": 0.5636
         },
-        "verdict": "Leaning positive",
+        "verdict": "Leans positive",
         "reaction_summary": "Users discussed the model's speed, cost efficiency, and utility for automated coding and subagent tasks. While many were impressed by its value and performance compared to rival models, others expressed frustration over strict rate limits, pricing transitions, and account management policies.",
         "sources": {
           "hn": "ok",
@@ -2475,7 +2475,7 @@
           "negative": 0.275,
           "mixed": 0.6
         },
-        "verdict": "Mostly negative",
+        "verdict": "Leans negative",
         "reaction_summary": "Commenters focused heavily on the restricted availability of the model, expressing frustration that advanced defense tools are gated behind approval processes while discussing the broader implications of AI security capabilities.",
         "sources": {
           "hn": "ok",
@@ -2560,7 +2560,7 @@
           "negative": 0.156,
           "mixed": 0.6422
         },
-        "verdict": "Leaning positive",
+        "verdict": "No clear lean",
         "reaction_summary": "Commenters focused heavily on the technical implications of simultaneous full-duplex interaction, pricing details, and the rapid pace of competitive releases. While many expressed excitement over improved latency and cost efficiencies, others criticized the confusing version numbering and raised concerns about constant interruptions and surveillance.",
         "sources": {
           "hn": "ok",
@@ -2765,7 +2765,7 @@
           "negative": 0.3871,
           "mixed": 0.4516
         },
-        "verdict": "Mostly negative",
+        "verdict": "No clear lean",
         "reaction_summary": "Most users reacted with mixed or critical commentary, frequently focusing on the irony or implications of an AI model having a constitution. Many posts also misdirected the conversation toward unrelated political discussions about national legal constitutions.",
         "sources": {
           "hn": "ok",
@@ -2852,7 +2852,7 @@
           "negative": 0.2826,
           "mixed": 0.5326
         },
-        "verdict": "Leaning negative",
+        "verdict": "No clear lean",
         "reaction_summary": "Commenters focused heavily on the broader economic implications, debating whether productivity gains are genuinely driven by AI or tied to shifting capital markets. Many expressed skepticism about long-term job security, while others discussed how software development and higher education are adapting to these technological shifts.",
         "sources": {
           "hn": "ok",
@@ -2952,7 +2952,7 @@
           "negative": 0.3571,
           "mixed": 0.4464
         },
-        "verdict": "Leaning negative",
+        "verdict": "No clear lean",
         "reaction_summary": "Commenters expressed skepticism regarding the announcement, noting that equivalent capabilities are already widely available from competitors and existing developer tools. Many questioned the novelty of the feature and debated the long-term viability of browser-based automation given growing site restrictions and technical hurdles.",
         "sources": {
           "hn": "ok",
@@ -3022,7 +3022,7 @@
           "negative": 0.2708,
           "mixed": 0.5625
         },
-        "verdict": "Leaning negative",
+        "verdict": "No clear lean",
         "reaction_summary": "People expressed frustration over the combined quotas, worrying that heavy coding tasks would drain allowances needed for general questions. Many discussed alternative providers or strategies to monitor usage before hitting limits.",
         "sources": {
           "hn": "ok",
@@ -3111,7 +3111,7 @@
           "negative": 0.1765,
           "mixed": 0.605
         },
-        "verdict": "Leaning positive",
+        "verdict": "No clear lean",
         "reaction_summary": "Commenters focused heavily on the implications of AI solving major mathematical problems and whether such proofs hold value without full human comprehension. While some expressed excitement over technological progress, others raised concerns regarding verification, the role of brute force, and the future relevance of human mathematicians.",
         "sources": {
           "hn": "ok",
@@ -3194,7 +3194,7 @@
           "negative": 0.1967,
           "mixed": 0.623
         },
-        "verdict": "Split",
+        "verdict": "No clear lean",
         "reaction_summary": "Commenters expressed a mix of fascination and deep security concerns regarding AI agents handling financial transactions. Many focused on the risks of prompt injection, liability for hallucinated actions, and the paradox of a company offering an AI protocol after previously withholding traditional APIs.",
         "sources": {
           "hn": "ok",
@@ -3264,7 +3264,7 @@
           "negative": 0.1849,
           "mixed": 0.5882
         },
-        "verdict": "Leaning positive",
+        "verdict": "No clear lean",
         "reaction_summary": "Commenters were heavily divided between technical appreciation for the new section and stem-editing capabilities and deep frustration regarding generative music models potentially replacing human artists and devaluing the creative process.",
         "sources": {
           "hn": "ok",
@@ -3369,7 +3369,7 @@
           "negative": 0.125,
           "mixed": 0.525
         },
-        "verdict": "Mostly positive",
+        "verdict": "Leans positive",
         "reaction_summary": "People discussed how decision models differ from traditional text-generating tools by focusing on speed, probability scoring, and cost efficiency for classification tasks. While many were intrigued by the low latency and practical utility for automation, others debated pricing comparisons and raised concerns about broader platform ecosystem issues.",
         "sources": {
           "hn": "ok",
@@ -3457,7 +3457,7 @@
           "negative": 0.15,
           "mixed": 0.4333
         },
-        "verdict": "Mostly positive",
+        "verdict": "Leans positive",
         "reaction_summary": "Users expressed a mix of enthusiasm for the model's high speed and cost efficiency in coding tasks, alongside skepticism regarding benchmark validity, censorship policies, and hardware setup requirements for self-hosting.",
         "sources": {
           "hn": "ok",
@@ -3603,7 +3603,7 @@
           "negative": 0.3814,
           "mixed": 0.3475
         },
-        "verdict": "Leaning negative",
+        "verdict": "No clear lean",
         "reaction_summary": "Commentators expressed a mix of technical admiration for the high operating speed and strong concerns regarding privacy, security, and the practicality of voice interaction in shared workspaces. Many noted its potential benefits for accessibility while questioning the overall utility and safety of granting an AI agent extensive control over personal devices.",
         "sources": {
           "hn": "ok",
@@ -3743,7 +3743,7 @@
           "negative": 0.3109,
           "mixed": 0.5462
         },
-        "verdict": "Mostly negative",
+        "verdict": "Leans negative",
         "reaction_summary": "Commenters focused heavily on regional availability limits, account integration concerns, and comparison with competing assistants. Reactions were largely mixed, balancing excitement over native Google integration with skepticism regarding account bans, data privacy, and Google's product naming history.",
         "sources": {
           "hn": "ok",
@@ -3848,7 +3848,7 @@
           "negative": 0.1583,
           "mixed": 0.625
         },
-        "verdict": "Leaning positive",
+        "verdict": "No clear lean",
         "reaction_summary": "People expressed a wide mixture of awe, skepticism, and anxiety regarding the capability of AI models to solve historic mathematical problems. While some focused on the technical verification details and the speed of mathematical discovery, others worried about the societal impact on researchers and the energy costs involved.",
         "sources": {
           "hn": "ok",
@@ -3928,7 +3928,7 @@
           "negative": 0.2185,
           "mixed": 0.5378
         },
-        "verdict": "Split",
+        "verdict": "No clear lean",
         "reaction_summary": "People expressed a mixture of awe, surprise, and philosophical concern regarding the rapid pace of mathematical discovery by AI. While some marveled at the breakthrough, others debated its impact on human understanding, creativity, and the future of mathematical research.",
         "sources": {
           "hn": "ok",
@@ -4008,7 +4008,7 @@
           "negative": 0.0741,
           "mixed": 0.5556
         },
-        "verdict": "Mostly positive",
+        "verdict": "Leans positive",
         "reaction_summary": "People expressed astonishment and excitement over the rapid pace of mathematical proofs, while debating the broader implications of automated reasoning on the future of human research.",
         "sources": {
           "hn": "ok",
@@ -4083,7 +4083,7 @@
           "negative": 0.2278,
           "mixed": 0.6709
         },
-        "verdict": "Mostly negative",
+        "verdict": "Leans negative",
         "reaction_summary": "Commenters focused heavily on value comparisons with competing AI services, usage limits, and past pricing transparency. Many expressed frustration over token consumption rates and considered switching providers.",
         "sources": {
           "hn": "ok",
@@ -4162,7 +4162,7 @@
           "negative": 0.225,
           "mixed": 0.5583
         },
-        "verdict": "Split",
+        "verdict": "No clear lean",
         "reaction_summary": "Users expressed significant interest in the model's new multimodal capabilities and improved reasoning, though discussions frequently broadened into comparisons with competing models and broader debates over platform safety policies and pricing.",
         "sources": {
           "hn": "ok",
@@ -4248,7 +4248,7 @@
           "negative": 0.3077,
           "mixed": 0.5769
         },
-        "verdict": "Mostly negative",
+        "verdict": "Leans negative",
         "reaction_summary": "Commenters largely discussed the platform's shift toward maintenance status and compared its historical design choices and ecosystem challenges with competing frameworks like PyTorch.",
         "sources": {
           "hn": "ok",
@@ -4351,7 +4351,7 @@
           "negative": 0.2097,
           "mixed": 0.7742
         },
-        "verdict": "Mostly negative",
+        "verdict": "Leans negative",
         "reaction_summary": "Commentators expressed skepticism regarding the motives behind the risk disclosures, viewing them as potential marketing ploys or regulatory maneuvers to favor monopolies, while others voiced anxiety over the accelerating capabilities and safety implications of advanced AI systems.",
         "sources": {
           "hn": "ok",
@@ -4438,7 +4438,7 @@
           "negative": 0.1008,
           "mixed": 0.521
         },
-        "verdict": "Mostly positive",
+        "verdict": "Leans positive",
         "reaction_summary": "Commenters discussed the impressive ability to encode multiple modalities into a single vector file and debated the utility of code-based generation compared to traditional formats. Many expressed curiosity and eagerness to test the model themselves, while noting that downloadable weights or code are not yet available.",
         "sources": {
           "hn": "ok",
@@ -4543,7 +4543,7 @@
           "negative": 0.4034,
           "mixed": 0.4622
         },
-        "verdict": "Mostly negative",
+        "verdict": "Leans negative",
         "reaction_summary": "Commenters expressed deep unease regarding the privacy implications, corporate governance, and potential for abuse of brain-decoding technology, while technical observers debated the practical capabilities and physical limitations of reading brain signals.",
         "sources": {
           "hn": "ok",
@@ -4647,7 +4647,7 @@
           "negative": 0.1429,
           "mixed": 0.5357
         },
-        "verdict": "Mostly positive",
+        "verdict": "No clear lean",
         "reaction_summary": "Commenters discussed technical implementation details, the cost and practicality of running specific parameter sizes on local infrastructure, and comparisons with existing general-purpose solutions. Overall sentiment leaned mixed, with participants expressing both curiosity about local control and skepticism regarding real-world performance against established models.",
         "sources": {
           "hn": "ok",
@@ -4808,7 +4808,7 @@
           "negative": 0.2222,
           "mixed": 0.3761
         },
-        "verdict": "Leaning positive",
+        "verdict": "Leans positive",
         "reaction_summary": "Commentators discussed pricing details, performance benchmarks, and alternative transcription tools while expressing concerns about the implications of pervasive audio recording and data privacy.",
         "sources": {
           "hn": "ok",
@@ -4883,7 +4883,7 @@
           "negative": 0.1596,
           "mixed": 0.3404
         },
-        "verdict": "Mostly positive",
+        "verdict": "Leans positive",
         "reaction_summary": "Commenters reacted with strong interest and appreciation for the new tool's potential to streamline biological research and map cellular signaling. Discussions also branched into broader debates about scientific leadership, the role of commercial AI labs in medical research, and the long-term feasibility of simulating complex biological systems.",
         "sources": {
           "hn": "ok",
@@ -5082,7 +5082,7 @@
           "negative": 0.375,
           "mixed": 0.55
         },
-        "verdict": "Mostly negative",
+        "verdict": "Leans negative",
         "reaction_summary": "Commenters expressed widespread skepticism toward the findings, arguing that the report functions primarily as corporate public relations or fear-mongering to push for heavy regulation. Many focused on the unsettling user quotes and the broader socioeconomic impacts, such as job security and personal dependency on technology.",
         "sources": {
           "hn": "ok",
@@ -5152,7 +5152,7 @@
           "negative": 0.0988,
           "mixed": 0.6667
         },
-        "verdict": "Mostly positive",
+        "verdict": "Leans positive",
         "reaction_summary": "Commenters focused heavily on the technical feasibility and implications of treating neural network weights as a data modality, discussing potential gains in training efficiency alongside skepticism about lossy reconstruction and cross-architecture generalization. Many users also expressed initial confusion or mixed up the announcement with unrelated platforms sharing the same name.",
         "sources": {
           "hn": "ok",
@@ -5268,7 +5268,7 @@
           "negative": 0.381,
           "mixed": 0.3619
         },
-        "verdict": "Leaning negative",
+        "verdict": "No clear lean",
         "reaction_summary": "Commentators debated the environmental impact and utility costs of data centers, with many comparing the resource figures to household habits while others questioned the report's methodology and the omission of model training.",
         "sources": {
           "hn": "ok",
@@ -5420,7 +5420,7 @@
           "negative": 0.1795,
           "mixed": 0.547
         },
-        "verdict": "Leaning positive",
+        "verdict": "No clear lean",
         "reaction_summary": "Commenters expressed mixed feelings, welcoming the flexibility to use preferred coding tools without extra fees while criticizing the restrictions, lack of a usage meter, and the temporary nature of the pilot.",
         "sources": {
           "hn": "ok",
@@ -5538,7 +5538,7 @@
           "negative": 0.2712,
           "mixed": 0.5085
         },
-        "verdict": "Leaning negative",
+        "verdict": "No clear lean",
         "reaction_summary": "Commenters focused heavily on the broader implications of AI-generated applications, platform ecosystems, and enterprise sharing. Reactions ranged from enthusiasm for collaborative tool-building to skepticism about proprietary formats, corporate lock-in, and design trends.",
         "sources": {
           "hn": "ok",
@@ -5673,7 +5673,7 @@
           "negative": 0.1379,
           "mixed": 0.3879
         },
-        "verdict": "Mostly positive",
+        "verdict": "Leans positive",
         "reaction_summary": "Users tested the model's capabilities in image editing, text rendering, and layer manipulation, reacting with a mix of excitement over its improved precision and concerns about realistic fakes.",
         "sources": {
           "hn": "ok",
@@ -5783,7 +5783,7 @@
           "negative": 0.3905,
           "mixed": 0.6
         },
-        "verdict": "Mostly negative",
+        "verdict": "Leans negative",
         "reaction_summary": "Commenters expressed widespread concern and frustration over the new restrictions, viewing them as a form of censorship that concentrates advanced capabilities in the hands of governments and large corporations while limiting public access. Many questioned the effectiveness of such bans, arguing they would only hinder independent researchers rather than stop malicious actors.",
         "sources": {
           "hn": "ok",
@@ -5876,7 +5876,7 @@
           "negative": 0.0467,
           "mixed": 0.7009
         },
-        "verdict": "Mostly positive",
+        "verdict": "Leans positive",
         "reaction_summary": "Users expressed a mix of excitement, skepticism, and technical feedback regarding the new models. While many appreciated the open-weight release, strong performance, and easy integration, others reported mixed experiences with hallucinations or benchmark comparisons.",
         "sources": {
           "hn": "ok",
@@ -5981,7 +5981,7 @@
           "negative": 0.1333,
           "mixed": 0.5917
         },
-        "verdict": "Mostly positive",
+        "verdict": "Leans positive",
         "reaction_summary": "People discussed the model's speed, pricing, and accuracy across various languages compared to alternative tools. While some appreciated its performance and utility for specialized tasks, others expressed reservations about its closed nature and lack of local deployment options.",
         "sources": {
           "hn": "ok",
@@ -6051,7 +6051,7 @@
           "negative": 0.1583,
           "mixed": 0.45
         },
-        "verdict": "Mostly positive",
+        "verdict": "Leans positive",
         "reaction_summary": "Users discussed the pricing value and subscription allowances relative to other AI tools, while expressing frustration over changes regarding third-party harness support and confusing branding choices.",
         "sources": {
           "hn": "ok",
@@ -6183,7 +6183,7 @@
           "negative": 0.0583,
           "mixed": 0.4917
         },
-        "verdict": "Mostly positive",
+        "verdict": "Leans positive",
         "reaction_summary": "Users expressed significant excitement about running the new model locally, discussing various quantization formats, speed benchmarks on consumer hardware, and memory usage trade-offs.",
         "sources": {
           "hn": "ok",
@@ -6290,7 +6290,7 @@
           "negative": 0.1034,
           "mixed": 0.7155
         },
-        "verdict": "Leaning positive",
+        "verdict": "No clear lean",
         "reaction_summary": "Commenters welcomed the transparent, fully open approach and the availability of training data and logs, though some debated the model's scale and practical utility.",
         "sources": {
           "hn": "ok",
@@ -6360,7 +6360,7 @@
           "negative": 0.082,
           "mixed": 0.4426
         },
-        "verdict": "Mostly positive",
+        "verdict": "Leans positive",
         "reaction_summary": "People discussed the potential speed improvements for engineering workflows alongside skepticism regarding out-of-distribution accuracy, the lack of immediate open weights, and the difference between accelerated approximations and regulatory certification standards.",
         "sources": {
           "hn": "ok",
@@ -6470,7 +6470,7 @@
           "negative": 0.2222,
           "mixed": 0.5
         },
-        "verdict": "Leaning positive",
+        "verdict": "No clear lean",
         "reaction_summary": "Developers and observers discussed the technical details, caching mechanics, and comparison with other platforms, with some expressing appreciation for improved agent capabilities while others debated whether it constitutes a novel innovation or merely catches up to existing industry standards.",
         "sources": {
           "hn": "ok",
@@ -6537,7 +6537,7 @@
           "negative": 0.2784,
           "mixed": 0.5773
         },
-        "verdict": "Mostly negative",
+        "verdict": "Leans negative",
         "reaction_summary": "Commenters focused heavily on pricing, API access versus open-weight availability, and whether the output quality justifies paying for the service. Many users also debated the ethics and reliability of using AI imagery for commercial product photography.",
         "sources": {
           "hn": "ok",
@@ -6752,7 +6752,7 @@
           "negative": 0.4017,
           "mixed": 0.4786
         },
-        "verdict": "Mostly negative",
+        "verdict": "Leans negative",
         "reaction_summary": "Commenters expressed widespread skepticism and frustration over what they perceived as vague, fear-driven marketing campaigns designed to push government regulation or demand panic-driven upgrades. Many questioned the lack of concrete technical details regarding the alleged cryptographic vulnerabilities and worried about ulterior motives or potential state intelligence backdoors.",
         "sources": {
           "hn": "ok",
@@ -6961,7 +6961,7 @@
           "negative": 0.2583,
           "mixed": 0.65
         },
-        "verdict": "Mostly negative",
+        "verdict": "Leans negative",
         "reaction_summary": "Many people expressed frustration with vague warnings and a perceived lack of transparent details from industry leaders. Observers debated whether the announcements signaled genuine technical breakthroughs or served primarily as promotional hype.",
         "sources": {
           "hn": "ok",
@@ -7156,7 +7156,7 @@
           "negative": 0.0583,
           "mixed": 0.5417
         },
-        "verdict": "Mostly positive",
+        "verdict": "Leans positive",
         "reaction_summary": "The public mainly shared news coverage and discussed the technical latency improvements and expanded language capabilities. While many expressed excitement over the speed boosts and proactive features, some users reported practical glitches and questioned real-world performance.",
         "sources": {
           "hn": "ok",
@@ -7315,7 +7315,7 @@
           "negative": 0.1083,
           "mixed": 0.4583
         },
-        "verdict": "Mostly positive",
+        "verdict": "Leans positive",
         "reaction_summary": "Commenters focused on the technical implications, open availability, and potential utility of the model in drug discovery, while others debated the complexities and limitations of modeling biological systems computationally.",
         "sources": {
           "hn": "ok",
@@ -7397,7 +7397,7 @@
           "negative": 0.0986,
           "mixed": 0.493
         },
-        "verdict": "Mostly positive",
+        "verdict": "Leans positive",
         "reaction_summary": "Commenters expressed appreciation for new open-weight data extraction options and discussed various OCR pipelines, while many criticized the marketing use of the term superintelligence.",
         "sources": {
           "hn": "ok",
@@ -7486,7 +7486,7 @@
           "negative": 0.1354,
           "mixed": 0.5312
         },
-        "verdict": "Mostly positive",
+        "verdict": "Leans positive",
         "reaction_summary": "People debated the model's massive hardware requirements, its impressive execution speed on cloud infrastructure, and its competitive standing against existing proprietary alternatives. Observers also discussed licensing terms and the implications of large tech companies entering the open-weights space.",
         "sources": {
           "hn": "ok",
@@ -7573,7 +7573,7 @@
           "negative": 0.4706,
           "mixed": 0.5294
         },
-        "verdict": "Mostly negative",
+        "verdict": "Leans negative",
         "reaction_summary": "Commenters expressed widespread skepticism, viewing the announcement as a marketing ploy or an attempt at regulatory capture by corporate leaders to protect their commercial interests and financial moats. Many questioned who would actually wield control under these proposed safety standards, frequently voicing concerns over corporate power, inequality, and the centralization of technology.",
         "sources": {
           "hn": "ok",
@@ -7643,7 +7643,7 @@
           "negative": 0.2439,
           "mixed": 0.5488
         },
-        "verdict": "Split",
+        "verdict": "No clear lean",
         "reaction_summary": "Commenters discussed the merits and drawbacks of using AI for video restoration and upscaling, expressing a mix of curiosity about the technology, skepticism regarding visual artifacts, and strong opinions on preserving original artistic intent.",
         "sources": {
           "hn": "ok",
@@ -7836,7 +7836,7 @@
           "negative": 0.1897,
           "mixed": 0.5345
         },
-        "verdict": "Leaning positive",
+        "verdict": "No clear lean",
         "reaction_summary": "Commenters discussed the practical challenges of handling the massive volume of vulnerabilities these models uncover, alongside debates surrounding government access compliance and recent cryptography research hype.",
         "sources": {
           "hn": "ok",
@@ -7917,7 +7917,7 @@
           "negative": 0.299,
           "mixed": 0.5258
         },
-        "verdict": "Leaning negative",
+        "verdict": "No clear lean",
         "reaction_summary": "The public reacted with a mix of excitement, anxiety, and frustration over sensationalized rumors, with many debating the security implications of AI-driven mathematical breakthroughs.",
         "sources": {
           "hn": "ok",
@@ -8062,7 +8062,7 @@
           "negative": 0.125,
           "mixed": 0.7167
         },
-        "verdict": "Leaning positive",
+        "verdict": "No clear lean",
         "reaction_summary": "Commenters focused heavily on whether the credit amounts were sufficient for serious research, while debating the broader implications of sharing research data and ideas with AI companies. Opinions were divided between optimism about accelerated scientific progress and skepticism regarding data privacy and strategic motives.",
         "sources": {
           "hn": "ok",
@@ -8132,7 +8132,7 @@
           "negative": 0.1833,
           "mixed": 0.5667
         },
-        "verdict": "Leaning positive",
+        "verdict": "No clear lean",
         "reaction_summary": "Commenters generally focused on the technical implications of the new routing mechanism and its role within ongoing efficiency improvements in transformer architectures. While some expressed surprise at the paper's original publication date, others discussed broader experiences with the company's various AI models and tools.",
         "sources": {
           "hn": "ok",
@@ -8201,7 +8201,7 @@
           "negative": 0.2333,
           "mixed": 0.3333
         },
-        "verdict": "Mostly positive",
+        "verdict": "Leans positive",
         "reaction_summary": "Users expressed frustration and suspicion regarding the sudden reduction in effective usage limits and the timing of the announcement. Many discussed how the changes impact their workflows compared to competing AI platforms.",
         "sources": {
           "hn": "ok",
@@ -8281,7 +8281,7 @@
           "negative": 0.0588,
           "mixed": 0.7206
         },
-        "verdict": "Mostly positive",
+        "verdict": "Leans positive",
         "reaction_summary": "Commenters expressed excitement, awe, and debate over the significance of solving a major open math problem using AI. Discussions also focused on the broader implications for complexity theory, optimization, and concerns regarding attribution and training data.",
         "sources": {
           "hn": "ok",
@@ -8361,7 +8361,7 @@
           "negative": 0.1333,
           "mixed": 0.7
         },
-        "verdict": "Leaning positive",
+        "verdict": "No clear lean",
         "reaction_summary": "Commenters expressed a mix of awe and skepticism regarding the rapid pace of mathematical proofs produced by AI systems. Many debated whether these abstract theoretical breakthroughs translate into practical utility or merely serve as high-profile marketing spectacles.",
         "sources": {
           "hn": "ok",
@@ -8441,7 +8441,7 @@
           "negative": 0.178,
           "mixed": 0.6525
         },
-        "verdict": "Split",
+        "verdict": "No clear lean",
         "reaction_summary": "Commenters expressed widespread amazement and some concern over automated mathematical discovery, debating the implications for cryptography, the future of academic research, and the nature of intelligence. Many discussed the distinction between theoretical bounds and practical applications.",
         "sources": {
           "hn": "ok",
@@ -8550,7 +8550,7 @@
           "negative": 0.1417,
           "mixed": 0.6167
         },
-        "verdict": "Leaning positive",
+        "verdict": "No clear lean",
         "reaction_summary": "Commentators expressed excitement over the rapid succession of AI-generated mathematical breakthroughs from major labs, while discussing the race for priority and questioning how machine-checked proofs will impact human mathematicians and traditional peer review.",
         "sources": {
           "hn": "ok",
@@ -8629,7 +8629,7 @@
           "negative": 0.1684,
           "mixed": 0.6421
         },
-        "verdict": "Split",
+        "verdict": "No clear lean",
         "reaction_summary": "Many commenters debated whether the protein generation should be considered intrinsic since the models rely on code generation and auxiliary specialized tools. Others expressed skepticism toward the company's marketing claims, while some were impressed by the integration of language models into scientific workflows.",
         "sources": {
           "hn": "ok",
@@ -8719,7 +8719,7 @@
           "negative": 0.1939,
           "mixed": 0.5102
         },
-        "verdict": "Leaning positive",
+        "verdict": "No clear lean",
         "reaction_summary": "People expressed excitement and amazement over the model's advanced reasoning and archival puzzle-solving abilities, while others voiced frustration regarding subscription token limits and sudden pricing adjustments.",
         "sources": {
           "hn": "ok",
@@ -8915,7 +8915,7 @@
           "negative": 0.1667,
           "mixed": 0.6083
         },
-        "verdict": "Leaning positive",
+        "verdict": "No clear lean",
         "reaction_summary": "People discussed the technical implications of the loop transformer architecture and shared mixed experiences regarding performance, reasoning depth, and access limitations. Many were critical of the lack of initial benchmarks and closed weights, while others praised the model's efficiency and transparency.",
         "sources": {
           "hn": "ok",
@@ -8995,7 +8995,7 @@
           "negative": 0.042,
           "mixed": 0.8739
         },
-        "verdict": "Mostly positive",
+        "verdict": "No clear lean",
         "reaction_summary": "Commenters discussed the potential of virtual patching and runtime security tools, while expressing technical concerns about production readiness, strict hardware requirements, and the implications of allowing automated systems to modify kernel-level code.",
         "sources": {
           "hn": "ok",
@@ -9084,7 +9084,7 @@
           "negative": 0.0361,
           "mixed": 0.3253
         },
-        "verdict": "Mostly positive",
+        "verdict": "Leans positive",
         "reaction_summary": "Commentators expressed strong enthusiasm for combining autonomous exploration with rigorous mathematical proof, viewing the intersection of agentic search and automated verification as a major step forward for reliability. Many focused on how this approach bridges the gap between AI generation and error-free execution across complex scientific domains.",
         "sources": {
           "hn": "ok",
@@ -9183,7 +9183,7 @@
           "negative": 0.1695,
           "mixed": 0.6102
         },
-        "verdict": "Leaning positive",
+        "verdict": "No clear lean",
         "reaction_summary": "Commentators expressed widespread amazement and philosophical concern regarding the rapid acceleration of artificial intelligence in advanced mathematics. Many focused heavily on the implications for human mathematicians, the validity of machine-generated proofs, and the broader context of recent computational breakthroughs.",
         "sources": {
           "hn": "ok",
@@ -9275,7 +9275,7 @@
           "negative": 0.0583,
           "mixed": 0.5083
         },
-        "verdict": "Mostly positive",
+        "verdict": "Leans positive",
         "reaction_summary": "Many commenters discussed how automating code reviews and approvals shifts the main engineering bottleneck from waiting on humans to verifying agent decisions. While some welcomed the productivity boost, others expressed caution about granting autonomous systems the authority to merge code directly into production.",
         "sources": {
           "hn": "ok",

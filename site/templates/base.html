@@ -8,9 +8,9 @@
    so the policy is a meta tag. #}
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-{% set full_title = (title ~ " · " ~ site_name) if title else (site_name ~ " · How people talk about AI, measured daily") %}
+{% set full_title = (title ~ " · " ~ site_name) if title else (site_name ~ " · How people talk about AI, measured every day") %}
 <title>{{ full_title }}</title>
-<meta name="description" content="{{ description or 'Daily measurements of how people talk about AI: mood, bubble talk, AI slop, and AI launches and how people react.' }}">
+<meta name="description" content="{{ description or 'How people talk about AI, measured every day, with margins of error.' }}">
 <link rel="canonical" href="{{ base_url }}{{ path }}">
 <meta name="author" content="{{ author.name }}">
 <meta property="og:site_name" content="{{ site_name }}">
@@ -33,7 +33,8 @@
 <link rel="stylesheet" href="/assets/tokens.css">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/theme.js"></script>
-<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary">
+{% for s in scripts or [] %}<script src="{{ s }}" defer></script>
+{% endfor %}<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -64,8 +65,8 @@
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <p><strong>{{ site_name }}</strong> by <a href="{{ author.site }}">{{ author.name }}</a>. We publish counts and links, never quotes from individual posts.</p>
-    <p><a href="/methodology/">Methodology</a> · <a href="{{ repo_url }}">Source and data</a> · <a href="/about/">About</a></p>
+    <p><strong>{{ site_name }}</strong> by <a href="{{ author.site }}">{{ author.name }}</a>. Counts and links only, never quotes from posts.</p>
+    <p><a href="/about/">About</a> · <a href="/methodology/">Method</a> · <a href="{{ repo_url }}">Code and data</a></p>
   </div>
 </footer>
 </body>

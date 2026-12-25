@@ -33,7 +33,7 @@ from .web.findings import FRAMING_NAMES, WHERE_NAMES
 SITE = "https://eyesonai.traviszane.com"
 DRAFT_MARK = "<!-- AI draft: edit before merging. Delete this line when it reads like you. -->"
 TASTEMAKER_PLACEHOLDER = "<!-- TASTEMAKER PICK: Add 1 high-craft AI launch, campaign, or tool from this week -->"
-POSITIVE_VERDICTS = ("Mostly positive", "Leaning positive")
+POSITIVE_VERDICTS = ("Leans positive",)
 
 
 def _p(v: float | None, digits: int = 1) -> str | None:

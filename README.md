@@ -2,7 +2,11 @@
 
 A daily pipeline that measures how people talk about AI, using free, official sources and the
 Gemini free tier, and the website that publishes it: **[Eyes on AI](https://eyesonai.traviszane.com)**
-by Travis Zane.
+by Travis Zane. Type a claim about how people talk about AI and it answers yes, no or too close to
+call, with a margin of error and links to the posts.
+
+- **Test a claim:** free text or a sentence builder, run in the browser against daily counts, with
+  checks by source, by account and by day (`claims.py`, ported to `site/static/claims.js`).
 
 - **Bubble Meter:** talk of an AI bubble, AI winter, AGI and hype, labeled by stance (skeptic,
   booster, analysis, joke) and subject (valuations, capex, jobs, capabilities).
@@ -12,11 +16,11 @@ by Travis Zane.
   Hacker News and the companies' own feeds. Each gets a short Gemini summary, a sentiment read of
   the Hacker News comments and Bluesky posts about it (early after one day, final after seven),
   and links to the main conversations.
-- **AI Mood Index:** sentiment and framing (doom, utopia, economic, everyday,
+- **Mood Index:** sentiment and framing (doom, utopia, economic, everyday,
   regulation/ethics) for ten topics, from AGI and data centers to individual AI companies, using
   a fixed daily sample per topic. Company topics describe conversation, not rankings or quality.
 
-Sources: Hacker News (Algolia API), Bluesky (post search), GDELT (news). No X, Reddit or LinkedIn.
+Sources: Bluesky (post search) and Hacker News (Algolia API) supply almost all posts, GDELT a few news headlines. No X, Reddit or LinkedIn.
 We publish counts and links, never quotes from posts. See the
 [methodology](docs/methodology.md).
 
@@ -30,6 +34,7 @@ We publish counts and links, never quotes from posts. See the
 | `data/spikes/<date>.json` | Labels well above their 14-day baseline, with top links |
 | `data/series/mood.json` | Mood Index per topic, plus daily doom share, utopia share and balance |
 | `briefings/YYYY-MM-DD.md` | Briefings: automatic ones (weeks when something moved), spike notes (`-spike.md`) and your own |
+| `data/audit/second-rater.json` | 190 posts labeled again, blind, by a second model (labels only) |
 | `data/briefings/log.json` | Every weekly check (published, quiet, yours, taken down) and spike note |
 | `data/launches/launches.json` | Launches: announcements, summaries, reaction counts and conversation links (no post text) |
 
@@ -60,8 +65,8 @@ push to `main`.
 
 Every module page has a time-frame picker: the past 7 days (`/mood/`), the previous 7 days, 30
 days, 90 days, a year, all time (`/mood/previous-7-days/`, `/mood/30-days/`, `/mood/90-days/`,
-`/mood/year/`, `/mood/all/`) and every calendar week (`/mood/week/2026-11-30/`). Each page has a
-"What changed" table against the period just before it. They're plain static pages (no script),
+`/mood/year/`, `/mood/all/`) and every calendar week (`/mood/week/2026-11-30/`). Each page ends with
+what changed against the period just before, with margins of error. They're plain static pages (no script),
 so every view has a link you can share. Launches default to the past 30 days (`/launches/`).
 Ranges appear once at least half of them has data (`src/tracker/web/periods.py`).
 
@@ -71,19 +76,20 @@ Ranges appear once at least half of them has data (`src/tracker/web/periods.py`)
 the 7 days to Thursday against the rules in `[briefings]` in `config.toml` (the full method is
 on the [methodology page](https://eyesonai.traviszane.com/methodology/#briefings)):
 
-- a share on any page moved **5+ points** week over week, with **100+** labeled posts both weeks;
-- a measure is **2+ standard deviations** from its baseline of up to 8 earlier weeks (needs 4);
+- a share moved **5+ points** week over week, with **100+** labeled posts both weeks, and clears its
+  margin of error after a false-discovery check across every share that week;
+- a share is **2+ standard deviations** (and p ≤ 0.01) from its baseline of up to 8 earlier weeks (needs 4);
 - a launch with **500+** Hacker News points finished its 7-day reaction read;
 - a spike this week was **3+ standard deviations** above its baseline, with **30+** posts.
 
 If nothing qualifies, it's a quiet week: no briefing, just a "Quiet week" line on the Briefings
 page. If something does, the top 1-3 findings (ranked by how far past their threshold they
-are) go to Gemini as numbers only, never post text. Gemini drafts 150-250 words in a neutral
+are) go to Gemini as numbers only, never post text. Gemini drafts 60-160 words in a neutral
 house style. Every number in the draft is checked against the data, its direction words against
 the finding, and its wording against the style rules (no causes, no rankings, no hype). Any
 miss and a plain template built from the numbers is published instead. On any day, a spike of
-3+ standard deviations and 30+ posts gets a 60-100 word **spike note** the same way (at most 1 a
-day and 3 a week). Everything automatic is labeled "Auto-generated from Eyes on AI data". About
+3+ standard deviations and 30+ posts gets a short **spike note** from a fixed template (at most 1 a
+day and 3 a week). Everything automatic is labeled "Written automatically from Eyes on AI data". About
 1 Gemini request per publish, at most about 5 a week, inside the daily cap and logged in
 `data/runs/`.
 

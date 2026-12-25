@@ -1,0 +1,16 @@
+{# What changed against the period just before, with the margin of each change. #}
+{% if period and changes and period.compare %}
+<section class="block" aria-labelledby="changed">
+  <h2 id="changed">What changed since {{ period.compare }}</h2>
+  <p class="small">{% set clear = changes | selectattr("clear") | list | length %}{{ clear }} of {{ changes | length }} measures moved by more than their margin of error{% if clear %} (in bold){% endif %}. With this many checked at once, expect about {{ [1, (changes | length / 20) | round | int] | max }} to do that by chance.</p>
+  <details class="changes"><summary>Show all {{ changes | length }}</summary>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Measure</th><th scope="col">{{ period.when }}</th><th scope="col">{{ period.compare }}</th><th scope="col">Change</th><th scope="col">Margin</th></tr></thead>
+    <tbody>
+    {% for c in changes %}<tr{% if c.clear %} class="clear"{% endif %}><th scope="row">{{ c.name }}</th><td>{{ c.now }}</td><td>{{ c.before }}</td><td>{{ c.change or "–" }}</td><td>{{ c.margin or "–" }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  </details>
+</section>
+{% endif %}

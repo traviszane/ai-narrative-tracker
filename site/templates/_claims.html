@@ -1,0 +1,12 @@
+{# Claims checked on every build, rendered on the server so they read without a script. #}
+<ul class="claims">
+{% for c in standing %}
+  <li>
+    <a href="/claims/#{{ c.slug }}" data-claim="{{ c.slug }}">
+      <span class="claim-text">{{ c.text }}</span>
+      <span class="pill pill-{{ c.verdict }}">{{ c.name }}</span>
+    </a>
+    <p>{{ c.sentence }}</p>
+  </li>
+{% endfor %}
+</ul>

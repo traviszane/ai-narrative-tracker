@@ -53,6 +53,9 @@ max_records = 250      # GDELT maximum per query
 max_retries = 3        # on HTTP 429/5xx: wait 15 s, 30 s, 60 s (or longer if Retry-After says so)
 retry_delay = 15.0
 
+[collect]
+repair_look_back_days = 45   # a normal run also collects one missed day from this window (0 = off)
+
 [spikes]
 baseline_days = 14     # days before the target day used as the baseline
 min_baseline_days = 5  # need at least this many baseline days to flag anything
@@ -82,17 +85,18 @@ evals = "evals/examples.jsonl"
 auto_publish = true
 weekday = "friday"          # weekly check, after that morning's nightly run; covers the 7 days to yesterday
 share_change_pp = 5.0       # A: a share moved this many percentage points week over week ...
-min_items_change = 100      # ... with at least this many labeled items in both weeks
-z_baseline = 2.0            # B: a measure this many standard deviations from its weekly baseline ...
+min_items_change = 100      # ... with at least this many labeled items in both weeks ...
+change_fdr = 0.10           # ... and survives a false-discovery check across every share that week
+z_baseline = 2.0            # B: a share this many standard deviations from its weekly baseline ...
 baseline_weeks = 8          # ... of up to this many earlier weeks ...
 min_baseline_weeks = 4      # ... and only once this many exist
+baseline_p = 0.01           # ... with this p-value or lower for a week like the earlier ones ...
 min_items_z = 100           # ... with at least this many labeled items this week (shares)
 launch_min_points = 500     # C: a launch with this much HN attention finished its 7-day read
 spike_z = 3.0               # D: a spike this many standard deviations above its baseline ...
 spike_min_count = 30        # ... with at least this many items
 max_findings = 3            # keep the top 1-3 findings, ranked by how far past their threshold
-briefing_words = [150, 250]
-note_words = [60, 100]
+briefing_words = [60, 160]  # short on purpose: padding is where filler gets in
 notes_per_day = 1           # spike notes
 notes_per_week = 3
 issue_days_open = 7         # notification issues close automatically after this many days

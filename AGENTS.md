@@ -57,6 +57,9 @@ TRACKER_PROVIDER=gemini make eval
 | `src/tracker/collect.py` | Runs every source for a day; a failing source is logged and skipped |
 | `src/tracker/items.py` | Keyword filter, English filter, duplicate removal |
 | `src/tracker/classify.py` | Batches, request budget, sampling, reply validation |
+| `src/tracker/stats.py` | Margins of error: day-clustered shares, differences, paired differences, Benjamini-Hochberg, Wilson |
+| `src/tracker/claims.py` | "Test a claim": the counts table (`/data/claims.json`), the test, its robustness checks, the standing claims |
+| `src/tracker/agreement.py` | Second-rater label check from `data/audit/second-rater.json` |
 | `src/tracker/aggregate.py` | Public item records (no text), daily totals, series |
 | `src/tracker/spikes.py` | Spike rule and top links |
 | `src/tracker/feeds.py` | Official company feeds (RSS/Atom, news pages) |
@@ -105,7 +108,7 @@ TRACKER_PROVIDER=gemini make eval
 6. **Nothing posts to social media or sends messages automatically.** Code may draft posts, emails
    or messages; a human sends them. The one automatic publish is the site's own briefings
    (`autobrief.py`): only under the `[briefings]` rules, only after the number and style checks
-   (else the numbers-only template), always labeled "Auto-generated from Eyes on AI data", with
+   (else the numbers-only template), always labeled "Written automatically from Eyes on AI data", with
    a GitHub issue to the owner and a takedown workflow. Never widen this without the owner.
 7. **Private data never goes in the repo.** Secrets live in `.env` (gitignored) and GitHub Actions
    secrets. Personal files go in `private/`. Never print or log API keys.
@@ -143,6 +146,13 @@ Project rules:
     `mood.day_totals()` enforce it; the site must too.
 17. **Company topics are conversation, not scores.** Never present Mood Index company topics as
     rankings or as market or product-quality scores.
+18. **No change without its margin.** Never state that a share rose, fell or differs unless the gap
+    clears its margin (`stats.py`); otherwise show the margin and say it could be chance. Post
+    counts are capped by the sources, so never present them as volume or as a trend.
+19. **`claims.py`/`stats.py` and `site/static/claims.js` are the same math and wording twice.** Change
+    both together; `tests/test_claims.py` runs them side by side with node.
+20. **Copy:** plain, specific, no filler. Say "posts about AI slop", not "complaints"; name the real
+    source mix (mostly Bluesky and Hacker News). A published error gets a visible correction.
 
 ## Add a module
 
@@ -165,6 +175,11 @@ candidates and one analysis request per announcement at day 1 ("early") and day 
 inside the daily budget. Tune it in `launches/sources.toml`. The page shows the last 30 days.
 Wrong entries are corrected only by listing their id under `hide` (never by editing summaries),
 and a post on one company's official domain never joins another company's announcement.
+
+## Missed days
+
+A normal daily run also collects one missed day (`daily.missed_days`, `[collect]
+repair_look_back_days`), oldest first. Charts leave gaps for missing days (`periods.on_calendar`).
 
 ## How `ask()` works
 
@@ -201,6 +216,7 @@ over stdio, so it only runs locally. All tools are read-only and read the commit
 - `get_bubble_meter(days=30)`: daily counts, stance/subject shares, skeptic-minus-booster score
 - `get_launches(days=30, company=None)`: listed announcements with summary, reaction counts,
   verdict and conversation links
+- `test_claim(measure, subject, more, against, days=30)`: verdict, margins and checks for a claim
 - `get_ai_mood(days=7, topic=None)`: Mood Index per topic over the period (with the
   minimum-sample rule) plus daily doom share, utopia share and balance
 
@@ -246,7 +262,7 @@ so Claude Code and Antigravity read the same files. On Windows, enable symlinks 
 - Every chart title states its finding as a sentence with its number (`findings.py`).
 - Time frames (`periods.py`): each module page is built once per range (past 7 days, previous
   7, 30, 90, year, all) and per complete calendar week, as static pages with a picker (links,
-  no script) and a "What changed" table against the period just before. Headlines take the
+  no script) and, at the end, what changed against the period just before, with margins. Headlines take the
   period's phrase ("in the past 30 days"); periods over 120 days chart weekly points.
 - One accent color per chart, everything else grey; charts are drawn twice (wide/narrow) so labels
   stay readable on phones, and each has a "Show the data" table.
@@ -254,9 +270,13 @@ so Claude Code and Antigravity read the same files. On Windows, enable symlinks 
   `tests/test_site.py` plants text in the inputs and checks it never reaches the output.
 - Mood topics under the minimum sample show "not enough data"; company topics are never ranked
   (fixed order, conversation-not-quality note).
-- No tracking scripts: the only script is `site/static/theme.js` (light/dark toggle).
+- Page order: the question as h1, the answer with its margin as the lede, charts, by-source
+  breakdown, what changed, links into the claim tester.
+- No tracking scripts. `site/static/theme.js` (light/dark toggle) is on every page;
+  `site/static/claims.js` only on the home page and `/claims/`. Pages must read without them.
 - Visitor safety: every page has a Content-Security-Policy meta tag (`base.html`): only the site's
-  own scripts, styles, fonts and images; no inline scripts or `style=` attributes, no forms,
+  own scripts, styles, fonts and images; no inline scripts or `style=` attributes, no form
+  submission (`form-action 'none'`; the claim box is handled in the page and sends nothing), no
   frames or third-party embeds. Markdown is rendered with raw HTML off (`render_markdown`), and
   every link and source passes `safe_urls` (http(s), mailto or on-site only). Don't add
   third-party scripts, inline code or raw HTML; `tests/test_site.py` plants hostile content.
@@ -269,9 +289,9 @@ so Claude Code and Antigravity read the same files. On Windows, enable symlinks 
 - The theme switch matches traviszane.com's control (moon/sun, glowing accent on the selected
   one), without its "Slot" labels.
 - Automatic briefings use only the findings' pre-formatted numbers; the page is labeled
-  "Auto-generated from Eyes on AI data" with a link to `/methodology/#briefings`, shows the chart
-  behind each finding, and quiet weeks are listed on `/briefing/`. The home headline is the
-  latest briefing or spike note from the last 7 days, else the biggest current measure.
+  "Written automatically from Eyes on AI data" with a link to `/methodology/#briefings`, shows the chart
+  behind each finding, and quiet weeks are listed on `/briefing/`. The home page
+  leads with the claim box and the standing claims, then the latest briefing that has no correction.
 - House style for anything automatic: what moved and by how much; no causes, no rankings or
   winners/losers, no hype (`autobrief.check_style`). Same method for every company.
 

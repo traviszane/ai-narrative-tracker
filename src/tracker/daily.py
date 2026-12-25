@@ -39,6 +39,17 @@ def target_days(today: date, backfill: int = 0) -> list[date]:
     return [today - timedelta(days=n) for n in range(count, 0, -1)]
 
 
+def missed_days(data: Path, today: date, look_back: int) -> list[date]:
+    """Full days inside the tracked period with no data for some module, oldest first. GitHub can
+    start a scheduled run hours late; past midnight UTC, "yesterday" has moved on and a day is lost."""
+    have = [{p.stem for p in (data / "daily" / m).glob("*.json")} for m in ("bubble", "slop", "mood")]
+    if not all(have):
+        return []
+    start = max(date.fromisoformat(max(min(h) for h in have)), today - timedelta(days=look_back))
+    days = [start + timedelta(days=n) for n in range(max((today - start).days - 1, 0))]   # yesterday is the normal run
+    return [d for d in days if not all(d.isoformat() in h for h in have)]
+
+
 def run(today: date | None = None, *, backfill: int = 0, from_raw: Path | None = None,
         find_launches: bool = True, sources: dict | None = None, client: HttpClient | None = None,
         only: set[str] | None = None) -> dict:
@@ -46,6 +57,10 @@ def run(today: date | None = None, *, backfill: int = 0, from_raw: Path | None =
     config = load_config()
     today = today or datetime.now(timezone.utc).date()
     days = target_days(today, backfill)
+    repair = int(config.section("collect").get("repair_look_back_days", 0))
+    if repair and not backfill and from_raw is None and only is None:
+        # One missed day per run, so the normal day keeps most of the request budget.
+        days = sorted(set(missed_days(config.path("data"), today, repair)[:1]) | set(days))
     modules = load_modules(config)
     english_only = bool(config.section("collect").get("english_only", True))
     ai.reset_requests()
@@ -114,7 +129,7 @@ def run(today: date | None = None, *, backfill: int = 0, from_raw: Path | None =
             write_json(data / "series" / f"{module.id}.json", series[module.id])
 
     spike_files = []
-    for day in days:
+    for day in days:   # a repaired day also gets its spike check
         spike_files.append(write_spikes(config, modules, series, day, data))
 
     mood_info = None

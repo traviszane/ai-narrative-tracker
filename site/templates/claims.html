@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block main %}
+<header class="page-head">
+  <h1>Test a claim about AI talk</h1>
+  <p class="lede">Write what you believe. You get an answer from labeled posts with a margin of error, a set of checks that try to break it, and links to the posts so you can judge the labels yourself.</p>
+</header>
+
+<noscript><p class="callout">The tester needs JavaScript. The claims checked on every build are listed below without it.</p></noscript>
+<p id="loading" class="small">Loading the counts…</p>
+<div id="tester" hidden>
+  <form id="ask" class="ask">
+    <label for="claim-text" class="sr-only">Your claim</label>
+    <input id="claim-text" type="text" maxlength="160" autocomplete="off" placeholder="{{ examples[0] }}">
+    <button type="submit">Test it</button>
+  </form>
+  <p class="examples"><span>Try:</span> {% for e in examples %}<a href="#q={{ e | urlencode }}">{{ e }}</a>{% endfor %}</p>
+  <p id="reading" class="reading" role="status"></p>
+  <p class="builder">
+    <label><span class="sr-only">Label</span><select id="c-measure"></select></label> make up
+    <label><span class="sr-only">Direction</span><select id="c-more"></select></label> of the talk about
+    <label><span class="sr-only">Topic</span><select id="c-subject"></select></label> than
+    <label><span class="sr-only">Compared with</span><select id="c-against"></select></label>, over the
+    <label><span class="sr-only">Period</span><select id="c-days"></select></label>, from
+    <label><span class="sr-only">Source</span><select id="c-source"></select></label>.
+  </p>
+  <section id="result" class="result" aria-live="polite" aria-label="Result"></section>
+</div>
+
+{% if standing %}
+<section class="block" aria-labelledby="checked">
+  <h2 id="checked">Common beliefs, checked nightly</h2>
+  <p class="small">The same claims every night, whatever the answer. Data through {{ updated }}.</p>
+  {% include "_claims.html" %}
+</section>
+{% else %}
+<p class="empty">There is no data yet.</p>
+{% endif %}
+
+<section class="block prose" aria-labelledby="reading-it">
+  <h2 id="reading-it">How to read an answer</h2>
+  <ul>
+    <li><b>Yes or No</b> means the gap is larger than its 95% margin of error. The margin treats each day as one piece of evidence, since a single story can move a whole day of posts.</li>
+    <li><b>Too close to call</b> means chance could explain the gap. It does not mean there is no difference.</li>
+    <li><b>Unsettled</b> means the answer changes if a different model does the labeling.</li>
+    <li><b>Try enough claims and one will come out “yes” by luck.</b> About 1 in 20 will when nothing is there. Be harder on a small gap you went looking for than on a claim you wrote down first.</li>
+    <li><b>These are posts, not people.</b> Bluesky and Hacker News are not the public, and people who post are not everyone who has a view. An answer here describes the talk on those sites.</li>
+  </ul>
+  <p>Each side needs at least {{ min_posts }} labeled posts. What you type stays in your browser. <a href="/methodology/#testing-a-claim">The full method</a> · <a href="/data/claims.json">The counts (JSON)</a></p>
+</section>
+{% endblock %}

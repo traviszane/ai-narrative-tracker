@@ -67,9 +67,13 @@ def _line_svg(series, xs, w, h, top, fmt, *, ticks_every, label_all) -> str:
         pts = [(x(i), y(v)) for i, v in enumerate(s.values) if v is not None]
         if not pts:
             continue
-        if len(pts) > 1:
-            path = " ".join(f"{px:.1f},{py:.1f}" for px, py in pts)
-            out.append(f'<polyline points="{path}" class="ln {cls}"/>')
+        for run in _runs(s.values):       # the line breaks where days are missing
+            if len(run) > 1:
+                path = " ".join(f"{x(i):.1f},{y(s.values[i]):.1f}" for i in run)
+                out.append(f'<polyline points="{path}" class="ln {cls}"/>')
+            else:
+                i = run[0]
+                out.append(f'<circle cx="{x(i):.1f}" cy="{y(s.values[i]):.1f}" r="1.6" class="dot {cls}"/>')
         last_i = max(i for i, v in enumerate(s.values) if v is not None)
         lx, ly = x(last_i), y(s.values[last_i])
         out.append(f'<circle cx="{lx:.1f}" cy="{ly:.1f}" r="{4 if s.accent else 3}" class="dot {cls}"/>')
@@ -91,6 +95,51 @@ def _line_svg(series, xs, w, h, top, fmt, *, ticks_every, label_all) -> str:
         out.append(f'<text x="{lx + 8:.1f}" y="{ty:.1f}" class="lab {"hot" if hot else ""}">{escape(text)}</text>')
     out.append("</svg>")
     return "".join(out)
+
+
+def _runs(values: list) -> list[list[int]]:
+    """Stretches of positions with a value: [1, None, 2, 3] -> [[0], [2, 3]]."""
+    out: list[list[int]] = []
+    for i, v in enumerate(values):
+        if v is not None:
+            if out and out[-1][-1] == i - 1:
+                out[-1].append(i)
+            else:
+                out.append([i])
+    return out
+
+
+def intervals(items: list[tuple[str, float, float, bool]], *, label: str, ref: float | None = None,
+              ref_name: str = "") -> str:
+    """A dot per row with its 95% margin of error. items: (name, share, margin, highlighted).
+    `ref` draws a dashed line to compare with."""
+    top = _nice_max(max([v + m for _, v, m, _ in items] + [ref or 0]) * 1.02) if items else 1
+
+    def svg(w, left, row):
+        x = lambda v: left + (w - left - 52) * min(max(v, 0), top) / top
+        h = len(items) * row + 30
+        out = [f'<svg viewBox="0 0 {w} {h}" aria-hidden="true" focusable="false">']
+        for t in (0, top / 2, top):
+            out.append(f'<line x1="{x(t):.1f}" x2="{x(t):.1f}" y1="4" y2="{h - 22}" class="grid"/>'
+                       f'<text x="{x(t):.1f}" y="{h - 6}" class="tick" text-anchor="middle">{pct(t)}</text>')
+        if ref is not None:
+            out.append(f'<line x1="{x(ref):.1f}" x2="{x(ref):.1f}" y1="4" y2="{h - 22}" class="ref"/>')
+        for i, (name, v, m, hot) in enumerate(items):
+            y = i * row + (row * 0.5 if left else row * 0.68) + 4
+            cls, on = ("c-accent", " hot") if hot else ("c-grey-strong", "")
+            out.append(f'<text x="0" y="{y + 5 if left else y - 11:.1f}" class="lab{on}">{escape(name)}</text>'
+                       f'<line x1="{x(v - m):.1f}" x2="{x(v + m):.1f}" y1="{y:.1f}" y2="{y:.1f}" class="whisker {cls}"/>'
+                       f'<circle cx="{x(v):.1f}" cy="{y:.1f}" r="5" class="dot {cls}"/>'
+                       f'<text x="{x(v + m) + 8:.1f}" y="{y + 5:.1f}" class="lab{on}">{pct(v)}</text>')
+        out.append("</svg>")
+        return "".join(out)
+    rows = "".join(f"<tr><th scope=row>{escape(n)}</th><td>{pct(v, 1)}</td><td>± {m * 100:.1f}</td></tr>"
+                   for n, v, m, _ in items)
+    if ref is not None and ref_name:
+        rows += f"<tr><th scope=row>{escape(ref_name)}</th><td>{pct(ref, 1)}</td><td></td></tr>"
+    table = ('<div class="table-wrap"><table><thead><tr><th></th><th scope=col>Share</th>'
+             f'<th scope=col>Margin (points)</th></tr></thead><tbody>{rows}</tbody></table></div>')
+    return _figure(label, svg(WIDE, 170, 32), svg(NARROW, 0, 44), table)
 
 
 def bars(items: list[tuple[str, float]], *, label: str, accent: str | None = None, fmt=pct,
@@ -181,7 +230,7 @@ def stacked(rows: list[tuple[str, dict[str, int]]], order: list[str], *, label: 
     return _figure(label, svg(WIDE, 150), svg(NARROW, 104), table)
 
 
-def spark(values: list[float | None], *, label: str, w: int = 300, h: int = 64) -> str:
+def spark(values: list[float | None], *, label: str, w: int = 480, h: int = 72) -> str:
     """Tiny accent line for cards (no axes)."""
     pts = [(i, v) for i, v in enumerate(values) if v is not None]
     if len(pts) < 2:
@@ -189,10 +238,12 @@ def spark(values: list[float | None], *, label: str, w: int = 300, h: int = 64) 
     lo, hi = min(v for _, v in pts), max(v for _, v in pts)
     span = (hi - lo) or 1
     n = len(values)
-    coords = " ".join(f"{4 + i * (w - 8) / (n - 1):.1f},{h - 6 - (v - lo) / span * (h - 12):.1f}" for i, v in pts)
-    lx, ly = coords.split(" ")[-1].split(",")
+    at = lambda i, v: f"{4 + i * (w - 8) / (n - 1):.1f},{h - 6 - (v - lo) / span * (h - 12):.1f}"
+    lines = "".join(f'<polyline points="{" ".join(at(i, values[i]) for i in run)}" class="ln c-accent"/>'
+                    for run in _runs(values) if len(run) > 1)
+    lx, ly = at(*pts[-1]).split(",")
     return (f'<svg class="spark" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(label)}">'
-            f'<polyline points="{coords}" class="ln c-accent"/><circle cx="{lx}" cy="{ly}" r="3.5" class="dot c-accent"/></svg>')
+            f'{lines}<circle cx="{lx}" cy="{ly}" r="3.5" class="dot c-accent"/></svg>')
 
 
 def _figure(label: str, wide: str, narrow: str, table: str) -> str:

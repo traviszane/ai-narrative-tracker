@@ -1,10 +1,9 @@
-{# Time-frame picker: static links (no script), the span covered, and what changed vs the period before. #}
+{# Time-frame picker: static links (no script) and the span covered. #}
 {% if period %}
 <nav class="periods" aria-label="Time frame">
   <ul>
-  {% for r in period.ranges %}
-    {% if r.available %}<li><a href="{{ r.url }}"{% if r.current %} aria-current="page"{% endif %}>{{ r.label }}</a></li>
-    {% else %}<li><span class="off" title="Needs more history: tracking began {{ period.first }}">{{ r.label }}</span></li>{% endif %}
+  {% for r in period.ranges if r.available %}
+    <li><a href="{{ r.url }}"{% if r.current %} aria-current="page"{% endif %}>{{ r.label }}</a></li>
   {% endfor %}
   </ul>
   {% if period.weeks %}
@@ -14,18 +13,5 @@
   </details>
   {% endif %}
 </nav>
-<p class="small period-note">Showing <b>{{ period.when }}</b>{% if period.since_start %} (tracking began {{ period.first }}){% endif %}.{% if period.compare %} Changes are against the period just before: {{ period.compare }}.{% else %} No earlier period of the same length to compare with yet.{% endif %}</p>
-{% if changes and period.compare %}
-<details class="changes" open>
-  <summary>What changed</summary>
-  <table>
-    <thead><tr><th scope="col">Measure</th><th scope="col">{{ period.when }}</th><th scope="col">{{ period.compare }}</th><th scope="col">Change</th></tr></thead>
-    <tbody>
-    {% for c in changes %}<tr><th scope="row">{{ c.name }}</th><td>{{ c.now }}</td><td>{{ c.before }}</td><td class="{{ c.direction }}">{{ c.change or "–" }}</td></tr>
-    {% endfor %}
-    </tbody>
-  </table>
-  <p class="small">Shares change in percentage points; counts in percent. Topics appear only when both periods have at least {{ min_labeled or 20 }} labeled posts.</p>
-</details>
-{% endif %}
+<p class="small period-note">Showing <b>{{ period.when }}</b>{% if period.since_start %} (tracking began {{ period.first }}){% endif %}.</p>
 {% endif %}

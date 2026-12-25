@@ -1,0 +1,155 @@
+"""Test a claim: the counts table, verdicts, and that the browser's copy of the math and the wording
+gives the same answers as Python (run side by side in node)."""
+
+import json
+import random
+import shutil
+import subprocess
+from datetime import date, timedelta
+
+import pytest
+
+from tracker import claims as C
+
+from conftest import REPO
+
+START = date(2026, 11, 1)
+NODE = shutil.which("node")
+JS = REPO / "site" / "static" / "claims.js"
+
+
+@pytest.fixture(scope="module")
+def data(tmp_path_factory):
+    """40 days of made-up labels, with one day missing."""
+    root = tmp_path_factory.mktemp("data")
+    rng = random.Random(3)
+    for module in ("mood", "bubble", "slop"):
+        folder = root / "labels" / module
+        folder.mkdir(parents=True)
+        for n in range(40):
+            if n == 17:
+                continue
+            day = (START + timedelta(days=n)).isoformat()
+            rows = []
+            for k in range(60):
+                src = "hn" if k % 4 == 0 else "bluesky"
+                topic = ["openai", "agi", "ai_jobs"][k % 3]
+                neg = 0.75 if topic == "agi" else 0.35
+                labels = {"sentiment": "negative" if rng.random() < neg else rng.choice(["neutral", "positive"]),
+                          "framing": rng.choice(["doom", "utopia", "economic", "everyday"])}
+                if module == "bubble":
+                    labels |= {"stance": rng.choice(["skeptic", "skeptic", "booster"]), "subject": "jobs"}
+                if module == "slop":
+                    labels |= {"where": rng.choice(["code", "feeds"])}
+                url = f"https://bsky.app/profile/user{k % 20}.example/post/{n}-{k}" if src == "bluesky" else f"https://n/{n}-{k}"
+                rows.append({"id": f"{module}:{n}:{k}", "source": src, "url": url, "off_topic": k == 59, "labels": labels,
+                             "text": "PLANTED", **({"topics": [topic]} if module == "mood" else {})})
+            (folder / f"{day}.json").write_text(json.dumps(rows))
+    (root / "audit").mkdir()
+    (root / "audit" / "second-rater.json").write_text(json.dumps({"rater": "Second", "days": ["a", "b"], "posts": [
+        {"first": {"stance": "skeptic"}, "second": {"stance": s}} for s in ("skeptic", "analysis", "skeptic", "analysis")]}))
+    return root
+
+
+@pytest.fixture(scope="module")
+def tab(data):
+    return C.table(data)[0]
+
+
+def ask(tab, measure, subject, more, against, days=30):
+    c = C.Claim("", measure, subject, more, against, days)
+    assert C.problem(tab, c) is None
+    return C.test(tab, c)
+
+
+def test_table_counts_and_samples_hold_no_text(data):
+    tab, samples = C.table(data)
+    assert tab["subjects"]["all"]["counts"]["bluesky"][0][0] + tab["subjects"]["all"]["counts"]["hn"][0][0] == 59  # off-topic left out
+    once, every = (sum(d[0] for d in tab["subjects"]["bubble"][k]["bluesky"]) for k in ("once", "counts"))
+    assert once < every                                       # a prolific account counts once a day
+    assert "PLANTED" not in json.dumps([tab, samples])
+    assert all(len(row) == 4 for row in samples["agi"])
+    assert not any("bsky.app" in row[2] for row in samples["bubble"])   # its accounts all post constantly: not linked
+
+
+def test_verdicts(tab):
+    assert ask(tab, "negative", "agi", True, "topic:openai")["verdict"] == "yes"
+    assert ask(tab, "negative", "agi", False, "topic:openai")["verdict"] == "no"
+    assert ask(tab, "doom", "agi", True, "topic:openai")["verdict"] == "unclear"
+    assert ask(tab, "negative", "openai", True, "share:50")["verdict"] == "no"
+    assert ask(tab, "negative", "all", True, "before", 7)["verdict"] in ("yes", "no", "unclear")
+    assert ask(tab, "negative", "anthropic", True, "share:50")["verdict"] == "none"   # no posts at all
+
+
+def test_an_answer_that_hangs_on_the_labeler_is_unsettled(tab):
+    r = ask(tab, "skeptic", "bubble", True, "share:50")       # about 67%, but the second reader says half as often
+    assert r["verdict"] == "yes" and C.shown(r) == "unsettled"
+    assert C.shown(ask(tab, "skeptic", "bubble", True, "share:10")) == "yes"
+
+
+def test_bad_claims_are_refused(tab):
+    for bad in (("skeptic", "agi", "share:50", 30), ("negative", "agi", "topic:agi", 30), ("negative", "agi", "before", 0),
+                ("negative", "agi", "measure:doom", 30), ("negative", "agi", "share:x", 30), ("negative", "agi", "share:50", 9)):
+        assert C.problem(tab, C.Claim("", bad[0], bad[1], True, bad[2], bad[3])), bad
+
+
+def node(script: str, payload) -> object:
+    run = subprocess.run([NODE, "-e", f"const C=require({json.dumps(str(JS))});let s='';process.stdin.on('data',d=>s+=d)"
+                          f".on('end',()=>{{const I=JSON.parse(s);console.log(JSON.stringify({script}))}})"],
+                         input=json.dumps(payload), capture_output=True, text=True, timeout=60)
+    assert run.returncode == 0, run.stderr
+    return json.loads(run.stdout)
+
+
+@pytest.mark.skipif(not NODE, reason="node is not installed")
+def test_browser_and_python_agree(tab):
+    cases = [C.Claim("", m, s, more, against, days)
+             for s, m, against in [("agi", "negative", "topic:openai"), ("agi", "doom", "measure:utopia"), ("all", "negative", "before"),
+                                   ("bubble", "skeptic", "share:50"), ("slop", "code", "measure:feeds"), ("all", "positive", "share:25"),
+                                   ("anthropic", "negative", "share:50")]
+             for more in (True, False) for days in (7, 30, 0)]
+    cases = [c for c in cases if C.problem(tab, c) is None]
+    got = node("I.cases.map(c=>{const r=C.test(I.tab,c);return {...r,shown:C.shown(r),"
+               "text:r.verdict==='none'?null:C.sentence(I.tab,c,r),slug:C.slug(c),ok:C.valid(I.tab,c)}})",
+               {"tab": tab, "cases": [{"source": "any", **{k: getattr(c, k) for k in ("measure", "subject", "more", "against", "days")}} for c in cases]})
+    assert len(got) > 30
+    for c, js in zip(cases, got):
+        py = C.test(tab, c)
+        assert js["ok"] and js["slug"] == c.slug and js["shown"] == C.shown(py), c
+        assert js["flips"] == py["flips"] and [k["verdict"] for k in js["checks"]] == [k["verdict"] for k in py["checks"]], c
+        if py["verdict"] != "none":
+            assert js["d"]["margin"] == pytest.approx(py["d"].margin(), rel=1e-6)
+            assert js["text"] == C.sentence(tab, c, py)
+
+
+@pytest.mark.skipif(not NODE, reason="node is not installed")
+def test_typed_claims_are_read_as_meant():
+    want = {
+        "Everyone hates AI": "negative/all/more/share:50/30/any",
+        "People like Claude more than ChatGPT": "positive/anthropic/more/topic:openai/30/any",
+        "People are more negative about data centers than AGI": "negative/data_centers/more/topic:agi/30/any",
+        "Skeptics outnumber boosters": "skeptic/bubble/more/measure:booster/30/any",
+        "Doom about AI is growing": "doom/all/more/before/7/any",
+        "Google is getting less popular": "positive/google_gemini/less/before/7/any",
+        "Nobody loves Grok": "positive/xai_grok/less/share:10/30/any",
+        "People aren't scared of AGI": "doom/agi/less/share:50/30/any",
+        "More than 30% of data center posts are negative": "negative/data_centers/more/share:30/30/any",
+        "AI slop is mostly in art": "art/slop/more/share:50/30/any",
+        "Is Meta more hated than Google?": "negative/meta_ai/more/topic:google_gemini/30/any",
+    }
+    got = node("I.map(t=>{const r=C.parse(t);return r.claim?C.slug(r.claim):null})", list(want))
+    assert dict(zip(want, got)) == want
+    refused = node("I.map(t=>C.parse(t).problem||null)", ["People hate Nvidia", "AI will be big", "<script>alert(1)</script>"])
+    assert all(refused) and "nvidia" in refused[0]
+
+
+def test_mcp_tool(data, monkeypatch):
+    from tracker import mcp_server
+
+    class Config:
+        def path(self, _):
+            return data
+    monkeypatch.setattr(mcp_server, "load_config", Config)
+    r = mcp_server.test_claim("negative", "agi", True, "topic:openai")
+    assert r["verdict"] == "yes" and r["margin_points"] > 0 and len(r["checks"]) == 4
+    assert "error" in mcp_server.test_claim("skeptic", "agi")

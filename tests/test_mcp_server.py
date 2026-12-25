@@ -32,7 +32,7 @@ def data(project):
                                               "points": 120, "comments": 30}],
                            "analysis": {"status": "early", "labeled": 25, "counts": {"positive": 20, "negative": 5, "mixed": 0},
                                         "shares": {"positive": 0.8, "negative": 0.2, "mixed": 0.0},
-                                        "verdict": "Mostly positive", "reaction_summary": "People liked it."}},
+                                        "verdict": "Leans positive", "reaction_summary": "People liked it."}},
         "other-quiet": {"id": "other-quiet", "company": "Other", "name": "Quiet", "kind": "other",
                         "date": "2026-11-29", "listed": False, "attention": 5, "members": []}}})
     (d / "raw").mkdir()
@@ -68,7 +68,7 @@ def test_get_launches(data, monkeypatch):
     out = mcp_server.get_launches(days=3650)
     assert [r["name"] for r in out["launches"]] == ["Ex 9"]  # unlisted ones are left out
     ex = out["launches"][0]
-    assert ex["url"] == "https://e/ex-9" and ex["official"] and ex["reaction"]["verdict"] == "Mostly positive"
+    assert ex["url"] == "https://e/ex-9" and ex["official"] and ex["reaction"]["verdict"] == "Leans positive"
     assert ex["reaction"]["note"] is None and ex["conversations"][0]["points"] == 120
     assert mcp_server.get_launches(days=3650, company="nobody")["launches"] == []
 

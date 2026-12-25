@@ -1,27 +1,30 @@
 {% extends "base.html" %}
 {% block main %}
 <header class="page-head">
-  <p class="kicker">Launches · {{ period.when if period else "last 30 days" }}</p>
+  <p class="kicker">Launches{% if period %} · {{ period.when }}{% endif %}</p>
   <h1>What AI companies announced, and how people took it</h1>
-  <p class="lede">New models, products, policy changes and research from AI companies, big and small. Each one gets a short summary of what it was and what it means, then a read on the public reaction from Hacker News comments and Bluesky posts.</p>
-  <p class="small">Found and summarized automatically: an announcement is listed once its Hacker News threads pass 40 points. Summaries and sentiment labels are written by Gemini and can be wrong. <a href="/methodology/#launches">How this works</a></p>
+  <p class="lede">{% if launches %}{{ launches | length }} announcements{% if before is not none %}, against {{ before }} in the period before{% endif %}. {% endif %}Open one for what it was, why it matters and how Hacker News and Bluesky reacted.</p>
+  <p class="small">An announcement is listed once its Hacker News threads pass 40 points. Gemini writes the summaries and labels the reactions, and it can be wrong. We say a reaction leans one way only when an even split can be ruled out at 95%. <a href="/methodology/#launches">How this works</a></p>
 </header>
 {% include "_period.html" %}
 {% if not launches %}
 <p class="empty">No announcements with enough discussion in this period.</p>
 {% endif %}
+<div class="launches">
 {% for l in launches %}
-<article class="launch" aria-labelledby="l-{{ l.id }}">
-  <p class="kicker"><time datetime="{{ l.date }}">{{ short(l.date) }}</time> · {{ l.company }} · {{ l.kind }}</p>
-  <h2 id="l-{{ l.id }}">{{ l.name }}</h2>
+<details class="launch" id="{{ l.id }}">
+  <summary>
+    <time datetime="{{ l.date }}">{{ short(l.date) }}</time>
+    <span class="launch-name">{{ l.title }}</span>
+    <span class="launch-lean">{% if l.enough and l.verdict %}{{ l.verdict }}{% elif l.status %}Too little discussion{% else %}Reaction pending{% endif %}</span>
+  </summary>
   <div class="cols">
     <div>
-      <h3>What happened</h3>
-      {% if l.summary %}<p>{{ l.summary }}</p>{% elif l.status %}<p class="small">No summary this time: the announcement page couldn't be read as text.</p>{% else %}<p class="small">Summary coming with the next update.</p>{% endif %}
+      <p class="kicker">{{ l.company }} · {{ l.kind }}</p>
+      {% if l.summary %}<p>{{ l.summary }}</p>{% elif l.status %}<p class="small">No summary: the announcement page couldn't be read as text.</p>{% else %}<p class="small">Summary coming with the next update.</p>{% endif %}
       {% if l.link %}<p class="small"><a href="{{ l.link }}" rel="noopener">{{ l.link_label }} ↗</a></p>{% endif %}
     </div>
     <div>
-      <h3>How people reacted{% if l.verdict and l.enough %}: <span class="hl">{{ l.verdict }}</span>{% endif %}</h3>
       {% if l.enough %}
       {% if l.reaction %}<p>{{ l.reaction }}</p>{% endif %}
       <ul class="legend" aria-hidden="true"><li class="accent">Positive</li><li>Neutral or mixed</li><li class="strong">Negative</li></ul>
@@ -29,18 +32,18 @@
       <p class="small">{{ l.labeled }} posts labeled: {{ l.counts.positive }} positive, {{ l.counts.negative }} negative, {{ l.counts.mixed }} neutral or mixed.
         {% if l.status == "final" %}Full 7-day window.{% else %}Early read; the final one comes after day 7.{% endif %}</p>
       {% elif l.status %}
-      <p class="nodata">Not enough discussion to call it yet: {{ l.labeled }} labeled post{{ 's' if l.labeled != 1 }} (we need {{ min_labeled }}).</p>
+      <p class="nodata">{{ l.labeled }} labeled post{{ 's' if l.labeled != 1 }} so far; we need {{ min_labeled }} to describe a reaction.</p>
       {% else %}
       <p class="nodata">Reaction is read after the first full day.</p>
       {% endif %}
       {% if l.conversations %}
-      <h4 class="kicker convo-head">Main conversations</h4>
       <ul class="convos">
         {% for c in l.conversations %}<li><a href="{{ c.url }}" rel="nofollow noopener">{{ c.label }}</a> <span class="small">· {{ c.points }} {{ 'points' if c.source == 'hn' else 'likes and reposts' }}{% if c.comments %} · {{ c.comments }} comments{% endif %}</span></li>{% endfor %}
       </ul>
       {% endif %}
     </div>
   </div>
-</article>
+</details>
 {% endfor %}
+</div>
 {% endblock %}

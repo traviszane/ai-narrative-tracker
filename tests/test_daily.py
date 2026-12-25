@@ -169,3 +169,15 @@ def test_degraded_rule():
     assert daily.degraded({"hn": "ok", "bluesky": "down"}, {"hn": "ok", "bluesky": "ok"})
     assert not daily.degraded({"hn": "ok", "bluesky": "ok"}, {"hn": "ok", "bluesky": "down"})
     assert not daily.degraded({"raw": "from_raw"}, {"hn": "ok"})
+
+
+def test_a_missed_day_is_collected_later(project, stubs, echo_provider):
+    """GitHub started late and skipped a day: the next runs fill it, one day at a time, oldest first."""
+    for m in ("bubble", "slop", "mood"):
+        folder = project / "data" / "daily" / m
+        folder.mkdir(parents=True)
+        for d in (20, 21, 23, 25, 26):
+            (folder / f"2026-11-{d}.json").write_text("{}")
+    assert daily.missed_days(project / "data", TODAY, 45) == [date(2026, 11, 22), date(2026, 11, 24)]
+    assert daily.missed_days(project / "data", TODAY, 4) == [date(2026, 11, 24)]      # only so far back
+    assert daily.missed_days(project / "nothing", TODAY, 45) == []
