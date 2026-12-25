@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T15:23:09+00:00",
+  "updated": "2026-12-25T15:16:17+00:00",
   "launches": {
     "perplexity-perplexity-for-engineering": {
       "id": "perplexity-perplexity-for-engineering",
@@ -16,8 +16,8 @@
           "url": "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering",
           "hn_url": "https://news.ycombinator.com/item?id=51028620",
           "date": "2026-12-23",
-          "points": 87,
-          "comments": 38
+          "points": 95,
+          "comments": 39
         }
       ],
       "official": {
@@ -55,7 +55,7 @@
         }
       },
       "date": "2026-12-23",
-      "attention": 87,
+      "attention": 95,
       "listed": true,
       "conversations": [
         {
@@ -143,7 +143,7 @@
           "url": "https://research.nvidia.com/labs/nemotron/dory2.0/",
           "hn_url": "https://news.ycombinator.com/item?id=51016703",
           "date": "2026-12-23",
-          "points": 25,
+          "points": 26,
           "comments": 1
         }
       ],
@@ -155,7 +155,7 @@
       "summary": null,
       "analysis": null,
       "date": "2026-12-23",
-      "attention": 25,
+      "attention": 26,
       "listed": false
     },
     "anthropic-oss-scanner-results-and-updates": {
@@ -248,8 +248,8 @@
           "url": "https://thinkingmachines.ai/news/inkling-interaction/",
           "hn_url": "https://news.ycombinator.com/item?id=51011477",
           "date": "2026-12-22",
-          "points": 140,
-          "comments": 26
+          "points": 242,
+          "comments": 45
         }
       ],
       "official": {
@@ -284,7 +284,7 @@
         }
       },
       "date": "2026-12-22",
-      "attention": 140,
+      "attention": 242,
       "listed": true,
       "conversations": [
         {
@@ -312,7 +312,7 @@
           "hn_url": "https://news.ycombinator.com/item?id=51012951",
           "date": "2026-12-22",
           "points": 528,
-          "comments": 225
+          "comments": 229
         }
       ],
       "official": {
@@ -477,8 +477,8 @@
           "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
           "hn_url": "https://news.ycombinator.com/item?id=51000756",
           "date": "2026-12-22",
-          "points": 932,
-          "comments": 184
+          "points": 936,
+          "comments": 186
         },
         {
           "id": "hn:51019176",
@@ -486,8 +486,8 @@
           "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
           "hn_url": "https://news.ycombinator.com/item?id=51019176",
           "date": "2026-12-23",
-          "points": 526,
-          "comments": 183
+          "points": 532,
+          "comments": 193
         }
       ],
       "official": {
@@ -529,7 +529,7 @@
         }
       },
       "date": "2026-12-22",
-      "attention": 1458,
+      "attention": 1468,
       "listed": true,
       "conversations": [
         {
@@ -566,7 +566,7 @@
           "url": "https://mistral.ai/pricing/",
           "hn_url": "https://news.ycombinator.com/item?id=51014479",
           "date": "2026-12-22",
-          "points": 412,
+          "points": 417,
           "comments": 128
         }
       ],
@@ -605,7 +605,7 @@
         }
       },
       "date": "2026-12-22",
-      "attention": 412,
+      "attention": 417,
       "listed": true,
       "conversations": [
         {
@@ -641,8 +641,8 @@
           "url": "https://mistral.ai/news/mistral-discovery/",
           "hn_url": "https://news.ycombinator.com/item?id=51008586",
           "date": "2026-12-22",
-          "points": 1581,
-          "comments": 333
+          "points": 1589,
+          "comments": 335
         }
       ],
       "official": {
@@ -684,7 +684,7 @@
         }
       },
       "date": "2026-12-22",
-      "attention": 1581,
+      "attention": 1589,
       "listed": true,
       "conversations": [
         {
@@ -811,8 +811,8 @@
           "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
           "hn_url": "https://news.ycombinator.com/item?id=51009951",
           "date": "2026-12-22",
-          "points": 667,
-          "comments": 282
+          "points": 669,
+          "comments": 285
         }
       ],
       "official": {
@@ -854,7 +854,7 @@
         }
       },
       "date": "2026-12-22",
-      "attention": 698,
+      "attention": 700,
       "listed": true,
       "conversations": [
         {
@@ -1302,8 +1302,8 @@
           "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
           "hn_url": "https://news.ycombinator.com/item?id=51022703",
           "date": "2026-12-23",
-          "points": 590,
-          "comments": 186
+          "points": 599,
+          "comments": 188
         }
       ],
       "official": {
@@ -1345,7 +1345,7 @@
         }
       },
       "date": "2026-12-21",
-      "attention": 2058,
+      "attention": 2067,
       "listed": true,
       "conversations": [
         {
@@ -1509,8 +1509,8 @@
           "url": "https://openai.com/index/introducing-gpt-live-1-2/",
           "hn_url": "https://news.ycombinator.com/item?id=50953208",
           "date": "2026-12-18",
-          "points": 480,
-          "comments": 213
+          "points": 482,
+          "comments": 211
         }
       ],
       "official": {
@@ -1518,53 +1518,53 @@
         "date": "2026-12-18"
       },
       "found": "2026-12-19",
-      "summary": "OpenAI announced GPT-Live-1.2, a voice model featuring native full-duplex video capabilities that allows ChatGPT to listen, speak, and see simultaneously. The update is rolling out as the default voice model for paid subscription tiers across mobile and desktop, while also becoming available for developers through the API.",
+      "summary": "OpenAI introduced GPT-Live-1.2, a voice model that supports simultaneous listening, speaking, and live video processing in ChatGPT and the API. The update allows users on supported plans to share their camera feed or phone screen for real-time visual assistance, translations, and guidance.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-19",
+        "status": "final",
+        "analyzed": "2026-12-25",
         "window": [
           "2026-12-18",
-          "2026-12-18"
+          "2026-12-24"
         ],
-        "collected": 232,
+        "collected": 371,
         "sent": 120,
-        "labeled": 118,
-        "off_topic": 2,
+        "labeled": 120,
+        "off_topic": 0,
         "by_source": {
-          "bluesky": 39,
-          "hn": 79
+          "bluesky": 46,
+          "hn": 74
         },
         "counts": {
-          "positive": 29,
-          "negative": 24,
+          "positive": 43,
+          "negative": 12,
           "mixed": 65
         },
         "shares": {
-          "positive": 0.2458,
-          "negative": 0.2034,
-          "mixed": 0.5508
+          "positive": 0.3583,
+          "negative": 0.1,
+          "mixed": 0.5417
         },
-        "verdict": "No clear lean",
-        "reaction_summary": "Commenters focused heavily on the practical applications and technical implications of real-time video processing, discussing potential use cases in gaming and daily tasks while debating the marketing choices and limitations of multimodal AI features.",
+        "verdict": "Leans positive",
+        "reaction_summary": "Users discussed technical capabilities, pricing, and practical use cases of the new video model, with a mix of excitement over the features and skepticism about terminology and limitations.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-18",
-      "attention": 480,
+      "attention": 482,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50953208",
-          "points": 454,
-          "comments": 201
+          "points": 482,
+          "comments": 211
         },
         {
           "source": "bluesky",
           "url": "https://bsky.app/profile/timkellogg.me/post/3n4xl75r5qc2g",
-          "points": 38
+          "points": 40
         }
       ],
       "page": "https://openai.com/index/introducing-gpt-live-1-2/"
@@ -1615,8 +1615,8 @@
           "url": "https://dev.meta.ai/models/muse-glimmer",
           "hn_url": "https://news.ycombinator.com/item?id=50957517",
           "date": "2026-12-18",
-          "points": 775,
-          "comments": 246
+          "points": 782,
+          "comments": 237
         },
         {
           "id": "hn:50957324",
@@ -1633,64 +1633,64 @@
         "date": "2026-12-18"
       },
       "found": "2026-12-19",
-      "summary": "Meta released Muse Glimmer 1.5, a thirty-billion-parameter open-weights multimodal language model built for local execution on consumer hardware. The model is designed to support long context windows and agentic coding workflows while running efficiently on single GPUs and compatible Macs. Users can download the weights under the Apache 2.0 license for deployment and fine-tuning.",
+      "summary": "Meta released Muse Glimmer 1.5, a 30-billion-parameter dense multimodal language model with an open-weights Apache 2.0 license. It is designed for local execution on consumer GPUs and compatible Macs, featuring strong agentic and coding performance alongside a large context window and native video support.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-19",
+        "status": "final",
+        "analyzed": "2026-12-25",
         "window": [
           "2026-12-18",
-          "2026-12-18"
+          "2026-12-24"
         ],
-        "collected": 87,
-        "sent": 87,
-        "labeled": 87,
+        "collected": 396,
+        "sent": 120,
+        "labeled": 120,
         "off_topic": 0,
         "by_source": {
-          "bluesky": 15,
-          "hn": 72
+          "bluesky": 62,
+          "hn": 58
         },
         "counts": {
-          "positive": 28,
-          "negative": 6,
-          "mixed": 53
+          "positive": 56,
+          "negative": 8,
+          "mixed": 56
         },
         "shares": {
-          "positive": 0.3218,
-          "negative": 0.069,
-          "mixed": 0.6092
+          "positive": 0.4667,
+          "negative": 0.0667,
+          "mixed": 0.4667
         },
         "verdict": "Leans positive",
-        "reaction_summary": "Users expressed strong enthusiasm for the new model's efficiency, context handling, and coding capabilities, while discussing the hardware and memory requirements needed to run it locally.",
+        "reaction_summary": "Users expressed a high level of enthusiasm for the new local open model, enthusiastically discussing various hardware setups, quantization options, and benchmark comparisons with competing models. Many focused on its impressive coding performance and efficiency on consumer devices, though a few debated optimization details and memory limitations.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-18",
-      "attention": 810,
+      "attention": 817,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50957517",
-          "points": 620,
-          "comments": 172
+          "points": 782,
+          "comments": 237
         },
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50957324",
-          "points": 33,
+          "points": 35,
           "comments": 6
         },
         {
           "source": "bluesky",
           "url": "https://bsky.app/profile/timkellogg.me/post/3n4xygz5b5k2g",
-          "points": 74
+          "points": 87
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/unsloth.ai/post/3n4y3bnjgfs2e",
-          "points": 35
+          "url": "https://bsky.app/profile/jitllm.io/post/3n56qjreyk22d",
+          "points": 18
         }
       ],
       "page": "https://dev.meta.ai/models/muse-glimmer"
@@ -1710,8 +1710,8 @@
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
           "hn_url": "https://news.ycombinator.com/item?id=50953587",
           "date": "2026-12-18",
-          "points": 827,
-          "comments": 672
+          "points": 829,
+          "comments": 300
         },
         {
           "id": "hn:50953462",
@@ -1728,59 +1728,59 @@
         "date": "2026-12-18"
       },
       "found": "2026-12-19",
-      "summary": "Google has introduced Gemini Helium, a new AI model designed for speed, efficiency, and high-volume tasks. It delivers strong performance at a lower latency and cost compared to Gemini Hydrogen, while using significantly fewer output tokens. Users can access the model across the Gemini API, Google AI Studio, the Gemini app, and Google Search.",
+      "summary": "Google announced Gemini Helium, a new model designed for speed, efficiency, and high-volume tasks such as coding and multi-step workflows. It delivers stronger performance than Gemini Hydrogen at lower latency and cost, using over 40% fewer output tokens. The model is rolling out across the Gemini API, Google AI Studio, the Gemini app, and Google Search.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-19",
+        "status": "final",
+        "analyzed": "2026-12-25",
         "window": [
           "2026-12-18",
-          "2026-12-18"
+          "2026-12-24"
         ],
-        "collected": 401,
+        "collected": 481,
         "sent": 120,
         "labeled": 120,
         "off_topic": 0,
         "by_source": {
-          "bluesky": 31,
-          "hn": 89
+          "bluesky": 38,
+          "hn": 82
         },
         "counts": {
-          "positive": 26,
-          "negative": 38,
-          "mixed": 56
+          "positive": 27,
+          "negative": 25,
+          "mixed": 68
         },
         "shares": {
-          "positive": 0.2167,
-          "negative": 0.3167,
-          "mixed": 0.4667
+          "positive": 0.225,
+          "negative": 0.2083,
+          "mixed": 0.5667
         },
         "verdict": "No clear lean",
-        "reaction_summary": "Commenters focused heavily on the confusing element-based naming scheme and frequent model updates, while expressing mixed views on the practical performance and cost savings of the new release.",
+        "reaction_summary": "People spent a significant amount of time debating and poking fun at the company's element-based naming conventions. Beyond the naming discussion, users shared mixed experiences regarding the model's speed, efficiency, and coding capabilities, while also raising familiar concerns about account management and platform fragmentation.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-18",
-      "attention": 919,
+      "attention": 921,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50953587",
-          "points": 743,
+          "points": 829,
           "comments": 300
         },
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50953462",
-          "points": 90,
+          "points": 92,
           "comments": 22
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/noz.am/post/3n4xfheuccg2k",
-          "points": 8
+          "url": "https://bsky.app/profile/aivoyage.bsky.social/post/3n5bbjd6cyc2v",
+          "points": 5
         }
       ],
       "page": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
@@ -1831,8 +1831,8 @@
           "url": "https://github.com/anthropics/rattle",
           "hn_url": "https://news.ycombinator.com/item?id=50953345",
           "date": "2026-12-18",
-          "points": 811,
-          "comments": 467
+          "points": 815,
+          "comments": 300
         },
         {
           "id": "hn:50958822",
@@ -1840,8 +1840,8 @@
           "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
           "hn_url": "https://news.ycombinator.com/item?id=50958822",
           "date": "2026-12-18",
-          "points": 583,
-          "comments": 156
+          "points": 586,
+          "comments": 157
         }
       ],
       "official": {
@@ -1849,64 +1849,59 @@
         "date": "2026-12-18"
       },
       "found": "2026-12-19",
-      "summary": "Anthropic released Rattle, a Rust-like, dependently-typed programming language designed for formal verification and end-to-end program correctness down to x86 executable bytes. It aims for extremely fast compilation to reduce bottlenecks during automated code iteration by AI models. The research preview includes a proof assistant, a formal x86 processor model, and verified compilers and libraries.",
+      "summary": "Anthropic released Rattle, an experimental, Rust-like, and dependently-typed programming language that aims to provide end-to-end formal verification of general-purpose programs down to executable bytes. The language features contracts expressed in AnTT and a verified self-hosted backend, designed to support high-performance systems programming with strong correctness guarantees. Anthropic labels it an unmaintained research preview and explicitly warns against using it for production or security-critical deployments.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-19",
+        "status": "final",
+        "analyzed": "2026-12-25",
         "window": [
           "2026-12-18",
-          "2026-12-18"
+          "2026-12-24"
         ],
-        "collected": 377,
+        "collected": 616,
         "sent": 120,
-        "labeled": 96,
-        "off_topic": 24,
+        "labeled": 91,
+        "off_topic": 29,
         "by_source": {
-          "bluesky": 12,
-          "hn": 84
+          "bluesky": 11,
+          "hn": 80
         },
         "counts": {
-          "positive": 29,
+          "positive": 25,
           "negative": 10,
-          "mixed": 57
+          "mixed": 56
         },
         "shares": {
-          "positive": 0.3021,
-          "negative": 0.1042,
-          "mixed": 0.5938
+          "positive": 0.2747,
+          "negative": 0.1099,
+          "mixed": 0.6154
         },
         "verdict": "Leans positive",
-        "reaction_summary": "Commentators extensively discussed the implications of creating an AI-optimized programming language rather than relying on human-centric tools, debating compilation speed bottlenecks, formal verification challenges, and the broader strategic motives behind the release. While some developers expressed excitement over the technological ambition, others raised concerns regarding security caveats and ecosystem fragmentation.",
+        "reaction_summary": "Commenters discussed the implications of verified systems languages for automated agents and debated the feasibility of formal specifications versus traditional development. While some were intrigued by the technical design and potential for speed, others expressed skepticism about corporate motives and the practical limits of writing formal proofs.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-18",
-      "attention": 1394,
+      "attention": 1401,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50953345",
-          "points": 712,
+          "points": 815,
           "comments": 300
         },
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50958822",
-          "points": 509,
-          "comments": 129
+          "points": 586,
+          "comments": 157
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/eriskii.net/post/3n4xmtlnmw22r",
-          "points": 34
-        },
-        {
-          "source": "bluesky",
-          "url": "https://bsky.app/profile/autistic.af/post/3n4xg5on7x22g",
-          "points": 13
+          "url": "https://bsky.app/profile/ana.fae.mom/post/3n5dlb4ifqs2p",
+          "points": 14
         }
       ],
       "page": "https://github.com/anthropics/rattle"

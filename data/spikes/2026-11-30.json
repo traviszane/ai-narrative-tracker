@@ -1,0 +1,94 @@
+{
+  "date": "2026-11-30",
+  "rule": {
+    "baseline_days": 14,
+    "min_baseline_days": 5,
+    "min_count": 10,
+    "ratio": 2.0,
+    "z": 3.0
+  },
+  "checked": {
+    "bubble": {
+      "baseline_days": 9,
+      "enough_history": true
+    },
+    "slop": {
+      "baseline_days": 9,
+      "enough_history": true
+    }
+  },
+  "spikes": [
+    {
+      "field": "where",
+      "label": "customer_support",
+      "count": 14,
+      "baseline_mean": 5.89,
+      "baseline_stdev": 2.23,
+      "ratio": 2.38,
+      "module": "slop",
+      "links": [
+        {
+          "url": "https://bsky.app/profile/devezer.bsky.social/post/3n3kpjct4cc25",
+          "source": "bluesky",
+          "score": 162
+        },
+        {
+          "url": "https://bsky.app/profile/allergyphd.bsky.social/post/3n3kpwu34qc2x",
+          "source": "bluesky",
+          "score": 68
+        },
+        {
+          "url": "https://bsky.app/profile/allergyphd.bsky.social/post/3n3kpwu3mec2x",
+          "source": "bluesky",
+          "score": 20
+        },
+        {
+          "url": "https://bsky.app/profile/benzed.bsky.social/post/3n3kkzzi2qk2k",
+          "source": "bluesky",
+          "score": 8
+        },
+        {
+          "url": "https://bsky.app/profile/joshdsw.bsky.social/post/3n3ktxqvi322s",
+          "source": "bluesky",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "field": "where",
+      "label": "code",
+      "count": 128,
+      "baseline_mean": 63.22,
+      "baseline_stdev": 8.36,
+      "ratio": 2.02,
+      "module": "slop",
+      "links": [
+        {
+          "url": "https://bsky.app/profile/osha.tgirl.gay/post/3n3kolfyfhs2b",
+          "source": "bluesky",
+          "score": 841
+        },
+        {
+          "url": "https://bsky.app/profile/cargoreborn.bsky.social/post/3n3kopxcqyk2k",
+          "source": "bluesky",
+          "score": 214
+        },
+        {
+          "url": "https://bsky.app/profile/seamusheaney.bsky.social/post/3n3kwhud7ak2b",
+          "source": "bluesky",
+          "score": 120
+        },
+        {
+          "url": "https://bsky.app/profile/noondragoon.bsky.social/post/3n3koo5g7qk2x",
+          "source": "bluesky",
+          "score": 90
+        },
+        {
+          "url": "https://bsky.app/profile/barryherbers.bsky.social/post/3n3ko2j6bl22l",
+          "source": "bluesky",
+          "score": 74
+        }
+      ]
+    }
+  ]
+}

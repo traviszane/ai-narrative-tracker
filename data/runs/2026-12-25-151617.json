@@ -1,0 +1,154 @@
+{
+  "run_date": "2026-12-25",
+  "days": [
+    "2026-11-30",
+    "2026-12-24"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-12-25T15:16:17+00:00",
+  "gemini_requests": 65,
+  "request_cap": 200,
+  "daily_cap": 200,
+  "used_today_before_run": 0,
+  "classification": {
+    "batches_ok": 41,
+    "batches_failed": 0,
+    "stopped": null,
+    "errors": []
+  },
+  "sources": {
+    "bluesky": {
+      "status": "ok",
+      "ok_queries": 160,
+      "errors": [],
+      "error_count": 0
+    },
+    "gdelt": {
+      "status": "down",
+      "ok_queries": 0,
+      "errors": [
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: <urlopen error _ssl.c:994: The handshake operation timed out>",
+        "api.gdeltproject.org: HTTP 429"
+      ],
+      "error_count": 3
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 160,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [
+    {
+      "key": "bubble/2026-11-30",
+      "collected": 406,
+      "sampled": 406,
+      "classified": 406,
+      "off_topic": 9,
+      "by_source": {
+        "bluesky": 356,
+        "hn": 50
+      }
+    },
+    {
+      "key": "bubble/2026-12-24",
+      "collected": 306,
+      "sampled": 306,
+      "classified": 306,
+      "off_topic": 8,
+      "by_source": {
+        "bluesky": 277,
+        "hn": 29
+      }
+    },
+    {
+      "key": "slop/2026-11-30",
+      "collected": 629,
+      "sampled": 629,
+      "classified": 629,
+      "off_topic": 1,
+      "by_source": {
+        "bluesky": 553,
+        "hn": 76
+      }
+    },
+    {
+      "key": "slop/2026-12-24",
+      "collected": 566,
+      "sampled": 566,
+      "classified": 566,
+      "off_topic": 1,
+      "by_source": {
+        "bluesky": 506,
+        "hn": 60
+      }
+    }
+  ],
+  "off_topic_rate": {
+    "bluesky": {
+      "labeled": 1692,
+      "off_topic": 18,
+      "rate": 0.0106
+    },
+    "hn": {
+      "labeled": 215,
+      "off_topic": 1,
+      "rate": 0.0047
+    }
+  },
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-11-30.json",
+    "spikes/2026-12-24.json"
+  ],
+  "mood": {
+    "sample_size": 40,
+    "days": [
+      {
+        "date": "2026-11-30",
+        "sample_size": 40,
+        "total_items": 397,
+        "doom_share": 0.0907,
+        "utopia_share": 0.0378,
+        "doom_utopia_balance": 0.0529
+      },
+      {
+        "date": "2026-12-24",
+        "sample_size": 40,
+        "total_items": 392,
+        "doom_share": 0.0663,
+        "utopia_share": 0.0306,
+        "doom_utopia_balance": 0.0357
+      }
+    ],
+    "queued": [],
+    "requests": 16,
+    "batches_failed": 0,
+    "stopped": null,
+    "kept_previous": []
+  },
+  "launches": {
+    "errors": {},
+    "candidates": 46,
+    "stories": 250,
+    "feed_posts": 8,
+    "triage": {
+      "requests": 3,
+      "failed": 0,
+      "stopped": null
+    },
+    "changed": [],
+    "listed": 88,
+    "analyzed": [
+      "anthropic-rattle-programming-language-release (final)",
+      "google-gemini-helium-model-and-documentation (final)",
+      "meta-muse-glimmer-1-5-release (final)",
+      "openai-gpt-live-1-2-full-duplex-video-release (final)"
+    ],
+    "analysis_failed": [],
+    "stopped": null,
+    "requests": 8
+  }
+}
