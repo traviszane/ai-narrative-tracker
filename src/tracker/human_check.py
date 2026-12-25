@@ -17,6 +17,7 @@ import logging
 import random
 import re
 import threading
+import urllib.request
 import webbrowser
 from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -33,7 +34,7 @@ from .sources.text import clean_html
 
 log = logging.getLogger("tracker.human_check")
 
-PORT = 8770
+PORT = 8791          # if another app has it, the next free one is used
 # Stance is the label the two models disagreed on most, so the Bubble Meter gets as many posts as Mood.
 QUOTAS = {"mood": 40, "bubble": 40, "slop": 20}
 SPARE = 3            # draw this many times the quota: some posts have been deleted since
@@ -331,6 +332,25 @@ def make_server(session: Session, pages: Path, port: int = PORT) -> ThreadingHTT
     return ThreadingHTTPServer(("127.0.0.1", port), Handler)
 
 
+def is_ours(port: int) -> bool:
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=3) as r:
+            return b"<title>Label posts" in r.read(2000)
+    except (OSError, ValueError):
+        return False
+
+
+def start(session: Session, pages: Path, port: int = PORT, tries: int = 10) -> tuple[int, ThreadingHTTPServer | None]:
+    """(port, server), or (port, None) if the labeling page is already running there."""
+    for p in range(port, port + tries):
+        try:
+            return p, make_server(session, pages, p)
+        except OSError:
+            if is_ours(p):
+                return p, None
+    raise SystemExit("No free port for the labeling page.")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Label a random sample of posts yourself, blind.")
     parser.add_argument("--publish", action="store_true", help="write the finished results into the repo")
@@ -351,10 +371,9 @@ def main() -> None:
         if len(sample["posts"]) < sum(QUOTAS.values()):
             raise SystemExit("Could not look up enough posts. Check the connection and try again.")
         write_json(folder / "sample.json", sample)
-    url = f"http://localhost:{args.port}/"
-    try:
-        server = make_server(Session(folder), config.root / "labeling", args.port)
-    except OSError:   # already running: just show it
+    port, server = start(Session(folder), config.root / "labeling", args.port)
+    url = f"http://localhost:{port}/"
+    if server is None:
         print(f"Already open at {url}")
         if not args.no_browser:
             webbrowser.open(url)

@@ -4,6 +4,7 @@ import shutil
 import threading
 import urllib.error
 import urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import pytest
@@ -175,3 +176,27 @@ def test_server_only_answers_its_own_page(session):
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_a_port_used_by_another_app_is_skipped_and_a_second_start_finds_the_first(session):
+    class Other(BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b"<title>Another app</title>")
+
+        def log_message(self, *args):
+            pass
+
+    other = ThreadingHTTPServer(("127.0.0.1", 0), Other)
+    threading.Thread(target=other.serve_forever, daemon=True).start()
+    taken = other.server_address[1]
+    port, server = hc.start(session, REPO / "labeling", taken)
+    try:
+        assert server is not None and port > taken
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        assert hc.start(session, REPO / "labeling", taken) == (port, None)
+    finally:
+        for s in (other, server):
+            s.shutdown()
+            s.server_close()
