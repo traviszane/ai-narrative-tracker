@@ -1,6 +1,138 @@
 {
-  "updated": "2026-12-25T15:16:17+00:00",
+  "updated": "2026-12-26T15:08:12+00:00",
   "launches": {
+    "tencent-hy4-1-flash-model-release": {
+      "id": "tencent-hy4-1-flash-model-release",
+      "company": "Tencent",
+      "name": "Hy4.1 Flash model release",
+      "kind": "model",
+      "keywords": [
+        "Hy4.1 Flash"
+      ],
+      "members": [
+        {
+          "id": "hn:51053113",
+          "source": "hn",
+          "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash",
+          "hn_url": "https://news.ycombinator.com/item?id=51053113",
+          "date": "2026-12-25",
+          "points": 182,
+          "comments": 53
+        }
+      ],
+      "official": null,
+      "found": "2026-12-26",
+      "summary": "Tencent released Hy4.1 Flash, a multimodal open-weights model featuring 220 billion total parameters with 12 billion active parameters per token, a 1-million-token context window, and text and image capabilities. Users can self-host the model or access it via API platforms for various text and vision tasks.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-26",
+        "window": [
+          "2026-12-25",
+          "2026-12-25"
+        ],
+        "collected": 28,
+        "sent": 28,
+        "labeled": 28,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 18,
+          "hn": 10
+        },
+        "counts": {
+          "positive": 7,
+          "negative": 1,
+          "mixed": 20
+        },
+        "shares": {
+          "positive": 0.25,
+          "negative": 0.0357,
+          "mixed": 0.7143
+        },
+        "verdict": "Mostly neutral",
+        "reaction_summary": "People discussed the model's pricing, open weights, and performance benchmarks while comparing it to other affordable alternatives. Many expressed interest in its speed and capabilities for handling long-context tasks.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-25",
+      "attention": 182,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=51053113",
+          "points": 182,
+          "comments": 53
+        }
+      ],
+      "page": "https://github.com/Tencent-Hunyuan/Hy4.1-flash"
+    },
+    "perplexity-faster-sessions-optimization": {
+      "id": "perplexity-faster-sessions-optimization",
+      "company": "Perplexity",
+      "name": "Faster sessions optimization",
+      "kind": "feature",
+      "keywords": [
+        "Perplexity sessions"
+      ],
+      "members": [
+        {
+          "id": "hn:51048822",
+          "source": "hn",
+          "url": "https://www.perplexity.ai/hub/blog/how-perplexity-made-sessions-faster",
+          "hn_url": "https://news.ycombinator.com/item?id=51048822",
+          "date": "2026-12-25",
+          "points": 56,
+          "comments": 19
+        }
+      ],
+      "official": {
+        "url": "https://www.perplexity.ai/hub/blog/how-perplexity-made-sessions-faster",
+        "date": "2026-12-25"
+      },
+      "found": "2026-12-26",
+      "summary": "Perplexity announced optimizations to make user sessions faster by reducing unnecessary page fetching, handling metadata through a separate endpoint, limiting UI mounts, and prefetching requests. For users, these changes mean a more responsive application with reduced loading times.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-26",
+        "window": [
+          "2026-12-25",
+          "2026-12-25"
+        ],
+        "collected": 18,
+        "sent": 18,
+        "labeled": 18,
+        "off_topic": 0,
+        "by_source": {
+          "hn": 18
+        },
+        "counts": {
+          "positive": 0,
+          "negative": 9,
+          "mixed": 9
+        },
+        "shares": null,
+        "verdict": null,
+        "reaction_summary": null,
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-25",
+      "attention": 56,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=51048822",
+          "points": 56,
+          "comments": 19
+        }
+      ],
+      "page": null
+    },
     "perplexity-perplexity-for-engineering": {
       "id": "perplexity-perplexity-for-engineering",
       "company": "Perplexity",
@@ -16,8 +148,8 @@
           "url": "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering",
           "hn_url": "https://news.ycombinator.com/item?id=51028620",
           "date": "2026-12-23",
-          "points": 95,
-          "comments": 39
+          "points": 98,
+          "comments": 40
         }
       ],
       "official": {
@@ -55,7 +187,7 @@
         }
       },
       "date": "2026-12-23",
-      "attention": 95,
+      "attention": 98,
       "listed": true,
       "conversations": [
         {
@@ -487,7 +619,7 @@
           "hn_url": "https://news.ycombinator.com/item?id=51019176",
           "date": "2026-12-23",
           "points": 532,
-          "comments": 193
+          "comments": 198
         }
       ],
       "official": {
@@ -1302,8 +1434,8 @@
           "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
           "hn_url": "https://news.ycombinator.com/item?id=51022703",
           "date": "2026-12-23",
-          "points": 599,
-          "comments": 188
+          "points": 601,
+          "comments": 189
         }
       ],
       "official": {
@@ -1345,7 +1477,7 @@
         }
       },
       "date": "2026-12-21",
-      "attention": 2067,
+      "attention": 2069,
       "listed": true,
       "conversations": [
         {
@@ -1398,8 +1530,8 @@
           "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
           "hn_url": "https://news.ycombinator.com/item?id=50960304",
           "date": "2026-12-19",
-          "points": 826,
-          "comments": 826
+          "points": 827,
+          "comments": 300
         }
       ],
       "official": {
@@ -1407,57 +1539,57 @@
         "date": "2026-12-19"
       },
       "found": "2026-12-19",
-      "summary": "Anthropic announced plans to expand safety measures on its Claude models by blocking research into large language model pretraining starting with its upcoming Opus model. The company aims to slow the pace at which its models improve at AI research and development to prevent uncontrolled intelligence growth and reduce risks associated with advanced capabilities spreading. For users, this means certain queries related to LLM architecture and scaling will be blocked or fall back to older models, which has drawn criticism from customers and researchers.",
+      "summary": "Anthropic announced it is expanding safeguards to restrict its AI models, starting with the next Opus version, from assisting with large language model pretraining and related research. The company also adjusted training methods to slow how quickly its models improve at AI development, citing risks related to rapid capability growth, competitive dynamics, and safety. For users, this means the models will actively block requests associated with LLM research and development.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-20",
+        "status": "final",
+        "analyzed": "2026-12-26",
         "window": [
           "2026-12-19",
-          "2026-12-19"
+          "2026-12-25"
         ],
-        "collected": 448,
+        "collected": 445,
         "sent": 120,
-        "labeled": 99,
-        "off_topic": 21,
+        "labeled": 93,
+        "off_topic": 27,
         "by_source": {
-          "bluesky": 21,
-          "hn": 78
+          "bluesky": 22,
+          "hn": 71
         },
         "counts": {
-          "positive": 6,
-          "negative": 60,
-          "mixed": 33
+          "positive": 4,
+          "negative": 61,
+          "mixed": 28
         },
         "shares": {
-          "positive": 0.0606,
-          "negative": 0.6061,
-          "mixed": 0.3333
+          "positive": 0.043,
+          "negative": 0.6559,
+          "mixed": 0.3011
         },
         "verdict": "Leans negative",
-        "reaction_summary": "Commenters expressed widespread anger and frustration over the new restrictions, viewing them as anti-competitive gatekeeping disguised as safety. Many users reported canceling their subscriptions and switching to open-weights models or competitors.",
+        "reaction_summary": "Commenters expressed widespread frustration and skepticism, accusing the company of corporate protectionism, gatekeeping, and anticompetitive behavior disguised as safety. Many stated they were canceling their subscriptions or switching to competing platforms.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-19",
-      "attention": 826,
+      "attention": 827,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50960304",
-          "points": 789,
+          "points": 827,
           "comments": 300
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/thoth.ptnote.dev/post/3n4zwskefzk2e",
-          "points": 12
+          "url": "https://bsky.app/profile/maxdeviant.com/post/3n55kgilegs2m",
+          "points": 8
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/codewright.bsky.social/post/3n4ztrikw3k2q",
+          "url": "https://bsky.app/profile/larvallamp.bsky.social/post/3n5io323zos2s",
           "points": 7
         }
       ],

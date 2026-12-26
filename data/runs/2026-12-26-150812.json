@@ -1,0 +1,165 @@
+{
+  "run_date": "2026-12-26",
+  "days": [
+    "2026-12-03",
+    "2026-12-25"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-12-26T15:08:12+00:00",
+  "gemini_requests": 67,
+  "request_cap": 200,
+  "daily_cap": 200,
+  "used_today_before_run": 0,
+  "classification": {
+    "batches_ok": 38,
+    "batches_failed": 0,
+    "stopped": null,
+    "errors": []
+  },
+  "sources": {
+    "bluesky": {
+      "status": "ok",
+      "ok_queries": 160,
+      "errors": [],
+      "error_count": 0
+    },
+    "gdelt": {
+      "status": "partial",
+      "ok_queries": 14,
+      "errors": [
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429"
+      ],
+      "error_count": 10
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 160,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [
+    {
+      "key": "bubble/2026-12-03",
+      "collected": 480,
+      "sampled": 480,
+      "classified": 480,
+      "off_topic": 28,
+      "by_source": {
+        "bluesky": 399,
+        "gdelt": 21,
+        "hn": 60
+      }
+    },
+    {
+      "key": "bubble/2026-12-25",
+      "collected": 190,
+      "sampled": 190,
+      "classified": 190,
+      "off_topic": 12,
+      "by_source": {
+        "bluesky": 156,
+        "hn": 34
+      }
+    },
+    {
+      "key": "slop/2026-12-03",
+      "collected": 588,
+      "sampled": 588,
+      "classified": 588,
+      "off_topic": 0,
+      "by_source": {
+        "bluesky": 514,
+        "hn": 74
+      }
+    },
+    {
+      "key": "slop/2026-12-25",
+      "collected": 584,
+      "sampled": 584,
+      "classified": 584,
+      "off_topic": 2,
+      "by_source": {
+        "bluesky": 499,
+        "gdelt": 2,
+        "hn": 83
+      }
+    }
+  ],
+  "off_topic_rate": {
+    "bluesky": {
+      "labeled": 1568,
+      "off_topic": 22,
+      "rate": 0.014
+    },
+    "gdelt": {
+      "labeled": 23,
+      "off_topic": 20,
+      "rate": 0.8696
+    },
+    "hn": {
+      "labeled": 251,
+      "off_topic": 0,
+      "rate": 0.0
+    }
+  },
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-12-03.json",
+    "spikes/2026-12-25.json"
+  ],
+  "mood": {
+    "sample_size": 40,
+    "days": [
+      {
+        "date": "2026-12-03",
+        "sample_size": 40,
+        "total_items": 384,
+        "doom_share": 0.1068,
+        "utopia_share": 0.0599,
+        "doom_utopia_balance": 0.0469
+      },
+      {
+        "date": "2026-12-25",
+        "sample_size": 40,
+        "total_items": 394,
+        "doom_share": 0.0761,
+        "utopia_share": 0.0381,
+        "doom_utopia_balance": 0.0381
+      }
+    ],
+    "queued": [],
+    "requests": 17,
+    "batches_failed": 0,
+    "stopped": null,
+    "kept_previous": []
+  },
+  "launches": {
+    "errors": {},
+    "candidates": 43,
+    "stories": 204,
+    "feed_posts": 2,
+    "triage": {
+      "requests": 3,
+      "failed": 0,
+      "stopped": null
+    },
+    "changed": [
+      "perplexity-faster-sessions-optimization",
+      "tencent-hy4-1-flash-model-release"
+    ],
+    "listed": 90,
+    "analyzed": [
+      "anthropic-expanding-safeguards-on-ai-research (final)",
+      "tencent-hy4-1-flash-model-release (early)",
+      "perplexity-faster-sessions-optimization (early)"
+    ],
+    "analysis_failed": [],
+    "stopped": null,
+    "requests": 7
+  }
+}
