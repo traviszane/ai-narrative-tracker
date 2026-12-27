@@ -1,0 +1,161 @@
+{
+  "run_date": "2026-12-27",
+  "days": [
+    "2026-12-09",
+    "2026-12-26"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-12-27T15:21:07+00:00",
+  "gemini_requests": 75,
+  "request_cap": 200,
+  "daily_cap": 200,
+  "used_today_before_run": 0,
+  "classification": {
+    "batches_ok": 39,
+    "batches_failed": 0,
+    "stopped": null,
+    "errors": []
+  },
+  "sources": {
+    "bluesky": {
+      "status": "ok",
+      "ok_queries": 160,
+      "errors": [],
+      "error_count": 0
+    },
+    "gdelt": {
+      "status": "down",
+      "ok_queries": 5,
+      "errors": [
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429"
+      ],
+      "error_count": 6
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 160,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [
+    {
+      "key": "bubble/2026-12-09",
+      "collected": 397,
+      "sampled": 397,
+      "classified": 397,
+      "off_topic": 8,
+      "by_source": {
+        "bluesky": 321,
+        "gdelt": 1,
+        "hn": 75
+      }
+    },
+    {
+      "key": "bubble/2026-12-26",
+      "collected": 231,
+      "sampled": 231,
+      "classified": 231,
+      "off_topic": 6,
+      "by_source": {
+        "bluesky": 199,
+        "hn": 32
+      }
+    },
+    {
+      "key": "slop/2026-12-09",
+      "collected": 629,
+      "sampled": 629,
+      "classified": 629,
+      "off_topic": 2,
+      "by_source": {
+        "bluesky": 520,
+        "hn": 109
+      }
+    },
+    {
+      "key": "slop/2026-12-26",
+      "collected": 627,
+      "sampled": 627,
+      "classified": 627,
+      "off_topic": 3,
+      "by_source": {
+        "bluesky": 515,
+        "gdelt": 3,
+        "hn": 109
+      }
+    }
+  ],
+  "off_topic_rate": {
+    "bluesky": {
+      "labeled": 1555,
+      "off_topic": 16,
+      "rate": 0.0103
+    },
+    "gdelt": {
+      "labeled": 4,
+      "off_topic": 3,
+      "rate": 0.75
+    },
+    "hn": {
+      "labeled": 325,
+      "off_topic": 0,
+      "rate": 0.0
+    }
+  },
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-12-09.json",
+    "spikes/2026-12-26.json"
+  ],
+  "mood": {
+    "sample_size": 40,
+    "days": [
+      {
+        "date": "2026-12-09",
+        "sample_size": 40,
+        "total_items": 394,
+        "doom_share": 0.0711,
+        "utopia_share": 0.033,
+        "doom_utopia_balance": 0.0381
+      },
+      {
+        "date": "2026-12-26",
+        "sample_size": 40,
+        "total_items": 391,
+        "doom_share": 0.0691,
+        "utopia_share": 0.0512,
+        "doom_utopia_balance": 0.0179
+      }
+    ],
+    "queued": [],
+    "requests": 26,
+    "batches_failed": 0,
+    "stopped": null,
+    "kept_previous": []
+  },
+  "launches": {
+    "errors": {},
+    "candidates": 41,
+    "stories": 184,
+    "feed_posts": 1,
+    "triage": {
+      "requests": 3,
+      "failed": 0,
+      "stopped": null
+    },
+    "changed": [
+      "anthropic-opus-5-6-and-sonnet-5-6-release",
+      "google-dedicated-cryptanalysis-safeguards-for-gemini"
+    ],
+    "listed": 90,
+    "analyzed": [],
+    "analysis_failed": [],
+    "stopped": null,
+    "requests": 3
+  }
+}
