@@ -1,0 +1,164 @@
+{
+  "run_date": "2026-12-28",
+  "days": [
+    "2026-12-13",
+    "2026-12-27"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-12-28T18:39:13+00:00",
+  "gemini_requests": 52,
+  "request_cap": 200,
+  "daily_cap": 200,
+  "used_today_before_run": 0,
+  "classification": {
+    "batches_ok": 6,
+    "batches_failed": 1,
+    "stopped": null,
+    "errors": [
+      "bubble/2026-12-27: rate limited after retries"
+    ]
+  },
+  "sources": {
+    "bluesky": {
+      "status": "down",
+      "ok_queries": 0,
+      "errors": [
+        "bsky.social: HTTP 502 (UpstreamFailure: Upstream service unreachable)",
+        "bsky.social: HTTP 502 (UpstreamFailure: Upstream service unreachable)",
+        "bsky.social: HTTP 502 (UpstreamFailure: Upstream service unreachable)"
+      ],
+      "error_count": 3
+    },
+    "gdelt": {
+      "status": "down",
+      "ok_queries": 11,
+      "errors": [
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429"
+      ],
+      "error_count": 6
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 160,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [
+    {
+      "key": "bubble/2026-12-13",
+      "collected": 22,
+      "sampled": 22,
+      "classified": 22,
+      "off_topic": 1,
+      "by_source": {
+        "gdelt": 1,
+        "hn": 21
+      }
+    },
+    {
+      "key": "bubble/2026-12-27",
+      "collected": 62,
+      "sampled": 62,
+      "classified": 12,
+      "off_topic": 7,
+      "by_source": {
+        "gdelt": 23,
+        "hn": 39
+      }
+    },
+    {
+      "key": "slop/2026-12-13",
+      "collected": 86,
+      "sampled": 86,
+      "classified": 86,
+      "off_topic": 0,
+      "by_source": {
+        "hn": 86
+      }
+    },
+    {
+      "key": "slop/2026-12-27",
+      "collected": 95,
+      "sampled": 95,
+      "classified": 95,
+      "off_topic": 0,
+      "by_source": {
+        "hn": 95
+      }
+    }
+  ],
+  "off_topic_rate": {
+    "gdelt": {
+      "labeled": 13,
+      "off_topic": 8,
+      "rate": 0.6154
+    },
+    "hn": {
+      "labeled": 202,
+      "off_topic": 0,
+      "rate": 0.0
+    }
+  },
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-12-13.json",
+    "spikes/2026-12-27.json"
+  ],
+  "mood": {
+    "sample_size": 40,
+    "days": [
+      {
+        "date": "2026-12-13",
+        "sample_size": 40,
+        "total_items": 192,
+        "doom_share": 0.0417,
+        "utopia_share": 0.0833,
+        "doom_utopia_balance": -0.0417
+      },
+      {
+        "date": "2026-12-27",
+        "sample_size": 40,
+        "total_items": 217,
+        "doom_share": 0.0922,
+        "utopia_share": 0.0645,
+        "doom_utopia_balance": 0.0276
+      }
+    ],
+    "queued": [],
+    "requests": 21,
+    "batches_failed": 0,
+    "stopped": null,
+    "kept_previous": []
+  },
+  "launches": {
+    "errors": {},
+    "candidates": 35,
+    "stories": 180,
+    "feed_posts": 2,
+    "triage": {
+      "requests": 1,
+      "failed": 0,
+      "stopped": null
+    },
+    "changed": [
+      "google-dedicated-cryptanalysis-safeguards-for-gemini"
+    ],
+    "listed": 91,
+    "analyzed": [
+      "anthropic-tokenizer-refusal-response-post (final)",
+      "anthropic-opus-5-6-and-sonnet-5-6-release (final)",
+      "openai-openai-voyager-introduction (final)",
+      "openai-gpt-ada-physics-research-progress (final)",
+      "google-dedicated-cryptanalysis-safeguards-for-gemini (early)",
+      "openai-next-generation-of-game-development (final)"
+    ],
+    "analysis_failed": [],
+    "stopped": null,
+    "requests": 15
+  }
+}

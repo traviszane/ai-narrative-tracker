@@ -1,0 +1,146 @@
+{
+  "module": "bubble",
+  "date": "2026-12-27",
+  "collected": 62,
+  "off_topic": 7,
+  "on_topic": 26,
+  "sampled": 62,
+  "classified": 5,
+  "by_source": {
+    "gdelt": 16,
+    "hn": 39
+  },
+  "off_topic_by_source": {
+    "gdelt": 7
+  },
+  "labels": {
+    "stance": {
+      "skeptic": 0,
+      "booster": 2,
+      "analysis": 3,
+      "joke": 0,
+      "other": 0
+    },
+    "subject": {
+      "valuations": 5,
+      "capex": 0,
+      "jobs": 0,
+      "capabilities": 0,
+      "other": 0
+    },
+    "sentiment": {
+      "positive": 2,
+      "negative": 0,
+      "neutral": 3
+    },
+    "framing": {
+      "doom": 0,
+      "utopia": 0,
+      "economic": 5,
+      "everyday": 0,
+      "regulation_ethics": 0
+    }
+  },
+  "shares": {
+    "stance": {
+      "skeptic": 0.0,
+      "booster": 0.4,
+      "analysis": 0.6,
+      "joke": 0.0,
+      "other": 0.0
+    },
+    "subject": {
+      "valuations": 1.0,
+      "capex": 0.0,
+      "jobs": 0.0,
+      "capabilities": 0.0,
+      "other": 0.0
+    },
+    "sentiment": {
+      "positive": 0.4,
+      "negative": 0.0,
+      "neutral": 0.6
+    },
+    "framing": {
+      "doom": 0.0,
+      "utopia": 0.0,
+      "economic": 1.0,
+      "everyday": 0.0,
+      "regulation_ethics": 0.0
+    }
+  },
+  "estimated": {
+    "stance": {
+      "skeptic": 0,
+      "booster": 10,
+      "analysis": 16,
+      "joke": 0,
+      "other": 0
+    },
+    "subject": {
+      "valuations": 26,
+      "capex": 0,
+      "jobs": 0,
+      "capabilities": 0,
+      "other": 0
+    },
+    "sentiment": {
+      "positive": 10,
+      "negative": 0,
+      "neutral": 16
+    },
+    "framing": {
+      "doom": 0,
+      "utopia": 0,
+      "economic": 26,
+      "everyday": 0,
+      "regulation_ethics": 0
+    }
+  },
+  "sources": {
+    "hn": "ok",
+    "bluesky": "down",
+    "gdelt": "ok"
+  },
+  "matrix": {
+    "rows": "stance",
+    "columns": "subject",
+    "counts": {
+      "skeptic": {
+        "valuations": 0,
+        "capex": 0,
+        "jobs": 0,
+        "capabilities": 0,
+        "other": 0
+      },
+      "booster": {
+        "valuations": 2,
+        "capex": 0,
+        "jobs": 0,
+        "capabilities": 0,
+        "other": 0
+      },
+      "analysis": {
+        "valuations": 3,
+        "capex": 0,
+        "jobs": 0,
+        "capabilities": 0,
+        "other": 0
+      },
+      "joke": {
+        "valuations": 0,
+        "capex": 0,
+        "jobs": 0,
+        "capabilities": 0,
+        "other": 0
+      },
+      "other": {
+        "valuations": 0,
+        "capex": 0,
+        "jobs": 0,
+        "capabilities": 0,
+        "other": 0
+      }
+    }
+  }
+}

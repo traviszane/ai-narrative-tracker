@@ -1,0 +1,3287 @@
+[
+  {
+    "id": "hn:51070290",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51070290",
+    "created": "2026-12-27T04:22:28Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "doom"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51070459",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51070459",
+    "created": "2026-12-27T04:46:00Z",
+    "score": 146,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51070598",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51070598",
+    "created": "2026-12-27T05:09:13Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "doom"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51070884",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51070884",
+    "created": "2026-12-27T05:59:27Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51071042",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51071042",
+    "created": "2026-12-27T06:33:23Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "doom"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51071180",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51071180",
+    "created": "2026-12-27T06:53:15Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51073004",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51073004",
+    "created": "2026-12-27T12:13:47Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51075683",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51075683",
+    "created": "2026-12-27T16:47:59Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51076043",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51076043",
+    "created": "2026-12-27T17:24:32Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "doom"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51078968",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51078968",
+    "created": "2026-12-27T22:34:43Z",
+    "score": 5,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51078974",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51078974",
+    "created": "2026-12-27T22:35:17Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "ai_general",
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51078986",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51078986",
+    "created": "2026-12-27T22:36:29Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51078995",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51078995",
+    "created": "2026-12-27T22:37:43Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51079060",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079060",
+    "created": "2026-12-27T22:45:03Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51079088",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079088",
+    "created": "2026-12-27T22:48:37Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51079122",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079122",
+    "created": "2026-12-27T22:53:00Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51079185",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079185",
+    "created": "2026-12-27T23:00:41Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51079225",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079225",
+    "created": "2026-12-27T23:04:42Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51079279",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079279",
+    "created": "2026-12-27T23:09:53Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51079291",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079291",
+    "created": "2026-12-27T23:11:43Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "utopia"
+    },
+    "topics": [
+      "ai_general",
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51079304",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079304",
+    "created": "2026-12-27T23:13:15Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51079312",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079312",
+    "created": "2026-12-27T23:14:11Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51079372",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079372",
+    "created": "2026-12-27T23:20:55Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51079394",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079394",
+    "created": "2026-12-27T23:23:25Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51079401",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079401",
+    "created": "2026-12-27T23:24:18Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51079453",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079453",
+    "created": "2026-12-27T23:29:33Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "doom"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51079462",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079462",
+    "created": "2026-12-27T23:30:22Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "utopia"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51079490",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079490",
+    "created": "2026-12-27T23:33:43Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51079498",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079498",
+    "created": "2026-12-27T23:35:48Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51079508",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079508",
+    "created": "2026-12-27T23:36:51Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51079524",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079524",
+    "created": "2026-12-27T23:38:16Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "utopia"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51079558",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079558",
+    "created": "2026-12-27T23:43:10Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51079568",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079568",
+    "created": "2026-12-27T23:44:03Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51079589",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079589",
+    "created": "2026-12-27T23:46:22Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51079593",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079593",
+    "created": "2026-12-27T23:46:42Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51079602",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079602",
+    "created": "2026-12-27T23:47:19Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51079626",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079626",
+    "created": "2026-12-27T23:51:14Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51079629",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079629",
+    "created": "2026-12-27T23:51:21Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51079632",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079632",
+    "created": "2026-12-27T23:51:25Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51079682",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079682",
+    "created": "2026-12-27T23:59:09Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "doom"
+    },
+    "topics": [
+      "ai_general"
+    ]
+  },
+  {
+    "id": "hn:51069061",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51069061",
+    "created": "2026-12-27T01:24:38Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "agi"
+    ]
+  },
+  {
+    "id": "hn:51069458",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51069458",
+    "created": "2026-12-27T02:19:24Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "utopia"
+    },
+    "topics": [
+      "agi"
+    ]
+  },
+  {
+    "id": "hn:51069669",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51069669",
+    "created": "2026-12-27T02:48:26Z",
+    "score": 79,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "agi"
+    ]
+  },
+  {
+    "id": "hn:51069722",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51069722",
+    "created": "2026-12-27T02:56:22Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "utopia"
+    },
+    "topics": [
+      "agi"
+    ]
+  },
+  {
+    "id": "hn:51071693",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51071693",
+    "created": "2026-12-27T08:21:20Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "agi"
+    ]
+  },
+  {
+    "id": "hn:51074388",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51074388",
+    "created": "2026-12-27T14:50:26Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "utopia"
+    },
+    "topics": [
+      "agi"
+    ]
+  },
+  {
+    "id": "hn:51074522",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51074522",
+    "created": "2026-12-27T15:00:05Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "agi"
+    ]
+  },
+  {
+    "id": "hn:51075056",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51075056",
+    "created": "2026-12-27T15:51:20Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "doom"
+    },
+    "topics": [
+      "agi"
+    ]
+  },
+  {
+    "id": "hn:51076023",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51076023",
+    "created": "2026-12-27T17:22:29Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "utopia"
+    },
+    "topics": [
+      "agi"
+    ]
+  },
+  {
+    "id": "hn:51076236",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51076236",
+    "created": "2026-12-27T17:44:21Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "utopia"
+    },
+    "topics": [
+      "agi"
+    ]
+  },
+  {
+    "id": "hn:51076574",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51076574",
+    "created": "2026-12-27T18:15:05Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "agi"
+    ]
+  },
+  {
+    "id": "hn:51078520",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51078520",
+    "created": "2026-12-27T21:44:05Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "agi",
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51078602",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51078602",
+    "created": "2026-12-27T21:55:42Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "agi"
+    ]
+  },
+  {
+    "id": "hn:51078732",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51078732",
+    "created": "2026-12-27T22:08:26Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "doom"
+    },
+    "topics": [
+      "agi"
+    ]
+  },
+  {
+    "id": "hn:51079307",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079307",
+    "created": "2026-12-27T23:13:48Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "doom"
+    },
+    "topics": [
+      "agi"
+    ]
+  },
+  {
+    "id": "hn:51069185",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51069185",
+    "created": "2026-12-27T01:39:53Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_startups"
+    ]
+  },
+  {
+    "id": "hn:51071367",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51071367",
+    "created": "2026-12-27T07:21:30Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_startups"
+    ]
+  },
+  {
+    "id": "hn:51071707",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51071707",
+    "created": "2026-12-27T08:23:29Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "utopia"
+    },
+    "topics": [
+      "ai_startups"
+    ]
+  },
+  {
+    "id": "hn:51072648",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51072648",
+    "created": "2026-12-27T11:13:09Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_startups"
+    ]
+  },
+  {
+    "id": "hn:51074321",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51074321",
+    "created": "2026-12-27T14:44:32Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_startups"
+    ]
+  },
+  {
+    "id": "hn:51074551",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51074551",
+    "created": "2026-12-27T15:02:52Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_startups",
+      "google_gemini",
+      "xai_grok"
+    ]
+  },
+  {
+    "id": "hn:51076932",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51076932",
+    "created": "2026-12-27T18:55:14Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_startups",
+      "google_gemini"
+    ]
+  },
+  {
+    "id": "hn:51079370",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079370",
+    "created": "2026-12-27T23:20:48Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_startups"
+    ]
+  },
+  {
+    "id": "hn:51069828",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51069828",
+    "created": "2026-12-27T03:15:42Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "data_centers",
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51072374",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51072374",
+    "created": "2026-12-27T10:22:49Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
+    "id": "hn:51073178",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51073178",
+    "created": "2026-12-27T12:37:37Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
+    "id": "hn:51075875",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51075875",
+    "created": "2026-12-27T17:08:33Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
+    "id": "hn:51075946",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51075946",
+    "created": "2026-12-27T17:15:18Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
+    "id": "hn:51076096",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51076096",
+    "created": "2026-12-27T17:29:31Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
+    "id": "hn:51076374",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51076374",
+    "created": "2026-12-27T17:56:36Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
+    "id": "hn:51076411",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51076411",
+    "created": "2026-12-27T17:59:48Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
+    "id": "hn:51076853",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51076853",
+    "created": "2026-12-27T18:46:04Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
+    "id": "hn:51077089",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51077089",
+    "created": "2026-12-27T19:12:03Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
+    "id": "hn:51077902",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51077902",
+    "created": "2026-12-27T20:33:05Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
+    "id": "hn:51077978",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51077978",
+    "created": "2026-12-27T20:40:07Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
+    "id": "hn:51078247",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51078247",
+    "created": "2026-12-27T21:13:34Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
+    "id": "hn:51078573",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51078573",
+    "created": "2026-12-27T21:50:44Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
+    "id": "hn:51078829",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51078829",
+    "created": "2026-12-27T22:19:04Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
+    "id": "hn:51078860",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51078860",
+    "created": "2026-12-27T22:22:56Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "data_centers"
+    ]
+  },
+  {
+    "id": "hn:51069151",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51069151",
+    "created": "2026-12-27T01:36:15Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51069556",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51069556",
+    "created": "2026-12-27T02:33:53Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51069724",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51069724",
+    "created": "2026-12-27T02:56:36Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51069874",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51069874",
+    "created": "2026-12-27T03:20:18Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "ai_jobs",
+      "meta_ai"
+    ]
+  },
+  {
+    "id": "hn:51070467",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51070467",
+    "created": "2026-12-27T04:46:41Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51071783",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51071783",
+    "created": "2026-12-27T08:36:05Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51071786",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51071786",
+    "created": "2026-12-27T08:36:36Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51072062",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51072062",
+    "created": "2026-12-27T09:23:28Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51072250",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51072250",
+    "created": "2026-12-27T09:59:34Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_jobs",
+      "google_gemini"
+    ]
+  },
+  {
+    "id": "hn:51072271",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51072271",
+    "created": "2026-12-27T10:03:35Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51072301",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51072301",
+    "created": "2026-12-27T10:08:04Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51072338",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51072338",
+    "created": "2026-12-27T10:14:16Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51072354",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51072354",
+    "created": "2026-12-27T10:17:33Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51072423",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51072423",
+    "created": "2026-12-27T10:32:26Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51072571",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51072571",
+    "created": "2026-12-27T10:59:46Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51072665",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51072665",
+    "created": "2026-12-27T11:17:06Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51072703",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51072703",
+    "created": "2026-12-27T11:25:27Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51072827",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51072827",
+    "created": "2026-12-27T11:45:57Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51072846",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51072846",
+    "created": "2026-12-27T11:49:14Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51072936",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51072936",
+    "created": "2026-12-27T12:01:00Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51072944",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51072944",
+    "created": "2026-12-27T12:02:01Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51073620",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51073620",
+    "created": "2026-12-27T13:32:15Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs",
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51074454",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51074454",
+    "created": "2026-12-27T14:55:10Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51074571",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51074571",
+    "created": "2026-12-27T15:04:45Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51075263",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51075263",
+    "created": "2026-12-27T16:09:22Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51075334",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51075334",
+    "created": "2026-12-27T16:15:47Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51075397",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51075397",
+    "created": "2026-12-27T16:21:17Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51075653",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51075653",
+    "created": "2026-12-27T16:44:57Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51076253",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51076253",
+    "created": "2026-12-27T17:45:37Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51076837",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51076837",
+    "created": "2026-12-27T18:44:35Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51076993",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51076993",
+    "created": "2026-12-27T19:03:14Z",
+    "score": 30,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51077177",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51077177",
+    "created": "2026-12-27T19:20:09Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51077845",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51077845",
+    "created": "2026-12-27T20:27:21Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "doom"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51078178",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51078178",
+    "created": "2026-12-27T21:04:43Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51078807",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51078807",
+    "created": "2026-12-27T22:16:42Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51078822",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51078822",
+    "created": "2026-12-27T22:18:06Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51079195",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079195",
+    "created": "2026-12-27T23:01:26Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "ai_jobs",
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51079204",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079204",
+    "created": "2026-12-27T23:02:32Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51079395",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079395",
+    "created": "2026-12-27T23:23:27Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51079429",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079429",
+    "created": "2026-12-27T23:26:59Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "ai_jobs"
+    ]
+  },
+  {
+    "id": "hn:51068446",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51068446",
+    "created": "2026-12-27T00:02:07Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "openai",
+      "meta_ai"
+    ]
+  },
+  {
+    "id": "hn:51069195",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51069195",
+    "created": "2026-12-27T01:40:51Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "everyday"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51070258",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51070258",
+    "created": "2026-12-27T04:16:35Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51070295",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51070295",
+    "created": "2026-12-27T04:22:46Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51070761",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51070761",
+    "created": "2026-12-27T05:39:28Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51070991",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51070991",
+    "created": "2026-12-27T06:22:30Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51071267",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51071267",
+    "created": "2026-12-27T07:05:02Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51071424",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51071424",
+    "created": "2026-12-27T07:32:47Z",
+    "score": 21,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51072614",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51072614",
+    "created": "2026-12-27T11:07:52Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "everyday"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51072806",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51072806",
+    "created": "2026-12-27T11:43:29Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "doom"
+    },
+    "topics": [
+      "openai",
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51072941",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51072941",
+    "created": "2026-12-27T12:01:44Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "doom"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51072974",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51072974",
+    "created": "2026-12-27T12:07:35Z",
+    "score": 26,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "utopia"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51073172",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51073172",
+    "created": "2026-12-27T12:37:11Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51073515",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51073515",
+    "created": "2026-12-27T13:18:40Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51073616",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51073616",
+    "created": "2026-12-27T13:31:23Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "everyday"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51073757",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51073757",
+    "created": "2026-12-27T13:47:20Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51073938",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51073938",
+    "created": "2026-12-27T14:06:37Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51074184",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51074184",
+    "created": "2026-12-27T14:30:37Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51074503",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51074503",
+    "created": "2026-12-27T14:58:32Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "doom"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51074537",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51074537",
+    "created": "2026-12-27T15:01:37Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51075762",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51075762",
+    "created": "2026-12-27T16:56:13Z",
+    "score": 41,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "doom"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51076246",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51076246",
+    "created": "2026-12-27T17:45:08Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "everyday"
+    },
+    "topics": [
+      "openai",
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51076342",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51076342",
+    "created": "2026-12-27T17:53:46Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "utopia"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51076739",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51076739",
+    "created": "2026-12-27T18:31:46Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51076827",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51076827",
+    "created": "2026-12-27T18:43:18Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "everyday"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51076848",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51076848",
+    "created": "2026-12-27T18:45:45Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51077098",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51077098",
+    "created": "2026-12-27T19:12:58Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51077340",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51077340",
+    "created": "2026-12-27T19:37:51Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "openai",
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51077553",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51077553",
+    "created": "2026-12-27T19:58:48Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51077712",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51077712",
+    "created": "2026-12-27T20:14:52Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "everyday"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51077935",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51077935",
+    "created": "2026-12-27T20:36:28Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "openai",
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51078170",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51078170",
+    "created": "2026-12-27T21:03:37Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51078345",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51078345",
+    "created": "2026-12-27T21:22:07Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "doom"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51078392",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51078392",
+    "created": "2026-12-27T21:27:08Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51079348",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079348",
+    "created": "2026-12-27T23:18:36Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51079502",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079502",
+    "created": "2026-12-27T23:36:32Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "openai"
+    ]
+  },
+  {
+    "id": "hn:51068448",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51068448",
+    "created": "2026-12-27T00:02:22Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "everyday"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51069963",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51069963",
+    "created": "2026-12-27T03:30:44Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51070751",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51070751",
+    "created": "2026-12-27T05:38:15Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "everyday"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51071834",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51071834",
+    "created": "2026-12-27T08:43:37Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "utopia"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51073050",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51073050",
+    "created": "2026-12-27T12:20:30Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51073192",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51073192",
+    "created": "2026-12-27T12:39:37Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51073694",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51073694",
+    "created": "2026-12-27T13:40:27Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "doom"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51073969",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51073969",
+    "created": "2026-12-27T14:09:18Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51074205",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51074205",
+    "created": "2026-12-27T14:32:53Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51074222",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51074222",
+    "created": "2026-12-27T14:34:21Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51074640",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51074640",
+    "created": "2026-12-27T15:13:17Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51074726",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51074726",
+    "created": "2026-12-27T15:21:41Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51074946",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51074946",
+    "created": "2026-12-27T15:40:43Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51075121",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51075121",
+    "created": "2026-12-27T15:56:49Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51075176",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51075176",
+    "created": "2026-12-27T16:01:24Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "anthropic",
+      "google_gemini"
+    ]
+  },
+  {
+    "id": "hn:51075414",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51075414",
+    "created": "2026-12-27T16:23:05Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51075417",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51075417",
+    "created": "2026-12-27T16:23:17Z",
+    "score": 0,
+    "off_topic": true,
+    "labels": null,
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51075616",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51075616",
+    "created": "2026-12-27T16:41:53Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51075955",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51075955",
+    "created": "2026-12-27T17:16:23Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51076565",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51076565",
+    "created": "2026-12-27T18:14:27Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51076702",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51076702",
+    "created": "2026-12-27T18:28:05Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51076880",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51076880",
+    "created": "2026-12-27T18:49:22Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "doom"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51077455",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51077455",
+    "created": "2026-12-27T19:48:52Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51077499",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51077499",
+    "created": "2026-12-27T19:53:57Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51077744",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51077744",
+    "created": "2026-12-27T20:18:00Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "doom"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51077996",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51077996",
+    "created": "2026-12-27T20:42:20Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51078146",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51078146",
+    "created": "2026-12-27T21:01:06Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51078320",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51078320",
+    "created": "2026-12-27T21:20:14Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "anthropic",
+      "google_gemini"
+    ]
+  },
+  {
+    "id": "hn:51078493",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51078493",
+    "created": "2026-12-27T21:40:58Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51078741",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51078741",
+    "created": "2026-12-27T22:08:57Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51079321",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079321",
+    "created": "2026-12-27T23:15:11Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51079409",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079409",
+    "created": "2026-12-27T23:25:03Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51079486",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079486",
+    "created": "2026-12-27T23:33:29Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "doom"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51079561",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51079561",
+    "created": "2026-12-27T23:43:24Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "economic"
+    },
+    "topics": [
+      "anthropic"
+    ]
+  },
+  {
+    "id": "hn:51068650",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51068650",
+    "created": "2026-12-27T00:26:18Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "everyday"
+    },
+    "topics": [
+      "google_gemini"
+    ]
+  },
+  {
+    "id": "hn:51068744",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51068744",
+    "created": "2026-12-27T00:39:05Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "google_gemini"
+    ]
+  },
+  {
+    "id": "hn:51069250",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51069250",
+    "created": "2026-12-27T01:50:24Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "doom"
+    },
+    "topics": [
+      "google_gemini"
+    ]
+  },
+  {
+    "id": "hn:51071094",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51071094",
+    "created": "2026-12-27T06:40:27Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "everyday"
+    },
+    "topics": [
+      "google_gemini"
+    ]
+  },
+  {
+    "id": "hn:51072613",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51072613",
+    "created": "2026-12-27T11:07:51Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "everyday"
+    },
+    "topics": [
+      "google_gemini"
+    ]
+  },
+  {
+    "id": "hn:51074359",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51074359",
+    "created": "2026-12-27T14:48:28Z",
+    "score": 18,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "utopia"
+    },
+    "topics": [
+      "google_gemini"
+    ]
+  },
+  {
+    "id": "hn:51074671",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51074671",
+    "created": "2026-12-27T15:17:02Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "google_gemini"
+    ]
+  },
+  {
+    "id": "hn:51074903",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51074903",
+    "created": "2026-12-27T15:36:56Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "google_gemini"
+    ]
+  },
+  {
+    "id": "hn:51075345",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51075345",
+    "created": "2026-12-27T16:16:26Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "google_gemini"
+    ]
+  },
+  {
+    "id": "hn:51075726",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51075726",
+    "created": "2026-12-27T16:52:57Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "google_gemini"
+    ]
+  },
+  {
+    "id": "hn:51075850",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51075850",
+    "created": "2026-12-27T17:06:32Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "google_gemini"
+    ]
+  },
+  {
+    "id": "hn:51076814",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51076814",
+    "created": "2026-12-27T18:41:47Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "utopia"
+    },
+    "topics": [
+      "google_gemini"
+    ]
+  },
+  {
+    "id": "hn:51078286",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51078286",
+    "created": "2026-12-27T21:16:46Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "google_gemini"
+    ]
+  },
+  {
+    "id": "hn:51078293",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51078293",
+    "created": "2026-12-27T21:17:48Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "everyday"
+    },
+    "topics": [
+      "google_gemini"
+    ]
+  },
+  {
+    "id": "hn:51068433",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51068433",
+    "created": "2026-12-27T00:01:02Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "meta_ai"
+    ]
+  },
+  {
+    "id": "hn:51068566",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51068566",
+    "created": "2026-12-27T00:16:00Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "meta_ai"
+    ]
+  },
+  {
+    "id": "hn:51069723",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51069723",
+    "created": "2026-12-27T02:56:23Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "meta_ai"
+    ]
+  },
+  {
+    "id": "hn:51071111",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51071111",
+    "created": "2026-12-27T06:44:49Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "everyday"
+    },
+    "topics": [
+      "meta_ai"
+    ]
+  },
+  {
+    "id": "hn:51072170",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51072170",
+    "created": "2026-12-27T09:44:47Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "meta_ai"
+    ]
+  },
+  {
+    "id": "hn:51072601",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51072601",
+    "created": "2026-12-27T11:04:45Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "meta_ai"
+    ]
+  },
+  {
+    "id": "hn:51073591",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51073591",
+    "created": "2026-12-27T13:28:24Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "meta_ai"
+    ]
+  },
+  {
+    "id": "hn:51074248",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51074248",
+    "created": "2026-12-27T14:36:46Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "meta_ai"
+    ]
+  },
+  {
+    "id": "hn:51074262",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51074262",
+    "created": "2026-12-27T14:38:21Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "positive",
+      "framing": "everyday"
+    },
+    "topics": [
+      "meta_ai"
+    ]
+  },
+  {
+    "id": "hn:51074298",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51074298",
+    "created": "2026-12-27T14:41:48Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "meta_ai"
+    ]
+  },
+  {
+    "id": "hn:51074336",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51074336",
+    "created": "2026-12-27T14:46:07Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "meta_ai"
+    ]
+  },
+  {
+    "id": "hn:51074717",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51074717",
+    "created": "2026-12-27T15:20:37Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "everyday"
+    },
+    "topics": [
+      "meta_ai"
+    ]
+  },
+  {
+    "id": "hn:51072284",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51072284",
+    "created": "2026-12-27T10:05:26Z",
+    "score": 12,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "neutral",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "xai_grok"
+    ]
+  },
+  {
+    "id": "hn:51077146",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51077146",
+    "created": "2026-12-27T19:17:39Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    },
+    "topics": [
+      "xai_grok"
+    ]
+  },
+  {
+    "id": "hn:51077957",
+    "source": "hn",
+    "url": "https://news.ycombinator.com/item?id=51077957",
+    "created": "2026-12-27T20:38:39Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "sentiment": "negative",
+      "framing": "economic"
+    },
+    "topics": [
+      "xai_grok"
+    ]
+  }
+]

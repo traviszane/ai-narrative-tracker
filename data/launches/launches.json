@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T15:21:07+00:00",
+  "updated": "2026-12-28T18:39:13+00:00",
   "launches": {
     "google-dedicated-cryptanalysis-safeguards-for-gemini": {
       "id": "google-dedicated-cryptanalysis-safeguards-for-gemini",
@@ -19,6 +19,15 @@
           "date": "2026-12-27",
           "points": 0,
           "comments": 0
+        },
+        {
+          "id": "hn:51074534",
+          "source": "hn",
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+          "hn_url": "https://news.ycombinator.com/item?id=51074534",
+          "date": "2026-12-27",
+          "points": 182,
+          "comments": 216
         }
       ],
       "official": {
@@ -26,11 +35,61 @@
         "date": "2026-12-27"
       },
       "found": "2026-12-27",
-      "summary": null,
-      "analysis": null,
+      "summary": "Google announced new cryptanalysis safeguards for its Gemini models to prevent them from being used to break widespread cryptographic schemes. The update explicitly prohibits using the models to weaken online security while attempting to preserve access for legitimate cybersecurity defense, education, and research.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-28",
+        "window": [
+          "2026-12-27",
+          "2026-12-27"
+        ],
+        "collected": 357,
+        "sent": 120,
+        "labeled": 98,
+        "off_topic": 22,
+        "by_source": {
+          "bluesky": 37,
+          "hn": 61
+        },
+        "counts": {
+          "positive": 7,
+          "negative": 21,
+          "mixed": 70
+        },
+        "shares": {
+          "positive": 0.0714,
+          "negative": 0.2143,
+          "mixed": 0.7143
+        },
+        "verdict": "Leans negative",
+        "reaction_summary": "Commenters extensively debated the balance between security risks and government overreach, with many questioning whether restricting AI codebreaking capabilities effectively protects privacy or merely delays inevitable technological developments.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
       "date": "2026-12-27",
-      "attention": 0,
-      "listed": false
+      "attention": 182,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=51074534",
+          "points": 182,
+          "comments": 216
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/andresplays.bsky.social/post/3n5ogs3qcy22l",
+          "points": 81
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/plushie.gay/post/3n5o7m43jq22v",
+          "points": 29
+        }
+      ],
+      "page": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
     },
     "tencent-hy4-1-flash-model-release": {
       "id": "tencent-hy4-1-flash-model-release",
@@ -1059,8 +1118,8 @@
           "url": "https://openai.com/index/voyager/",
           "hn_url": "https://news.ycombinator.com/item?id=50990681",
           "date": "2026-12-21",
-          "points": 649,
-          "comments": 422
+          "points": 651,
+          "comments": 300
         }
       ],
       "official": {
@@ -1068,58 +1127,47 @@
         "date": "2026-12-21"
       },
       "found": "2026-12-21",
-      "summary": "OpenAI has announced Voyager, a new program designed to provide select companies and research organizations with early access to emerging frontier AI capabilities. The first model introduced through this initiative is GPT-Ada, which has demonstrated advanced performance on complex technical tasks such as custom silicon chip design and software engineering. The program uses iterative deployments with partners to refine models before making them more broadly available.",
+      "summary": "OpenAI announced Voyager, a partnership program giving select companies and research organizations access to emerging artificial intelligence capabilities. The first model available through this program is GPT-Ada, which has demonstrated advanced performance on complex software, chip design, and engineering tasks.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-22",
+        "status": "final",
+        "analyzed": "2026-12-28",
         "window": [
           "2026-12-21",
-          "2026-12-21"
+          "2026-12-27"
         ],
-        "collected": 436,
+        "collected": 459,
         "sent": 120,
-        "labeled": 108,
-        "off_topic": 12,
+        "labeled": 72,
+        "off_topic": 48,
         "by_source": {
-          "bluesky": 26,
-          "hn": 82
+          "hn": 72
         },
         "counts": {
-          "positive": 20,
-          "negative": 42,
-          "mixed": 46
+          "positive": 4,
+          "negative": 35,
+          "mixed": 33
         },
         "shares": {
-          "positive": 0.1852,
-          "negative": 0.3889,
-          "mixed": 0.4259
+          "positive": 0.0556,
+          "negative": 0.4861,
+          "mixed": 0.4583
         },
         "verdict": "Leans negative",
-        "reaction_summary": "Commenters expressed significant concern over the restricted, invite-only nature of the new models, debating whether limiting advanced AI to corporate partners creates unfair societal inequality or mirrors standard historical resource gating. Others focused on the impressive technical achievements demonstrated in chip design and automation, while discussing the broader implications for the future of tech startups and labor.",
+        "reaction_summary": "Commenters expressed widespread frustration and anxiety over the restricted availability of advanced artificial intelligence models, comparing the tiered access system to corporate gatekeeping and expressing concern about a widening gap between large corporations and everyday consumers.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-21",
-      "attention": 649,
+      "attention": 651,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50990681",
-          "points": 633,
+          "points": 651,
           "comments": 300
-        },
-        {
-          "source": "bluesky",
-          "url": "https://bsky.app/profile/eleanor.lockhart.contact/post/3n57jgvcbz2ag",
-          "points": 14
-        },
-        {
-          "source": "bluesky",
-          "url": "https://bsky.app/profile/esqueer.net/post/3n574vglevk2r",
-          "points": 7
         }
       ],
       "page": "https://openai.com/index/voyager"
@@ -1150,7 +1198,7 @@
           "hn_url": "https://news.ycombinator.com/item?id=50990964",
           "date": "2026-12-21",
           "points": 58,
-          "comments": 99
+          "comments": 101
         }
       ],
       "official": {
@@ -1158,34 +1206,34 @@
         "date": "2026-12-21"
       },
       "found": "2026-12-21",
-      "summary": "OpenAI announced its new Voyager program and GPT-Ada model, designed to help game developers test ideas faster and build fully editable 3D worlds. The technology was used to recreate an animated film's world into a playable game and to prototype an original game in Unreal Engine within two weeks. For creators, this aims to streamline technical workflows and enable faster prototyping across disciplines.",
+      "summary": "OpenAI announced its Voyager program and GPT-Ada model to assist with game development by generating 3D worlds, characters, and assets. The tools aim to help developers prototype faster and manage technical workloads. OpenAI collaborated with studios to build playable examples using the new capabilities.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-22",
+        "status": "final",
+        "analyzed": "2026-12-28",
         "window": [
           "2026-12-21",
-          "2026-12-21"
+          "2026-12-27"
         ],
-        "collected": 160,
+        "collected": 241,
         "sent": 120,
-        "labeled": 117,
-        "off_topic": 3,
+        "labeled": 56,
+        "off_topic": 64,
         "by_source": {
-          "bluesky": 63,
-          "hn": 54
+          "bluesky": 21,
+          "hn": 35
         },
         "counts": {
-          "positive": 5,
-          "negative": 44,
-          "mixed": 68
+          "positive": 4,
+          "negative": 19,
+          "mixed": 33
         },
         "shares": {
-          "positive": 0.0427,
-          "negative": 0.3761,
-          "mixed": 0.5812
+          "positive": 0.0714,
+          "negative": 0.3393,
+          "mixed": 0.5893
         },
         "verdict": "Leans negative",
-        "reaction_summary": "Commenters expressed widespread concern over the impact of automated generation on human artistry, originality, and developer careers, with many worrying about a flood of low-quality clones. Others debated whether players ultimately care about production methods as long as a title remains entertaining.",
+        "reaction_summary": "Commenters were heavily divided over the use of generative AI in creative fields. Some expressed excitement over the technological milestone and faster prototyping potential, while others criticized the output quality, argued against replacing human artistry, and worried about industry trends.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
@@ -1198,18 +1246,18 @@
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50990964",
-          "points": 55,
-          "comments": 95
+          "points": 58,
+          "comments": 101
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/michelchartrand.bsky.social/post/3n55hfzgm7c2a",
-          "points": 59
+          "url": "https://bsky.app/profile/anthonybecker.bsky.social/post/3n5obm2zm522d",
+          "points": 9
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/mrtalida.bsky.social/post/3n55tdlw2f223",
-          "points": 54
+          "url": "https://bsky.app/profile/mara.x0f.nl/post/3n5lx6km7ac23",
+          "points": 9
         }
       ],
       "page": "https://openai.com/index/next-generation-game-development"
@@ -1238,8 +1286,8 @@
           "url": "https://openai.com/index/gpt-ada-physics/",
           "hn_url": "https://news.ycombinator.com/item?id=50990663",
           "date": "2026-12-21",
-          "points": 362,
-          "comments": 170
+          "points": 364,
+          "comments": 166
         }
       ],
       "official": {
@@ -1247,58 +1295,58 @@
         "date": "2026-12-21"
       },
       "found": "2026-12-21",
-      "summary": null,
+      "summary": "OpenAI announced GPT-Ada, the first model available through its Voyager partner program, which was used by physicists in two new preprints to make progress on complex theoretical problems. One study developed a simpler model of an accelerating universe within M-theory by calculating quantum fluctuations, while the other constructed a method to simulate fundamental particles of the Standard Model over time without unwanted distortions. These advancements help researchers study cosmic expansion and particle interactions with greater precision.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-22",
+        "status": "final",
+        "analyzed": "2026-12-28",
         "window": [
           "2026-12-21",
-          "2026-12-21"
+          "2026-12-27"
         ],
-        "collected": 310,
+        "collected": 321,
         "sent": 120,
-        "labeled": 120,
-        "off_topic": 0,
+        "labeled": 119,
+        "off_topic": 1,
         "by_source": {
-          "bluesky": 63,
-          "hn": 57
+          "bluesky": 53,
+          "hn": 66
         },
         "counts": {
-          "positive": 36,
-          "negative": 15,
-          "mixed": 69
+          "positive": 24,
+          "negative": 20,
+          "mixed": 75
         },
         "shares": {
-          "positive": 0.3,
-          "negative": 0.125,
-          "mixed": 0.575
+          "positive": 0.2017,
+          "negative": 0.1681,
+          "mixed": 0.6303
         },
-        "verdict": "Leans positive",
-        "reaction_summary": "Commenters focused heavily on the exclusive, partner-only release of the new model, expressing frustration over restricted access and the concentration of advanced technology. Others discussed the technical implications of the physics preprints and the broader performance capabilities of the system.",
+        "verdict": "No clear lean",
+        "reaction_summary": "Commenters focused primarily on the exclusive, invitation-only nature of the release rather than the scientific applications, expressing frustration over limited access and corporate strategy. Others debated the merits of the underlying theoretical physics research.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-21",
-      "attention": 362,
+      "attention": 364,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50990663",
-          "points": 358,
-          "comments": 165
+          "points": 364,
+          "comments": 166
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/timkellogg.me/post/3n57pz3cycd2x",
-          "points": 150
+          "url": "https://bsky.app/profile/axylusion.bsky.social/post/3n5eouajzkc23",
+          "points": 7
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/timkellogg.me/post/3n56qknvsit2x",
-          "points": 53
+          "url": "https://bsky.app/profile/gymbrowan.bsky.social/post/3n5e4xwd6bs2b",
+          "points": 6
         }
       ],
       "page": "https://openai.com/index/gpt-ada-physics"
@@ -1378,8 +1426,8 @@
           "url": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1",
           "hn_url": "https://news.ycombinator.com/item?id=50999227",
           "date": "2026-12-21",
-          "points": 2901,
-          "comments": 804
+          "points": 2929,
+          "comments": 300
         }
       ],
       "official": {
@@ -1387,43 +1435,47 @@
         "date": "2026-12-21"
       },
       "found": "2026-12-22",
-      "summary": "Anthropic updated its safety guardrails to restrict certain types of technical requests. Users reported that the model now refuses to write basic data processing components like tokenizers.",
+      "summary": "Anthropic introduced new refusal guardrails that prevent Claude models from assisting with tokenizer creation and related machine learning research tasks. Users attempting to generate custom tokenizers or explore foundational model architecture encountered unexpected blocks and restrictions.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-22",
+        "status": "final",
+        "analyzed": "2026-12-28",
         "window": [
           "2026-12-21",
-          "2026-12-21"
+          "2026-12-27"
         ],
-        "collected": 17,
-        "sent": 17,
-        "labeled": 12,
-        "off_topic": 5,
+        "collected": 382,
+        "sent": 120,
+        "labeled": 118,
+        "off_topic": 2,
         "by_source": {
-          "bluesky": 2,
-          "hn": 10
+          "bluesky": 17,
+          "hn": 101
         },
         "counts": {
-          "positive": 0,
-          "negative": 9,
-          "mixed": 3
+          "positive": 7,
+          "negative": 63,
+          "mixed": 48
         },
-        "shares": null,
-        "verdict": null,
-        "reaction_summary": null,
+        "shares": {
+          "positive": 0.0593,
+          "negative": 0.5339,
+          "mixed": 0.4068
+        },
+        "verdict": "Leans negative",
+        "reaction_summary": "Users expressed widespread frustration and anger over heavy-handed safety filters blocking basic programming tasks, with many canceling subscriptions and questioning the long-term viability of relying on closed models.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-21",
-      "attention": 2901,
+      "attention": 2929,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50999227",
-          "points": 2549,
+          "points": 2929,
           "comments": 300
         }
       ],
@@ -1447,8 +1499,8 @@
           "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
           "hn_url": "https://news.ycombinator.com/item?id=50995718",
           "date": "2026-12-21",
-          "points": 1291,
-          "comments": 1395
+          "points": 1294,
+          "comments": 300
         },
         {
           "id": "hn:50995436",
@@ -1465,8 +1517,8 @@
           "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
           "hn_url": "https://news.ycombinator.com/item?id=51022703",
           "date": "2026-12-23",
-          "points": 601,
-          "comments": 189
+          "points": 605,
+          "comments": 190
         },
         {
           "id": "hn:51056347",
@@ -1483,64 +1535,70 @@
         "date": "2026-12-21"
       },
       "found": "2026-12-22",
-      "summary": "Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6, two improved models featuring enhanced capabilities for coding, analysis, and design, along with new 3D modeling support. The company kept API pricing unchanged, made Sonnet 5.6 the new default on the Free plan, and implemented strict safety safeguards restricting certain high-risk research areas like AI pretraining and cryptography.",
+      "summary": "Anthropic announced the release of Claude Opus 5.6 and Claude Sonnet 5.6, offering improved intelligence, coding, analysis, and visual reasoning capabilities at the same token price. Sonnet 5.6 has also been made the new default model on the free plan, and both models include new safeguards and higher holiday usage limits.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-22",
+        "status": "final",
+        "analyzed": "2026-12-28",
         "window": [
           "2026-12-21",
-          "2026-12-21"
+          "2026-12-27"
         ],
-        "collected": 505,
+        "collected": 990,
         "sent": 120,
         "labeled": 120,
         "off_topic": 0,
         "by_source": {
-          "bluesky": 52,
-          "hn": 68
+          "bluesky": 55,
+          "hn": 65
         },
         "counts": {
-          "positive": 30,
-          "negative": 46,
-          "mixed": 44
+          "positive": 19,
+          "negative": 48,
+          "mixed": 53
         },
         "shares": {
-          "positive": 0.25,
-          "negative": 0.3833,
-          "mixed": 0.3667
+          "positive": 0.1583,
+          "negative": 0.4,
+          "mixed": 0.4417
         },
-        "verdict": "No clear lean",
-        "reaction_summary": "Public reaction was heavily focused on Anthropic's new safety safeguards and restrictions, with many users expressing frustration over false positives and limitations on technical tasks. While some praised the models' performance improvements in coding and visual tasks, others voiced strong dissatisfaction and considered switching to competing services.",
+        "verdict": "Leans negative",
+        "reaction_summary": "Users expressed significant frustration over new restrictions and strict safety guardrails that block legitimate research tasks, alongside major complaints regarding the removal of guaranteed JSON schema outputs and continued billing for failed responses.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-21",
-      "attention": 2160,
+      "attention": 2167,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50995718",
-          "points": 1253,
+          "points": 1294,
           "comments": 300
         },
         {
           "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=51022703",
+          "points": 605,
+          "comments": 190
+        },
+        {
+          "source": "hn",
           "url": "https://news.ycombinator.com/item?id=50995436",
-          "points": 176,
+          "points": 177,
           "comments": 1
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/timkellogg.me/post/3n57f3a3kdd2x",
-          "points": 70
+          "url": "https://bsky.app/profile/simonwillison.net/post/3n57q5663m22m",
+          "points": 89
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/anthropicai.xmirror.bot/post/3n57cg24qd423",
-          "points": 57
+          "url": "https://bsky.app/profile/puppy.dizzywolf.house/post/3n5mh5wvzzc24",
+          "points": 13
         }
       ],
       "page": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"

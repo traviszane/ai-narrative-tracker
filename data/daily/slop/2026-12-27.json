@@ -1,0 +1,87 @@
+{
+  "module": "slop",
+  "date": "2026-12-27",
+  "collected": 95,
+  "off_topic": 0,
+  "on_topic": 95,
+  "sampled": 95,
+  "classified": 95,
+  "by_source": {
+    "hn": 95
+  },
+  "off_topic_by_source": {},
+  "labels": {
+    "where": {
+      "search": 1,
+      "feeds": 5,
+      "marketing": 11,
+      "books_and_art": 24,
+      "code": 35,
+      "customer_support": 0,
+      "other": 19
+    },
+    "sentiment": {
+      "positive": 10,
+      "negative": 49,
+      "neutral": 36
+    },
+    "framing": {
+      "doom": 1,
+      "utopia": 2,
+      "economic": 20,
+      "everyday": 64,
+      "regulation_ethics": 8
+    }
+  },
+  "shares": {
+    "where": {
+      "search": 0.0105,
+      "feeds": 0.0526,
+      "marketing": 0.1158,
+      "books_and_art": 0.2526,
+      "code": 0.3684,
+      "customer_support": 0.0,
+      "other": 0.2
+    },
+    "sentiment": {
+      "positive": 0.1053,
+      "negative": 0.5158,
+      "neutral": 0.3789
+    },
+    "framing": {
+      "doom": 0.0105,
+      "utopia": 0.0211,
+      "economic": 0.2105,
+      "everyday": 0.6737,
+      "regulation_ethics": 0.0842
+    }
+  },
+  "estimated": {
+    "where": {
+      "search": 1,
+      "feeds": 5,
+      "marketing": 11,
+      "books_and_art": 24,
+      "code": 35,
+      "customer_support": 0,
+      "other": 19
+    },
+    "sentiment": {
+      "positive": 10,
+      "negative": 49,
+      "neutral": 36
+    },
+    "framing": {
+      "doom": 1,
+      "utopia": 2,
+      "economic": 20,
+      "everyday": 64,
+      "regulation_ethics": 8
+    }
+  },
+  "sources": {
+    "hn": "ok",
+    "bluesky": "down",
+    "gdelt": "error"
+  }
+}
