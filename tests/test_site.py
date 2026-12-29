@@ -345,3 +345,10 @@ def test_charts_of_differences_and_of_before_and_after():
     assert [charts.points(v) for v in (0.027, -0.023, 0.0004, -0.0004, None)] == ["+2.7", "−2.3", "0", "0", "–"]
     moved = charts.moved([("Grok", 0.36, 0.04), ("OpenAI", 0.02, 0.03)], label="x", names=("Before", "After"), ref=0.05, ref_name="Allowed")
     assert "Show the data" in moved and "36.0%" in moved and "Allowed" in moved and moved.count("<circle") == 8
+
+
+def test_lists_render_as_lists(live):
+    """Markdown needs a blank line before a list; without one it becomes a run-on paragraph with hyphens."""
+    for page in live.rglob("*.html"):
+        for text in re.findall(r"<p[^>]*>((?:(?!</p>).)*)</p>", page.read_text(), flags=re.S):
+            assert not re.search(r"\n\s*(?:- |\d+\. )", text), f"{page.relative_to(live)}: {text[:80]}"

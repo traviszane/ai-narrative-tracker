@@ -142,6 +142,7 @@ generic word like "overvalued" on its own. "AGI" is not sent to GDELT, because i
 means adjusted gross income.
 
 **Bubble Meter** ([`bubble.toml`](../modules/bubble.toml))
+
 - Keywords: "AI bubble", "AI winter", "AGI", "AI hype", "AI valuations", "AI capex", "AI stocks"
 - Context keywords: "overvalued", "bubble", "hype", "dot-com"
 - GDELT phrases: "AI bubble", "artificial intelligence bubble", "AI winter", "AI hype",
@@ -150,6 +151,7 @@ means adjusted gross income.
   capex, jobs, capabilities, other)
 
 **Slop Index** ([`slop.toml`](../modules/slop.toml))
+
 - Keywords: "AI slop", "AI-generated", "AI generated", "slopified", "LLM slop"
 - Context keyword: "slop"
 - GDELT phrases: "AI slop", "AI-generated content", "AI generated content", "LLM slop"
@@ -164,6 +166,7 @@ optional in the reply. If the model leaves one out, we use a neutral default (se
 **Launches** (see [Launches](#launches) below)
 
 **AI Mood Index** ([`mood.toml`](../modules/mood.toml))
+
 - Measures the mood and framing of AI talk across ten topics: AI in general, AGI, AI startups,
   data centers, AI and jobs, OpenAI, Anthropic, Google / Gemini, Meta AI, and xAI / Grok.
 - Each topic has its own keywords. Ambiguous names only count with a disambiguating term:
@@ -241,6 +244,7 @@ labeled on-topic items in the period being shown (`[reports] min_labeled_items` 
    of requests used.
 
 Each daily file reports:
+
 - `collected`: posts that matched the keywords;
 - `off_topic`: posts the model marked as not about AI;
 - `on_topic`: collected minus off-topic. Posts not labeled because of the request cap are
