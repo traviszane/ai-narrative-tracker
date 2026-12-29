@@ -131,6 +131,41 @@ def test_rule_launch_final_read_this_week(cfg):
     assert A.find(load_config(), END) == []
 
 
+def launch_and_change(cfg):
+    write_series(cfg, "bubble", [0.5, 0.56])                                 # 6 points: size 1.2
+    rec = {"id": "x-model", "company": "ExampleAI", "name": "Example-9", "date": "2026-12-01", "listed": True, "attention": 2000,
+           "analysis": {"status": "final", "analyzed": "2026-12-08", "labeled": 80, "verdict": "Leans positive",
+                        "counts": {"positive": 50, "negative": 10, "mixed": 20}, "shares": {"positive": 0.625}}}
+    folder = cfg / "data" / "launches"
+    folder.mkdir(parents=True)
+    (folder / "launches.json").write_text(json.dumps({"launches": {"x-model": rec}}))
+
+
+def test_changes_in_the_talk_come_before_launches(cfg, scripted):
+    launch_and_change(cfg)
+    found = A.find(load_config(), END)
+    assert found[0].rule == "launch"                                         # the bigger of the two
+    assert [f.rule for f in A.top(found, 3)] == ["change", "launch"]
+    assert A.weekly(load_config(), FRIDAY, publish=True)["findings"][0]["id"].startswith("bubble:")
+
+
+def test_a_launch_alone_gets_a_headline_about_the_reaction(cfg, scripted):
+    launch_and_change(cfg)
+    write_series(cfg, "bubble", [0.5, 0.5])
+    A.run(load_config(), FRIDAY)
+    text = (cfg / "briefings" / "2026-12-11.md").read_text()
+    title = text.splitlines()[0]
+    assert title.startswith("# Reaction to ") and title.endswith("50 positive posts, 10 negative") and "Example-9" in title
+
+
+def test_a_scaled_up_count_says_about(cfg):
+    write_spike(cfg, "2026-12-07", 40)
+    path = cfg / "data" / "spikes" / "2026-12-07.json"
+    path.write_text(path.read_text().replace('"count": 40', '"count": 40, "estimated": true'))
+    [f] = A.find(load_config(), END)
+    assert f.facts["count"] == "about 40"
+
+
 def test_rule_spike_needs_3_sd_and_30_items(cfg):
     write_spike(cfg, "2026-12-07", 40)               # z = 11.7
     write_spike(cfg, "2026-12-08", 25, label="booster")   # under 30
@@ -403,10 +438,41 @@ def test_takedown_workflow_is_owner_only_and_rebuilds_the_site():
     assert "workflow_dispatch" in wf and "python -m tracker.takedown" in wf
     assert "${{ github.event.issue.body }}" not in wf.split("run:", 1)[1]  # body only via env
     assert "takedown]" in (REPO / ".github" / "workflows" / "pages.yml").read_text()
-    daily = (REPO / ".github" / "workflows" / "daily.yml").read_text()
-    assert "tracker.autobrief" in daily and "git add data/ briefings/" in daily and "issues: write" in daily
+
+
+def workflow(name):
+    """(the whole file, {step name: its text}) of a GitHub Actions workflow."""
+    text = (REPO / ".github" / "workflows" / f"{name}.yml").read_text()
+    return text, dict(s.split("\n", 1) for s in text.split("      - name: ")[1:])
+
+
+def test_nightly_job_saves_the_data_and_ends():
+    text, steps = workflow("daily")
+    assert list(steps) == ["Run the pipeline", "Upload raw text", "Automatic briefing", "Commit new data", "Notify the owner",
+                           "Close week-old notification issues"]       # the site updates once this job ends: nothing slow after the data
+    assert all("continue-on-error: true" in steps[s] for s in list(steps)[2:3] + list(steps)[4:])
+    assert "tracker.autobrief" in steps["Automatic briefing"] and "issues: write" in text
+    script = REPO / ".github" / "commit-data.sh"
+    assert script.name in steps["Commit new data"] and script.stat().st_mode & 0o100
+    assert "git add data/ briefings/" in script.read_text() and "git pull --rebase && git push" in script.read_text()
+    assert "--no-verify" in script.read_text()
+
+
+def test_upkeep_runs_after_the_nightly_job_and_never_beside_it():
+    text, steps = workflow("upkeep")
+    daily, pages = workflow("daily")[0], workflow("pages")[0]
+    assert "workflows: [daily]" in text and "workflows: [daily, upkeep, takedown]" in pages
+    group = re.compile(r"concurrency:\n  group: (\w+)\n  cancel-in-progress: false")
+    assert group.search(text).group(1) == group.search(daily).group(1)          # never two processes calling Gemini
+    assert list(steps) == ["Label past posts again under a clearer definition", "Repeat the checks that are a month old", "Commit the results"]
+    assert "tracker.relabel" in text and "tracker.checks --due" in text and "commit-data.sh" in steps["Commit the results"]
+    job = text.split("jobs:")[1].split("steps:")[0]
+    assert "continue-on-error: true" in job                                     # a red run would email the owner
+    limits = [int(n) for n in re.findall(r"timeout-minutes: (\d+)", text)]
+    assert limits[0] > sum(limits[1:])
 
 
 def test_shipped_config_publishes_with_the_spec_thresholds():
     s = A.settings(load_config(REPO / "config.toml"))
-    assert s["auto_publish"] is True  # turned on by the owner, 2026-12-08 and s["share_change_pp"] == 5.0 and s["notes_per_week"] == 3
+    assert s["auto_publish"] is True                              # turned on by the owner, 2026-12-08
+    assert s["share_change_pp"] == 5.0 and s["notes_per_week"] == 3

@@ -62,22 +62,7 @@ jobs:
           TRACKER_PROVIDER: ${{ secrets.GEMINI_API_KEY != '' && 'gemini' || 'fake' }}
         run: .venv/bin/python -m tracker.autobrief --notify-file notify.json
       - name: Commit new data
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ briefings/
-          if git diff --cached --quiet; then
-            echo "No new data."
-            exit 0
-          fi
-          # Bot data commits skip the pre-commit test hook (--no-verify): code is tested on every push;
-          # a test that trips on new data must never cost a night's data.
-          git commit --no-verify -m "daily: $(date -u +%Y-%m-%d)"
-          for attempt in 1 2 3; do
-            git pull --rebase && git push && exit 0
-            sleep 10
-          done
-          exit 1
+        run: .github/commit-data.sh "daily: $(date -u +%Y-%m-%d)"
       # Only after the push succeeded, so every link in the issue works.
       - name: Notify the owner
         continue-on-error: true

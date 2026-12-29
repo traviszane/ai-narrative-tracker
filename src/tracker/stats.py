@@ -1,15 +1,18 @@
 """Margins of error and difference tests for shares of labeled posts.
 
-Posts from the same day are not independent: one news story can move a whole day. So the unit of
-evidence is the day. A share's variance is the day-clustered variance of a ratio, never smaller
-than the plain sampling variance of that many posts, and intervals use Student's t with
-(days - 1) degrees of freedom. `site/static/claims.js` ports this file for the browser;
-tests/test_claims.py checks that both give the same answers.
+Posts are not independent evidence in two ways. One news story can move a whole day, and one account
+can post the same kind of thing day after day. So errors are clustered both ways (Cameron, Gelbach
+and Miller, 2011): the day-clustered variance of a ratio, never smaller than the plain sampling
+variance of that many posts, plus what accounts add by leaning the same way on different days
+(`account_se`). Intervals use Student's t with (days - 1) degrees of freedom. How often these margins
+raise a false alarm is measured in checks/alarms.py. `site/static/claims.js` ports this file for the
+browser; tests/test_claims.py checks that both give the same answers.
 """
 
 from __future__ import annotations
 
 import math
+from collections.abc import Iterable
 from dataclasses import dataclass
 
 MIN_DAYS = 4      # fewer days than this: no interval, so no verdict
@@ -32,8 +35,23 @@ class Estimate:
         return t_two_sided(self.value / self.se, self.df) if self.se else 1.0
 
 
-def share(rows: list[tuple[int, int]]) -> Estimate | None:
-    """rows: (hits, labeled posts) per day."""
+def account_se(cells: Iterable[tuple[object, float, int]], value: float, posts: int | None = None) -> float:
+    """The part of a share's standard error that comes from accounts posting on several days.
+    cells: (account, hits, posts), one per account and day. Accounts seen on one day add nothing, so
+    they may be left out if `posts` gives the number of posts from everyone. An account whose posts lean one way every
+    day is one voice, not many; the products of its deviations on different days say how much of
+    that there is. Zero when nobody posts twice, or when repeat posters don't lean."""
+    by: dict[object, list[float]] = {}
+    total = 0
+    for account, x, n in cells:
+        by.setdefault(account, []).append(x - value * n)
+        total += n
+    shared = sum(sum(e) ** 2 - sum(v * v for v in e) for e in by.values() if len(e) > 1)
+    return math.sqrt(shared) / (posts or total) if shared > 0 else 0.0
+
+
+def share(rows: list[tuple[int, int]], accounts: float = 0.0) -> Estimate | None:
+    """rows: (hits, labeled posts) per day. accounts: account_se() for the same posts."""
     rows = [(x, n) for x, n in rows if n]
     k, total = len(rows), sum(n for _, n in rows)
     if k < MIN_DAYS:
@@ -42,7 +60,7 @@ def share(rows: list[tuple[int, int]]) -> Estimate | None:
     p = hits / total
     cluster = k / (k - 1) * sum((x - p * n) ** 2 for x, n in rows) / total ** 2
     q = (hits + 2) / (total + 4)          # keeps a 0% or 100% share from claiming no error at all
-    return Estimate(p, math.sqrt(max(cluster, q * (1 - q) / total)), k - 1, total, k)
+    return Estimate(p, math.sqrt(max(cluster, q * (1 - q) / total) + accounts ** 2), k - 1, total, k)
 
 
 def difference(a: Estimate | None, b: Estimate | None) -> Estimate | None:
@@ -54,8 +72,9 @@ def difference(a: Estimate | None, b: Estimate | None) -> Estimate | None:
     return Estimate(a.value - b.value, math.sqrt(va + vb), df, a.n + b.n, min(a.days, b.days))
 
 
-def paired(rows: list[tuple[int, int, int]]) -> Estimate | None:
-    """Share x minus share y among the same posts. rows: (x hits, y hits, labeled posts) per day."""
+def paired(rows: list[tuple[int, int, int]], accounts: float = 0.0) -> Estimate | None:
+    """Share x minus share y among the same posts. rows: (x hits, y hits, labeled posts) per day.
+    accounts: account_se() with x - y as the hits."""
     rows = [r for r in rows if r[2]]
     k, total = len(rows), sum(r[2] for r in rows)
     if k < MIN_DAYS:
@@ -64,7 +83,7 @@ def paired(rows: list[tuple[int, int, int]]) -> Estimate | None:
     d = (x - y) / total
     cluster = k / (k - 1) * sum((a - b - d * n) ** 2 for a, b, n in rows) / total ** 2
     px, py = (x + 1) / (total + 2), (y + 1) / (total + 2)
-    return Estimate(d, math.sqrt(max(cluster, (px + py - (px - py) ** 2) / total)), k - 1, total, k)
+    return Estimate(d, math.sqrt(max(cluster, (px + py - (px - py) ** 2) / total) + accounts ** 2), k - 1, total, k)
 
 
 def discoveries(pvalues: dict[str, float], q: float) -> set[str]:

@@ -1,0 +1,294 @@
+{
+  "check": "repeat",
+  "ran_on": "2026-12-29",
+  "model": "gemini-3.5-flash-lite",
+  "modules": {
+    "mood": {
+      "prompt": "classify_mood",
+      "posts": 150,
+      "labeled": 150,
+      "off_topic_now": 1,
+      "fields": {
+        "sentiment": {
+          "n": 149,
+          "agree": 0.8591,
+          "kappa": 0.769,
+          "table": {
+            "negative": {
+              "negative": 53,
+              "neutral": 7,
+              "positive": 2
+            },
+            "neutral": {
+              "negative": 6,
+              "neutral": 58,
+              "positive": 3
+            },
+            "positive": {
+              "neutral": 3,
+              "positive": 17
+            }
+          }
+        },
+        "framing": {
+          "n": 149,
+          "agree": 0.8255,
+          "kappa": 0.754,
+          "table": {
+            "doom": {
+              "doom": 9,
+              "economic": 1,
+              "regulation_ethics": 3
+            },
+            "economic": {
+              "economic": 35,
+              "everyday": 2,
+              "regulation_ethics": 2
+            },
+            "everyday": {
+              "doom": 1,
+              "economic": 5,
+              "everyday": 51,
+              "regulation_ethics": 2,
+              "utopia": 2
+            },
+            "regulation_ethics": {
+              "economic": 1,
+              "everyday": 4,
+              "regulation_ethics": 27
+            },
+            "utopia": {
+              "doom": 2,
+              "everyday": 1,
+              "utopia": 1
+            }
+          }
+        }
+      }
+    },
+    "bubble": {
+      "prompt": "classify_bubble",
+      "posts": 150,
+      "labeled": 150,
+      "off_topic_now": 1,
+      "fields": {
+        "stance": {
+          "n": 149,
+          "agree": 0.8792,
+          "kappa": 0.751,
+          "table": {
+            "analysis": {
+              "analysis": 20,
+              "joke": 1,
+              "skeptic": 3
+            },
+            "booster": {
+              "analysis": 1,
+              "booster": 10,
+              "skeptic": 2
+            },
+            "joke": {
+              "joke": 4,
+              "skeptic": 3
+            },
+            "other": {
+              "other": 2
+            },
+            "skeptic": {
+              "analysis": 5,
+              "booster": 2,
+              "joke": 1,
+              "skeptic": 95
+            }
+          }
+        },
+        "subject": {
+          "n": 149,
+          "agree": 0.8389,
+          "kappa": 0.749,
+          "table": {
+            "capabilities": {
+              "capabilities": 49,
+              "capex": 1,
+              "valuations": 8
+            },
+            "capex": {
+              "capabilities": 1,
+              "capex": 16
+            },
+            "jobs": {
+              "jobs": 1,
+              "other": 1
+            },
+            "other": {
+              "capabilities": 2,
+              "other": 2,
+              "valuations": 2
+            },
+            "valuations": {
+              "capabilities": 2,
+              "capex": 4,
+              "jobs": 1,
+              "other": 2,
+              "valuations": 57
+            }
+          }
+        },
+        "sentiment": {
+          "n": 149,
+          "agree": 0.8658,
+          "kappa": 0.725,
+          "table": {
+            "negative": {
+              "negative": 92,
+              "neutral": 5
+            },
+            "neutral": {
+              "negative": 9,
+              "neutral": 28,
+              "positive": 3
+            },
+            "positive": {
+              "neutral": 3,
+              "positive": 9
+            }
+          }
+        },
+        "framing": {
+          "n": 149,
+          "agree": 0.7987,
+          "kappa": 0.654,
+          "table": {
+            "doom": {
+              "doom": 6,
+              "economic": 3,
+              "regulation_ethics": 4,
+              "utopia": 1
+            },
+            "economic": {
+              "economic": 82,
+              "everyday": 3,
+              "regulation_ethics": 4
+            },
+            "everyday": {
+              "economic": 5,
+              "everyday": 14,
+              "regulation_ethics": 1,
+              "utopia": 2
+            },
+            "regulation_ethics": {
+              "doom": 1,
+              "economic": 3,
+              "everyday": 1,
+              "regulation_ethics": 11
+            },
+            "utopia": {
+              "economic": 1,
+              "regulation_ethics": 1,
+              "utopia": 6
+            }
+          }
+        }
+      }
+    },
+    "slop": {
+      "prompt": "classify_slop",
+      "posts": 150,
+      "labeled": 150,
+      "off_topic_now": 0,
+      "fields": {
+        "where": {
+          "n": 150,
+          "agree": 0.7533,
+          "kappa": 0.68,
+          "table": {
+            "books_and_art": {
+              "books_and_art": 45,
+              "code": 3,
+              "feeds": 5,
+              "marketing": 1,
+              "other": 3
+            },
+            "code": {
+              "books_and_art": 6,
+              "code": 14
+            },
+            "customer_support": {
+              "code": 1,
+              "customer_support": 3
+            },
+            "feeds": {
+              "books_and_art": 5,
+              "feeds": 15,
+              "marketing": 1,
+              "other": 2
+            },
+            "marketing": {
+              "books_and_art": 3,
+              "feeds": 1,
+              "marketing": 16,
+              "other": 3
+            },
+            "other": {
+              "code": 1,
+              "customer_support": 1,
+              "other": 17
+            },
+            "search": {
+              "other": 1,
+              "search": 3
+            }
+          }
+        },
+        "sentiment": {
+          "n": 150,
+          "agree": 0.8867,
+          "kappa": 0.749,
+          "table": {
+            "negative": {
+              "negative": 97,
+              "neutral": 5,
+              "positive": 2
+            },
+            "neutral": {
+              "negative": 6,
+              "neutral": 31
+            },
+            "positive": {
+              "negative": 1,
+              "neutral": 3,
+              "positive": 5
+            }
+          }
+        },
+        "framing": {
+          "n": 150,
+          "agree": 0.88,
+          "kappa": 0.729,
+          "table": {
+            "doom": {
+              "doom": 1,
+              "economic": 1,
+              "everyday": 2
+            },
+            "economic": {
+              "economic": 13,
+              "everyday": 6,
+              "regulation_ethics": 2
+            },
+            "everyday": {
+              "economic": 2,
+              "everyday": 101,
+              "regulation_ethics": 2
+            },
+            "regulation_ethics": {
+              "everyday": 3,
+              "regulation_ethics": 17
+            }
+          }
+        }
+      }
+    }
+  },
+  "since": "2026-11-28"
+}

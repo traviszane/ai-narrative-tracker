@@ -158,13 +158,16 @@ def on_calendar(rows: list[dict]) -> list[dict]:
 
 
 # ---------------------------------------------------------------- what changed
-def share_change(name: str, now: list[tuple[int, int]], before: list[tuple[int, int]]) -> dict:
-    """A "What changed" line from daily (hits, posts), saying whether the move clears its margin."""
+Side = tuple[list[tuple[int, int]], float]     # daily (hits, posts), and what heavy posters add to the error
+
+
+def share_change(name: str, now: Side, before: Side) -> dict:
+    """A "What changed" line, saying whether the move clears its margin."""
     def value(rows):
         n = sum(r[1] for r in rows)
         return sum(r[0] for r in rows) / n if n else None
-    row = change_row(name, value(now), value(before))
-    d = stats.difference(stats.share(now), stats.share(before))
+    row = change_row(name, value(now[0]), value(before[0]))
+    d = stats.difference(stats.share(*now), stats.share(*before))
     if row["change"] and d:
         row["margin"] = f"± {d.margin() * 100:.1f}"
         row["clear"] = abs(d.value) > d.margin()

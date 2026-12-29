@@ -14,11 +14,21 @@
 {% if standing %}
 <section class="block" aria-labelledby="checked">
   <h2 id="checked">Common beliefs, checked nightly</h2>
-  <p class="small">Data through {{ updated }}. A claim gets a yes or no only when the gap is larger than its 95% margin of error. Open one to see the chart, the checks and the posts.</p>
+  <p class="small">Data through {{ updated }}. A claim gets a yes or no only when the gap is larger than its 95% margin of error and <a href="/checks/#second-reader">a second reader</a> would agree. Open one to see the chart, the checks and the posts.</p>
   {% include "_claims.html" %}
 </section>
 {% else %}
 <p class="empty">Eyes on AI is collecting its first week of data.</p>
+{% endif %}
+
+{% if checks %}
+<section class="block" aria-labelledby="trust">
+  <h2 id="trust">Should you trust an AI's labels?</h2>
+  <p class="small">An AI model labels every post here. We tested it, and our statistics, and <a href="/checks/">published what failed</a> too.</p>
+  <dl class="answers">
+  {% for c in checks %}  <div><dt><a href="/checks/#{{ c.id }}">{{ c.question }}</a></dt><dd>{{ c.short }}</dd></div>
+  {% endfor %}</dl>
+</section>
 {% endif %}
 
 {% if briefing %}

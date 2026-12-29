@@ -3,6 +3,9 @@ id = "slop"
 name = "Slop Index"
 kind = "topic"
 prompt = "classify_slop"
+# A clearer "where": a place counts only when the post names it. Takes over once every past day has been
+# labeled again (tracker/relabel.py). data/audit/second-rater.json has the test.
+next_prompt = "classify_slop_v2"
 schema = "classify_slop"
 sources = ["hn", "bluesky", "gdelt"]
 

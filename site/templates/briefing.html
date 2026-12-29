@@ -7,6 +7,7 @@
     <h1 id="bt">{{ briefing.title }}</h1>
     {% if briefing.type in ("auto", "spike") %}<p class="note auto-label">Written automatically from Eyes on AI data{% if briefing.period %} ({{ briefing.period }}){% endif %} · <a href="/methodology/#briefings">How this works</a></p>{% endif %}
   </header>
+  {% if briefing.relabeled %}<p class="callout">Since this was written, every post behind the {{ briefing.relabeled | join(" and the ") }} has been labeled again with <a href="/checks/#second-reader">clearer definitions</a>. The numbers here are the original ones and can differ from today's charts.</p>{% endif %}
   {{ briefing.html | safe }}
   {% for c in briefing.charts or [] %}{{ c | safe }}{% endfor %}
 </article>

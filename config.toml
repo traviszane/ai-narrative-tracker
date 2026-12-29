@@ -54,7 +54,7 @@ max_retries = 3        # on HTTP 429/5xx: wait 15 s, 30 s, 60 s (or longer if Re
 retry_delay = 15.0
 
 [collect]
-repair_look_back_days = 45   # a normal run also collects one missed day from this window (0 = off)
+repair_look_back_days = 45   # a normal run also collects one missing or incomplete day from this window (0 = off)
 
 [spikes]
 baseline_days = 14     # days before the target day used as the baseline

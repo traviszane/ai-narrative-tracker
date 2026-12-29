@@ -7,9 +7,8 @@ News, has a model label the mood and subject of each one, and keeps the counts. 
 [test a claim](/claims/) against them and see the margin of error, or find out there isn't enough
 data to say.
 
-Bluesky and Hacker News are not the world, and the labels are not perfect. The
-[method page](/methodology/) says how far to trust them, including how often a second model
-disagreed. The site publishes counts and links, never quotes from posts, and the
+Bluesky and Hacker News are not the world, and the labels are not perfect. I tried to
+[break my own numbers](/checks/), and that page says where I managed to. The site publishes counts and links, never quotes from posts, and the
 [code and data](https://github.com/traviszane/ai-narrative-tracker) are public.
 
 Most [briefings](/briefing/) are written automatically from the numbers and say so. The ones with

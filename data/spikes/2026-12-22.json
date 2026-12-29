@@ -17,5 +17,43 @@
       "enough_history": true
     }
   },
-  "spikes": []
+  "spikes": [
+    {
+      "field": "framing",
+      "label": "utopia",
+      "count": 46,
+      "estimated": false,
+      "baseline_mean": 21.0,
+      "baseline_stdev": 8.04,
+      "ratio": 2.19,
+      "module": "bubble",
+      "links": [
+        {
+          "url": "https://bsky.app/profile/eriskii.net/post/3n5bnp4t6jc24",
+          "source": "bluesky",
+          "score": 177
+        },
+        {
+          "url": "https://bsky.app/profile/mosheroperandi.bsky.social/post/3n5b7hzi6b22f",
+          "source": "bluesky",
+          "score": 16
+        },
+        {
+          "url": "https://bsky.app/profile/quilling.dev/post/3n5bpbojtps2y",
+          "source": "bluesky",
+          "score": 15
+        },
+        {
+          "url": "https://bsky.app/profile/redoubters.bsky.social/post/3n57sym7l3k2s",
+          "source": "bluesky",
+          "score": 13
+        },
+        {
+          "url": "https://bsky.app/profile/bensafdi.bsky.social/post/3n5bxre5pcc2b",
+          "source": "bluesky",
+          "score": 6
+        }
+      ]
+    }
+  ]
 }

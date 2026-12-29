@@ -1,0 +1,110 @@
+{
+  "check": "ratings",
+  "ran_on": "2026-12-29",
+  "model": "gemini-3.5-flash-lite",
+  "sent": 726,
+  "labeled": 726,
+  "all": {
+    "unhappy": {
+      "n": 351,
+      "positive": 2,
+      "neutral": 14,
+      "negative": 333,
+      "off_topic": 2
+    },
+    "happy": {
+      "n": 375,
+      "positive": 339,
+      "neutral": 21,
+      "negative": 15,
+      "off_topic": 0
+    }
+  },
+  "apps": {
+    "openai": {
+      "name": "ChatGPT",
+      "unhappy": {
+        "n": 75,
+        "positive": 1,
+        "neutral": 4,
+        "negative": 70,
+        "off_topic": 0
+      },
+      "happy": {
+        "n": 75,
+        "positive": 69,
+        "neutral": 5,
+        "negative": 1,
+        "off_topic": 0
+      }
+    },
+    "anthropic": {
+      "name": "Claude",
+      "unhappy": {
+        "n": 75,
+        "positive": 0,
+        "neutral": 3,
+        "negative": 72,
+        "off_topic": 0
+      },
+      "happy": {
+        "n": 75,
+        "positive": 69,
+        "neutral": 4,
+        "negative": 2,
+        "off_topic": 0
+      }
+    },
+    "google_gemini": {
+      "name": "Gemini",
+      "unhappy": {
+        "n": 51,
+        "positive": 1,
+        "neutral": 1,
+        "negative": 49,
+        "off_topic": 0
+      },
+      "happy": {
+        "n": 75,
+        "positive": 67,
+        "neutral": 4,
+        "negative": 4,
+        "off_topic": 0
+      }
+    },
+    "meta_ai": {
+      "name": "Meta AI",
+      "unhappy": {
+        "n": 75,
+        "positive": 0,
+        "neutral": 5,
+        "negative": 68,
+        "off_topic": 2
+      },
+      "happy": {
+        "n": 75,
+        "positive": 66,
+        "neutral": 4,
+        "negative": 5,
+        "off_topic": 0
+      }
+    },
+    "xai_grok": {
+      "name": "Grok",
+      "unhappy": {
+        "n": 75,
+        "positive": 0,
+        "neutral": 1,
+        "negative": 74,
+        "off_topic": 0
+      },
+      "happy": {
+        "n": 75,
+        "positive": 68,
+        "neutral": 4,
+        "negative": 3,
+        "off_topic": 0
+      }
+    }
+  }
+}

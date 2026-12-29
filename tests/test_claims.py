@@ -46,8 +46,9 @@ def data(tmp_path_factory):
                              "text": "PLANTED", **({"topics": [topic]} if module == "mood" else {})})
             (folder / f"{day}.json").write_text(json.dumps(rows))
     (root / "audit").mkdir()
-    (root / "audit" / "second-rater.json").write_text(json.dumps({"rater": "Second", "days": ["a", "b"], "posts": [
-        {"first": {"stance": "skeptic"}, "second": {"stance": s}} for s in ("skeptic", "analysis", "skeptic", "analysis")]}))
+    (root / "audit" / "second-rater.json").write_text(json.dumps({"rater": "Second", "labeled_on": "2026-12-24", "posts": [
+        {"module": "bubble", "first": {"stance": a}, "second": {"stance": b}}
+        for a, b in [("skeptic", "skeptic"), ("skeptic", "analysis"), ("booster", "booster")] * 100]}))
     return root
 
 
@@ -72,6 +73,43 @@ def test_table_counts_and_samples_hold_no_text(data):
     assert not any("bsky.app" in row[2] for row in samples["bubble"])   # its accounts all post constantly: not linked
 
 
+def test_what_accounts_add_matches_the_plain_formula(data):
+    """claims._Voices works all labels out in one pass; stats.account_se is the definition."""
+    by_day = C.posts(data)["bubble"]
+    voices, days = C._Voices(by_day), sorted(by_day)
+    for lo, hi in ((days[0], days[-1]), (days[-7], days[-1])):
+        wanted = [("sentiment", "negative", None), ("stance", "skeptic", None), ("stance", "skeptic", "booster"), ("framing", "doom", "utopia")]
+        for (fld, lab, minus), fast in zip(wanted, voices.lean(wanted, (lo, hi))):
+            cells = {}
+            for d in days:
+                for r in by_day[d] if lo <= d <= hi else []:
+                    x, n = cells.get((d, r["account"]), (0, 0))
+                    cells[d, r["account"]] = (x + (r["labels"][fld] == lab) - (r["labels"][fld] == minus), n + 1)
+            value = sum(x for x, _ in cells.values()) / sum(n for _, n in cells.values())
+            assert fast == pytest.approx(C.stats.account_se(((a, x, n) for (_, a), (x, n) in cells.items()), value)), (fld, lab, minus)
+    se = C.Accounts({"bubble": by_day}).se
+    assert se("bubble", "stance", "skeptic", (days[-7], days[-1])) == pytest.approx(voices.lean([("stance", "skeptic", None)], (days[-7], days[-1]))[0])
+    assert se("bubble", "stance", "skeptic", (days[0], days[-1]), "hn") == 0.0        # Hacker News posts carry no account
+    assert se("nothing", "stance", "skeptic", (days[0], days[-1])) == 0.0
+
+
+def test_incomplete_days_and_missing_labels_are_left_out(data, tmp_path):
+    folder = tmp_path / "data"
+    shutil.copytree(data, folder)
+    days = sorted(p.stem for p in (folder / "labels" / "bubble").glob("*.json"))
+    early = folder / "labels" / "bubble" / f"{days[0]}.json"                 # a day from before posts got a mood label
+    early.write_text(json.dumps([{**r, "labels": {"stance": r["labels"]["stance"], "subject": "jobs"}} for r in json.loads(early.read_text())]))
+    (folder / "daily" / "bubble").mkdir(parents=True)
+    (folder / "daily" / "bubble" / f"{days[-1]}.json").write_text(json.dumps({"date": days[-1], "sources": {"bluesky": "down", "hn": "ok"}}))
+    (folder / "daily" / "bubble" / f"{days[-2]}.json").write_text(json.dumps(
+        {"date": days[-2], "sources": {"bluesky": "ok", "hn": "ok"}, "collected": 100, "classified": 20, "off_topic": 5}))
+    tab = C.table(folder)[0]
+    span = (days[0], days[-1])
+    assert len(C.rows(tab, "bubble", ["skeptic"], span)) == len(tab["days"]) and sum(n for _, n in C.rows(tab, "bubble", ["skeptic"], span)[-2:]) == 0
+    assert len(C.rows(tab, "bubble", ["negative"], span)) == len(tab["days"]) - 1            # not counted as 0% negative
+    assert days[-1] not in C.posts(folder)["bubble"] and days[-1] in C.posts(folder)["slop"]
+
+
 def test_verdicts(tab):
     assert ask(tab, "negative", "agi", True, "topic:openai")["verdict"] == "yes"
     assert ask(tab, "negative", "agi", False, "topic:openai")["verdict"] == "no"
@@ -82,9 +120,31 @@ def test_verdicts(tab):
 
 
 def test_an_answer_that_hangs_on_the_labeler_is_unsettled(tab):
-    r = ask(tab, "skeptic", "bubble", True, "share:50")       # about 67%, but the second reader says half as often
+    c = C.Claim("", "skeptic", "bubble", True, "share:50")
+    r = C.test(tab, c)       # about 67%, but the second reader says half as often
     assert r["verdict"] == "yes" and C.shown(r) == "unsettled"
-    assert C.shown(ask(tab, "skeptic", "bubble", True, "share:10")) == "yes"
+    assert r["reread"].value == pytest.approx(r["d"].value - 1 / 3) and r["reread"].se > r["d"].se
+    assert "by a second reader's labels the share would be 3" in C.doubt(c, r)
+    assert C.shown(ask(tab, "skeptic", "bubble", True, "share:10")) == "yes"          # the lean is too small to matter
+    # Doom against utopia hangs on nothing here: nobody read those labels a second time.
+    assert ask(tab, "doom", "bubble", True, "measure:utopia")["reread"] is None
+    # The same lean on both sides cancels out, so a topic or a week is never "as the second reader has it".
+    assert ask(tab, "negative", "agi", True, "topic:openai")["reread"] is None
+    assert ask(tab, "skeptic", "bubble", True, "before", 7)["reread"] is None
+
+
+def test_lean_is_the_gap_between_the_readers_with_its_error():
+    from tracker.agreement import lean
+    table = {"a": {"a": 40, "b": 20}, "b": {"b": 40}}
+    shift, se = lean(table, "a")
+    assert shift == pytest.approx(0.2)                                # 60 of 100 against 40 of 100
+    diffs = [0] * 40 + [1] * 20 + [0] * 40
+    mean = sum(diffs) / 100
+    plain = (sum((d - mean) ** 2 for d in diffs) / 100 / 100) ** 0.5
+    assert plain < se < 1.1 * plain                                   # one more disagreement than was seen
+    assert lean(table, "a", "b")[0] == pytest.approx(0.4)             # a's lead shrinks from both ends
+    assert lean({"a": {"a": 50}}, "a") == (0.0, pytest.approx(1 / 50))    # no disagreement seen, still not certain
+    assert lean({}, "a") == lean(None, "a") == (0.0, 0.0)
 
 
 def test_bad_claims_are_refused(tab):
@@ -110,11 +170,13 @@ def test_browser_and_python_agree(tab):
              for more in (True, False) for days in (7, 30, 0)]
     cases = [c for c in cases if C.problem(tab, c) is None]
     got = node("I.cases.map(c=>{const r=C.test(I.tab,c);return {...r,shown:C.shown(r),"
-               "text:r.verdict==='none'?null:C.sentence(I.tab,c,r),slug:C.slug(c),ok:C.valid(I.tab,c)}})",
+               "text:r.verdict==='none'?null:C.sentence(I.tab,c,r),doubt:r.reread?C.doubt(c,r):null,slug:C.slug(c),ok:C.valid(I.tab,c)}})",
                {"tab": tab, "cases": [{"source": "any", **{k: getattr(c, k) for k in ("measure", "subject", "more", "against", "days")}} for c in cases]})
     assert len(got) > 30
+    assert any(js["shown"] == "unsettled" for js in got)
     for c, js in zip(cases, got):
         py = C.test(tab, c)
+        assert js["doubt"] == (C.doubt(c, py) if py["reread"] else None), c
         assert js["ok"] and js["slug"] == c.slug and js["shown"] == C.shown(py), c
         assert js["flips"] == py["flips"] and [k["verdict"] for k in js["checks"]] == [k["verdict"] for k in py["checks"]], c
         if py["verdict"] != "none":

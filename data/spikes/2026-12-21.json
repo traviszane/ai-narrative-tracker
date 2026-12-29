@@ -22,9 +22,10 @@
       "field": "framing",
       "label": "doom",
       "count": 25,
-      "baseline_mean": 10.14,
-      "baseline_stdev": 3.29,
-      "ratio": 2.46,
+      "estimated": false,
+      "baseline_mean": 10.93,
+      "baseline_stdev": 3.28,
+      "ratio": 2.29,
       "module": "slop",
       "links": [
         {
@@ -58,9 +59,10 @@
       "field": "framing",
       "label": "doom",
       "count": 46,
-      "baseline_mean": 20.08,
-      "baseline_stdev": 7.24,
-      "ratio": 2.29,
+      "estimated": true,
+      "baseline_mean": 21.14,
+      "baseline_stdev": 7.96,
+      "ratio": 2.18,
       "module": "bubble",
       "links": [
         {
@@ -94,8 +96,9 @@
       "field": "framing",
       "label": "everyday",
       "count": 130,
-      "baseline_mean": 63.23,
-      "baseline_stdev": 15.95,
+      "estimated": true,
+      "baseline_mean": 63.0,
+      "baseline_stdev": 15.39,
       "ratio": 2.06,
       "module": "bubble",
       "links": [

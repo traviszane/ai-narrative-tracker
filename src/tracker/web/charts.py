@@ -24,6 +24,11 @@ def pct(v: float | None, digits: int = 0) -> str:
     return "–" if v is None else f"{v * 100:.{digits}f}%"
 
 
+def points(v: float | None) -> str:
+    """A difference between two shares, in points with its sign: 0.027 -> "+2.7"."""
+    return "–" if v is None else f"{v * 100:+.1f}".replace("-", "−").replace("+0.0", "0").replace("−0.0", "0")
+
+
 def _nice_max(v: float) -> float:
     """A top value that divides into 4 round ticks (2%, 5%, 10%... for shares)."""
     for top in (0.04, 0.08, 0.12, 0.2, 0.4, 0.6, 0.8, 1.0):
@@ -110,18 +115,20 @@ def _runs(values: list) -> list[list[int]]:
 
 
 def intervals(items: list[tuple[str, float, float, bool]], *, label: str, ref: float | None = None,
-              ref_name: str = "") -> str:
+              ref_name: str = "", fmt=pct, value_name: str = "Share") -> str:
     """A dot per row with its 95% margin of error. items: (name, share, margin, highlighted).
-    `ref` draws a dashed line to compare with."""
-    top = _nice_max(max([v + m for _, v, m, _ in items] + [ref or 0]) * 1.02) if items else 1
+    `ref` draws a dashed line to compare with. The axis starts at 0, or runs as far below it as above
+    when a value is negative (differences)."""
+    top = _nice_max(max([abs(v) + m for _, v, m, _ in items] + [ref or 0]) * 1.02) if items else 1
+    low = -top if any(v < 0 for _, v, _, _ in items) else 0
 
     def svg(w, left, row):
-        x = lambda v: left + (w - left - 52) * min(max(v, 0), top) / top
+        x = lambda v: left + (w - left - 52) * (min(max(v, low), top) - low) / (top - low)
         h = len(items) * row + 30
         out = [f'<svg viewBox="0 0 {w} {h}" aria-hidden="true" focusable="false">']
-        for t in (0, top / 2, top):
+        for t in (low, (low + top) / 2, top):
             out.append(f'<line x1="{x(t):.1f}" x2="{x(t):.1f}" y1="4" y2="{h - 22}" class="grid"/>'
-                       f'<text x="{x(t):.1f}" y="{h - 6}" class="tick" text-anchor="middle">{pct(t)}</text>')
+                       f'<text x="{x(t):.1f}" y="{h - 6}" class="tick" text-anchor="middle">{fmt(t).removesuffix(".0")}</text>')
         if ref is not None:
             out.append(f'<line x1="{x(ref):.1f}" x2="{x(ref):.1f}" y1="4" y2="{h - 22}" class="ref"/>')
         for i, (name, v, m, hot) in enumerate(items):
@@ -130,16 +137,47 @@ def intervals(items: list[tuple[str, float, float, bool]], *, label: str, ref: f
             out.append(f'<text x="0" y="{y + 5 if left else y - 11:.1f}" class="lab{on}">{escape(name)}</text>'
                        f'<line x1="{x(v - m):.1f}" x2="{x(v + m):.1f}" y1="{y:.1f}" y2="{y:.1f}" class="whisker {cls}"/>'
                        f'<circle cx="{x(v):.1f}" cy="{y:.1f}" r="5" class="dot {cls}"/>'
-                       f'<text x="{x(v + m) + 8:.1f}" y="{y + 5:.1f}" class="lab{on}">{pct(v)}</text>')
+                       f'<text x="{x(v + m) + 8:.1f}" y="{y + 5:.1f}" class="lab{on}">{fmt(v)}</text>')
         out.append("</svg>")
         return "".join(out)
-    rows = "".join(f"<tr><th scope=row>{escape(n)}</th><td>{pct(v, 1)}</td><td>± {m * 100:.1f}</td></tr>"
+    exact = (lambda v: pct(v, 1)) if fmt is pct else fmt
+    rows = "".join(f"<tr><th scope=row>{escape(n)}</th><td>{exact(v)}</td><td>± {m * 100:.1f}</td></tr>"
                    for n, v, m, _ in items)
     if ref is not None and ref_name:
-        rows += f"<tr><th scope=row>{escape(ref_name)}</th><td>{pct(ref, 1)}</td><td></td></tr>"
-    table = ('<div class="table-wrap"><table><thead><tr><th></th><th scope=col>Share</th>'
+        rows += f"<tr><th scope=row>{escape(ref_name)}</th><td>{exact(ref)}</td><td></td></tr>"
+    table = (f'<div class="table-wrap"><table><thead><tr><th></th><th scope=col>{escape(value_name)}</th>'
              f'<th scope=col>Margin (points)</th></tr></thead><tbody>{rows}</tbody></table></div>')
     return _figure(label, svg(WIDE, 170, 32), svg(NARROW, 0, 44), table)
+
+
+def moved(items: list[tuple[str, float, float]], *, label: str, names: tuple[str, str], ref: float,
+          ref_name: str) -> str:
+    """Before and after on one line per row (before grey, after in the accent), with a dashed line at
+    the value to aim for. items: (name, before, after)."""
+    top = _nice_max(max([max(a, b) for _, a, b in items] + [ref]) * 1.02) if items else 1
+
+    def svg(w, left, row):
+        x = lambda v: left + (w - left - 48) * v / top
+        h = len(items) * row + 30
+        out = [f'<svg viewBox="0 0 {w} {h}" aria-hidden="true" focusable="false">']
+        for t in (0, top / 2, top):
+            out.append(f'<line x1="{x(t):.1f}" x2="{x(t):.1f}" y1="4" y2="{h - 22}" class="grid"/>'
+                       f'<text x="{x(t):.1f}" y="{h - 6}" class="tick" text-anchor="middle">{pct(t)}</text>')
+        out.append(f'<line x1="{x(ref):.1f}" x2="{x(ref):.1f}" y1="4" y2="{h - 22}" class="ref"/>')
+        for i, (name, a, b) in enumerate(items):
+            y = i * row + (row * 0.5 if left > 60 else row * 0.7) + 4
+            side = 1 if a >= b else -1            # numbers sit outside the pair of dots
+            tag = lambda v, s, cls: (f'<text x="{x(v) + 10 * s:.1f}" y="{y + 5:.1f}" class="lab over{cls}" '
+                                     f'text-anchor="{"start" if s > 0 else "end"}">{pct(v)}</text>')
+            out.append(f'<text x="0" y="{y + 5 if left > 60 else y - 12:.1f}" class="lab over">{escape(name)}</text>'
+                       f'<line x1="{x(a):.1f}" x2="{x(b):.1f}" y1="{y:.1f}" y2="{y:.1f}" class="whisker c-grey"/>'
+                       f'<circle cx="{x(a):.1f}" cy="{y:.1f}" r="5" class="dot c-grey-strong"/>'
+                       f'<circle cx="{x(b):.1f}" cy="{y:.1f}" r="5" class="dot c-accent"/>'
+                       + tag(a, side, "") + tag(b, -side, " hot"))
+        out.append("</svg>")
+        return "".join(out)
+    table = _table([Series(n, [a, b]) for n, a, b in items] + [Series(ref_name, [ref, ref])], list(names), lambda v: pct(v, 1))
+    return _figure(label, svg(WIDE, 210, 30), svg(NARROW, 34, 46), table)
 
 
 def bars(items: list[tuple[str, float]], *, label: str, accent: str | None = None, fmt=pct,
@@ -200,8 +238,9 @@ def diverging(values: list[float | None], x_labels: list[str], *, label: str, fm
 
 
 def stacked(rows: list[tuple[str, dict[str, int]]], order: list[str], *, label: str,
-            accent: str, strong: str | None = None, compact: bool = False) -> str:
-    """One 100% bar per row (e.g. theme -> sentiment counts). `accent` part highlighted.
+            accent: str, strong: str | None = None, compact: bool = False, ends: list[str] | None = None) -> str:
+    """One 100% bar per row (e.g. theme -> sentiment counts). `accent` part highlighted. `ends`: what
+    to print after each bar instead of its total.
     compact: a single bar with no row label, total or data table (the numbers sit beside it)."""
     def svg(w, label_w):
         if compact:
@@ -223,7 +262,7 @@ def stacked(rows: list[tuple[str, dict[str, int]]], order: list[str], *, label: 
                 out.append(f'<rect x="{xx:.1f}" y="{i * row + 6}" width="{pw:.1f}" height="18" class="{cls} fill"/>')
                 xx += pw
             if not compact:
-                out.append(f'<text x="{w - 38}" y="{i * row + 20}" class="lab">{total}</text>')
+                out.append(f'<text x="{w - 38}" y="{i * row + 20}" class="lab">{escape(ends[i]) if ends else total}</text>')
         out.append("</svg>")
         return "".join(out)
     table = "" if compact else _table([Series(name, [c.get(p, 0) for p in order]) for name, c in rows], order, str)

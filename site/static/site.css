@@ -176,6 +176,7 @@ td{font-variant-numeric:tabular-nums}
 .prose blockquote{margin:var(--space-4) 0;padding:var(--space-3) var(--space-4);border-left:3px solid var(--accent);background:var(--soft);border-radius:0 var(--radius-sm) var(--radius-sm) 0}
 .prose blockquote p{margin:0}
 .prose p,.prose li{font-size:var(--size-base)}
+.prose .kicker{font-size:var(--size-xs)}
 .prose code{font-family:var(--font-mono);font-size:.88em;background:var(--soft);padding:1px 5px;border-radius:4px}
 .prose table{margin:var(--space-4) 0}
 .archive{list-style:none;padding:0;margin:0}
@@ -222,3 +223,22 @@ td{font-variant-numeric:tabular-nums}
 .changes summary{margin-bottom:var(--space-2)}
 .changes tr.clear td,.changes tr.clear th{font-weight:700}
 .changes tr:not(.clear) th{font-weight:400}
+
+/* Checks: the list of answers on top, then one section each */
+.answers{margin:0 0 var(--space-5);border-top:1px solid var(--rule)}
+.page-head + .answers{border-top:0;margin-top:calc(-1*var(--space-5))}
+.answers div{padding:var(--space-3) 0;border-bottom:1px solid var(--rule)}
+.answers dt a{font-weight:600;text-decoration:none}
+.answers dd{margin:var(--space-1) 0 0;color:var(--muted)}
+@media (min-width:760px){.answers div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--space-5)}.answers dd{margin:0}}
+section.block{scroll-margin-top:var(--space-4)}
+.block .answer,.reading-width{max-width:var(--layout-text-width)}
+.check h2{max-width:none;text-wrap:balance}
+.check .chart{max-width:46rem}
+.chart .lab.over{paint-order:stroke;stroke:var(--background);stroke-width:5px;stroke-linejoin:round}
+.block .answer{margin:0 0 var(--space-3)}
+.figure-title{font-size:var(--size-sm);font-weight:600;margin:var(--space-5) 0 var(--space-3);max-width:var(--layout-text-width)}
+table.plain{max-width:46rem}
+table.plain th[scope=row]{font-weight:400;white-space:normal}
+@media (max-width:560px){table.plain th,table.plain td{white-space:normal}}
+.whisker.c-grey{stroke:var(--chart-grey)}

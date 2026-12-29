@@ -2,7 +2,9 @@
 
 from datetime import date, timedelta
 
-from tracker.aggregate import build_series, day_totals, public_item, write_json
+import pytest
+
+from tracker.aggregate import build_series, day_totals, problem, public_item, write_json
 from tracker.config import load_config
 from tracker.modules import load_modules
 from tracker.spikes import detect, top_links
@@ -87,6 +89,28 @@ def test_spike_flags_a_label_well_above_baseline():
     assert used == 10
     assert [(s["field"], s["label"]) for s in spikes] == [("stance", "skeptic")]
     assert spikes[0]["count"] == 30 and spikes[0]["ratio"] == 5.88
+
+
+def test_a_day_with_many_posts_unlabeled_never_spikes():
+    """On December 15, 2026, 11 posts out of 50 labeled became a published count of 88."""
+    rows = series_rows([20] * 10 + [100], skeptic=[5] * 10 + [60])
+    today = rows[-1]
+    for labeled, spikes, estimated in ((85, 0, None), (95, 2, True), (100, 2, False)):
+        today |= {"on_topic": 100, "off_topic": 0, "classified": labeled}
+        found, _ = detect(rows, date(2026, 11, 11), SETTINGS)
+        assert len(found) == spikes and all(s["estimated"] is estimated for s in found), labeled
+
+
+@pytest.mark.parametrize("day,why", [
+    ({"sources": {"hn": "ok", "bluesky": "ok", "gdelt": "down"}, "collected": 100, "classified": 90, "off_topic": 5}, None),
+    ({"sources": {"hn": "ok", "bluesky": "down"}, "collected": 40, "classified": 40, "off_topic": 0}, "no answer from Bluesky"),
+    ({"sources": {"hn": "error", "bluesky": "error"}}, "no answer from Bluesky or Hacker News"),
+    ({"sources": {"hn": "ok", "bluesky": "ok"}, "collected": 100, "classified": 30, "off_topic": 10}, "most posts unlabeled"),
+    ({"module": "mood", "sources": {}, "total_items": 80, "off_topic": 10, "unique_items": 100}, None),
+    ({"module": "mood", "sources": {}, "total_items": 20, "off_topic": 10, "unique_items": 100}, "most posts unlabeled"),
+])
+def test_which_days_count(day, why):
+    assert problem(day) == why
 
 
 def test_no_spike_for_normal_variation():

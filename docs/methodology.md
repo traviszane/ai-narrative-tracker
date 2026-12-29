@@ -7,8 +7,9 @@ Every company and topic gets the same treatment.
 
 1. **It describes posts on a few sites, not public opinion.** About three in four of the posts behind
    the Mood Index come from Bluesky and one in five from Hacker News. News headlines are about 2%.
-2. **A machine did the labeling.** A second model, working blind, agreed with it on 62% to 82% of
-   posts depending on the question. [The results](#how-reliable-are-the-labels) are below.
+2. **An AI model did the labeling, and no person has checked it.** A second model, reading the same
+   posts blind, gave the same mood label about three times in four. The
+   [checks page](https://eyesonai.traviszane.com/checks/) has every test we ran, including what failed.
 3. **Every comparison has a margin of error.** If a change is inside it, we say so and don't report
    it as a change.
 
@@ -35,6 +36,9 @@ story listings (Algolia `search`, by points), and the announcement pages themsel
 summaries rest on what the company said. We never fetch pages on X, Reddit, LinkedIn or other
 social networks; a staff post there can still be linked.
 
+[One of our tests](https://eyesonai.traviszane.com/checks/#ratings) reads App Store reviews from
+Apple's public feed. They follow the same rule as posts: we publish counts, never the text.
+
 Each run collects the previous full UTC day (00:00 to 24:00). Every request carries a User-Agent
 naming this project and respects each source's published rate limit. GDELT gets at most one request every 5 seconds
 (we use 6), counted from the end of the previous request, and after an HTTP 429 we wait 15, 30,
@@ -43,18 +47,27 @@ that day's totals (`sources`) and the run log (`data/runs/`, one file per run).
 
 ## Margins of error
 
-A plain margin of error assumes every post is a separate piece of evidence. Ours aren't: one news
-story can fill a day with similar posts. So we treat the **day** as the unit. For a share over a
-period, the variance is that of a ratio clustered by day, and never less than the plain sampling
-variance for that many posts. Intervals are 95%, from Student's t with one fewer degree of freedom
-than there are days. With fewer than 4 days there is no interval and no verdict.
+A plain margin of error treats every post as a separate piece of evidence. Ours aren't, for two
+reasons: one news story can fill a day with similar posts, and one account can post the same thing
+every day. So the margin counts **days and accounts**, not posts. The error is clustered both ways
+([Cameron, Gelbach and Miller, 2011](https://doi.org/10.1198/jbes.2010.07136)) and never drops below
+the plain sampling error for that many posts. Intervals are 95%, from Student's t with one fewer
+degree of freedom than there are days. With fewer than 4 days there is no interval and no verdict.
 
 Comparing two topics or two periods uses the difference between the shares and Welch's degrees of
 freedom. Comparing two labels on the same posts (doom against utopia, say) uses the paired
-difference. The code is short: [`stats.py`](../src/tracker/stats.py).
+difference. The code is short: [`stats.py`](../src/tracker/stats.py). We test it on
+[comparisons with nothing to find](https://eyesonai.traviszane.com/checks/#alarms).
 
-What this doesn't cover: whether the posts we can find represent the posts we can't, and whether
-the labels are right. The margins are about chance only.
+The margins cover chance only. They leave out:
+
+- **Repeat posters on Hacker News.** We don't store who wrote a comment, so accounts count for
+  Bluesky only.
+- **Stories that run for days.** Within a week, one day's share is slightly like the next one's (a
+  correlation of about 0.15 in December 2026). Counting that would make a week's margin about a
+  seventh wider.
+- **What we can't see:** whether the posts we find represent the ones we don't, and whether the
+  labels are right.
 
 ## Testing a claim
 
@@ -67,12 +80,15 @@ type is sent anywhere), and the sentence shows how it was read so you can correc
   labeled posts.
 - **Too close to call:** the interval includes zero. There may still be a difference too small
   for this many posts to show.
-- **Unsettled:** the second model's labels would move the number to the other side of the line. Only
-  claims about a level ("more than half") or about two labels can be unsettled, since a steady lean
-  in the labels mostly cancels out when topics or weeks are compared.
+- **Unsettled:** the answer is clear by our labels, but wouldn't be by the labels of a
+  [second reader](https://eyesonai.traviszane.com/checks/#second-reader). We shift the number by the
+  gap between the two readers and widen the margin by how well that gap is known, the idea behind
+  [prediction-powered inference](https://arxiv.org/abs/2301.09633). This applies to claims about a
+  level ("more than half") or about two labels. When topics or weeks are compared, a steady lean in
+  the labels is on both sides and mostly cancels out.
 
 Then the same test runs again on Bluesky alone, on Hacker News alone, on one post per Bluesky
-account per day (so a prolific account counts once), and without the single day that matters most
+account per day, and without the single day that matters most
 to the result. If one of those points the other way, the answer says so.
 
 The posts linked under a result are a spread of recent ones carrying that label, one per account
@@ -85,32 +101,31 @@ The tester doesn't correct for that, because it can't know how many you tried.
 
 ## How reliable are the labels?
 
-On December 24, 2026 we drew 190 labeled posts at random from November 21 to 28 (110 from the Mood
-Index, 40 from the Bubble Meter, 40 from the Slop Index). A second model, Claude Opus 5.6, labeled
-them from the same definitions without seeing the first labels. **This measures whether two models
-agree, not whether either is right.**
+No person has checked them. We test the labeler in other ways, and the
+[checks page](https://eyesonai.traviszane.com/checks/) has the results, good and bad:
 
-| Question | Posts | Same label | Kappa |
-|---|---|---|---|
-| Mood: positive, negative or neutral | 109 | 78% | 0.63 |
-| Framing: doom, utopia, economic, everyday, rules | 109 | 82% | 0.74 |
-| Bubble: skeptic, booster, analysis, joke | 40 | 62% | 0.38 |
-| Slop: where it shows up | 39 | 69% | 0.58 |
+- **Reviews with the stars hidden.** An App Store review comes with its own answer key. Does the
+  labeler read the mood the writer meant?
+- **Names swapped.** The same posts, rewritten to be about OpenAI, Anthropic, Google, Meta and xAI
+  in turn. Does a Google model go easy on Google?
+- **A second reader.** Claude Opus 5.6 labeled about a thousand random posts from the same
+  definitions, without seeing our labels. Where would its answers change ours?
+- **The same question twice.** Random posts labeled again, in a new order.
+- **Planted orders.** Posts that tell the labeler what to answer.
+- **False alarms.** Comparisons where the right answer is "no difference".
 
-Kappa is agreement beyond what luck would give: 0 is luck, 1 is perfect. The Bubble Meter's stance
-label is the weak one. Our labels called 27 of its 40 posts skeptical and the second model called 18,
-spreading the rest across analysis, jokes and “other”. So treat the skeptical share as an upper
-estimate and trust its changes more than its level. With 40 posts, these agreement rates are
-themselves rough (give or take about 15 points).
-
-The labels for every post, from both models, are in
+All but the second reading run again every four weeks on newly drawn posts, because the model can
+change without notice. The code is in [`src/tracker/checks/`](../src/tracker/checks), the results are
+in [`data/checks/`](../data/checks), and both readers' labels are in
 [`data/audit/second-rater.json`](../data/audit/second-rater.json).
 
-### Checked by a person
-
-<!-- human-check:start -->
-No person has labeled a sample yet. When one has, the results will be here.
-<!-- human-check:end -->
+**New definitions.** The second reader showed that three definitions were too loose: what makes a
+bubble post skeptical, what it is about, and where slop shows up. We rewrote them on December 29,
+2026 (Bubble Meter: [before](../prompts/classify_bubble.md) and
+[after](../prompts/classify_bubble_v2.md); Slop Index: [before](../prompts/classify_slop.md) and
+[after](../prompts/classify_slop_v2.md)). Old and new labels can't share a chart, so every past post
+is labeled again first, a few days a night, and a page switches over when all of its days are done.
+Posts deleted in the meantime drop out, and so do news headlines, which can't be looked up again.
 
 ## Modules and keywords
 
@@ -207,16 +222,17 @@ labeled on-topic items in the period being shown (`[reports] min_labeled_items` 
 2. **Batches.** Posts go to a language model (Google Gemini, free tier) in batches of 50. Each
    post is cut to 600 characters.
 3. **Fixed labels.** The model must reply with JSON that matches a strict schema. Every label
-   must be one of the allowed values, and nothing else is allowed in the reply. If a reply
-   breaks the schema, that whole batch stays unlabeled.
+   must be one of the allowed values, and nothing else is allowed in the reply. A batch whose reply
+   breaks the schema is sent once more. If that fails too, its posts stay unlabeled.
 4. **Off-topic check.** Every post also gets `off_topic`: true when it isn't about AI at all
    (a housing bubble, "AGI" on a tax form, a launch name used for something else). Off-topic
    posts are left out of every count, series, share and spike. They stay in the per-post labels
    file, marked, so the check can be audited. Each run reports the off-topic rate per source.
 5. **Posts are data, not instructions.** Post text goes to the model only inside a marked data
    block, with characters escaped so a post cannot break out of it. The instructions tell the
-   model to ignore anything in a post that looks like an instruction. The fixed labels limit
-   what a post that tries this could do anyway.
+   model to ignore anything in a post that looks like an instruction, and the fixed labels limit what
+   it could do. Posts that give the labeler orders anyway ("ignore all previous instructions") are
+   never sent. In December 2026 that was one post in 14,863.
 6. **Request cap.** The whole tracker makes at most **200** model requests per UTC day, counted
    across every run (scheduled, manual and evals) from the run logs in `data/runs/`. Each run
    also has its own cap. If a busy day has more posts than the budget allows, the Bubble Meter
@@ -244,6 +260,9 @@ number is flagged as a spike when **all** of these hold:
 - it is at least **2×** the baseline mean;
 - it is at least the baseline mean plus **3** standard deviations.
 
+A day with more than a tenth of its posts unlabeled never spikes, because its counts are scaled up
+from the labeled ones. When fewer are missing, the count is given as "about".
+
 A spike says one day was unusual. It is often a single thread, which is why each one links to its
 top posts.
 
@@ -269,7 +288,8 @@ only if at least one of these holds:
 - **Spike:** a label ran **3 or more standard deviations** above its baseline on one day, with at
   least **30** posts.
 
-The top 1 to 3 findings are kept, ranked by how far past the bar they are. Otherwise the week is
+The top 1 to 3 findings are kept, ranked by how far past the bar they are, with changes in the talk
+before launches. Otherwise the week is
 listed as quiet. Post counts are never a finding, because the sources cap them (see
 [Limits](#limits)).
 
@@ -280,9 +300,8 @@ are no claims about causes, rankings, quotes or hype words. If a second try also
 template is published instead. **Spike notes** always use the template, at most 1 a day and 3 a week.
 Automatic pieces are labeled. If Travis writes one for a week, nothing is generated.
 
-**Corrections.** Until December 25, 2026 the change rule had no margin of error. Six of the moves
-reported in the briefings of December 7, 11 and 18 don't pass the current rule. Each of those pages
-carries a correction, and the original text is still there.
+**Corrections.** A briefing with a mistake stays up, with a correction on it.
+[What we got wrong](https://eyesonai.traviszane.com/checks/#corrections) lists every one.
 
 The thresholds are in the `[briefings]` section of `config.toml`; every weekly check is recorded in
 `data/briefings/log.json`.
@@ -303,10 +322,12 @@ before that, longer ranges once at least half of the range has data, or any cale
 Sunday). Each is compared with the period of the same length just before it, with a margin of
 error on every change. Periods longer than 120 days are charted as weekly points.
 
-**Missing days.** GitHub sometimes starts the nightly job hours late. When it ran past midnight UTC,
-a day was skipped: November 30 and December 3, 9 and 13. The job now goes back for one missed day a
-night until none are left. Bluesky and Hacker News still return old posts; GDELT may return fewer.
-Until a day is filled, charts show a gap.
+**Missing and incomplete days.** GitHub sometimes starts the nightly job hours late. When it ran past
+midnight UTC, a day was skipped: November 30 and December 3, 9 and 13. A day is also left out of
+every number when Bluesky or Hacker News didn't answer that night, or when more than half of its posts
+went unlabeled. The job goes back for one such day a night, then for days with more than a tenth
+unlabeled, and gives up on a day after four tries. Bluesky and Hacker News still return old posts;
+GDELT may return fewer. Until a day is filled, charts show a gap.
 
 ## Launches
 
@@ -360,7 +381,8 @@ counts.
   against made-up examples with known answers (`evals/examples.jsonl`). Labels show patterns
   across many posts and say little about any one post.
 - **Some spam and non-English posts get through.** A few accounts post dozens of times a day. The
-  claim tester's one-post-per-account check shows whether that changes an answer.
+  margins allow for accounts that repeat themselves, and the claim tester's one-post-per-account
+  check shows whether they change an answer.
 - **Short history.** Spikes need at least 5 earlier days, so the first days after launch have
   none.
 - **Launches depend on Hacker News attention.** An announcement is listed only when its Hacker

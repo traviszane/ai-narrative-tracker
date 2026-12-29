@@ -1,0 +1,98 @@
+{
+  "check": "alarms",
+  "ran_on": "2026-12-29",
+  "model": "gemini-3.5-flash-lite",
+  "days": [
+    "2026-11-25",
+    "2026-12-26"
+  ],
+  "all": {
+    "tests": 19500,
+    "ours": 0.0315,
+    "simple": 0.1014
+  },
+  "kinds": {
+    "crowds": {
+      "tests": 7080,
+      "ours": 0.0301,
+      "simple": 0.109
+    },
+    "weeks": {
+      "tests": 7080,
+      "ours": 0.0267,
+      "simple": 0.0364
+    },
+    "labels": {
+      "tests": 5340,
+      "ours": 0.0397,
+      "simple": 0.1773
+    }
+  },
+  "subjects": {
+    "all": {
+      "tests": 480,
+      "ours": 0.025,
+      "simple": 0.1542
+    },
+    "ai_general": {
+      "tests": 480,
+      "ours": 0.0479,
+      "simple": 0.0688
+    },
+    "agi": {
+      "tests": 480,
+      "ours": 0.0458,
+      "simple": 0.0646
+    },
+    "ai_startups": {
+      "tests": 480,
+      "ours": 0.0729,
+      "simple": 0.1458
+    },
+    "data_centers": {
+      "tests": 480,
+      "ours": 0.0312,
+      "simple": 0.0458
+    },
+    "ai_jobs": {
+      "tests": 480,
+      "ours": 0.0229,
+      "simple": 0.0708
+    },
+    "openai": {
+      "tests": 480,
+      "ours": 0.0208,
+      "simple": 0.0229
+    },
+    "anthropic": {
+      "tests": 480,
+      "ours": 0.0354,
+      "simple": 0.0646
+    },
+    "google_gemini": {
+      "tests": 480,
+      "ours": 0.0229,
+      "simple": 0.0875
+    },
+    "meta_ai": {
+      "tests": 480,
+      "ours": 0.0083,
+      "simple": 0.0208
+    },
+    "xai_grok": {
+      "tests": 480,
+      "ours": 0.0375,
+      "simple": 0.3604
+    },
+    "bubble": {
+      "tests": 960,
+      "ours": 0.0167,
+      "simple": 0.1229
+    },
+    "slop": {
+      "tests": 840,
+      "ours": 0.0226,
+      "simple": 0.1464
+    }
+  }
+}

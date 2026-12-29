@@ -1,28 +1,26 @@
-# Status: site and research upgrade (started 2026-12-24)
+# Status: proof of quality without hand labeling (2026-12-29)
 
-Goal (Travis): best UX and menu, the most robust research and descriptions, no AI-slop prose,
-and an interactive way to test ideas against the data. Impressive to a top AI startup founder.
+Goal (Travis): make sure everything is quality, with no work from him, and impressive to a top AI
+startup. He doesn't want to label posts, so the private labeling page is gone (it is in the git history;
+his four answers are still in `data/raw/human-check/`, which is gitignored).
 
-## Audit findings
-- Briefing headline moves (e.g. Meta AI 31.9% -> 45.4%) are about 1.8-2.1 standard errors with ~60
-  measures checked weekly: inside the noise. No margins of error anywhere.
-- "In the news" is overstated: GDELT is ~3% of the mood sample. Bluesky is ~77%.
-- Slop (and partly Bubble) post counts hit the per-query cap, so they are not a volume measure.
-- Missing days (Nov 30, Dec 3, 9, 13: cron ran late, past midnight UTC); charts hide the gaps.
-- "Slop complaints": ~10% of those posts are positive. About page says Travis writes every week.
-- No published label accuracy. Launch verdicts can rest on 10 posts.
+## Done
+1. [x] Five automatic checks (`src/tracker/checks/`) and a second reading of 966 posts, published on `/checks/`
+2. [x] Fixed what they found: margins now allow for accounts that repeat themselves, incomplete days are left
+   out and collected again, posts that give the labeler orders are never sent, three looser definitions rewritten
+3. [x] Claims say "Unsettled" when a second reader's labels would change the answer
+4. [x] Corrections on the site (`site/content/corrections.md`) and in four briefings
 
-## Plan
-1. [x] `stats.py`: day-clustered margins, difference tests, false-discovery control
-2. [x] Collector heals missed days; gaps shown in charts
-3. [x] Second-rater label check, published in Method
-4. [x] Briefings: only moves that clear the noise; clean names; corrections on old ones
-5. [x] "Test a claim" page (free text + builder, permalinks, robustness checks, sample posts)
-6. [x] Menu, home, module pages, launches list
-7. [x] Copy pass, Method, About, README, AGENTS
-8. [x] Shipped and verified live 2026-12-25. The nightly run filled Nov 30 and published the first briefing under the new rule on 2026-12-25; Dec 3, 9, 13 follow one per night.
-9. [x] Private labeling page: 100 posts (40 Mood, 40 Bubble, 20 Slop) from Nov 28 to Dec 24, drawn 2026-12-25
-10. [ ] Travis labels them (double-click `Label posts.command`), then says "publish my labels":
-    run `.venv/bin/python -m tracker.human_check --publish`, read the Method text, commit, push.
-    Then check whether the skeptic caution on the Bubble page should use his labels. Don't reveal the
-    model's labels to him before he finishes, and don't delete `data/raw/human-check/`.
+## Running by itself
+- After each nightly run, `upkeep.yml` labels past Slop, then Bubble posts again under the new definitions, a few
+  days a night. It is a job of its own because the site only updates when `daily.yml` ends. Each
+  page switches when all of its days are done (about a week). Progress: `/checks/#second-reader`.
+- After the switch the `repeat` and `alarms` checks run again, and all five every four weeks.
+
+## Open
+- Old pull requests 1 and 3 on GitHub are obsolete. Travis hasn't said to close them.
+- The second reading (Claude Opus 5.6) doesn't repeat by itself. Redo it if the labeling model changes.
+
+## Before this
+Site and research upgrade, 2026-12-24 to 25: margins of error, the claim tester, menu and home page, missed
+days filled, corrections on the December 7, 11 and 18 briefings.

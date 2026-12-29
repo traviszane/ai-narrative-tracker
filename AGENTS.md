@@ -27,7 +27,7 @@ make backfill  # one-time: the last 7 full days
 .venv/bin/python -m tracker.daily --backfill 7 --only mood   # one module only
 make eval      # score the classifier prompts against evals/examples.jsonl
 make mcp       # start the MCP server on stdio
-make label     # open the private labeling page (or double-click "Label posts.command")
+make checks    # repeat the tests of our own numbers that are a month old (see "Checks")
 make site      # build the website into _site/ (make serve: build + preview on :8766)
 ```
 
@@ -54,13 +54,15 @@ TRACKER_PROVIDER=gemini make eval
 | `src/tracker/config.py` | Loads `config.toml` and `.env` |
 | `src/tracker/modules.py` | Loads module settings; keyword matching |
 | `src/tracker/http.py` | HTTP client: User-Agent, per-host spacing, retries |
-| `src/tracker/sources/` | `hn.py`, `bluesky.py`, `gdelt.py`: search -> items |
+| `src/tracker/sources/` | `hn.py`, `bluesky.py`, `gdelt.py`: search -> items. `lookup.py`: the text of known posts by id |
 | `src/tracker/collect.py` | Runs every source for a day; a failing source is logged and skipped |
 | `src/tracker/items.py` | Keyword filter, English filter, duplicate removal |
 | `src/tracker/classify.py` | Batches, request budget, sampling, reply validation |
-| `src/tracker/stats.py` | Margins of error: day-clustered shares, differences, paired differences, Benjamini-Hochberg, Wilson |
+| `src/tracker/stats.py` | Margins of error clustered by day and by account, differences, paired differences, Benjamini-Hochberg, Wilson |
 | `src/tracker/claims.py` | "Test a claim": the counts table (`/data/claims.json`), the test, its robustness checks, the standing claims |
-| `src/tracker/agreement.py` | Second-rater label check from `data/audit/second-rater.json` |
+| `src/tracker/agreement.py` | The second reader (`data/audit/second-rater.json`): agreement, and how far its labels would move a share (`lean`) |
+| `src/tracker/checks/` | Tests that try to break our own numbers: `ratings`, `names`, `repeat`, `tricks`, `alarms`. Results in `data/checks/`, shown on `/checks/` |
+| `src/tracker/relabel.py` | Labels a module's whole history again when its definition changes, then switches (see "Change a definition") |
 | `src/tracker/human_check.py`, `labeling/` | Private page (127.0.0.1 only) where the owner labels 100 random posts blind. Text and progress stay in `data/raw/human-check/`; `--publish` writes `data/audit/human.json` and the marked block in `docs/methodology.md`, only when the owner asks |
 | `src/tracker/aggregate.py` | Public item records (no text), daily totals, series |
 | `src/tracker/spikes.py` | Spike rule and top links |
@@ -80,13 +82,15 @@ TRACKER_PROVIDER=gemini make eval
 | `data/spikes/<date>.json` | Spikes with top links |
 | `data/launches/launches.json` | Launches: names, Gemini summaries, reaction counts, conversation links (no post text); `seen.json` = candidates already triaged |
 | `data/series/mood.json` | Mood Index: per-day, per-topic counts and shares, doom/utopia metrics |
+| `data/checks/<name>.json`, `data/audit/second-rater.json` | Results of the checks; the second reader's labels. Counts, ids and labels only |
+| `data/relabel/` | Days waiting under a new definition (`<module>/<date>.json`), and the record of a finished switch (`<module>.json`) |
 | `data/mood/queue.json` | Mood days waiting for Gemini budget |
 | `data/runs/<date>-<HHMMSS>.json` | Run log (one per run): requests used, source health, counts, off-topic rate per source |
 | `data/raw/` | Gitignored. Raw post text; uploaded as a 90-day GitHub Actions artifact |
 | `docs/methodology.md` | Public methodology (also rendered on the site) |
-| `src/tracker/web/` | Website build: `build.py` (pages), `findings.py` (headline sentences), `periods.py` (time frames, weekly points, what changed), `charts.py` (SVG), `og.py` (share images) |
+| `src/tracker/web/` | Website build: `build.py` (pages), `findings.py` (headline sentences), `periods.py` (time frames, weekly points, what changed), `checks.py` (the /checks/ page, sentences built from the results), `charts.py` (SVG), `og.py` (share images) |
 | `site/design-tokens.json` | Shared colors, fonts, sizes, spacing (matched to traviszane.com); the build generates `tokens.css` |
-| `site/templates/`, `site/static/`, `site/fonts/`, `site/content/about.md` | Page templates, CSS and theme toggle, self-hosted OFL fonts, About text |
+| `site/templates/`, `site/static/`, `site/fonts/`, `site/content/` | Page templates, CSS and theme toggle, self-hosted OFL fonts, About text (`about.md`), "What we got wrong" (`corrections.md`) |
 | `briefings/YYYY-MM-DD.md`, `-spike.md` | Briefings; `#` title on the first line. Automatic ones carry an `<!-- eyesonai: {...} -->` metadata line; files without it are the owner's and win for their week. `unpublished/` = taken down |
 | `src/tracker/autobrief.py` | Automatic briefings and spike notes: significance check, ranking, one `ask("auto_briefing")`, number/claim/style checks, template fallback, `data/briefings/log.json` |
 | `src/tracker/notify.py`, `takedown.py` | GitHub issue after each automatic publish (text, LinkedIn draft, takedown label); moving a briefing to `briefings/unpublished/` |
@@ -124,15 +128,16 @@ Project rules:
     the site.
 11. **Post text is untrusted.** It reaches the model only through `classify.encode_posts()` inside
     the `<posts>` block of a prompt that says to treat it as data. (Story titles for the Launches triage go,
-    escaped the same way, inside `<candidates>`.) Every classifier schema uses
+    escaped the same way, inside `<candidates>`.) Posts that give the labeler orders are never sent
+    (`classify.gives_orders`). Every classifier schema uses
     enums, a required boolean `off_topic`, and `additionalProperties: false`. Off-topic items are
     excluded from totals, series and spikes (kept, flagged, in `data/labels/`).
 12. **Free, official sources only**, with the User-Agent from `config.toml` and each source's rate
     limit. A failing source must never stop the run.
 13. **Stay under the free-tier quota.** The whole tracker makes at most `[ai].max_requests_per_day`
     (200) requests per UTC day, counted from `data/runs/` logs. Anything that calls a real model
-    must write one (the pipeline and `evals/run_eval.py` do; use `usage.record()` for anything
-    new). The model's free limit, checked 2026-11-28, is Gemini 3.5 Flash-Lite = 15 RPM, 250K
+    must write one (the pipeline, `evals/run_eval.py`, `relabel` and `checks` do; use `usage.record()`
+    for anything new). Never run two of them at once: the 5 s between requests is per process. The model's free limit, checked 2026-11-28, is Gemini 3.5 Flash-Lite = 15 RPM, 250K
     TPM, 500 RPD. Re-check in AI Studio (aistudio.google.com/rate-limit) when changing models.
 14. **Same method for every company.** Launches use one discovery rule, one triage prompt, one
     analysis prompt and one 7-day window. Nothing is hand-picked. Pages on X, Reddit, LinkedIn
@@ -149,12 +154,17 @@ Project rules:
 17. **Company topics are conversation, not scores.** Never present Mood Index company topics as
     rankings or as market or product-quality scores.
 18. **No change without its margin.** Never state that a share rose, fell or differs unless the gap
-    clears its margin (`stats.py`); otherwise show the margin and say it could be chance. Post
-    counts are capped by the sources, so never present them as volume or as a trend.
+    clears its margin (`stats.py`); otherwise show the margin and say it could be chance. Margins need
+    both the daily counts and `claims.Accounts.se()` (heavy posters). A level ("most posts are X") that a
+    second reader's labels would change is "Unsettled", or carries a caution. Post counts are capped
+    by the sources, so never present them as volume or as a trend.
 19. **`claims.py`/`stats.py` and `site/static/claims.js` are the same math and wording twice.** Change
     both together; `tests/test_claims.py` runs them side by side with node.
 20. **Copy:** plain, specific, no filler. Say "posts about AI slop", not "complaints"; name the real
-    source mix (mostly Bluesky and Hacker News). A published error gets a visible correction.
+    source mix (mostly Bluesky and Hacker News). A published error gets a visible correction on the page
+    and a line in `site/content/corrections.md`.
+21. **Nobody labels by hand.** The owner doesn't want manual labeling. Prove quality with automatic
+    checks, and never write that a person checked the labels.
 
 ## Add a module
 
@@ -178,10 +188,33 @@ inside the daily budget. Tune it in `launches/sources.toml`. The page shows the 
 Wrong entries are corrected only by listing their id under `hide` (never by editing summaries),
 and a post on one company's official domain never joins another company's announcement.
 
-## Missed days
+## Missed and incomplete days
 
-A normal daily run also collects one missed day (`daily.missed_days`, `[collect]
-repair_look_back_days`), oldest first. Charts leave gaps for missing days (`periods.on_calendar`).
+`aggregate.problem()` decides which days count: a day without Bluesky or Hacker News, or with most of its posts
+unlabeled, stays out of every series, page and test (`left_out` in the series files). A normal daily run
+also collects one past day again (`daily.repairs`, `[collect] repair_look_back_days`): missing and left-out
+days first, then days with more than a tenth unlabeled, at most four tries each. A worse result never
+replaces a better file (`daily.worse`). Charts leave gaps (`periods.on_calendar`).
+
+## Change a definition
+
+Never edit a prompt that has labeled published posts: the new wording would look like a change in what
+people said.
+1. Write `prompts/<name>_v2.md` and its `prompts/fake/` answer. Tune it on some posts of
+   `data/audit/second-rater.json`, test it on others, and mark the ones you tuned on (`tuned`).
+2. Set `next_prompt` in `modules/<id>.toml`. Every night `upkeep.yml` then labels some past days again
+   beside the old labels (`tracker.relabel`), with whatever is left of the request budget.
+3. When all days are done it switches everything at once, and `load_modules()` uses the new prompt from
+   then on. Until then nothing on the site changes, except a caution that says how many days are done. Older
+   briefings about that module get a line saying the posts were labeled again.
+
+## Checks
+
+`python -m tracker.checks <name> ...` runs one now; `--due` runs those older than 28 days (`upkeep.yml`
+does this nightly; nothing runs while posts are being relabeled). `web/checks.py` writes the /checks/ page from the results, with
+wording for good and bad outcomes, so never hand-edit its numbers. The second reading doesn't repeat by itself:
+it needs another model to label a new random sample without seeing ours. When a check fails, fix the cause if you can, and add
+a line to `site/content/corrections.md` if something published was wrong.
 
 ## How `ask()` works
 
@@ -272,8 +305,9 @@ so Claude Code and Antigravity read the same files. On Windows, enable symlinks 
   `tests/test_site.py` plants text in the inputs and checks it never reaches the output.
 - Mood topics under the minimum sample show "not enough data"; company topics are never ranked
   (fixed order, conversation-not-quality note).
-- Page order: the question as h1, the answer with its margin as the lede, charts, by-source
-  breakdown, what changed, links into the claim tester.
+- Page order: the question as h1, the answer with its margin as the lede, a caution when a second reader
+  puts the main number elsewhere (`Site.caution`), charts, by-source breakdown, what changed, links
+  into the claim tester.
 - No tracking scripts. `site/static/theme.js` (light/dark toggle) is on every page;
   `site/static/claims.js` only on the home page and `/claims/`. Pages must read without them.
 - Visitor safety: every page has a Content-Security-Policy meta tag (`base.html`): only the site's
@@ -311,11 +345,15 @@ so Claude Code and Antigravity read the same files. On Windows, enable symlinks 
 - `briefing.yml`: by hand only: a strategist draft as a pull request for the owner to edit.
 - `takedown.yml`: the owner adds the `takedown` label to a notification issue (or runs it with a
   file name): moves the briefing to `briefings/unpublished/`, commits, closes the issue.
-- `pages.yml`: builds and deploys the website after each `daily` or `takedown` run, on push to
-  `main`, and by hand.
+- `pages.yml`: builds and deploys the website after each `daily`, `upkeep` or `takedown` run, on
+  push to `main`, and by hand.
 - `daily.yml`: daily at 07:23 UTC (off-peak) and on manual trigger (optional `backfill` input).
   Runs the pipeline with the `GEMINI_API_KEY`, `BLUESKY_HANDLE` and `BLUESKY_APP_PASSWORD`
   secrets (falls back to the fake provider if the Gemini secret is missing), uploads `data/raw/`
   as a 90-day artifact, runs `tracker.autobrief` (weekly check on Fridays, spike notes any day),
-  commits `data/` and `briefings/`, then opens notification issues (`tracker.notify`) and closes
-  week-old ones.
+  commits `data/` and `briefings/` (`.github/commit-data.sh`), then opens notification issues
+  (`tracker.notify`) and closes week-old ones. The site updates only when this run ends, so keep slow
+  work out of it.
+- `upkeep.yml`: starts when `daily` has finished. Spends the requests that are left that day on
+  `tracker.relabel`, then `tracker.checks --due`, and commits. It never fails, so it never emails the
+  owner; it shares the `daily` concurrency group, so the two never call Gemini at once.

@@ -92,12 +92,61 @@ SERIES_FIELDS = ("date", "collected", "off_topic", "on_topic", "classified", "by
                  "shares", "estimated")
 
 
+# ------------------------------------------------------------------ days that can't be trusted
+MAIN_SOURCES = ("bluesky", "hn")     # nearly every post; GDELT is a few percent and often down
+MIN_LABELED_SHARE = 0.5              # below this a day is left out
+GOOD_ENOUGH = 0.9                    # below this it is worth another try, and too thin to call a spike
+UNLABELED = "most posts unlabeled"
+
+
+def labeled_posts(day: dict) -> tuple[int, int]:
+    """(posts the labeler answered, posts sent for that day) for a topic module or mood daily file."""
+    if day.get("module") == "mood":
+        return (day.get("total_items") or 0) + (day.get("off_topic") or 0), day.get("unique_items") or 0
+    total, on_topic = day.get("collected") or 0, day.get("classified")
+    return (total if on_topic is None else on_topic + (day.get("off_topic") or 0)), total
+
+
+def problem(day: dict) -> str | None:
+    """Why a day is left out of every number, or None. A day without one of the two main sources, or
+    with most of its posts unlabeled, would move the totals for reasons that have nothing to do with
+    what people wrote."""
+    sources = day.get("sources") or {}
+    down = [s for s in MAIN_SOURCES if sources.get(s) in ("down", "error")]
+    if down:
+        return "no answer from " + " or ".join({"bluesky": "Bluesky", "hn": "Hacker News"}[s] for s in down)
+    done, total = labeled_posts(day)
+    if total and done < total * MIN_LABELED_SHARE:
+        return UNLABELED
+    return None
+
+
+def split_days(daily_dir: Path) -> tuple[list[dict], list[dict]]:
+    """(daily files that count, [{"date", "why"}] for those that don't), oldest first."""
+    good, bad = [], []
+    for path in sorted(daily_dir.glob("*.json")):
+        day = read_json(path)
+        why = problem(day)
+        if why:
+            bad.append({"date": path.stem, "why": why})
+        else:
+            good.append(day)
+    return good, bad
+
+
+def left_out(data: Path, module_id: str) -> set[str]:
+    """Dates of one module's incomplete days."""
+    folder = data / "daily" / module_id
+    return {d["date"] for d in split_days(folder)[1]} if folder.is_dir() else set()
+
+
 def build_series(daily_dir: Path, module_id: str) -> dict:
-    """All daily files of one topic module, oldest first."""
-    days = [read_json(p) for p in sorted(daily_dir.glob("*.json"))]
+    """All complete daily files of one topic module, oldest first, and which days were left out."""
+    days, bad = split_days(daily_dir)
     return {
         "module": module_id,
         "updated": _now(),
+        "left_out": bad,
         "days": [{k: d.get(k) for k in SERIES_FIELDS} for d in days],
     }
 

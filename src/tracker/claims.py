@@ -3,7 +3,12 @@
 A claim is a measure, a subject, a direction and something to compare with: another subject, the
 period just before, another measure, or a fixed share. The verdict comes from the 95% interval of
 the difference (stats.py). Then the same test is repeated on slices of the data (each source
-alone, one post per account per day, without the most influential day) to see if it holds.
+alone, one post per account per day, without the most influential day) and, where it matters, with the
+labels a second reader would have given (agreement.py), to see if it holds.
+
+Days a main source failed, or where most posts went unlabeled, are left out (`aggregate.left_out`).
+A label added later (mood and framing for bubble and slop posts, from Nov 28) counts only on days
+that have it.
 
 `table()` builds the counts file the site ships (`/data/claims.json`); `site/static/claims.js`
 runs the same test in the visitor's browser. Counts only: no post text is read or written.
@@ -12,6 +17,7 @@ runs the same test in the visitor's browser. Counts only: no post text is read o
 from __future__ import annotations
 
 import json
+import math
 import re
 from collections import Counter
 from dataclasses import dataclass
@@ -19,6 +25,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from . import agreement, stats
+from .aggregate import left_out
 
 SOURCES = ["bluesky", "hn", "gdelt"]
 SUBJECTS = {   # id -> (name in menus, "talk about ...")
@@ -90,12 +97,15 @@ def _account(row: dict) -> str:
     return m.group(1) if m else row["id"]
 
 
-def _posts(data: Path) -> dict[str, dict[str, list[dict]]]:
-    """subject -> day -> labeled, on-topic rows (whitelisted fields only)."""
+def posts(data: Path) -> dict[str, dict[str, list[dict]]]:
+    """subject -> day -> labeled, on-topic rows (whitelisted fields only), without incomplete days."""
     out: dict[str, dict[str, list[dict]]] = {s: {} for s in SUBJECTS}
     for module in ("mood", "bubble", "slop"):
         folder = data / "labels" / module
+        skip = left_out(data, module)
         for path in sorted(folder.glob("*.json")) if folder.is_dir() else []:
+            if path.stem in skip:
+                continue
             for r in json.loads(path.read_text()):
                 if r.get("off_topic") is not False or not r.get("labels"):
                     continue
@@ -107,32 +117,167 @@ def _posts(data: Path) -> dict[str, dict[str, list[dict]]]:
     return out
 
 
-def _count(rows: list[dict], measures: list[str]) -> list[int]:
-    got = [len(rows)]
+def _count(rows: list[dict], measures: list[str]) -> list[int | None]:
+    """[labeled posts, posts per measure...]; None where the day's posts don't carry that label at all."""
+    got: list[int | None] = [len(rows)]
     for m in measures:
         fld, lab, _ = MEASURES[m]
-        got.append(sum(1 for r in rows if r["labels"].get(fld) == lab))
+        labels = [r["labels"].get(fld) for r in rows]
+        got.append(None if rows and not any(labels) else labels.count(lab))
     return got
 
 
-def table(data: Path) -> tuple[dict, dict[str, list]]:
+def _once(rows: list[dict]) -> list[dict]:
+    """The first post of each account (by post id)."""
+    seen: set[str] = set()
+    return [r for r in sorted(rows, key=lambda r: r["id"]) if not (r["account"] in seen or seen.add(r["account"]))]
+
+
+# ------------------------------------------------------------------ accounts that post a lot
+WINDOWS = {"7": (7, 0), "7-before": (7, 1), "30": (30, 0), "30-before": (30, 1), "0": (0, 0)}
+CUTS = ["any", "any-once", "bluesky", "bluesky-once"]      # Hacker News posts carry no account in our data
+
+
+def pairs(measures: list[str]) -> list[tuple[str, str]]:
+    """Measures that can be compared within the same posts, in the order the file stores them."""
+    return [(a, b) for i, a in enumerate(measures) for b in measures[i + 1:] if MEASURES[a][0] == MEASURES[b][0]]
+
+
+class _Voices:
+    """Who posted what on which day, for stats.account_se() over many labels and periods at once.
+
+    For one share v, account_se needs, over accounts, the products of (hits - v * posts) on different
+    days. Multiplied out, that is three sums per label (and one more per pair of labels), collected in
+    one pass. tests/test_claims.py checks it against the plain formula."""
+
+    def __init__(self, by_day: dict[str, list[dict]]):
+        cells: dict[str, dict[str, Counter]] = {}
+        self.total: dict[str, Counter] = {}
+        for day, rows in by_day.items():
+            total = self.total.setdefault(day, Counter())
+            for r in rows:
+                keys = [k for fld, lab in r["labels"].items() for k in (fld, (fld, lab))]
+                cells.setdefault(r["account"], {}).setdefault(day, Counter()).update(keys)
+                total.update(keys)
+        self.often = [days for days in cells.values() if len(days) > 1]      # the rest add nothing
+
+    def lean(self, wanted: list[tuple[str, str, str | None]], span: tuple[str, str] = ("", "~")) -> list[float]:
+        """The account part of the standard error of each (field, label, label to subtract or None)."""
+        lo, hi = span
+        total: Counter = Counter()
+        for d, c in self.total.items():
+            if lo <= d <= hi:
+                total.update(c)
+        across: Counter = Counter()       # (key, key) -> sum over accounts of the products on different days
+        for by in self.often:
+            days = [c for d, c in by.items() if lo <= d <= hi]
+            if len(days) < 2:
+                continue
+            every = Counter()
+            for c in days:
+                every.update(c)
+            fields: dict[str, list] = {}
+            for k in every:
+                fields.setdefault(k if isinstance(k, str) else k[0], []).append(k)
+            for keys in fields.values():
+                for x, a in enumerate(keys):
+                    for b in keys[x:]:
+                        v = every[a] * every[b] - sum(c[a] * c[b] for c in days if a in c and b in c)
+                        across[a, b] += v
+                        if a != b:
+                            across[b, a] += v
+        out = []
+        for fld, lab, minus in wanted:
+            n, a, b = total[fld], (fld, lab), (fld, minus)
+            if not n:
+                out.append(0.0)
+                continue
+            v = (total[a] - (total[b] if minus else 0)) / n
+            shared = across[a, a] - 2 * v * across[a, fld] + v * v * across[fld, fld]
+            if minus:
+                shared += across[b, b] - 2 * across[a, b] + 2 * v * across[b, fld]
+            out.append(shared ** 0.5 / n if shared > 0 else 0.0)
+        return out
+
+
+class Accounts:
+    """What heavy posters add to the error of any label's share (stats.account_se), for any subject,
+    span of days and source. Each combination is worked out once, for all of its labels."""
+
+    def __init__(self, by_subject: dict[str, dict[str, list[dict]]]):
+        self.posts = by_subject
+        self._read: dict[tuple, _Voices] = {}
+        self._known: dict[tuple, dict[tuple[str, str], float]] = {}
+
+    def _voices(self, subject: str, source: str | None = None) -> _Voices:
+        if (subject, source) not in self._read:
+            self._read[subject, source] = _Voices(_only(self.posts.get(subject, {}), source))
+        return self._read[subject, source]
+
+    def gap(self, subject: str, fld: str, label: str, minus: str, span: tuple[str, str]) -> float:
+        """The same for one label's share minus another's."""
+        return self._voices(subject).lean([(fld, label, minus)], span)[0]
+
+    def se(self, subject: str, fld: str, label: str, span: tuple[str, str], source: str | None = None) -> float:
+        if (subject, source, span) not in self._known:
+            voices = self._voices(subject, source)
+            labels = sorted({k for c in voices.total.values() for k in c if isinstance(k, tuple)})
+            self._known[subject, source, span] = dict(zip(labels, voices.lean([(*k, None) for k in labels], span)))
+        return self._known[subject, source, span].get((fld, label), 0.0)
+
+
+def _only(by_day: dict[str, list[dict]], source: str | None) -> dict[str, list[dict]]:
+    return by_day if source is None else {d: [r for r in rows if r["source"] == source] for d, rows in by_day.items()}
+
+
+def _accounts(tab: dict, by_day: dict[str, list[dict]], measures: list[str]) -> dict:
+    """{"share": {window: [per cut: [per measure]]}, "gap": {window: [per cut: [per pair]]}}, in standard errors."""
+    slices = []
+    for cut in CUTS:
+        source, _, once = cut.partition("-")
+        mine = _only(by_day, None if source == "any" else source)
+        slices.append(_Voices({d: _once(rows) for d, rows in mine.items()} if once else mine))
+    shares = [(*MEASURES[m][:2], None) for m in measures]
+    gaps = [(*MEASURES[a][:2], MEASURES[b][1]) for a, b in pairs(measures)]
+    out: dict = {"share": {}, "gap": {}}
+    for key, (days, back) in WINDOWS.items():
+        got = [[round(x, 5) for x in v.lean(shares + ([] if back else gaps), window(tab, days, back))] for v in slices]
+        out["share"][key] = [g[:len(shares)] for g in got]
+        if not back:
+            out["gap"][key] = [g[len(shares):] for g in got]
+    return out
+
+
+def accounts_se(tab: dict, subject: str, measures: list[str], days: int, back: int = 0, *, sources=None,
+                once: bool = False, skip: str | None = None) -> float:
+    """What heavy posters add to the error of one share, or of the gap between two measures. A slice
+    without one day uses the whole period's value."""
+    if sources and sources != ["bluesky"]:
+        return 0.0
+    s = tab["subjects"][subject]
+    cut = CUTS.index(("bluesky" if sources else "any") + ("-once" if once else ""))
+    key = f"{days}-before" if back else str(days)
+    if len(measures) == 1:
+        return s["accounts"]["share"][key][cut][s["measures"].index(measures[0])]
+    a, b = sorted(measures, key=s["measures"].index)
+    return s["accounts"]["gap"][key][cut][pairs(s["measures"]).index((a, b))]
+
+
+def table(data: Path, by_subject: dict | None = None) -> tuple[dict, dict[str, list]]:
     """(the counts file, subject -> recent sample of post links with their labels)."""
-    posts = _posts(data)
-    days = sorted({d for s in posts.values() for d in s})
+    by_subject = by_subject or posts(data)
+    days = sorted({d for s in by_subject.values() for d in s})
+    calendar = {"days": days}
     subjects, samples = {}, {}
-    for s, by_day in posts.items():
+    for s, by_day in by_subject.items():
         ms = MEASURES_FOR[s]
         counts = {src: [] for src in SOURCES}
         once = {src: [] for src in SOURCES}
         sample = []
         total = Counter(r["account"] for rows in by_day.values() for r in rows)
         for k, d in enumerate(days):
-            rows = sorted(by_day.get(d, []), key=lambda r: r["id"])
-            seen, uniq = set(), []
-            for r in rows:
-                if r["account"] not in seen:
-                    seen.add(r["account"])
-                    uniq.append(r)
+            rows = by_day.get(d, [])
+            uniq = _once(rows)
             for src in SOURCES:
                 counts[src].append(_count([r for r in rows if r["source"] == src], ms))
                 once[src].append(_count([r for r in uniq if r["source"] == src], ms))
@@ -142,14 +287,15 @@ def table(data: Path) -> tuple[dict, dict[str, list]]:
                 sample += [[k, r["source"], r["url"], [m for m in ms if r["labels"].get(MEASURES[m][0]) == MEASURES[m][1]]]
                            for r in linkable[::step][:SAMPLE_PER_DAY]]
         name, say = SUBJECTS[s]
-        subjects[s] = {"name": name, "say": say, "measures": ms, "counts": counts, "once": once}
+        subjects[s] = {"name": name, "say": say, "measures": ms, "counts": counts, "once": once,
+                       "accounts": _accounts(calendar, by_day, ms) if days else {}}
         samples[s] = sample
     audit = agreement.summary(data)
-    fields = {f: {"agree": round(v["agree"], 3), "n": v["n"]} for f, v in audit.get("fields", {}).items()}
+    second = {m: {f: {"agree": round(v["agree"], 3), "n": v["n"], "all": v["all"], "table": v["table"]} for f, v in fields.items()}
+              for m, fields in audit.get("modules", {}).items()}
     return ({"updated": days[-1] if days else None, "days": days, "sources": SOURCES, "min_posts": MIN_POSTS,
-             "audit": {"rater": audit.get("rater"), "fields": fields},
-             "measures": {m: {"name": v[2], "field": v[0], "shift": round(agreement.shift(audit, v[0], v[1]), 3)}
-                          for m, v in MEASURES.items()},
+             "audit": {"rater": audit.get("rater"), "modules": second},
+             "measures": {m: {"name": v[2], "field": v[0], "label": v[1]} for m, v in MEASURES.items()},
              "subjects": subjects}, samples)
 
 
@@ -172,24 +318,30 @@ def rows(tab: dict, subject: str, measures: list[str], span: tuple[str, str], *,
     for k, d in enumerate(tab["days"]):
         if span[0] <= d <= span[1] and d != skip:
             cells = [grid[src][k] for src in (sources or SOURCES)]
+            if any(c[i] is None for c in cells for i in cols):     # labeled before this label existed
+                continue
             out.append((*[sum(c[i] for c in cells) for i in cols], sum(c[0] for c in cells)))
     return out
 
 
 def compare(tab: dict, c: Claim, **cut) -> dict | None:
     """The two sides and their difference for one slice of the data; None without enough posts."""
-    now = window(tab, c.days)
     kind, _, arg = c.against.partition(":")
-    a = stats.share(rows(tab, c.subject, [c.measure], now, **cut))
+
+    def side(subject: str, measure: str, back: int = 0) -> stats.Estimate | None:
+        return stats.share(rows(tab, subject, [measure], window(tab, c.days, back), **cut),
+                           accounts_se(tab, subject, [measure], c.days, back, **cut))
+    a = side(c.subject, c.measure)
     if kind == "topic":
-        b = stats.share(rows(tab, arg, [c.measure], now, **cut))
+        b = side(arg, c.measure)
         d = stats.difference(a, b)
     elif kind == "before":
-        b = stats.share(rows(tab, c.subject, [c.measure], window(tab, c.days, 1), **cut)) if c.days else None
+        b = side(c.subject, c.measure, 1) if c.days else None
         d = stats.difference(a, b)
     elif kind == "measure":
-        b = stats.share(rows(tab, c.subject, [arg], now, **cut))
-        d = stats.paired(rows(tab, c.subject, [c.measure, arg], now, **cut))
+        b = side(c.subject, arg)
+        d = stats.paired(rows(tab, c.subject, [c.measure, arg], window(tab, c.days), **cut),
+                         accounts_se(tab, c.subject, [c.measure, arg], c.days, **cut))
     else:
         b = stats.Estimate(float(arg) / 100, 0.0, 1, MIN_POSTS)
         d = a and stats.Estimate(a.value - b.value, a.se, a.df, a.n, a.days)
@@ -214,6 +366,31 @@ def shown(result: dict) -> str:
     return "unsettled" if result["labels_matter"] else result["verdict"]
 
 
+def module_of(subject: str) -> str:
+    return subject if subject in ("bubble", "slop") else "mood"
+
+
+def reread(tab: dict, c: Claim, d: stats.Estimate) -> stats.Estimate | None:
+    """The same gap if the second reader had labeled every post, with the added error of knowing that
+    from a sample only. A lean in the labels moves a level (against a fixed share, or against another
+    label). Between two topics or two weeks labeled the same way it cancels out, so there it is None."""
+    kind, _, arg = c.against.partition(":")
+    shifts = []
+    if kind in ("share", "measure"):
+        shifts = [(1, c.subject, c.measure, arg if kind == "measure" else None)]
+    elif kind == "topic" and module_of(arg) != module_of(c.subject):
+        shifts = [(1, c.subject, c.measure, None), (-1, arg, c.measure, None)]
+    value, square = d.value, d.se ** 2
+    for sign, subject, measure, minus in shifts:
+        fld, label, _ = MEASURES[measure]
+        read = tab["audit"]["modules"].get(module_of(subject), {}).get(fld)
+        if not read:
+            return None
+        shift, se = agreement.lean(read["table"], label, minus and MEASURES[minus][1])
+        value, square = value - sign * shift, square + se ** 2
+    return stats.Estimate(value, math.sqrt(square), d.df, d.n, d.days) if shifts else None
+
+
 def sentence(tab: dict, c: Claim, r: dict) -> str:
     """The answer in one or two sentences. claims.js has the same wording (tested)."""
     kind, _, arg = c.against.partition(":")
@@ -233,6 +410,15 @@ def sentence(tab: dict, c: Claim, r: dict) -> str:
             f"{'more' if c.more else 'less'} than {arg}%.")
 
 
+def doubt(c: Claim, r: dict) -> str:
+    """Why an answer is unsettled. claims.js has the same wording (tested)."""
+    kind, _, arg = c.against.partition(":")
+    e = r["reread"]
+    value, sign = (e.value + float(arg) / 100, 1) if kind == "share" else (e.value, 1 if r["d"].value > 0 else -1)
+    what = f"the share would be {value * 100:.1f}%" if kind == "share" else f"the gap would be {sign * value * 100:.1f} points"
+    return f"It depends on the labeler, though: by a second reader's labels {what}, give or take {e.margin() * 100:.1f}."
+
+
 def standing(tab: dict) -> list[dict]:
     """The standing claims with tonight's answers, for the pages that show them without a script."""
     out = []
@@ -240,8 +426,8 @@ def standing(tab: dict) -> list[dict]:
         r = test(tab, c)
         v = shown(r)
         out.append({"text": c.text, "slug": c.slug, "verdict": v, "name": VERDICTS[v],
-                    "sentence": sentence(tab, c, r) if r["verdict"] != "none" else
-                    f"This needs {tab['min_posts']} labeled posts on each side."})
+                    "sentence": f"This needs {tab['min_posts']} labeled posts on each side." if v == "none" else
+                    sentence(tab, c, r) + (f" {doubt(c, r)}" if v == "unsettled" else "")})
     return out
 
 
@@ -261,21 +447,10 @@ def problem(tab: dict, c: Claim) -> str | None:
     return None if ok else f"can't compare with {c.against!r}"
 
 
-def labels_matter(tab: dict, c: Claim, d: stats.Estimate) -> bool:
-    """True when the second reader's labels would put a level on the other side of the line. A
-    consistent lean in the labels cancels out between topics or weeks, but not against a fixed
-    share or another measure."""
-    kind, _, arg = c.against.partition(":")
-    if kind not in ("share", "measure"):
-        return False
-    lean = tab["measures"][c.measure]["shift"] - (tab["measures"][arg]["shift"] if kind == "measure" else 0)
-    return (d.value - lean) * d.value <= 0
-
-
 def test(tab: dict, c: Claim) -> dict:
     main = compare(tab, c) if tab["days"] else None
     if not main:
-        return {"verdict": "none", "checks": [], "flips": [], "labels_matter": False}
+        return {"verdict": "none", "checks": [], "flips": [], "labels_matter": False, "reread": None}
     out = {"verdict": verdict(main["d"], c.more), "a": main["a"], "b": main["b"], "d": main["d"], "checks": []}
     cuts = [("Bluesky only", {"sources": ["bluesky"]}), ("Hacker News only", {"sources": ["hn"]}),
             ("One post per account per day", {"once": True})]
@@ -291,6 +466,11 @@ def test(tab: dict, c: Claim) -> dict:
         out["checks"].append({"name": "Without its most influential day", "d": worst, "verdict": verdict(worst, c.more)})
     # A check that points the other way, beyond its own margin, qualifies the answer.
     opposite = {"yes": "no", "no": "yes"}.get(out["verdict"])
-    out["labels_matter"] = labels_matter(tab, c, main["d"]) and out["verdict"] in ("yes", "no")
     out["flips"] = [k["name"] for k in out["checks"] if opposite and k["verdict"] == opposite]
+    # An answer the second reader's labels would not give is not settled.
+    out["reread"] = reread(tab, c, main["d"])
+    if out["reread"]:
+        out["checks"].append({"name": "As a second reader would label it", "d": out["reread"],
+                              "verdict": verdict(out["reread"], c.more)})
+    out["labels_matter"] = bool(out["reread"] and opposite and verdict(out["reread"], c.more) != out["verdict"])
     return out

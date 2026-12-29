@@ -16,11 +16,13 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from . import ai, launches, mood, usage
-from .aggregate import build_series, day_totals, public_item, read_json, write_json
+from .aggregate import (GOOD_ENOUGH, MAIN_SOURCES, build_series, day_totals, labeled_posts, problem, public_item,
+                        read_json, write_json)
 from .classify import Group, classify_groups
 from .collect import SourceHealth, collect_day, merge_status
 from .config import Config, load_config
@@ -39,15 +41,32 @@ def target_days(today: date, backfill: int = 0) -> list[date]:
     return [today - timedelta(days=n) for n in range(count, 0, -1)]
 
 
-def missed_days(data: Path, today: date, look_back: int) -> list[date]:
-    """Full days inside the tracked period with no data for some module, oldest first. GitHub can
-    start a scheduled run hours late; past midnight UTC, "yesterday" has moved on and a day is lost."""
-    have = [{p.stem for p in (data / "daily" / m).glob("*.json")} for m in ("bubble", "slop", "mood")]
-    if not all(have):
+MODULES = ("bubble", "slop", "mood")
+TRIES = 4             # runs that may collect a day before it is left as it is
+
+
+def repairs(data: Path, today: date, look_back: int) -> list[tuple[date, set[str]]]:
+    """Past days to collect again and which modules need it: first the days that are missing or left
+    out (GitHub started late, a source was down), then those with many posts unlabeled. Oldest first."""
+    folders = {m: data / "daily" / m for m in MODULES}
+    first = {m: min((p.stem for p in f.glob("*.json")), default=None) for m, f in folders.items()}
+    if not all(first.values()):
         return []
-    start = max(date.fromisoformat(max(min(h) for h in have)), today - timedelta(days=look_back))
-    days = [start + timedelta(days=n) for n in range(max((today - start).days - 1, 0))]   # yesterday is the normal run
-    return [d for d in days if not all(d.isoformat() in h for h in have)]
+    start = max(date.fromisoformat(max(first.values())), today - timedelta(days=look_back))
+    tried = Counter(d for path in (data / "runs").glob("*.json") for d in set((read_json(path, {}) or {}).get("days") or []))
+    broken, weak = [], []
+    for n in range(max((today - start).days - 1, 0)):      # yesterday is the normal run
+        day = start + timedelta(days=n)
+        if tried[day.isoformat()] >= TRIES:
+            continue
+        files = {m: read_json(f / f"{day.isoformat()}.json") for m, f in folders.items()}
+        bad = {m for m, f in files.items() if f is None or problem(f)}
+        thin = {m for m, f in files.items() if m not in bad and labeled_posts(f)[0] < GOOD_ENOUGH * labeled_posts(f)[1]}
+        if bad:
+            broken.append((day, bad | thin))
+        elif thin:
+            weak.append((day, thin))
+    return broken + weak
 
 
 def run(today: date | None = None, *, backfill: int = 0, from_raw: Path | None = None,
@@ -57,10 +76,12 @@ def run(today: date | None = None, *, backfill: int = 0, from_raw: Path | None =
     config = load_config()
     today = today or datetime.now(timezone.utc).date()
     days = target_days(today, backfill)
-    repair = int(config.section("collect").get("repair_look_back_days", 0))
-    if repair and not backfill and from_raw is None and only is None:
-        # One missed day per run, so the normal day keeps most of the request budget.
-        days = sorted(set(missed_days(config.path("data"), today, repair)[:1]) | set(days))
+    look_back = int(config.section("collect").get("repair_look_back_days", 0))
+    repairing: dict[date, set[str]] = {}
+    if look_back and not backfill and from_raw is None and only is None:
+        # One day per run, so the normal day keeps most of the request budget.
+        repairing = dict(repairs(config.path("data"), today, look_back)[:1])
+        days = sorted(set(repairing) | set(days))
     modules = load_modules(config)
     english_only = bool(config.section("collect").get("english_only", True))
     ai.reset_requests()
@@ -89,13 +110,13 @@ def run(today: date | None = None, *, backfill: int = 0, from_raw: Path | None =
 
     meta_status: dict[str, dict] = {}
 
-    def wanted(module_id: str) -> bool:
-        return only is None or module_id in only
+    def wanted(module_id: str, day: date | None = None) -> bool:
+        return (only is None or module_id in only) and (day not in repairing or module_id in repairing[day])
 
     for module in modules.values():
         if module.kind != "topic" or not wanted(module.id):
             continue
-        for day in days:
+        for day in [d for d in days if wanted(module.id, d)]:
             rel = f"{module.id}/{day.isoformat()}.jsonl"
             items = gather(module, module.matches, module.first_match, module.queries_by_source(), day, rel)
             key = f"{module.id}/{day.isoformat()}"
@@ -110,16 +131,15 @@ def run(today: date | None = None, *, backfill: int = 0, from_raw: Path | None =
         module, day = m["module"], m["day"]
         status = meta_status.get(m["rel"], {"raw": "from_raw"})
         sub = module.id
-        previous = read_json(data / "daily" / sub / f"{day.isoformat()}.json")
-        if previous and degraded(status, previous.get("sources") or {}):
-            log.warning("%s: keeping the earlier file; this run had fewer working sources %s",
+        totals = day_totals(module, group.items, day=day.isoformat(), sampled=group.sampled,
+                            sources=status)
+        if worse(totals, read_json(data / "daily" / sub / f"{day.isoformat()}.json")):
+            log.warning("%s: keeping the earlier file; this run had fewer sources or labels %s",
                         group.key, status)
             kept_previous.append(group.key)
             continue
         public = [public_item(i) for i in group.items]
         write_json(data / "labels" / sub / f"{day.isoformat()}.json", public)
-        totals = day_totals(module, group.items, day=day.isoformat(), sampled=group.sampled,
-                            sources=status)
         written.append(write_json(data / "daily" / sub / f"{day.isoformat()}.json", totals))
 
     series = {}
@@ -135,7 +155,7 @@ def run(today: date | None = None, *, backfill: int = 0, from_raw: Path | None =
     mood_info = None
     mood_module = next((m for m in modules.values() if m.kind == "mood"), None)
     if mood_module and wanted(mood_module.id):
-        mood_info = run_mood(config, mood_module, days, data, raw_root, from_raw, sources, health,
+        mood_info = run_mood(config, mood_module, [d for d in days if wanted(mood_module.id, d)], data, raw_root, from_raw, sources, health,
                              english_only)
 
     launch_info = None
@@ -158,8 +178,9 @@ def run(today: date | None = None, *, backfill: int = 0, from_raw: Path | None =
         "request_cap": config.max_requests,
         "daily_cap": config.max_requests_per_day,
         "used_today_before_run": used_before,
+        "repaired": {d.isoformat(): sorted(m) for d, m in repairing.items()},
         "classification": {"batches_ok": stats.batches_ok, "batches_failed": stats.batches_failed,
-                           "stopped": stats.stopped, "errors": stats.errors[:20]},
+                           "set_aside": stats.set_aside, "stopped": stats.stopped, "errors": stats.errors[:20]},
         "sources": health.summary(),
         "groups": [{"key": g.key, "collected": len(g.items), "sampled": g.sampled,
                     "classified": sum(1 for i in g.items if i.get("off_topic") is not None),
@@ -231,9 +252,8 @@ def run_mood(config: Config, module: Module, days: list[date], data: Path, raw_r
         totals = mood.day_totals(topics, unique, pools, counts, day=day, sample_size=size,
                                  sources=status, min_labeled=min_labeled)
         path = data / "daily" / "mood" / f"{day.isoformat()}.json"
-        previous = read_json(path)
-        if previous and degraded(status, previous.get("sources") or {}):
-            log.warning("mood/%s: keeping the earlier file; fewer working sources %s", day, status)
+        if worse(totals, read_json(path)):
+            log.warning("mood/%s: keeping the earlier file; fewer sources or labels %s", day, status)
             kept.append(f"mood/{day.isoformat()}")
             continue
         public = [{**public_item(i), "topics": i.get("topics", [])} for i in unique]
@@ -251,12 +271,15 @@ def run_mood(config: Config, module: Module, days: list[date], data: Path, raw_r
             "stopped": stats.stopped, "kept_previous": kept}
 
 
-def degraded(new: dict[str, str], old: dict[str, str]) -> bool:
-    """True if a source that worked for this day before failed now (a re-classification from
-    raw files, status {"raw": "from_raw"}, is never degraded)."""
-    if "raw" in new:
+def worse(new: dict, old: dict | None) -> bool:
+    """True if a day's earlier file is the better one: more of the main sources answered or, with those
+    equal, more posts labeled. A re-classification from raw files always replaces it."""
+    if not old or "raw" in new["sources"]:
         return False
-    return any(state == "ok" and new.get(name) != "ok" for name, state in old.items())
+
+    def rank(day: dict) -> tuple[int, int]:
+        return sum((day.get("sources") or {}).get(s) == "ok" for s in MAIN_SOURCES), labeled_posts(day)[0]
+    return rank(new) < rank(old)
 
 
 def write_spikes(config: Config, modules: dict[str, Module], series: dict[str, dict], day: date,
@@ -282,6 +305,12 @@ def write_spikes(config: Config, modules: dict[str, Module], series: dict[str, d
         "checked": checked,
         "spikes": found,
     })
+
+
+def rebuild_spikes(config: Config, modules: dict[str, Module], series: dict[str, dict], data: Path) -> None:
+    """Every spike file again, after a change to the rule or to past labels."""
+    for path in sorted((data / "spikes").glob("*.json")):
+        write_spikes(config, modules, series, date.fromisoformat(path.stem), data)
 
 
 def off_topic_rates(groups: list[Group]) -> dict[str, dict]:
@@ -341,7 +370,7 @@ def format_summary(s: dict) -> str:
              f"Model requests: {s['gemini_requests']} this run (run cap {s['request_cap']}; "
              f"{s.get('used_today_before_run', 0)} already used today of the daily cap {s.get('daily_cap')})"]
     if s.get("kept_previous"):
-        lines.append(f"Kept earlier files (fewer working sources this run): {', '.join(s['kept_previous'])}")
+        lines.append(f"Kept earlier files (fewer sources or labels this run): {', '.join(s['kept_previous'])}")
     if s["classification"]["stopped"]:
         lines.append(f"Classification stopped early: {s['classification']['stopped']}")
     for name, info in s["sources"].items():

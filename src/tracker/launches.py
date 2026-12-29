@@ -28,7 +28,7 @@ from pathlib import Path
 
 from . import ai
 from .aggregate import public_item, read_json, write_json
-from .classify import encode_posts, sample
+from .classify import encode_posts, gives_orders, sample
 from .config import Config
 from .feeds import official_posts
 from .http import HttpClient, SourceError
@@ -298,7 +298,8 @@ def analyze(rec: dict, status: str, settings: dict, config: Config, client: Http
     start = datetime.combine(day0, time(0), timezone.utc)
     end = datetime.combine(last, time(0), timezone.utc)
     items, src_status = reaction_items(rec, settings, client, sources, start, end, english_only)
-    sent = sample(sorted(items, key=lambda i: i["id"]), int(r["max_posts"]), seed=f"{rec['id']}:{status}")
+    fair = [i for i in items if not gives_orders(i["text"])]      # posts written to steer the labeler
+    sent = sample(sorted(fair, key=lambda i: i["id"]), int(r["max_posts"]), seed=f"{rec['id']}:{status}")
 
     page, page_url = "", None
     targets = ([rec["official"]["url"]] if rec.get("official") else []) + [

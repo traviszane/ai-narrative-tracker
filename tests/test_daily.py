@@ -1,7 +1,7 @@
 """The whole pipeline, offline: stub sources -> files on disk."""
 
 import json
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
 import pytest
 
@@ -165,19 +165,59 @@ def test_degraded_rerun_keeps_the_earlier_day(project, stubs, echo_provider):
     assert "Kept earlier files" in daily.format_summary(summary)
 
 
-def test_degraded_rule():
-    assert daily.degraded({"hn": "ok", "bluesky": "down"}, {"hn": "ok", "bluesky": "ok"})
-    assert not daily.degraded({"hn": "ok", "bluesky": "ok"}, {"hn": "ok", "bluesky": "down"})
-    assert not daily.degraded({"raw": "from_raw"}, {"hn": "ok"})
+def test_the_better_file_for_a_day_wins():
+    def day(sources, labeled):
+        return {"module": "bubble", "sources": sources, "classified": labeled, "collected": 400}
+    ok, sky_down = {"hn": "ok", "bluesky": "ok"}, {"hn": "ok", "bluesky": "down"}
+    assert daily.worse(day(sky_down, 60), day(ok, 390))
+    assert not daily.worse(day({**ok, "gdelt": "down"}, 390), day({**sky_down, "gdelt": "ok"}, 60))   # GDELT can't hold a repair back
+    assert daily.worse(day(ok, 0), day(ok, 390))                       # same sources, but the labeler was rate limited
+    assert not daily.worse(day(ok, 390), day(ok, 0))
+    assert not daily.worse({**day({}, 10), "sources": {"raw": "from_raw"}}, day(ok, 390))
+    assert not daily.worse(day(ok, 390), None)
 
 
-def test_a_missed_day_is_collected_later(project, stubs, echo_provider):
-    """GitHub started late and skipped a day: the next runs fill it, one day at a time, oldest first."""
+def day_file(project, module, day, *, labeled=100, sent=100, **sources):
+    """One day's totals file: 100 of 100 posts labeled and both main sources up, unless told otherwise."""
+    folder = project / "data" / "daily" / module
+    folder.mkdir(parents=True, exist_ok=True)
+    counts = {"total_items": labeled, "off_topic": 0, "unique_items": sent} if module == "mood" else \
+        {"classified": labeled, "collected": sent}
+    (folder / f"{day}.json").write_text(json.dumps(
+        {"module": module, "date": day, "sources": {"hn": "ok", "bluesky": "ok", "gdelt": "down", **sources}, **counts}))
+
+
+def test_missing_and_broken_days_are_collected_again(project):
+    """GitHub skipped a day, Bluesky was down, or the labeler was rate limited: worst first, oldest first."""
+    data = project / "data"
     for m in ("bubble", "slop", "mood"):
-        folder = project / "data" / "daily" / m
-        folder.mkdir(parents=True)
-        for d in (20, 21, 23, 25, 26):
-            (folder / f"2026-11-{d}.json").write_text("{}")
-    assert daily.missed_days(project / "data", TODAY, 45) == [date(2026, 11, 22), date(2026, 11, 24)]
-    assert daily.missed_days(project / "data", TODAY, 4) == [date(2026, 11, 24)]      # only so far back
-    assert daily.missed_days(project / "nothing", TODAY, 45) == []
+        for d in (18, 19, 21, 22, 23, 24, 25, 26):               # Nov 20 is missing
+            day_file(project, m, f"2026-11-{d}")
+    day_file(project, "bubble", "2026-11-19", labeled=70)         # thin: worth another try, but last
+    day_file(project, "slop", "2026-11-22", bluesky="down", labeled=20, sent=20)
+    day_file(project, "mood", "2026-11-24", labeled=30)
+    everything = {"bubble", "slop", "mood"}
+    assert daily.repairs(data, TODAY, 45) == [(date(2026, 11, 20), everything), (date(2026, 11, 22), {"slop"}),
+                                              (date(2026, 11, 24), {"mood"}), (date(2026, 11, 19), {"bubble"})]
+    assert daily.repairs(data, TODAY, 5) == [(date(2026, 11, 24), {"mood"})]      # only so far back
+    assert daily.repairs(project / "nothing", TODAY, 45) == []
+    (data / "runs").mkdir()
+    for n in range(daily.TRIES):                                  # four runs tried the 20th: leave it
+        (data / "runs" / f"2026-11-2{n}-1.json").write_text(json.dumps({"days": ["2026-11-20"]}))
+    assert [d.day for d, _ in daily.repairs(data, TODAY, 45)] == [22, 24, 19]
+
+
+def test_a_broken_day_is_left_out_until_a_later_run_repairs_it(project, stubs, echo_provider, monkeypatch):
+    from conftest import write_config
+    config = write_config(project, provider="echo")
+    config.write_text(config.read_text() + "\n[collect]\nrepair_look_back_days = 45\n")
+    data = project / "data"
+    stubs["bluesky"].fail = True
+    run(stubs)                                                    # Nov 27 without Bluesky
+    series = json.loads((data / "series" / "bubble.json").read_text())
+    assert series["days"] == [] and series["left_out"] == [{"date": "2026-11-27", "why": "no answer from Bluesky"}]
+    stubs["bluesky"].fail = False
+    summary = daily.run(TODAY + timedelta(days=1), sources=stubs, find_launches=False)   # the next night
+    assert summary["repaired"] == {"2026-11-27": ["bubble", "mood", "slop"]}
+    series = json.loads((data / "series" / "bubble.json").read_text())
+    assert [d["date"] for d in series["days"]] == ["2026-11-27", "2026-11-28"] and series["left_out"] == []

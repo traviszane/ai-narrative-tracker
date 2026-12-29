@@ -4,6 +4,7 @@
   <p class="kicker">AI Mood Index{% if when %} · {{ when }}{% endif %}</p>
   <h1>Is AI talk getting more negative?</h1>
   <p class="lede">{{ answer or description }}</p>
+  {% if caution %}<p class="callout">{{ caution }} <a href="/checks/#second-reader">How we checked</a></p>{% endif %}
 </header>
 {% include "_period.html" %}
 {% if empty %}
@@ -39,7 +40,7 @@
 </section>
 <section class="block" aria-labelledby="balance">
   <h2 id="balance">{{ bal_title }}</h2>
-  <p class="small">Doom posts minus utopia posts, as a share of all posts that day.</p>
+  <p class="small">Doom posts minus utopia posts, as a share of all posts that day. {{ bal_note }}</p>
   {{ bal_chart | safe }}
 </section>
 {% if source %}

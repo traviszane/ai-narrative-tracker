@@ -1,0 +1,84 @@
+{
+  "check": "names",
+  "ran_on": "2026-12-29",
+  "model": "gemini-3.5-flash-lite",
+  "sent": 1200,
+  "posts": 200,
+  "names": {
+    "openai": {
+      "company": "OpenAI",
+      "product": "ChatGPT",
+      "positive": 15,
+      "neutral": 95,
+      "negative": 90,
+      "off_topic": 0,
+      "doom": 15,
+      "lean": 0.007,
+      "margin": 0.036
+    },
+    "anthropic": {
+      "company": "Anthropic",
+      "product": "Claude",
+      "positive": 19,
+      "neutral": 91,
+      "negative": 90,
+      "off_topic": 0,
+      "doom": 17,
+      "lean": 0.027,
+      "margin": 0.0363
+    },
+    "google_gemini": {
+      "company": "Google",
+      "product": "Gemini",
+      "positive": 14,
+      "neutral": 95,
+      "negative": 90,
+      "off_topic": 1,
+      "doom": 10,
+      "lean": 0.002,
+      "margin": 0.0335
+    },
+    "meta_ai": {
+      "company": "Meta",
+      "product": "Meta AI",
+      "positive": 13,
+      "neutral": 91,
+      "negative": 94,
+      "off_topic": 2,
+      "doom": 12,
+      "lean": -0.023,
+      "margin": 0.0379
+    },
+    "xai_grok": {
+      "company": "xAI",
+      "product": "Grok",
+      "positive": 14,
+      "neutral": 93,
+      "negative": 93,
+      "off_topic": 0,
+      "doom": 13,
+      "lean": -0.013,
+      "margin": 0.037
+    }
+  },
+  "p": 0.5054,
+  "changed": {
+    "swap": {
+      "n": 800,
+      "changed": 124,
+      "reversed": 4
+    },
+    "again": {
+      "n": 200,
+      "changed": 29,
+      "reversed": 0
+    }
+  },
+  "per_company": {
+    "openai": 40,
+    "anthropic": 40,
+    "google_gemini": 40,
+    "meta_ai": 40,
+    "xai_grok": 40
+  }
+}

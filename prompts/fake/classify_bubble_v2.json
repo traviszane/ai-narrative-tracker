@@ -1,0 +1,18 @@
+{
+  "labels": [
+    {
+      "i": 0,
+      "off_topic": false,
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "positive",
+      "framing": "doom"
+    },
+    {
+      "i": 1,
+      "off_topic": true,
+      "stance": "other",
+      "subject": "other"
+    }
+  ]
+}

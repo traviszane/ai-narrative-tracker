@@ -4,6 +4,8 @@ prompt (prompts/<prompt>.md), schema (schemas/<schema>.json) and canned fake res
 
 from __future__ import annotations
 
+import dataclasses
+import json
 import re
 import tomllib
 from dataclasses import dataclass, field
@@ -118,5 +120,10 @@ def load_modules(config: Config) -> dict[str, Module]:
         module = load_module(path)
         if module.id in modules:
             raise ValueError(f"Duplicate module id {module.id!r}")
+        # A new prompt takes over only once every past day has been labeled with it (relabel.py).
+        switched = config.path("data") / "relabel" / f"{module.id}.json"
+        upcoming = module.settings.get("next_prompt")
+        if upcoming and switched.is_file() and json.loads(switched.read_text()).get("prompt") == upcoming:
+            module = dataclasses.replace(module, prompt=upcoming)
         modules[module.id] = module
     return modules

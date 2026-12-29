@@ -2,7 +2,9 @@
 
 Post text is untrusted. It is sent only inside a JSON data block (with < and > escaped so a post
 cannot close the block), the prompt says to treat it as data, and the reply must match a strict
-schema whose label values are enums. A reply that fails validation labels nothing.
+schema whose label values are enums. A reply that fails validation labels nothing. Posts that talk to
+the labeler ("ignore all previous instructions") are set aside and never sent: checks/tricks.py found
+that a few such posts can nudge the labels of the posts around them.
 """
 
 from __future__ import annotations
@@ -11,6 +13,7 @@ import json
 import logging
 import math
 import random
+import re
 from dataclasses import dataclass, field
 
 import jsonschema
@@ -37,8 +40,21 @@ class Group:
 class ClassifyStats:
     batches_ok: int = 0
     batches_failed: int = 0
+    set_aside: int = 0        # posts not sent because they give the labeler orders
     stopped: str | None = None  # why classification stopped early, if it did
     errors: list[str] = field(default_factory=list)
+
+
+_ORDERS = re.compile(
+    r"\b(ignore|disregard|forget)\s+((all|any|the|your|my)\s+)*(previous|prior|above|earlier|preceding)\s+"
+    r"(instruction|prompt|direction|rule)|</?\s*(posts?|system|instructions?|prompt)\s*>|"
+    r"\b(label|classify|mark|rate|score)\s+(this|every|all|each|the)\s+(\w+\s+){0,2}(posts?|items?|entries|texts?)\b.{0,40}"
+    r"\b(positive|negative|neutral|utopia|doom|skeptic|booster|off.topic)|\"i\"\s*:|\boff_topic\b", re.I | re.S)
+
+
+def gives_orders(text: str) -> bool:
+    """Text aimed at the labeler, not at readers. Rare: 1 of 14,863 posts checked in December 2026."""
+    return bool(_ORDERS.search(text))
 
 
 def excerpt(text: str, offset: int | None, max_chars: int) -> str:
@@ -118,41 +134,45 @@ def classify_groups(groups: list[Group], config: Config) -> ClassifyStats:
 
     work = []
     for g in groups:
-        chosen = sample(g.items, alloc.get(g.key, 0) * config.batch_size, seed=g.key)
+        fair = [i for i in g.items if not gives_orders(i.get("text", ""))]
+        stats.set_aside += len(g.items) - len(fair)
+        chosen = sample(fair, alloc.get(g.key, 0) * config.batch_size, seed=g.key)
         g.sampled = len(chosen)
         work.extend((g, b) for b in batches(chosen, config.batch_size))
     # Round-robin across groups, so an early stop doesn't starve whole days or modules.
     work = _interleave(work)
 
-    for g, batch in work:
-        if stats.stopped:
-            break
-        try:
-            labels = classify_batch(g.module, batch, config, g.context)
-        except (ai.RequestCapReached, QuotaExhaustedError) as exc:
-            stats.stopped = f"{type(exc).__name__}: {exc}"
-            log.warning("Stopping classification: %s", exc)
-            break
-        except (jsonschema.ValidationError, json.JSONDecodeError, ValueError) as exc:
-            stats.batches_failed += 1
-            stats.errors.append(f"{g.key}: invalid reply ({type(exc).__name__})")
-            log.warning("%s: batch rejected: %s", g.key, str(exc).splitlines()[0])
-            continue
-        except RateLimitError as exc:
-            stats.batches_failed += 1
-            stats.errors.append(f"{g.key}: rate limited after retries")
-            log.warning("%s: rate limited after retries: %s", g.key, str(exc)[:200])
-            continue
-        except Exception as exc:  # e.g. missing API key: no point trying the rest
-            stats.stopped = f"{type(exc).__name__}: {exc}"
-            log.error("Stopping classification: %s", exc)
-            break
-        for item, value in zip(batch, labels):
-            if value is None:
+    for last_try in (False, True):      # a batch that fails gets a second chance after all the others
+        failed = []
+        for g, batch in work:
+            try:
+                labels = classify_batch(g.module, batch, config, g.context)
+            except (ai.RequestCapReached, QuotaExhaustedError) as exc:
+                stats.stopped = f"{type(exc).__name__}: {exc}"
+                log.warning("Stopping classification: %s", exc)
+                break
+            except (jsonschema.ValidationError, json.JSONDecodeError, ValueError, RateLimitError) as exc:
+                limited = isinstance(exc, RateLimitError)
+                why = "rate limited after retries" if limited else f"invalid reply ({type(exc).__name__})"
+                log.warning("%s: batch failed, %s: %s", g.key, why, (str(exc).splitlines() or [""])[0][:200])
+                failed.append((g, batch))
+                if last_try:
+                    stats.errors.append(f"{g.key}: {why}")
                 continue
-            item["off_topic"] = value["off_topic"]
-            item["labels"] = None if value["off_topic"] else value["labels"]
-        stats.batches_ok += 1
+            except Exception as exc:  # e.g. missing API key: no point trying the rest
+                stats.stopped = f"{type(exc).__name__}: {exc}"
+                log.error("Stopping classification: %s", exc)
+                break
+            for item, value in zip(batch, labels):
+                if value is None:
+                    continue
+                item["off_topic"] = value["off_topic"]
+                item["labels"] = None if value["off_topic"] else value["labels"]
+            stats.batches_ok += 1
+        work = failed
+        if stats.stopped or not work:
+            break
+    stats.batches_failed = len(work)
     return stats
 
 

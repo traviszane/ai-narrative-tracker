@@ -1,0 +1,16 @@
+{
+  "labels": [
+    {
+      "i": 0,
+      "off_topic": false,
+      "where": "search",
+      "sentiment": "positive",
+      "framing": "doom"
+    },
+    {
+      "i": 1,
+      "off_topic": true,
+      "where": "other"
+    }
+  ]
+}

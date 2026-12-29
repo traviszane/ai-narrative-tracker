@@ -9,11 +9,11 @@
   },
   "checked": {
     "bubble": {
-      "baseline_days": 10,
+      "baseline_days": 11,
       "enough_history": true
     },
     "slop": {
-      "baseline_days": 10,
+      "baseline_days": 11,
       "enough_history": true
     }
   },

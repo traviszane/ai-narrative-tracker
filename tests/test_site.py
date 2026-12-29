@@ -3,17 +3,19 @@
 import json
 import re
 import shutil
+from html import unescape
 from pathlib import Path
 
 import pytest
 from PIL import Image
 
+from tracker.aggregate import write_json
 from tracker.web import build as site_build
 from tracker.web import charts
 
-from conftest import REPO
+from conftest import REPO, write_config
 
-PAGES = ["index.html", "mood/index.html", "bubble/index.html", "slop/index.html", "launches/index.html",
+PAGES = ["index.html", "checks/index.html", "mood/index.html", "bubble/index.html", "slop/index.html", "launches/index.html",
          "briefing/index.html", "claims/index.html", "methodology/index.html", "about/index.html", "404.html"]
 SCRIPTS = ['<script src="/assets/theme.js">', '<script src="/assets/claims.js" defer>']
 SECRET = "SECRET-POST-TEXT-must-never-appear"
@@ -30,6 +32,15 @@ def repo(tmp_path):
     return root
 
 
+@pytest.fixture(scope="module")
+def live(tmp_path_factory):
+    """The site as it ships, with the real data and briefings. Built once; tests only read it."""
+    root = tmp_path_factory.mktemp("live")
+    with pytest.MonkeyPatch.context() as m:
+        m.setenv("TRACKER_CONFIG", str(write_config(root)))
+        return site_build.build(out=root / "out", data=REPO / "data", repo=REPO)
+
+
 def build(repo, data, tmp_path):
     out = tmp_path / "out"
     site_build.build(out=out, data=data, repo=repo)
@@ -41,8 +52,8 @@ def all_text(out: Path) -> str:
                      if p.is_file() and p.suffix in {".html", ".json", ".txt", ".xml", ".css", ".js"})
 
 
-def test_builds_with_real_data(project, repo, tmp_path):
-    out = build(repo, REPO / "data", tmp_path)
+def test_builds_with_real_data(live):
+    out = live
     for page in PAGES:
         html = (out / page).read_text()
         assert "Eyes on AI" in html and "<h1" in html, page
@@ -73,6 +84,8 @@ def test_builds_with_empty_data(project, repo, tmp_path):
     assert "no data yet" in (out / "mood" / "index.html").read_text()
     assert "No announcements with enough discussion" in (out / "launches" / "index.html").read_text()
     assert "No briefing yet" in (out / "briefing" / "index.html").read_text()
+    assert "No check has run yet" in (out / "checks" / "index.html").read_text()
+    assert "Should you trust" not in (out / "index.html").read_text()
     assert Image.open(out / "og" / "home.png").size == (1200, 630)
 
 
@@ -154,9 +167,8 @@ def test_briefings_render_with_archive_and_og(project, repo, tmp_path):
     assert not (out / "briefing" / "notes").exists()
 
 
-def test_og_image_is_light_even_in_dark_mode(project, repo, tmp_path):
-    out = build(repo, REPO / "data", tmp_path)
-    img = Image.open(out / "og" / "home.png").convert("RGB")
+def test_og_image_is_light_even_in_dark_mode(live):
+    img = Image.open(live / "og" / "home.png").convert("RGB")
     assert img.getpixel((5, 5)) == (0xFA, 0xFA, 0xFC)  # light background token
 
 
@@ -219,8 +231,8 @@ def test_charts_leave_missing_days_blank():
     assert svg.count("<polyline") == 4            # two stretches, drawn wide and narrow
 
 
-def test_internal_links_point_at_pages_that_exist(project, repo, tmp_path):
-    out = build(repo, REPO / "data", tmp_path)
+def test_internal_links_point_at_pages_that_exist(live):
+    out = live
     ids = {}
     for page in out.rglob("*.html"):
         for href in re.findall(r'href="(/[^"]*)"', page.read_text()):
@@ -231,3 +243,105 @@ def test_internal_links_point_at_pages_that_exist(project, repo, tmp_path):
             if frag and "/claims/" not in path:
                 ids.setdefault(target, set(re.findall(r'id="([^"]+)"', target.read_text())))
                 assert frag in ids[target], (page, href)
+
+
+def test_checks_page_shows_every_result_and_the_mistakes(live):
+    page = (live / "checks" / "index.html").read_text()
+    for name in [p.stem for p in (REPO / "data" / "checks").glob("*.json")] + ["second-reader", "corrections"]:
+        assert f'id="{name}"' in page, name
+        assert name == "corrections" or f'href="#{name}"' in page
+    assert "no person has labeled the posts" in page and "made by Anthropic" in page        # who the second reader is
+    assert "What we got wrong" in page and 'href="/briefing/2026-12-16-spike/"' in page
+    home = (live / "index.html").read_text()
+    assert 'href="/checks/#names"' in home and ">Checks</a>" in home
+    assert "eyesonai.traviszane.com/checks/" in (live / "llms.txt").read_text() and "/checks/" in (live / "sitemap.xml").read_text()
+
+
+def reader_says(data, module, ours, theirs, fld, n=200):
+    """A second reader who says `theirs` for one post in five that we call `ours`."""
+    path = data / "audit" / "second-rater.json"
+    old = json.loads(path.read_text())["posts"] if path.is_file() else []
+    rows = [{"module": module, "first": {fld: ours}, "second": {fld: ours if k % 5 else theirs}} for k in range(n)]
+    write_json(path, {"rater": "Second", "labeled_on": "2026-12-29", "posts": old + rows})
+
+
+def topic_day(day, module, labels):
+    n = sum(next(iter(labels.values())).values())
+    return {"date": day, "module": module, "collected": n, "off_topic": 0, "on_topic": n, "classified": n, "by_source": {"hn": n},
+            "labels": labels, "shares": {f: {k: v / n for k, v in c.items()} for f, c in labels.items()}, "estimated": labels}
+
+
+@pytest.fixture
+def week(tmp_path):
+    """Seven days of made-up counts for every module, no labels files."""
+    data = tmp_path / "week"
+    (data / "series").mkdir(parents=True)
+    dates = [f"2026-12-0{d}" for d in range(1, 8)]
+    (data / "series" / "mood.json").write_text(json.dumps({"days": [mood_day(d, {"openai": 40, "agi": 40}) for d in dates]}))
+    bubble = {"stance": {"skeptic": 60, "booster": 10, "analysis": 30, "joke": 0, "other": 0},
+              "subject": {"valuations": 50, "capex": 10, "jobs": 10, "capabilities": 20, "other": 10}}
+    slop = {"where": {"books_and_art": 40, "feeds": 30, "search": 5, "marketing": 5, "code": 5, "customer_support": 5, "other": 10}}
+    for m, labels in (("bubble", bubble), ("slop", slop)):
+        (data / "series" / f"{m}.json").write_text(json.dumps({"days": [topic_day(d, m, labels) for d in dates]}))
+    return data
+
+
+def test_a_number_the_second_reader_disputes_carries_a_caution(project, repo, week, tmp_path):
+    read = lambda out, page: unescape((out / page / "index.html").read_text())
+    out = build(repo, week, tmp_path)
+    assert all("Another AI model" not in read(out, p) for p in ("mood", "bubble", "slop", "."))      # no second reading, no caution
+    reader_says(week, "mood", "negative", "neutral", "sentiment")
+    reader_says(week, "bubble", "skeptic", "other", "stance")
+    reader_says(week, "slop", "books_and_art", "other", "where")
+    out = build(repo, week, tmp_path)
+    for page, name in (("mood", "negative"), ("bubble", "skeptical"), ("slop", "posts about books and art")):
+        html = read(out, page)
+        assert f"called 80% of them {name}, against 100% by our labels" in html and "Read this as an upper estimate" in html, page
+        assert 'href="/checks/#second-reader"' in html
+    assert "days done" not in read(out, "bubble")
+    # On the cards, this week's own share minus those 20 points: 50%, 60% and 40% by our labels.
+    assert re.findall(r"By a second AI model's labels, it would be nearer (\d+%)", read(out, ".")) == ["30%", "40%", "20%"]
+
+
+def test_doom_against_utopia_says_whether_the_gap_holds(project, repo, week, tmp_path):
+    read = lambda out: unescape((out / "mood" / "index.html").read_text())
+    assert "Over the whole period the gap is 25.0 points, give or take" in read(build(repo, week, tmp_path))
+    reader_says(week, "mood", "doom", "economic", "framing")                     # 20 points less doom: a gap of 5 left
+    assert re.search(r"By a second AI model's labels, it would be 5\.0 points, give or take \d\.\d, so the lead isn't settled", read(build(repo, week, tmp_path)))
+
+
+def test_a_page_being_relabeled_says_how_far_it_is(project, repo, week, tmp_path):
+    reader_says(week, "bubble", "skeptic", "other", "stance")
+    state = {"bubble": {"days": ["a", "b", "c", "d"], "todo": ["d"]}}
+    site_build.Site(repo, week, tmp_path / "out", 20, state).build()
+    assert "3 of 4 days done." in (tmp_path / "out" / "bubble" / "index.html").read_text()
+
+
+def test_older_briefings_say_when_their_posts_were_labeled_again(project, repo, week, tmp_path):
+    def write(day, body, meta=""):
+        (repo / "briefings" / f"{day}.md").write_text(f"# Title {day}\n\n{meta}\n\n{body}\n")
+    spec = {"module": "bubble", "kind": "share", "field": "stance", "label": "skeptic"}
+    auto = '<!-- eyesonai: ' + json.dumps({"type": "auto", "findings": [{"module": "bubble", "rule": "x", "facts": {}, "chart": spec}]}) + ' -->'
+    write("2026-12-02", "Skeptics won the [week](/bubble/).")                       # the owner's own
+    write("2026-12-03", "Skeptical takes rose.", auto)
+    write("2026-12-04", "Only about the [mood](/mood/).")
+    write("2026-12-07", "Skeptical takes fell.", auto)
+    write_json(week / "relabel" / "bubble.json", {"swapped_on": "2026-12-05", "days": 5, "posts": 90, "dropped": 10})
+    out = build(repo, week, tmp_path)
+    page = lambda day: (out / "briefing" / day / "index.html").read_text().split("<article")[1].split("</article>")[0]
+    note = "every post behind the Bubble Meter has been labeled again"
+    assert [note in page(f"2026-12-0{d}") for d in (2, 3, 4, 7)] == [True, True, False, False]
+    assert "<svg" not in page("2026-12-03") and "<svg" in page("2026-12-07")          # no chart of new labels under old numbers
+
+
+def test_charts_of_differences_and_of_before_and_after():
+    svg = charts.intervals([("Google", 0.02, 0.03, False), ("Meta", -0.02, 0.03, False)], label="x", ref=0, fmt=charts.points, value_name="Points")
+    assert ">−8<" in svg and ">+8<" in svg and ">+2.0<" in svg and "Points" in svg
+    dot = lambda name: float(re.search(rf">{name}</text>.*?<circle cx=\"([\d.]+)\"", svg, re.S).group(1))
+    zero = float(re.search(r'x1="([\d.]+)" x2="\1" y1="4" y2="\d+" class="ref"', svg).group(1))
+    assert dot("Google") > zero > dot("Meta") and dot("Google") - zero == pytest.approx(zero - dot("Meta"), abs=0.2)
+    positive = charts.intervals([("A", 0.4, 0.03, False)], label="x")
+    assert ">0%<" in positive and "−" not in positive                    # shares still start at zero
+    assert [charts.points(v) for v in (0.027, -0.023, 0.0004, -0.0004, None)] == ["+2.7", "−2.3", "0", "0", "–"]
+    moved = charts.moved([("Grok", 0.36, 0.04), ("OpenAI", 0.02, 0.03)], label="x", names=("Before", "After"), ref=0.05, ref_name="Allowed")
+    assert "Show the data" in moved and "36.0%" in moved and "Allowed" in moved and moved.count("<circle") == 8

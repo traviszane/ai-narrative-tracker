@@ -1,0 +1,54 @@
+name: upkeep
+
+# Starts when a nightly run has finished, so that night's data is already saved and on its way to the
+# site. Labels past posts again under a clearer definition, then repeats the checks that are a month
+# old. Both spend only the requests left over that day and pick up where they stopped the next night,
+# so a failure here loses nothing and emails nobody.
+on:
+  workflow_run:
+    workflows: [daily]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# The nightly job's own group: the two must never call Gemini at the same time.
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+jobs:
+  upkeep:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main # the commit that holds the night's data and its count of requests
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: make setup
+      - name: Label past posts again under a clearer definition
+        continue-on-error: true
+        timeout-minutes: 45
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          TRACKER_PROVIDER: ${{ secrets.GEMINI_API_KEY != '' && 'gemini' || 'fake' }}
+        run: .venv/bin/python -m tracker.relabel
+      - name: Repeat the checks that are a month old
+        continue-on-error: true
+        timeout-minutes: 30
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          TRACKER_PROVIDER: ${{ secrets.GEMINI_API_KEY != '' && 'gemini' || 'fake' }}
+        run: .venv/bin/python -m tracker.checks --due
+      - name: Commit the results
+        run: .github/commit-data.sh "relabeling and checks: $(date -u +%Y-%m-%d)"

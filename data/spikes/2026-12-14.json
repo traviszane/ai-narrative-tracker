@@ -22,9 +22,10 @@
       "field": "sentiment",
       "label": "positive",
       "count": 78,
-      "baseline_mean": 38.75,
-      "baseline_stdev": 8.13,
-      "ratio": 2.01,
+      "estimated": false,
+      "baseline_mean": 37.86,
+      "baseline_stdev": 7.0,
+      "ratio": 2.06,
       "module": "slop",
       "links": [
         {

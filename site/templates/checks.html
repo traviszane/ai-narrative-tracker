@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block main %}
+<header class="page-head">
+  <p class="kicker">Checks</p>
+  <h1>How we tried to break these numbers</h1>
+  <p class="lede">An AI model labels every post on this site. These are the tests we put it and our statistics through, including the ones they failed.</p>
+</header>
+{% if checks %}
+<dl class="answers">
+{% for c in checks %}  <div><dt><a href="#{{ c.id }}">{{ c.question }}</a></dt><dd>{{ c.short }}</dd></div>
+{% endfor %}</dl>
+{% for c in checks %}
+<section class="block check" id="{{ c.id }}" aria-labelledby="{{ c.id }}-q">
+  <h2 id="{{ c.id }}-q">{{ c.question }}</h2>
+  <p class="answer">{{ c.answer }}</p>
+  {% for b in c.blocks %}
+  {% if b.text %}<p class="reading-width">{{ b.text }}</p>
+  {% elif b.chart %}
+  <h3 class="figure-title">{{ b.caption }}</h3>
+  {% if b.legend %}<ul class="legend" aria-hidden="true">{% for cls, name in b.legend %}<li{% if cls %} class="{{ cls }}"{% endif %}>{{ name }}</li>{% endfor %}</ul>{% endif %}
+  {{ b.chart | safe }}
+  {% else %}
+  {% if b.caption %}<h3 class="figure-title">{{ b.caption }}</h3>{% endif %}
+  <div class="table-wrap"><table class="plain">
+    <thead><tr>{% for h in b.head %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for r in b.rows %}<tr><th scope="row">{{ r[0] }}</th>{% for v in r[1:] %}<td>{{ v }}</td>{% endfor %}</tr>
+    {% endfor %}</tbody></table></div>
+  {% endif %}
+  {% endfor %}
+  <p class="small">{{ "Read" if c.id == "second-reader" else "Last run" }} {{ short(c.ran_on) }}, {{ c.ran_on[:4] }}{% for name, url in c.links %} · <a href="{{ url }}">{{ name }}</a>{% endfor %}</p>
+</section>
+{% endfor %}
+<p class="callout reading-width">Google can change the model without notice, so every check except the second reading runs again every four weeks on newly drawn posts, and this page updates with the results.</p>
+{% else %}
+<p class="empty">No check has run yet.</p>
+{% endif %}
+<section class="block prose" id="corrections" aria-labelledby="wrong">
+  <h2 id="wrong">What we got wrong</h2>
+  {{ corrections | safe }}
+</section>
+{% endblock %}

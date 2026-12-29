@@ -3,11 +3,15 @@
 A daily pipeline that measures how people talk about AI, using free, official sources and the
 Gemini free tier, and the website that publishes it: **[Eyes on AI](https://eyesonai.traviszane.com)**
 by Travis Zane. Type a claim about how people talk about AI and it answers yes, no or too close to
-call, with a margin of error and links to the posts.
+call, with a margin of error and links to the posts. An AI model labels every post, so the site also
+publishes [the tests we ran on it](https://eyesonai.traviszane.com/checks/), including the ones it failed.
 
 - **Test a claim:** free text or a sentence builder, run in the browser against daily counts, with
-  checks by source, by account and by day (`claims.py`, ported to `site/static/claims.js`).
-
+  checks by source, by account and by day (`claims.py`, ported to `site/static/claims.js`). An answer that
+  a second reader's labels would change is "Unsettled".
+- **Checks:** does the labeler read a mood as its author meant it, does it go easy on Google, would another model
+  agree, does it repeat itself, can a post trick it, and do the margins raise false alarms? They run
+  again by themselves every four weeks (`src/tracker/checks/`, results in `data/checks/`).
 - **Bubble Meter:** talk of an AI bubble, AI winter, AGI and hype, labeled by stance (skeptic,
   booster, analysis, joke) and subject (valuations, capex, jobs, capabilities).
 - **Slop Index:** where people run into AI slop: search, feeds, marketing, books and art, code,
@@ -34,8 +38,9 @@ We publish counts and links, never quotes from posts. See the
 | `data/spikes/<date>.json` | Labels well above their 14-day baseline, with top links |
 | `data/series/mood.json` | Mood Index per topic, plus daily doom share, utopia share and balance |
 | `briefings/YYYY-MM-DD.md` | Briefings: automatic ones (weeks when something moved), spike notes (`-spike.md`) and your own |
-| `labeling/`, `src/tracker/human_check.py` | A private, local page for labeling 100 random posts by hand, blind (`make label`) |
-| `data/audit/second-rater.json` | 190 posts labeled again, blind, by a second model (labels only) |
+| `data/checks/<name>.json` | Results of the tests on the [checks page](https://eyesonai.traviszane.com/checks/) (counts only) |
+| `data/audit/second-rater.json` | 966 random posts labeled again, blind, by a second model (labels only) |
+| `data/relabel/` | Past days labeled again under a clearer definition, until all of them are done; then a record of the switch |
 | `data/briefings/log.json` | Every weekly check (published, quiet, yours, taken down) and spike note |
 | `data/launches/launches.json` | Launches: announcements, summaries, reaction counts and conversation links (no post text) |
 
@@ -149,7 +154,8 @@ This repo works the same in Google Antigravity, Gemini CLI, Claude Code or any a
   repo secret of the same name.
 - **MCP server:** `make mcp` starts it on stdio. To add it in Antigravity, see "MCP server" in
   AGENTS.md.
-- **Schedules:** the daily pipeline runs in GitHub Actions (`.github/workflows/daily.yml`), not in any agent.
+- **Schedules:** the daily pipeline (`.github/workflows/daily.yml`) and the work after it (`upkeep.yml`)
+  run in GitHub Actions, not in any agent.
 
 ## License
 

@@ -48,14 +48,14 @@
     return { value: value, se: se, df: df, n: n, days: days, margin: se ? tCrit(df) * se : 0 };
   }
   function sum(rows, i) { return rows.reduce(function (t, r) { return t + r[i]; }, 0); }
-  function share(rows) {
+  function share(rows, accounts) {
     rows = rows.filter(function (r) { return r[1]; });
     var k = rows.length, total = sum(rows, 1);
     if (k < MIN_DAYS) return null;
     var hits = sum(rows, 0), p = hits / total;
     var cluster = k / (k - 1) * rows.reduce(function (t, r) { return t + Math.pow(r[0] - p * r[1], 2); }, 0) / (total * total);
     var q = (hits + 2) / (total + 4);
-    return est(p, Math.sqrt(Math.max(cluster, q * (1 - q) / total)), k - 1, total, k);
+    return est(p, Math.sqrt(Math.max(cluster, q * (1 - q) / total) + accounts * accounts), k - 1, total, k);
   }
   function difference(a, b) {
     if (!a || !b) return null;
@@ -63,14 +63,14 @@
     return est(a.value - b.value, Math.sqrt(va + vb), Math.pow(va + vb, 2) / (va * va / a.df + vb * vb / b.df),
       a.n + b.n, Math.min(a.days, b.days));
   }
-  function paired(rows) {
+  function paired(rows, accounts) {
     rows = rows.filter(function (r) { return r[2]; });
     var k = rows.length, total = sum(rows, 2);
     if (k < MIN_DAYS) return null;
     var x = sum(rows, 0), y = sum(rows, 1), d = (x - y) / total;
     var cluster = k / (k - 1) * rows.reduce(function (t, r) { return t + Math.pow(r[0] - r[1] - d * r[2], 2); }, 0) / (total * total);
     var px = (x + 1) / (total + 2), py = (y + 1) / (total + 2);
-    return est(d, Math.sqrt(Math.max(cluster, (px + py - Math.pow(px - py, 2)) / total)), k - 1, total, k);
+    return est(d, Math.sqrt(Math.max(cluster, (px + py - Math.pow(px - py, 2)) / total) + accounts * accounts), k - 1, total, k);
   }
 
   // ---------------------------------------------------------------- the test
@@ -85,11 +85,32 @@
     var end = addDays(last, -days * (back || 0));
     return [addDays(end, 1 - days), end];
   }
+  // What accounts that post on many days add to the error (claims.accounts_se). The file holds it per
+  // period and slice; a slice without one day uses the whole period's value.
+  var CUTS = ["any", "any-once", "bluesky", "bluesky-once"];
+  function accountsSe(tab, subject, measures, days, back, cut) {
+    if (cut.sources && (cut.sources.length !== 1 || cut.sources[0] !== "bluesky")) return 0;
+    var s = tab.subjects[subject], at = function (m) { return s.measures.indexOf(m); };
+    var k = CUTS.indexOf((cut.sources ? "bluesky" : "any") + (cut.once ? "-once" : "")), key = days + (back ? "-before" : "");
+    if (measures.length === 1) return s.accounts.share[key][k][at(measures[0])];
+    var i = Math.min(at(measures[0]), at(measures[1])), j = Math.max(at(measures[0]), at(measures[1])), n = 0;
+    for (var a = 0; a < s.measures.length; a++)
+      for (var b = a + 1; b < s.measures.length; b++) {
+        if (tab.measures[s.measures[a]].field !== tab.measures[s.measures[b]].field) continue;
+        if (a === i && b === j) return s.accounts.gap[key][k][n];
+        n += 1;
+      }
+    return 0;
+  }
   function rows(tab, subject, measures, win, cut) {
     var s = tab.subjects[subject], grid = cut.once ? s.once : s.counts, out = [];
     var cols = measures.map(function (m) { return s.measures.indexOf(m) + 1; }).concat([0]);
     tab.days.forEach(function (d, k) {
       if (d < win[0] || d > win[1] || d === cut.skip) return;
+      var bare = (cut.sources || tab.sources).some(function (src) {   // labeled before this label existed
+        return cols.some(function (i) { return grid[src][k][i] === null; });
+      });
+      if (bare) return;
       out.push(cols.map(function (i) {
         return (cut.sources || tab.sources).reduce(function (t, src) { return t + grid[src][k][i]; }, 0);
       }));
@@ -99,14 +120,19 @@
   function compare(tab, c, cut) {
     cut = Object.assign({}, cut);
     if (!cut.sources && c.source && c.source !== "any") cut.sources = [c.source];
-    var parts = c.against.split(":"), kind = parts[0], arg = parts[1], now = span(tab, c.days), b, d;
-    var a = share(rows(tab, c.subject, [c.measure], now, cut));
+    var parts = c.against.split(":"), kind = parts[0], arg = parts[1], b, d;
+    function side(subject, measure, back) {
+      return share(rows(tab, subject, [measure], span(tab, c.days, back), cut), accountsSe(tab, subject, [measure], c.days, back, cut));
+    }
+    var a = side(c.subject, c.measure);
     if (kind === "topic") {
-      b = share(rows(tab, arg, [c.measure], now, cut)); d = difference(a, b);
+      b = side(arg, c.measure); d = difference(a, b);
     } else if (kind === "before") {
-      b = c.days ? share(rows(tab, c.subject, [c.measure], span(tab, c.days, 1), cut)) : null; d = difference(a, b);
+      b = c.days ? side(c.subject, c.measure, 1) : null; d = difference(a, b);
     } else if (kind === "measure") {
-      b = share(rows(tab, c.subject, [arg], now, cut)); d = paired(rows(tab, c.subject, [c.measure, arg], now, cut));
+      var both = [c.measure, arg];
+      b = side(c.subject, arg);
+      d = paired(rows(tab, c.subject, both, span(tab, c.days), cut), accountsSe(tab, c.subject, both, c.days, 0, cut));
     } else {
       b = { value: arg / 100, se: 0, margin: 0, df: 1, n: tab.min_posts };
       d = a && est(a.value - b.value, a.se, a.df, a.n, a.days);
@@ -118,15 +144,37 @@
     if (Math.abs(d.value) <= d.margin) return "unclear";
     return (d.value > 0) === more ? "yes" : "no";
   }
-  function labelsMatter(tab, c, d) {
-    var parts = c.against.split(":");
-    if (parts[0] !== "share" && parts[0] !== "measure") return false;
-    var lean = tab.measures[c.measure].shift - (parts[0] === "measure" ? tab.measures[parts[1]].shift : 0);
-    return (d.value - lean) * d.value <= 0;
+  // The second reader (agreement.lean and claims.reread). How much higher our labels put a share than the
+  // second reader's do, and the standard error of that; then the gap as that reader would have it.
+  function lean(table, label, minus) {
+    var total = 0, shift = 0, square = 1;
+    var w = function (x) { return (x === label ? 1 : 0) - (x === minus ? 1 : 0); };
+    Object.keys(table).forEach(function (a) {
+      Object.keys(table[a]).forEach(function (b) {
+        var n = table[a][b], gap = w(a) - w(b);
+        total += n; shift += gap * n; square += gap * gap * n;
+      });
+    });
+    shift /= total;
+    return { shift: shift, variance: Math.max(square / total - shift * shift, 0) / total };
+  }
+  function moduleOf(subject) { return subject === "bubble" || subject === "slop" ? subject : "mood"; }
+  function audited(tab, subject, measure) { return (tab.audit.modules[moduleOf(subject)] || {})[tab.measures[measure].field]; }
+  function reread(tab, c, d) {
+    var g = c.against.split(":"), shifts = [], value = d.value, square = d.se * d.se;
+    if (g[0] === "share" || g[0] === "measure") shifts = [[1, c.subject, g[0] === "measure" ? tab.measures[g[1]].label : null]];
+    else if (g[0] === "topic" && moduleOf(g[1]) !== moduleOf(c.subject)) shifts = [[1, c.subject, null], [-1, g[1], null]];
+    for (var i = 0; i < shifts.length; i++) {
+      var read = audited(tab, shifts[i][1], c.measure);
+      if (!read) return null;
+      var l = lean(read.table, tab.measures[c.measure].label, shifts[i][2]);
+      value -= shifts[i][0] * l.shift; square += l.variance;
+    }
+    return shifts.length ? est(value, Math.sqrt(square), d.df, d.n, d.days) : null;
   }
   function test(tab, c) {
     var main = compare(tab, c);
-    if (!main) return { verdict: "none", checks: [], flips: [], labels_matter: false };
+    if (!main) return { verdict: "none", checks: [], flips: [], labels_matter: false, reread: null };
     var out = { verdict: verdict(main.d, c.more), a: main.a, b: main.b, d: main.d, checks: [] };
     var cuts = c.source && c.source !== "any" ? [] : [["Bluesky only", { sources: ["bluesky"] }], ["Hacker News only", { sources: ["hn"] }]];
     cuts.concat([["One post per account per day", { once: true }]]).forEach(function (k) {
@@ -140,9 +188,11 @@
       if (r && (!worst || sign * r.d.value < sign * worst.value)) worst = r.d;
     });
     if (worst) out.checks.push({ name: "Without its most influential day", d: worst, verdict: verdict(worst, c.more) });
-    out.labels_matter = labelsMatter(tab, c, main.d) && (out.verdict === "yes" || out.verdict === "no");
     var opposite = { yes: "no", no: "yes" }[out.verdict];
     out.flips = out.checks.filter(function (k) { return opposite && k.verdict === opposite; }).map(function (k) { return k.name; });
+    out.reread = reread(tab, c, main.d);
+    if (out.reread) out.checks.push({ name: "As a second reader would label it", d: out.reread, verdict: verdict(out.reread, c.more) });
+    out.labels_matter = !!(out.reread && opposite && verdict(out.reread, c.more) !== out.verdict);
     return out;
   }
 
@@ -213,6 +263,12 @@
     return start + ", give or take " + one(r.a.margin) + " points. The claim needs " + (c.more ? "more" : "less") + " than " + g[1] + "%.";
   }
 
+  function doubt(c, r) {
+    var g = c.against.split(":"), e = r.reread, sign = r.d.value > 0 ? 1 : -1;
+    var what = g[0] === "share" ? "the share would be " + pct(e.value + g[1] / 100) : "the gap would be " + one(sign * e.value) + " points";
+    return "It depends on the labeler, though: by a second reader's labels " + what + ", give or take " + one(e.margin) + ".";
+  }
+
   // ---------------------------------------------------------------- links to a claim
   function slug(c) { return [c.measure, c.subject, c.more ? "more" : "less", c.against, c.days, c.source || "any"].join("/"); }
   function unslug(tab, text) {
@@ -230,7 +286,7 @@
     return g[0] === "before" && c.days > 0;
   }
 
-  var api = { test: test, parse: parse, slug: slug, unslug: unslug, valid: valid, shown: shown, sentence: sentence };
+  var api = { test: test, parse: parse, slug: slug, unslug: unslug, valid: valid, shown: shown, sentence: sentence, doubt: doubt };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 
   // ---------------------------------------------------------------- the page
@@ -317,14 +373,14 @@
     }
     box.append(el("p", { "class": "answer" }, sentence(tab, c, r)));
     if (r.verdict === "unclear") box.append(el("p", {}, "That gap could be chance. With this many posts, a real difference smaller than about " + one(r.d.margin) + " points can't be seen."));
-    var f = tab.audit.fields[tab.measures[c.measure].field];
-    if (r.labels_matter) box.append(el("p", { "class": "callout" }, "This one depends on who does the labeling. When a second model (" + tab.audit.rater + ") labeled a sample of " + (f ? f.n : "") + " posts blind, it chose “" +
-      tab.measures[c.measure].name.toLowerCase().replace(/ posts$| framing$/, "") + "” less often, by enough to change this answer."));
+    var f = audited(tab, c.subject, c.measure);
+    if (r.labels_matter) box.append(el("p", { "class": "callout" }, [doubt(c, r) + " That reader is another AI model (" + tab.audit.rater + "), which labeled " + f.all + " random posts from our archive blind. ",
+      el("a", { href: "/checks/#second-reader" }, "How we check the labels")]));
     if (r.flips.length) box.append(el("p", { "class": "callout" }, "It isn't true everywhere: “" + r.flips.join("” and “") + "” points the other way."));
     box.append(intervalChart(sideNames(tab, c), c.against.indexOf("share") === 0 ? [r.a] : [r.a, r.b], c.against.indexOf("share") === 0 ? r.b.value : 0));
     box.append(el("p", { "class": "small" }, "Dots are shares; bars are 95% margins of error. " + fmtDay(win[0] < tab.days[0] ? tab.days[0] : win[0]) + " to " + fmtDay(win[1]) + ", " +
       (r.a.n + (/^(topic|before)/.test(c.against) ? r.b.n : 0)).toLocaleString("en-US") + " labeled posts." +
-      (f ? " A second model gave the same " + tab.measures[c.measure].field + " label " + Math.round(f.agree * 100) + "% of the time (" + f.n + " posts)." : "")));
+      (f ? " A second model gave the same label " + Math.round(f.agree * 100) + "% of the time (" + f.n + " posts)." : "")));
     var body = r.checks.map(function (k) {
       return el("tr", {}, [el("th", { scope: "row" }, k.name), el("td", {}, CHECK[k.verdict]),
         el("td", {}, k.d ? (k.d.value > 0 ? "+" : "−") + one(Math.abs(k.d.value)) + " ± " + one(k.d.margin) : "–")]);

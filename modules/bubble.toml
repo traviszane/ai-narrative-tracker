@@ -3,6 +3,9 @@ id = "bubble"
 name = "Bubble Meter"
 kind = "topic"                 # "topic" = tracked every day; "launches" = per approved launch
 prompt = "classify_bubble"     # prompts/<prompt>.md
+# A clearer definition of "skeptic", tested in December 2026 (/checks/ on the site). It takes over once
+# every past day has been labeled with it; relabel.py does a few days a night.
+next_prompt = "classify_bubble_v2"
 schema = "classify_bubble"     # schemas/<schema>.json
 sources = ["hn", "bluesky", "gdelt"]
 

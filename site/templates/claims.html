@@ -39,12 +39,12 @@
 <section class="block prose" aria-labelledby="reading-it">
   <h2 id="reading-it">How to read an answer</h2>
   <ul>
-    <li><b>Yes or No</b> means the gap is larger than its 95% margin of error. The margin treats each day as one piece of evidence, since a single story can move a whole day of posts.</li>
+    <li><b>Yes or No</b> means the gap is larger than its 95% margin of error. The margin counts days and accounts, not posts, because one story can move a whole day and one account can post the same thing forty times.</li>
     <li><b>Too close to call</b> means chance could explain the gap. It does not mean there is no difference.</li>
-    <li><b>Unsettled</b> means the answer changes if a different model does the labeling.</li>
+    <li><b>Unsettled</b> means the gap is clear by our labels, but <a href="/checks/#second-reader">a second AI model that read the same posts</a> would give a different answer.</li>
     <li><b>Try enough claims and one will come out “yes” by luck.</b> About 1 in 20 will when nothing is there. Be harder on a small gap you went looking for than on a claim you wrote down first.</li>
     <li><b>These are posts, not people.</b> Bluesky and Hacker News are not the public, and people who post are not everyone who has a view. An answer here describes the talk on those sites.</li>
   </ul>
-  <p>Each side needs at least {{ min_posts }} labeled posts. What you type stays in your browser. <a href="/methodology/#testing-a-claim">The full method</a> · <a href="/data/claims.json">The counts (JSON)</a></p>
+  <p>Each side needs at least {{ min_posts }} labeled posts. What you type stays in your browser. <a href="/methodology/#testing-a-claim">The full method</a> · <a href="/checks/">How we tested it</a> · <a href="/data/claims.json">The counts (JSON)</a></p>
 </section>
 {% endblock %}

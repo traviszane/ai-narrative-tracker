@@ -23,7 +23,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from .aggregate import read_json, write_json
+from .aggregate import read_json, split_days, write_json
 from .items import normalize_url
 from .modules import AI_PHRASE, CONTEXT_SUFFIX, Module, first_match, matches
 
@@ -226,11 +226,12 @@ def day_totals(topics: list[Topic], unique: list[dict], pools: dict[str, int], s
 
 
 def build_series(daily_dir: Path, min_labeled: int) -> dict:
-    days = [read_json(p) for p in sorted(daily_dir.glob("*.json"))]
+    days, bad = split_days(daily_dir)
     return {
         "module": "mood",
         "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "min_labeled": min_labeled,
+        "left_out": bad,
         "definitions": {
             "total_items": "unique on-topic labeled items that day, all topics",
             "doom_share": "doom-framed items / total_items",

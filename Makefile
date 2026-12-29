@@ -2,7 +2,7 @@ PYTHON ?= python3
 VENV   := .venv
 PY     := $(VENV)/bin/python
 
-.PHONY: setup test daily backfill mcp eval label site serve clean
+.PHONY: setup test daily backfill mcp eval checks site serve clean
 
 setup: ## Create .venv, install the project and dev tools, enable the pre-commit test hook
 	@$(PYTHON) -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else "Python 3.11+ required")'
@@ -30,8 +30,8 @@ site: ## Build the Eyes on AI website into _site/
 serve: site ## Build, then preview the site at http://localhost:8766
 	$(PY) -m http.server 8766 --bind 127.0.0.1 --directory _site
 
-label: ## Label a random sample of posts yourself (private page on this computer)
-	$(PY) -m tracker.human_check
+checks: ## Repeat the tests of our own numbers whose results are a month old
+	$(PY) -m tracker.checks --due
 
 eval: ## Score outputs against evals/examples.jsonl
 	$(PY) evals/run_eval.py
