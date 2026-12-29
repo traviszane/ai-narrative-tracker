@@ -62,7 +62,8 @@ jobs:
           TRACKER_PROVIDER: ${{ secrets.GEMINI_API_KEY != '' && 'gemini' || 'fake' }}
         run: .venv/bin/python -m tracker.autobrief --notify-file notify.json
       - name: Commit new data
-        run: .github/commit-data.sh "daily: $(date -u +%Y-%m-%d)"
+        run: |
+          .github/commit-data.sh "daily: $(date -u +%Y-%m-%d)"
       # Only after the push succeeded, so every link in the issue works.
       - name: Notify the owner
         continue-on-error: true

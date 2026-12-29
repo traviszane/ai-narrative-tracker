@@ -51,4 +51,5 @@ jobs:
           TRACKER_PROVIDER: ${{ secrets.GEMINI_API_KEY != '' && 'gemini' || 'fake' }}
         run: .venv/bin/python -m tracker.checks --due
       - name: Commit the results
-        run: .github/commit-data.sh "relabeling and checks: $(date -u +%Y-%m-%d)"
+        run: |
+          .github/commit-data.sh "relabeling and checks: $(date -u +%Y-%m-%d)"

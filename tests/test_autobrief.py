@@ -476,3 +476,15 @@ def test_shipped_config_publishes_with_the_spec_thresholds():
     s = A.settings(load_config(REPO / "config.toml"))
     assert s["auto_publish"] is True                              # turned on by the owner, 2026-12-08
     assert s["share_change_pp"] == 5.0 and s["notes_per_week"] == 3
+
+
+def test_workflow_commands_are_valid_yaml():
+    """On December 29, 2026 `run: script "daily: ..."` was pushed: a colon and a space inside an unquoted value.
+    GitHub refuses the whole file then, so the nightly job would not have started."""
+    files = sorted((REPO / ".github" / "workflows").glob("*.yml"))
+    assert len(files) == 6
+    for path in files:
+        for n, line in enumerate(path.read_text().splitlines(), 1):
+            value = re.match(r"\s*(?:- )?[\w-]+: +(?![|>\"'\[{#])(.*)", line)
+            text = re.sub(r"\s#.*", "", value.group(1)) if value else ""        # without a comment at the end
+            assert ": " not in text and not text.endswith(":"), f"{path.name}:{n} needs quotes or a block: {line.strip()}"
