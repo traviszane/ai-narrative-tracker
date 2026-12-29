@@ -1,13 +1,9 @@
-"""Read the engine's data files and turn them into findings: sentences with their numbers.
-
-"This week" is the last 7 days that have data.
-"""
+"""Read the engine's data files and turn them into findings: sentences with their numbers."""
 
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass, field
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 
 FRAMINGS = ["doom", "utopia", "economic", "everyday", "regulation_ethics"]
@@ -19,6 +15,9 @@ SUBJECTS = ["valuations", "capex", "jobs", "capabilities", "other"]
 WHERE_NAMES = {"search": "Search", "feeds": "Feeds", "marketing": "Marketing",
                "books_and_art": "Books & art", "code": "Code", "customer_support": "Customer support",
                "other": "Other"}
+# The same labels inside a sentence
+WHERE_WORDS = {k: v.lower().replace("&", "and") for k, v in WHERE_NAMES.items()} | {"feeds": "social feeds"}
+SUBJECT_WORDS = {"valuations": "valuations", "capex": "AI spending", "jobs": "jobs", "capabilities": "AI's abilities", "other": "other"}
 
 
 def load(path: Path, default=None):
@@ -42,28 +41,27 @@ def span(days: list[str]) -> str:
     return f"{short(days[0])} – {short(days[-1])}"
 
 
-def last_week(rows: list[dict]) -> list[dict]:
-    if not rows:
-        return []
-    end = date.fromisoformat(rows[-1]["date"])
-    start = (end - timedelta(days=6)).isoformat()
-    return [r for r in rows if r["date"] >= start]
+def to_one(ratio: float) -> str:
+    """2.41 -> "2.4 to 1", 4.67 -> "about 5 to 1"."""
+    return f"{ratio:.1f} to 1" if ratio < 3 else f"about {ratio:.0f} to 1"
 
 
-@dataclass
-class Finding:
-    sentence: str
-    number: str = ""
-    kicker: str = ""
-    detail: str = ""
-    extra: dict = field(default_factory=dict)
+def ahead(a: str, b: str, x: int, y: int, clear: bool) -> str:
+    """The short answer to "which is larger?": "Skeptics, by about 5 to 1". Not `clear`: the gap is within its margin."""
+    (who, hi), (_, lo) = sorted([(a, x), (b, y)], key=lambda t: -t[1])
+    return "About even" if not clear else f"{who}, by {to_one(hi / lo)}" if lo else who
+
+
+def outnumber(a: str, b: str, x: int, y: int, total: int, phrase: str, what: str = "posts") -> str:
+    """"Negative posts outnumbered positive ones 2.6 to 1 this week", or both shares when they run close."""
+    if x < y:
+        a, b, x, y = b, a, y, x
+    if y and x / y >= 1.5:
+        return f"{a.capitalize()} {what} outnumbered {b} ones {to_one(x / y)} {phrase}"
+    return f"{a.capitalize()} and {b} {what} ran close {phrase}: {x / total:.0%} vs. {y / total:.0%}"
 
 
 # ---------------------------------------------------------------- mood
-
-def mood_week(series: dict) -> dict | None:
-    return mood_summary(last_week(series.get("days", []) if series else []))
-
 
 def mood_summary(week: list[dict]) -> dict | None:
     """Totals for any run of days (a week, 30 days, a year)."""
@@ -78,25 +76,12 @@ def mood_summary(week: list[dict]) -> dict | None:
             "utopia": framing["utopia"] / total if total else None}
 
 
-def top_framing(wk: dict) -> tuple[str, float]:
-    name = max(wk["framing"], key=wk["framing"].get)
-    return name, wk["framing"][name] / wk["total"] if wk["total"] else 0.0
-
-
-def doom_days(series: dict) -> tuple[int, int]:
-    return doom_days_in(last_week(series.get("days", []) if series else []))
-
-
 def doom_days_in(week: list[dict]) -> tuple[int, int]:
     vals = [r.get("doom_utopia_balance") for r in week if r.get("doom_utopia_balance") is not None]
     return sum(1 for v in vals if v > 0), len(vals)
 
 
 # ---------------------------------------------------------------- bubble / slop
-
-def bubble_week(series: dict) -> dict | None:
-    return bubble_summary(last_week(series.get("days", []) if series else []))
-
 
 def bubble_summary(week: list[dict]) -> dict | None:
     if not week:
@@ -109,27 +94,17 @@ def bubble_summary(week: list[dict]) -> dict | None:
             "subject": subject, "posts": posts}
 
 
-def bubble_finding(series: dict) -> Finding | None:
-    return bubble_sentence(bubble_week(series), "this week")
-
-
-def bubble_sentence(wk: dict | None, phrase: str) -> Finding | None:
+def bubble_sentence(wk: dict | None, phrase: str) -> str | None:
     """The Bubble Meter's headline for a period; `phrase` is e.g. "this week", "in the past 30 days"."""
     if not wk or not wk["labeled"]:
         return None
     sk, bo = wk["stance"]["skeptic"], wk["stance"]["booster"]
     n = wk["labeled"]
     if bo and sk / bo >= 2:
-        s = f"Skeptical posts outnumbered boosters {sk / bo:.0f} to 1 in AI bubble talk {phrase}"
-    elif sk and bo / sk >= 2:
-        s = f"Booster posts outnumbered skeptics {bo / sk:.0f} to 1 in AI bubble talk {phrase}"
-    else:
-        s = f"Skeptics made up {sk / n:.0%} of AI bubble talk {phrase}, boosters {bo / n:.0%}"
-    return Finding(s, f"{sk / n:.0%}", f"Bubble Meter · {span(wk['days'])}")
-
-
-def slop_week(series: dict) -> dict | None:
-    return slop_summary(last_week(series.get("days", []) if series else []))
+        return f"Skeptics outnumbered boosters {to_one(sk / bo)} in AI bubble talk {phrase}"
+    if sk and bo / sk >= 2:
+        return f"Boosters outnumbered skeptics {to_one(bo / sk)} in AI bubble talk {phrase}"
+    return f"Skeptics made up {sk / n:.0%} of AI bubble talk {phrase}, boosters {bo / n:.0%}"
 
 
 def slop_summary(week: list[dict]) -> dict | None:
@@ -141,15 +116,13 @@ def slop_summary(week: list[dict]) -> dict | None:
     return {"rows": week, "days": [r["date"] for r in week], "where": where, "labeled": labeled, "posts": posts}
 
 
-def slop_finding(series: dict) -> Finding | None:
-    return slop_sentence(slop_week(series), "this week")
-
-
-def slop_sentence(wk: dict | None, phrase: str) -> Finding | None:
-    if not wk or not wk["labeled"]:
-        return None
-    named = {k: v for k, v in wk["where"].items() if k != "other"}
-    top = max(named, key=named.get)
-    share = named[top] / wk["labeled"]
-    return Finding(f"{WHERE_NAMES[top]} came up most in posts about AI slop {phrase}: {share:.0%}",
-                   f"{share:.0%}", f"Slop Index · {span(wk['days'])}", extra={"top": top})
+def came_up(words: dict[str, str], counts: dict[str, int], total: int, what: str) -> tuple[str, str, str]:
+    """Which named label came up most, as a sentence, and the first two labels. The first is set against the
+    second only when it has twice as many posts; closer than that, both are named."""
+    top, then = sorted((k for k in counts if k != "other"), key=counts.get, reverse=True)[:2]
+    a, b, first = counts[top], counts[then], words[top][0].upper() + words[top][1:]
+    if not b:
+        return f"{first} came up most in {what}: {a / total:.0%} of posts", top, then
+    if a >= 2 * b:
+        return f"{first} came up {a / b:.1f} times as often as {words[then]} in {what}", top, then
+    return f"{first} and {words[then]} came up most in {what}: {a / total:.0%} and {b / total:.0%} of posts", top, then

@@ -3,7 +3,7 @@
 <header class="page-head">
   <p class="kicker">Checks</p>
   <h1>How we tried to break these numbers</h1>
-  <p class="lede">An AI model labels every post on this site. These are the tests we put it and our statistics through, including the ones they failed.</p>
+  <p class="lede">An AI model labels every post on this site. These are the tests we put it and our statistics through, with every result.</p>
 </header>
 {% if checks %}
 <dl class="answers">
@@ -35,7 +35,7 @@
 <p class="empty">No check has run yet.</p>
 {% endif %}
 <section class="block prose" id="corrections" aria-labelledby="wrong">
-  <h2 id="wrong">What we got wrong</h2>
+  <h2 id="wrong">Corrections</h2>
   {{ corrections | safe }}
 </section>
 {% endblock %}

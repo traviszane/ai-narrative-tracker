@@ -166,8 +166,8 @@ def test_claim(measure: str, subject: str = "all", more: bool = True, against: s
     openai, anthropic, google_gemini, meta_ai, xai_grok, bubble, slop. Measures: negative, positive,
     neutral, doom, utopia, economic, everyday, regulation; for bubble also skeptic, booster, analysis,
     joke, valuations, capex, jobs, capabilities; for slop also art, feeds, marketing, code, search,
-    support. Verdicts: yes, no, unclear (could be chance), unsettled (depends on the labeling model),
-    none (too few posts). It describes posts on a few sites, not public opinion or product quality."""
+    support. Verdicts: yes, no (both hold by two AI readers' labels), leans-yes, leans-no (clear by our
+    labels, not by the second reader's), unclear (too close to call), none (too few posts). It describes posts on a few sites, not public opinion or product quality."""
     tab, _ = claims.table(load_config().path("data"))
     c = claims.Claim("", measure, subject, more, against, days)
     problem = claims.problem(tab, c)

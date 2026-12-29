@@ -3,8 +3,9 @@
 <header class="page-head">
   <p class="kicker">{{ kicker or title }}</p>
   <h1>{{ question or title }}</h1>
+  {% if finding %}<p class="verdict">{{ finding }}</p>{% endif %}
   <p class="lede">{{ answer or description }}</p>
-  {% if caution %}<p class="callout">{{ caution }} <a href="/checks/#second-reader">How we checked</a></p>{% endif %}
+  {% if second %}<p class="small">{{ second }} <a href="/checks/#second-reader">How we check the labels</a></p>{% endif %}
 </header>
 {% include "_period.html" %}
 {% if empty %}

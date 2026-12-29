@@ -14,6 +14,7 @@ import json
 import math
 import re
 import shutil
+from collections import Counter
 from html import unescape
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -29,7 +30,7 @@ from ..launches import listed
 from ..mood import period as mood_period
 from . import charts, checks, findings, og, periods
 from .charts import Series, pct
-from .findings import FRAMING_NAMES, FRAMINGS, SENTIMENTS, STANCES, SUBJECTS, WHERE_NAMES, load, short
+from .findings import FRAMING_NAMES, FRAMINGS, SENTIMENTS, STANCES, SUBJECT_WORDS, SUBJECTS, WHERE_NAMES, WHERE_WORDS, load, short
 
 SITE_NAME = "Eyes on AI"
 BASE_URL = "https://eyesonai.traviszane.com"
@@ -42,8 +43,10 @@ NAV = [("/claims/", "Test a claim"), ("/mood/", "Mood"), ("/bubble/", "Bubble"),
 TAGLINE = "How people talk about AI, measured every day"
 MODULE_NAMES = {"mood": "Mood Index", "bubble": "Bubble Meter", "slop": "Slop Index"}
 # Words the claim box understands, one per kind of question. Links to the claim, so they work as examples.
-EXAMPLES = ["People are more negative about data centers than AGI", "Skeptics outnumber boosters",
-            "Doom about AI is growing", "Google is getting less popular"]
+EXAMPLES = ["Everyone hates AI", "Skeptics outnumber boosters", "People are scared of AGI",
+            "Data centers are more hated than AI overall"]
+HOME_CLAIMS = 8
+COMPANIES = {"openai", "anthropic", "google_gemini", "meta_ai", "xai_grok"}
 SOURCE_NAMES = {"hn": "Hacker News", "bluesky": "Bluesky", "gdelt": "News (GDELT)"}
 SPIKE_FIELDS = ("module", "field", "label", "count", "estimated", "baseline_mean", "baseline_stdev", "ratio")
 BRIEFING_FILE = re.compile(r"^(\d{4}-\d{2}-\d{2})(-spike)?\.md$")
@@ -118,10 +121,13 @@ class Site:
         labeled = sum(sum(c[0] for c in col) for s in ("all", "bubble", "slop")
                       for col in self.claims["subjects"][s]["counts"].values())
         days = self.claims["days"]
-        self.write("/", "home.html", title=None, standing=self.standing, examples=EXAMPLES, briefing=briefing,
+        # The home page has room for the clear answers; /claims/ lists every one.
+        clear = [c for c in self.standing if c["clear"]][:HOME_CLAIMS]
+        self.write("/", "home.html", title=None, standing=clear or self.standing, clear=len(clear), claims_checked=len(self.standing),
+                   examples=EXAMPLES, briefing=briefing,
                    labeled=labeled, first=short(days[0]) if days else None, updated=short(days[-1]) if days else None,
                    cards=[self.mood_card(), self.bubble_card(), self.slop_card(), self.launch_card()],
-                   checks=[c for c in self.checks if c.id in ("ratings", "names", "second-reader")],
+                   checks=[c for c in self.checks if c.id in ("ratings", "names", "second-reader")], all_checks=checks.word(len(self.checks)),
                    spikes=self.recent_spikes(), scripts=["/assets/claims.js"],
                    description="Type a claim about how people talk about AI and test it against labeled posts from "
                                "Bluesky and Hacker News, with margins of error.")
@@ -141,7 +147,7 @@ class Site:
     def checks_page(self) -> None:
         wrong = render_markdown((self.site_dir / "content" / "corrections.md").read_text(), ["smarty"])
         self.write("/checks/", "checks.html", title="How we tried to break these numbers", checks=self.checks, corrections=wrong,
-                   description="Tests of the AI model that labels the posts and of the margins of error, including the ones they failed.")
+                   description="Tests of the AI model that labels the posts and of the margins of error, with every result.")
 
     # ---------------------------------------------------------------- shares with margins
     def points(self, rows: list[dict], module: str, fld: str, label: str, topic: str | None = None) -> list[tuple[int, int]]:
@@ -175,94 +181,148 @@ class Site:
         shift, se = agreement.lean(read["table"], label) if read else (0.0, 0.0)
         return (shift, read) if abs(shift) > 1.96 * se else None
 
-    def caution(self, module: str, fld: str, label: str, name: str) -> str | None:
-        """For a page whose main number depends on the labeler: which way it leans, and what is being done."""
-        found = self.lean(module, fld, label)
-        if not found:
+    def gap(self, rows: list[dict], module: str, fld: str, label: str, minus: str) -> stats.Estimate | None:
+        """One label's share less another's among the same posts, over a period."""
+        if not rows:
             return None
-        shift, read = found
-        state = self.relabeling.get(module)
-        fixing = (f" We have since written a clearer definition, and every past post is being labeled again with it: "
-                  f"{len(state['days']) - len(state['todo'])} of {len(state['days'])} days done.") if state else ""
-        return (f"Read this as {'an upper' if shift > 0 else 'a lower'} estimate. Another AI model labeled {read['all']} random posts from "
-                f"our archive blind and called {pct(read['second'].get(label, 0))} of them {name}, against "
-                f"{pct(read['first'].get(label, 0))} by our labels.{fixing}")
+        both = zip(self.points(rows, module, fld, label), self.points(rows, module, fld, minus))
+        return stats.paired([(x, y, n) for (x, n), (y, _) in both],
+                            self.accounts.gap("all" if module == "mood" else module, fld, label, minus, (rows[0]["date"], rows[-1]["date"])))
 
-    def nearer(self, module: str, fld: str, label: str, now: stats.Estimate | None, what: str = "it") -> str:
-        """The share on show by the second reader's labels, worked out the way the claim tester does (claims.reread)."""
-        found = self.lean(module, fld, label)
-        if not found or not now:
-            return ""
-        return f"By a second AI model's labels, {what} would be nearer {pct(min(max(now.value - found[0], 0), 1))}."
+    def second(self, rows: list[dict], module: str, fld: str, label: str, minus: str | None = None) -> stats.Estimate | None:
+        """A share, or the gap between two, if the second reader had labeled these days: worked out the way the
+        claim tester does (claims.reread)."""
+        ours = self.gap(rows, module, fld, label, minus) if minus else self.share(rows, module, fld, label)
+        read = self.audit.get("modules", {}).get(module, {}).get(fld)
+        if not ours or not read:
+            return None
+        counts = Counter()
+        for r in rows:
+            counts.update((r["counts"] if module == "mood" else r.get("labels") or {}).get(fld) or {})
+        mix = {k: v / counts.total() for k, v in counts.items() if v}
+        value, variance = agreement.reread([(1, mix, read["table"], None)], label, minus)
+        return stats.Estimate(value, math.hypot(ours.se, math.sqrt(variance)), ours.df, ours.n, ours.days)
+
+    def leads(self, rows: list[dict], module: str, fld: str, label: str, minus: str) -> dict | None:
+        """Does one label lead another by both readers' labels? The same judgment as a claim's."""
+        d = self.gap(rows, module, fld, label, minus)
+        return d and claims.judged(d, self.second(rows, module, fld, label, minus))
+
+    def second_line(self, rows: list[dict], module: str, fld: str, label: str, name: str, rivals: dict[str, str]) -> str | None:
+        """Small print under a page's answer when the two readers differ on its main number by more than chance:
+        the second reader's version of it, and of its closest rival."""
+        read = self.audit.get("modules", {}).get(module, {}).get(fld)
+        theirs = self.second(rows, module, fld, label)
+        if not theirs or not self.lean(module, fld, label):
+            return None
+        others = {k: self.second(rows, module, fld, k).value for k in rivals}
+        then = max(others, key=others.get)
+        return (f"A second AI model read {read['all']} random posts from our archive without seeing our labels. "
+                f"It would put {name} nearer {pct(theirs.value)}, with {rivals[then]} at {pct(others[then])}.")
+
+    def topic_gap(self, rows: list[dict], topic: str) -> dict | None:
+        """How far one topic's negative share is from AI talk overall, judged by both readers' labels."""
+        d = stats.difference(self.share(rows, "mood", "sentiment", "negative", topic), self.share(rows, "mood", "sentiment", "negative"))
+        read = self.audit.get("modules", {}).get("mood", {}).get("sentiment")
+        if not d or not read:
+            return d and claims.judged(d, None)
+        sides = []
+        for sign, own, counts in ((1, self.audit["topics"].get(topic, {}).get("sentiment"),
+                                   [r["topics"][topic]["counts"]["sentiment"] for r in rows if topic in (r.get("topics") or {})]),
+                                  (-1, None, [r["counts"]["sentiment"] for r in rows])):
+            n = sum((Counter(c) for c in counts), Counter())
+            sides.append((sign, {k: v / n.total() for k, v in n.items()}, read["table"], own))
+        value, variance = agreement.reread(sides, "negative")
+        return claims.judged(d, stats.Estimate(value, math.hypot(d.se, math.sqrt(variance)), d.df, d.n, d.days))
 
     def gap_note(self, rows: list[dict], module: str, fld: str, label: str, minus: str) -> str:
         """For a chart that sets one label against another: the gap over the whole period with its margin,
-        and whether it survives the second reader's labels."""
-        span = (rows[0]["date"], rows[-1]["date"])
-        gap = stats.paired([(x, y, n) for (x, n), (y, _) in zip(self.points(rows, module, fld, label), self.points(rows, module, fld, minus))],
-                           self.accounts.gap("all" if module == "mood" else module, fld, label, minus, span))
-        if not gap:
+        and the second reader's when that is what keeps it from being clear."""
+        r = self.leads(rows, module, fld, label, minus)
+        if not r:
             return ""
-        say = lambda e: f"{e.value * 100:.1f} points, give or take {e.margin() * 100:.1f}"
-        out = f"Over the whole period the gap is {say(gap)}"
-        if abs(gap.value) <= gap.margin():
-            return f"{out}, so it could be chance."
-        read = self.audit.get("modules", {}).get(module, {}).get(fld)
-        shift, se = agreement.lean(read["table"], label, minus) if read else (0.0, 0.0)
-        other = stats.Estimate(gap.value - shift, math.hypot(gap.se, se), gap.df, gap.n, gap.days)
-        if read and other.value * (1 if gap.value > 0 else -1) <= other.margin():
-            return f"{out}. By a second AI model's labels, it would be {say(other)}, so the lead isn't settled."
-        return f"{out}."
+        ahead, size = label if r["d"].value > 0 else minus, f"{abs(r['d'].value) * 100:.1f} points, give or take {r['d'].margin() * 100:.1f}"
+        if r["verdict"] == "unclear":
+            return f"Over the whole period the gap is {size}, so it could be chance."
+        ids = {(f, lab): k for k, (f, lab, _) in claims.MEASURES.items()}
+        aside = claims.aside(claims.Claim("", ids[fld, label], "all", True, f"measure:{ids[fld, minus]}"), r) if r["labels_matter"] else ""
+        return f"Over the whole period {ahead} leads by {size}. {aside}".strip()
 
-    def by_source(self, subject: str, measure: str, p: periods.Period, title: str) -> tuple[str, str, str] | None:
-        """One measure on each source alone, so a reader sees which site a number comes from."""
-        items = []
-        fld, label, _ = claims.MEASURES[measure]
+    def by_source(self, subject: str, measure: str, p: periods.Period, word: str) -> tuple[str, str, str] | None:
+        """One measure on each source alone: does a number rest on one site? `word` finishes "posts were ..."."""
+        by, (fld, label, _) = {}, claims.MEASURES[measure]
         for src in claims.SOURCES:
             e = stats.share(claims.rows(self.claims, subject, [measure], (p.start, p.end), sources=[src]),
                             self.accounts.se(subject, fld, label, (p.start, p.end), src))
             if e and e.n >= self.min_labeled:
-                items.append((f"{SOURCE_NAMES[src]} ({e.n:,})", e.value, e.margin(), False))
-        if len(items) < 2:
+                by[src] = e
+        if len(by) < 2:
             return None
-        return (title, charts.intervals(items, label=title),
-                "Labeled posts in brackets; bars are 95% margins of error. The sites draw different crowds, so an "
+        title, gap = f"Posts that were {word}, site by site", ""
+        d = stats.difference(by["bluesky"], by["hn"]) if {"bluesky", "hn"} <= by.keys() else None
+        if d:
+            bs, hn = by["bluesky"].value, by["hn"].value
+            gap = f" Bluesky and Hacker News are {abs(d.value) * 100:.1f} points apart, give or take {d.margin() * 100:.1f}."
+            hi, lo = ("Bluesky", "Hacker News") if bs > hn else ("Hacker News", "Bluesky")
+            title = (f"Bluesky and Hacker News looked alike {p.phrase}: {pct(bs)} and {pct(hn)} of posts were {word}" if abs(d.value) <= d.margin()
+                     else f"More posts were {word} on {hi} than on {lo} {p.phrase}: {pct(max(bs, hn))} against {pct(min(bs, hn))}")
+        return (title, charts.intervals([(f"{SOURCE_NAMES[src]} ({e.n:,})", e.value, e.margin(), False) for src, e in by.items()], label=title),
+                f"Labeled posts in brackets; bars are 95% margins of error.{gap} The sites draw different crowds, so an "
                 "overall number partly reflects how many posts each one supplies.")
 
     # ---------------------------------------------------------------- home page cards
-    def card(self, module: str, title: str, series: dict, values: list, label: str, fld: str, value: str) -> dict:
-        days = series["days"]
-        return {"href": f"/{module}/", "module": MODULE_NAMES[module], "title": title,
-                "text": self.nearer(module, fld, value, self.share(findings.last_week(days), module, fld, value)),
-                "chart": charts.spark(values, label=label), "note": f"{short(days[0]['date'])} to {short(days[-1]['date'])}"}
+    def this_week(self, series: dict) -> list[dict]:
+        """The days behind a module page's "this week", so a card and the page it opens give the same numbers."""
+        ranges, _ = self.time_frames()
+        return ranges[0].rows(series.get("days", [])) if ranges else []
+
+    def card(self, module: str, rows: list[dict], series: dict, title: str, text: str, chart: str, fld: str, label: str, minus: str) -> dict:
+        """A finding from the past week, its numbers, and one label's share by day. The second reader gets a word
+        only when it would change the finding."""
+        lead, days = self.leads(rows, module, fld, label, minus), series["days"]
+        if lead and lead["labels_matter"]:
+            ids = {(f, lab): k for k, (f, lab, _) in claims.MEASURES.items()}
+            text += " " + claims.aside(claims.Claim("", ids[fld, label], module, True, f"measure:{ids[fld, minus]}"), lead)
+        share = _mshare if module == "mood" else _share
+        return {"href": f"/{module}/", "module": MODULE_NAMES[module], "title": title, "text": text,
+                "chart": charts.spark([share(r, fld, label) for r in periods.on_calendar(days)], label=chart),
+                "note": f"{chart}, {short(days[0]['date'])} to {short(days[-1]['date'])}"}
+
+    def no_card(self, module: str) -> dict:
+        return {"href": f"/{module}/", "module": MODULE_NAMES[module], "title": "Not enough data yet", "chart": ""}
+
+    def two(self, rows: list[dict], module: str, fld: str, a: str, b: str, total: int, counts: dict) -> tuple[str, str]:
+        """Two shares of the same posts with their margins."""
+        return tuple(with_margin(self.share(rows, module, fld, x), counts[x] / total) for x in (a, b))
 
     def mood_card(self) -> dict:
-        wk = findings.mood_week(self.mood)
-        if not wk:
-            return {"href": "/mood/", "module": "Mood Index", "title": "Not enough data yet", "chart": ""}
-        e = self.share(wk["rows"], "mood", "sentiment", "negative")
-        rows = periods.on_calendar(self.mood["days"])
-        return self.card("mood", f"{with_margin(e, wk['sentiment']['negative'] / wk['total'])} of AI talk was negative this week",
-                         self.mood, [_mshare(r, "sentiment", "negative") for r in rows], "Negative share of AI talk by day",
-                         "sentiment", "negative")
+        wk = findings.mood_summary(self.this_week(self.mood))
+        if not wk or not wk["total"]:
+            return self.no_card("mood")
+        n = wk["sentiment"]
+        neg, posv = self.two(wk["rows"], "mood", "sentiment", "negative", "positive", wk["total"], n)
+        return self.card("mood", wk["rows"], self.mood,
+                         findings.outnumber("negative", "positive", n["negative"], n["positive"], wk["total"], "this week", "posts about AI"),
+                         f"{neg} were negative and {posv} positive. The rest were neutral.", "Negative share by day", "sentiment", "negative", "positive")
 
     def bubble_card(self) -> dict:
-        f = findings.bubble_finding(self.bubble)
-        if not f:
-            return {"href": "/bubble/", "module": "Bubble Meter", "title": "Not enough data yet", "chart": ""}
-        wk = findings.bubble_week(self.bubble)
-        e = self.share(wk["rows"], "bubble", "stance", "skeptic")
-        return self.card("bubble", f"{with_margin(e, wk['stance']['skeptic'] / wk['labeled'])} of AI bubble talk was skeptical this week", self.bubble,
-                         [_share(r, "stance", "skeptic") for r in periods.on_calendar(self.bubble["days"])],
-                         "Skeptical share of AI bubble talk by day", "stance", "skeptic")
+        wk = findings.bubble_summary(self.this_week(self.bubble))
+        headline = findings.bubble_sentence(wk, "this week")
+        if not headline:
+            return self.no_card("bubble")
+        sk, bo = self.two(wk["rows"], "bubble", "stance", "skeptic", "booster", wk["labeled"], wk["stance"])
+        return self.card("bubble", wk["rows"], self.bubble, headline, f"{sk} of posts doubted the AI boom and {bo} defended it.",
+                         "Skeptical share by day", "stance", "skeptic", "booster")
 
     def slop_card(self) -> dict:
-        f = findings.slop_finding(self.slop)
-        if not f:
-            return {"href": "/slop/", "module": "Slop Index", "title": "Not enough data yet", "chart": ""}
-        return self.card("slop", f.sentence, self.slop,
-                         [_share(r, "where", f.extra["top"]) for r in periods.on_calendar(self.slop["days"])],
-                         f"{WHERE_NAMES[f.extra['top']]} share of posts about AI slop by day", "where", f.extra["top"])
+        wk = findings.slop_summary(self.this_week(self.slop))
+        if not wk or not wk["labeled"]:
+            return self.no_card("slop")
+        title, top, then = findings.came_up(WHERE_WORDS, wk["where"], wk["labeled"], "posts about AI slop this week")
+        a, b = self.two(wk["rows"], "slop", "where", top, then, wk["labeled"], wk["where"])
+        name = f"{WHERE_WORDS[top][0].upper()}{WHERE_WORDS[top][1:]}"
+        return self.card("slop", wk["rows"], self.slop, title, f"{a} of posts named {WHERE_WORDS[top]}. Next came {WHERE_WORDS[then]} at {b}.",
+                         f"{name} by day", "where", top, then)
 
     def launch_card(self) -> dict:
         week = self.recent_launches(7)
@@ -347,7 +407,7 @@ class Site:
         rows, prev_rows = p.rows(days), p.prev_rows(days)
         wk, before = findings.mood_summary(rows), findings.mood_summary(prev_rows)
         url = p.path("/mood/")
-        ctx = {"title": "Is AI talk getting more negative?" if not p.slug else f"AI Mood Index · {p.label}",
+        ctx = {"title": "Is AI talk more negative or positive?" if not p.slug else f"AI Mood Index · {p.label}",
                "description": "Sentiment and doom-vs-utopia framing of public talk about AI, for ten topics, with margins of error.",
                "period": self.picker("/mood/", p, ranges, weeks, rows, prev_rows)}
         if not wk or not wk["total"]:
@@ -355,18 +415,12 @@ class Site:
             return
         phrase = p.phrase
         crows, xs, point_note = self.chart_rows(p, rows, "mood")
-        top, top_share = findings.top_framing(wk)
-        framing_title = (f"{FRAMING_NAMES[top]} framing leads AI talk at {top_share:.0%} {phrase}; "
-                         f"doom is {wk['doom']:.1%}, utopia {wk['utopia']:.1%}")
+        framing_title = findings.outnumber("everyday-use", "doom", wk["framing"]["everyday"], wk["framing"]["doom"], wk["total"], phrase)
         framing_chart = charts.line([Series(FRAMING_NAMES[f], [_mshare(r, "framing", f) for r in crows], f == "doom")
                                      for f in FRAMINGS], xs, label=framing_title)
         neg, posv = wk["sentiment"]["negative"], wk["sentiment"]["positive"]
-        if posv and neg / posv >= 1.5:
-            sent_title = f"Negative posts outnumbered positive ones {neg / posv:.1f} to 1 {phrase}"
-        elif neg and posv / neg >= 1.5:
-            sent_title = f"Positive posts outnumbered negative ones {posv / neg:.1f} to 1 {phrase}"
-        else:
-            sent_title = f"Positive and negative posts ran close {phrase}: {posv / wk['total']:.0%} vs. {neg / wk['total']:.0%}"
+        finding, answer = self.mood_answer(rows, prev_rows, wk, phrase)
+        sent_title = findings.outnumber("negative", "positive", neg, posv, wk["total"], phrase)
         sent_chart = charts.line([Series(s.capitalize(), [_mshare(r, "sentiment", s) for r in crows], s == "negative")
                                   for s in SENTIMENTS], xs, label=sent_title)
         up, n = findings.doom_days_in(rows)
@@ -391,12 +445,10 @@ class Site:
                             test=f"/claims/#negative/{tid}/more/topic:ai_general/30/any" if tid != "ai_general"
                             else "/claims/#negative/ai_general/more/share:50/30/any")
                 if est["negative"] and overall:
-                    d = stats.difference(est["negative"], overall)
-                    spread.append((t["name"], est["negative"].value, est["negative"].margin(), abs(d.value) > d.margin()))
+                    gap = self.topic_gap(rows, tid)
+                    spread.append((t["name"], est["negative"].value, est["negative"].margin(), claims.shown(gap) in ("yes", "no")))
             topics.append(item)
-        stand_out = sum(1 for x in spread if x[3])
-        topics_title = (f"{stand_out} of {len(spread)} topics differ from AI talk overall by more than the margin of error"
-                        if stand_out else "No topic differs from AI talk overall by more than the margin of error")
+        topics_title = _topics_title(spread, overall, phrase)
         topics_chart = charts.intervals(spread, label=f"Negative share by topic. {topics_title}", ref=overall.value,
                                         ref_name="All topics") if spread and overall else ""
 
@@ -416,59 +468,66 @@ class Site:
                    sent_chart=sent_chart, bal_title=bal_title, bal_chart=bal_chart, bal_note=self.gap_note(rows, "mood", "framing", "doom", "utopia"), topics=topics,
                    point_note=point_note, changes=changes, min_labeled=self.min_labeled,
                    topics_title=topics_title, topics_chart=topics_chart,
-                   answer=self.moved(rows, prev_rows, wk["total"], phrase),
-                   caution=self.caution("mood", "sentiment", "negative", "negative"),
-                   source=self.by_source("all", "negative", p, "How negative AI talk is depends on the site"),
+                   finding=finding, answer=answer,
+                   audit=self.audit.get("topics"), second=self.second_line(rows, "mood", "sentiment", "negative", "the negative share", {"positive": "the positive share"}),
+                   source=self.by_source("all", "negative", p, "negative"),
                    framing_names=FRAMING_NAMES, **ctx)
 
-    def moved(self, rows, prev_rows, total, phrase) -> str:
-        """The Mood page's question answered: has the negative share risen by more than its margin?"""
+    def mood_answer(self, rows, prev_rows, wk, phrase) -> tuple[str, str]:
+        """The Mood page's question answered in a few words, then the shares and whether they have changed."""
+        neg, posv = wk["sentiment"]["negative"], wk["sentiment"]["positive"]
         now, before = (self.share(r, "mood", "sentiment", "negative") for r in (rows, prev_rows))
+        lead = self.leads(rows, "mood", "sentiment", "negative", "positive")
+        if not lead:
+            return "", f"Too few days {phrase} to say."
+        a, b = self.two(rows, "mood", "sentiment", "negative", "positive", wk["total"], wk["sentiment"])
+        head = findings.ahead("Negative", "Positive", neg, posv, lead["verdict"] != "unclear")
+        out = f"{a} of {wk['total']:,} labeled posts {phrase} were negative and {b} positive. The rest were neutral."
         d = stats.difference(now, before)
-        if not now:
-            return f"Too few days {phrase} to say."
-        base = f"Negative posts made up {with_margin(now)} of {total:,} labeled posts {phrase}"
         if not d:
-            return f"{base}. There is no earlier period of the same length to compare with yet."
-        gap = f"{abs(d.value) * 100:.1f} points, give or take {d.margin() * 100:.1f}"
+            return head, out
+        size, margin = f"{abs(d.value) * 100:.1f}", f"{d.margin() * 100:.1f}"
         if abs(d.value) <= d.margin():
-            return f"Not measurably. {base}, against {pct(before.value, 1)} in the period before. The difference is {gap}, so it could be chance."
-        return f"{'Yes' if d.value > 0 else 'No, less'}. {base}, against {pct(before.value, 1)} in the period before: a change of {gap}."
+            return head, f"{out} The period before was {pct(before.value, 1)} negative, and the {size}-point difference is within its margin of {margin}."
+        return head, f"{out} That is {size} points {'more' if d.value > 0 else 'less'} negative than the period before, give or take {margin}."
 
     def bubble_page(self, p: periods.Period, ranges, weeks) -> None:
         days = self.bubble.get("days", [])
         rows, prev_rows = p.rows(days), p.prev_rows(days)
         wk, before = findings.bubble_summary(rows), findings.bubble_summary(prev_rows)
-        f = findings.bubble_sentence(wk, p.phrase)
+        headline = findings.bubble_sentence(wk, p.phrase)
         url = p.path("/bubble/")
         ctx = {"title": "Who is louder on the AI bubble: skeptics or believers?" if not p.slug else f"Bubble Meter · {p.label}",
                "question": "Who is louder on the AI bubble: skeptics or believers?",
                "description": "Is talk about an AI bubble skeptical or bullish, and what is it about?",
                "period": self.picker("/bubble/", p, ranges, weeks, rows, prev_rows)}
-        if not f:
+        if not headline:
             self.write(url, "module.html", empty=True, **ctx)
             return
         crows, xs, point_note = self.chart_rows(p, rows, "bubble")
         stance = charts.line([Series(s.capitalize(), [_share(r, "stance", s) for r in crows], s == "skeptic")
-                              for s in STANCES], xs, label=f.sentence)
+                              for s in STANCES], xs, label=headline)
         subj = {s: wk["subject"][s] / wk["labeled"] for s in SUBJECTS}
-        top = max((s for s in SUBJECTS if s != "other"), key=subj.get)
-        subj_title = f"{top.capitalize()} came up most in AI bubble talk {p.phrase}: {subj[top]:.0%} of posts"
-        subj_chart = charts.bars([(s.capitalize(), subj[s]) for s in sorted(SUBJECTS, key=subj.get, reverse=True)],
-                                 label=subj_title, accent=top.capitalize())
-        sections = [(f.sentence, stance, f"Share of labeled posts by stance. {point_note}"),
-                    (subj_title, subj_chart, f"What {wk['labeled']:,} labeled posts were mainly about, {ctx['period']['when']}. "
-                     + self.nearer("bubble", "subject", top, self.share(rows, "bubble", "subject", top), top)),
-                    self.by_source("bubble", "skeptic", p, "Skeptical posts, site by site")]
-        changes = [periods.share_change(f"{fld.capitalize()}: {s}", self.side(rows, "bubble", fld, s),
-                                        self.side(prev_rows, "bubble", fld, s))
-                   for fld, names in (("stance", STANCES), ("subject", SUBJECTS)) for s in names]
+        subj_title, top, then = findings.came_up(SUBJECT_WORDS, wk["subject"], wk["labeled"], f"AI bubble talk {p.phrase}")
+        name = {s: f"{w[0].upper()}{w[1:]}" for s, w in SUBJECT_WORDS.items()}
+        subj_chart = charts.bars([(name[s], subj[s]) for s in sorted(SUBJECTS, key=subj.get, reverse=True)], label=subj_title, accent=name[top])
+        theirs = [self.second(rows, "bubble", "subject", s) for s in (top, then)]
+        sections = [(headline, stance, f"Share of labeled posts by stance. {point_note}"),
+                    (subj_title, subj_chart, f"What {wk['labeled']:,} labeled posts were mainly about, {ctx['period']['when']}."
+                     + (f" A second AI model's labels would put {SUBJECT_WORDS[top]} nearer {pct(theirs[0].value)} and {SUBJECT_WORDS[then]} nearer {pct(theirs[1].value)}."
+                        if all(theirs) and self.lean("bubble", "subject", top) else "")),
+                    self.by_source("bubble", "skeptic", p, "skeptical")]
+        changes = [periods.share_change(f"{what}: {words[s]}", self.side(rows, "bubble", fld, s), self.side(prev_rows, "bubble", fld, s))
+                   for fld, what, words in (("stance", "Stance", {s: s for s in STANCES}), ("subject", "About", SUBJECT_WORDS)) for s in words]
         sk, bo = (self.share(rows, "bubble", "stance", s) for s in ("skeptic", "booster"))
-        answer = (f"Skeptics. {with_margin(sk, wk['stance']['skeptic'] / wk['labeled'])} of {wk['labeled']:,} labeled posts {p.phrase} "
-                  f"doubted the AI boom and {with_margin(bo, wk['stance']['booster'] / wk['labeled'])} defended it. The rest were mostly analysis."
-                  if wk["stance"]["skeptic"] > wk["stance"]["booster"] else f.sentence + ".")
-        self.write(url, "module.html", empty=False, kicker=f"Bubble Meter · {ctx['period']['when']}", answer=answer,
-                   caution=self.caution("bubble", "stance", "skeptic", "skeptical"), sections=[s for s in sections if s], changes=changes,
+        n = wk["stance"]
+        lead = self.leads(rows, "bubble", "stance", "skeptic", "booster")
+        finding = lead and findings.ahead("Skeptics", "Believers", n["skeptic"], n["booster"], lead["verdict"] != "unclear")
+        rest = " Most of the rest were analysis." if n["analysis"] * 2 > wk["labeled"] - n["skeptic"] - n["booster"] else ""
+        answer = (f"{with_margin(sk, n['skeptic'] / wk['labeled'])} of {wk['labeled']:,} labeled posts {p.phrase} "
+                  f"doubted the AI boom and {with_margin(bo, n['booster'] / wk['labeled'])} defended it.{rest}")
+        self.write(url, "module.html", empty=False, kicker=f"Bubble Meter · {ctx['period']['when']}", finding=finding, answer=answer,
+                   second=self.second_line(rows, "bubble", "stance", "skeptic", "skeptics", {"booster": "boosters"}), sections=[s for s in sections if s], changes=changes,
                    tests=[("Skeptics outnumber boosters", "skeptic/bubble/more/measure:booster/30/any"),
                           ("Bubble talk is getting more skeptical", "skeptic/bubble/more/before/7/any"),
                           ("It's more about valuations than AI spending", "valuations/bubble/more/measure:capex/30/any")], **ctx)
@@ -477,35 +536,36 @@ class Site:
         days = self.slop.get("days", [])
         rows, prev_rows = p.rows(days), p.prev_rows(days)
         wk, before = findings.slop_summary(rows), findings.slop_summary(prev_rows)
-        f = findings.slop_sentence(wk, p.phrase)
         url = p.path("/slop/")
         ctx = {"title": "Where do people run into AI slop?" if not p.slug else f"Slop Index · {p.label}",
                "question": "Where do people run into AI slop?",
                "description": "Where people run into AI slop: search, feeds, marketing, books and art, code, support.",
                "period": self.picker("/slop/", p, ranges, weeks, rows, prev_rows)}
-        if not f:
+        if not wk or not wk["labeled"]:
             self.write(url, "module.html", empty=True, **ctx)
             return
         crows, xs, point_note = self.chart_rows(p, rows, "slop")
-        top = f.extra["top"]
+        title, top, then = findings.came_up(WHERE_WORDS, wk["where"], wk["labeled"], f"posts about AI slop {p.phrase}")
         lines = charts.line([Series(WHERE_NAMES[k], [_share(r, "where", k) for r in crows], k == top)
-                             for k in WHERE_NAMES if k != "other"], xs, label=f.sentence)
+                             for k in WHERE_NAMES if k != "other"], xs, label=title)
         shares = {k: v / wk["labeled"] for k, v in wk["where"].items()}
         bars_title = f"What posts about AI slop pointed at {p.phrase}"
         bar_chart = charts.bars([(WHERE_NAMES[k], shares[k]) for k in sorted(shares, key=shares.get, reverse=True)],
                                 label=bars_title, accent=WHERE_NAMES[top])
         tops = self.share(rows, "slop", "where", top)
-        sections = [(f.sentence, lines, f"Share of labeled posts about AI slop, by place. {point_note}"),
+        sections = [(title, lines, f"Share of labeled posts about AI slop, by place. {point_note}"),
                     (bars_title, bar_chart, f"{wk['labeled']:,} labeled posts. “Other” covers several places or none named."),
                     self.by_source("slop", {v[1]: k for k, v in claims.MEASURES.items() if v[0] == "where"}[top], p,
-                                   f"{WHERE_NAMES[top]}, site by site")]
+                                   f"about {WHERE_WORDS[top]}")]
         changes = [periods.share_change(WHERE_NAMES[k], self.side(rows, "slop", "where", k),
                                         self.side(prev_rows, "slop", "where", k)) for k in WHERE_NAMES]
-        answer = (f"{WHERE_NAMES[top]}, more than anywhere else named: {with_margin(tops, shares[top])} of {wk['labeled']:,} labeled posts "
-                  f"about AI slop {p.phrase}. Another {pct(shares['other'])} named several places or none.")
-        self.write(url, "module.html", empty=False, kicker=f"Slop Index · {ctx['period']['when']}", answer=answer,
-                   caution=self.caution("slop", "where", top, f"posts about {WHERE_NAMES[top].lower().replace('&', 'and')}"), sections=[s for s in sections if s], changes=changes,
-                   tests=[("Slop is more about art than social feeds", "art/slop/more/measure:feeds/30/any"),
+        answer = (f"{with_margin(tops, shares[top])} of {wk['labeled']:,} labeled posts about AI slop {p.phrase} named {WHERE_WORDS[top]}, more than any "
+                  f"other place. {WHERE_WORDS[then].capitalize()} came next at {pct(shares[then])}. "
+                  f"Another {pct(shares['other'])} named several places or none.")
+        self.write(url, "module.html", empty=False, kicker=f"Slop Index · {ctx['period']['when']}", finding=WHERE_WORDS[top].capitalize(), answer=answer,
+                   second=self.second_line(rows, "slop", "where", top, WHERE_WORDS[top],
+                                           {k: f"{v} next" for k, v in WHERE_WORDS.items() if k not in (top, "other")}), sections=[s for s in sections if s], changes=changes,
+                   tests=[("Slop is more about art than code", "art/slop/more/measure:code/30/any"),
                           ("Slop talk is more negative than AI talk overall", "negative/slop/more/topic:all/30/any"),
                           ("Code is a growing part of slop talk", "code/slop/more/before/7/any")], **ctx)
 
@@ -754,6 +814,19 @@ def tokens_css(tokens: dict) -> str:
             f":root{{{''.join(root)}}}\n"
             f"@media (prefers-color-scheme:dark){{:root:not([data-theme=light]){{{dark}}}}}\n"
             f":root[data-theme=dark]{{{dark}}}\n")
+
+
+def _topics_title(spread: list[tuple[str, float, float, bool]], overall: stats.Estimate | None, phrase: str) -> str:
+    """Which topics sit clear of AI talk overall. Companies are only counted: this is no ranking of them."""
+    out = [x for x in spread if x[3]]
+    if not out:
+        return "No topic differs from AI talk overall by more than its margin of error"
+    names = [v[0] for k, v in claims.SUBJECTS.items() if k not in COMPANIES]
+    more, less = ([f"“{x[0]}”" if " and " in x[0] else x[0] for x in out if x[0] in names and (x[1] > overall.value) == up] for up in (True, False))
+    both = [f"{' and '.join(who)} drew {word} negative talk than AI overall" for who, word in ((more, "more"), (less, "less")) if who]
+    if not both:
+        return f"{len(out)} of {len(spread)} topics differ from AI talk overall by more than the margin of error"
+    return f"{both[0]} {phrase}" + (f", and {' and '.join(less)} less" if len(both) == 2 else "")
 
 
 def with_margin(e: stats.Estimate | None, value: float | None = None) -> str:

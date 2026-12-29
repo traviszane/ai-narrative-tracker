@@ -2,6 +2,8 @@ Newest first. A briefing with a mistake stays up, with a correction on it.
 
 **December 29, 2026**
 
+- **Claims that compare two topics sounded too sure.** We assumed our labels and the second reader's differ by the same amount on every topic. They don't: on AI startups we find far more praise than it does. These claims now use the posts both have read on the topics compared. “Data centers draw more negativity than AI in general” went from yes to a lean. The home page now compares data centers with all ten topics, where it is a yes by both.
+- **A headline on the Mood page was wrong.** It said how negative AI talk is depends on the site. Bluesky and Hacker News are 2 points apart, give or take 4, so they look alike. Only the few news headlines we collect are clearly less negative.
 - **Our margins of error were too narrow.** They allowed for a news story moving a whole day of posts, but not for accounts that post the same thing every day. One answer on the home page changed when we fixed it: “AI startups get more positive talk than negative” went from yes to too close to call.
 - **Three spike notes gave estimates as counts:** [December 16](/briefing/2026-12-16-spike/), [December 17](/briefing/2026-12-17-spike/) and [December 22](/briefing/2026-12-22-spike/). The first was scaled up from 11 posts and should never have run.
 - **Some labels were guesses.** When a post about the AI bubble or AI slop took no side, or named no place, our labeler often picked one anyway. [The second reader](#second-reader) showed us.

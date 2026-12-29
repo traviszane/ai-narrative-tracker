@@ -76,16 +76,21 @@ label's share of one topic's posts, against another topic, the period before, an
 fixed share such as half. Simple word rules in your browser do the reading (no AI, and nothing you
 type is sent anywhere), and the sentence shows how it was read so you can correct it.
 
-- **Yes** or **No:** the 95% interval of the gap leaves out zero. Each side needs at least 100
-  labeled posts.
-- **Too close to call:** the interval includes zero. There may still be a difference too small
-  for this many posts to show.
-- **Unsettled:** the answer is clear by our labels, but wouldn't be by the labels of a
-  [second reader](https://eyesonai.traviszane.com/checks/#second-reader). We shift the number by the
-  gap between the two readers and widen the margin by how well that gap is known, the idea behind
-  [prediction-powered inference](https://arxiv.org/abs/2301.09633). This applies to claims about a
-  level ("more than half") or about two labels. When topics or weeks are compared, a steady lean in
-  the labels is on both sides and mostly cancels out.
+- **Yes** or **No:** the 95% interval of the gap leaves out zero, by our labels and by those of a
+  [second reader](https://eyesonai.traviszane.com/checks/#second-reader). Each side needs at least
+  100 labeled posts.
+- **Leans yes** or **Leans no:** our labels give a clear answer and the second reader's don't, but the
+  two together still point that way.
+- **Too close to call:** our interval includes zero, or the two readers point different ways. There may
+  still be a difference too small for this many posts to show.
+
+**How the second reader counts.** It read a sample, so for each of our labels we know how often it
+would give the same one, or another. Applying those rates to all our labels gives the share it would
+have found, and the margin grows by how well the rates are known. This is the idea behind
+[prediction-powered inference](https://arxiv.org/abs/2301.09633). The two readers don't differ evenly
+across topics, so a claim about a topic also uses what is left over in the posts read twice on that
+topic, about 40 each. We simulated this with one topic that stands out, and the 95% margins held 96%
+of the time. A claim that compares two periods skips this step, because the same model read both.
 
 Then the same test runs again on Bluesky alone, on Hacker News alone, on one post per Bluesky
 account per day, and without the single day that matters most
@@ -93,8 +98,12 @@ to the result. If one of those points the other way, the answer says so.
 
 The posts linked under a result are a spread of recent ones carrying that label, one per account
 per day, chosen by post id and not by popularity. Accounts with more than 20 posts on a topic, which
-are often ads, are counted but not linked. The home page repeats eight fixed claims every
-night, whatever they show.
+are often ads, are counted but not linked.
+
+The [claims page](https://eyesonai.traviszane.com/claims/#checked) repeats 16 fixed claims every night,
+whatever they show. The home page shows up to eight with a clear answer: a yes or no by both readers'
+labels that also survives a correction for testing 16 claims at once (Benjamini-Hochberg, 5%). Nine of
+the 16 were added on December 29, 2026, after we had seen five weeks of data, so they were not blind guesses.
 
 If you try many claims, about 1 in 20 will come out "yes" or "no" by chance when nothing is there.
 The tester doesn't correct for that, because it can't know how many you tried.
@@ -102,7 +111,7 @@ The tester doesn't correct for that, because it can't know how many you tried.
 ## How reliable are the labels?
 
 No person has checked them. We test the labeler in other ways, and the
-[checks page](https://eyesonai.traviszane.com/checks/) has the results, good and bad:
+[checks page](https://eyesonai.traviszane.com/checks/) has every result:
 
 - **Reviews with the stars hidden.** An App Store review comes with its own answer key. Does the
   labeler read the mood the writer meant?
@@ -305,7 +314,7 @@ template is published instead. **Spike notes** always use the template, at most 
 Automatic pieces are labeled. If Travis writes one for a week, nothing is generated.
 
 **Corrections.** A briefing with a mistake stays up, with a correction on it.
-[What we got wrong](https://eyesonai.traviszane.com/checks/#corrections) lists every one.
+The [corrections](https://eyesonai.traviszane.com/checks/#corrections) list has every one.
 
 The thresholds are in the `[briefings]` section of `config.toml`; every weekly check is recorded in
 `data/briefings/log.json`.

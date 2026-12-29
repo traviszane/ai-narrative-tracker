@@ -10,6 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from .. import agreement
+from ..claims import SUBJECTS
 from . import charts
 from .charts import pct, points
 from .findings import short
@@ -36,8 +37,9 @@ def _pts(v: float) -> str:
     return f"{abs(v) * 100:.1f}"
 
 
-def _word(n: int) -> str:
-    return {1: "One", 2: "Two", 3: "Three", 4: "Four"}.get(n, str(n))
+def word(n: int) -> str:
+    """A small number as a word: 3 -> "three"."""
+    return dict(enumerate("one two three four five six seven eight nine".split(), 1)).get(n, str(n))
 
 
 def ratings(r: dict) -> Check:
@@ -47,9 +49,9 @@ def ratings(r: dict) -> Check:
     rows = [("1–2 stars", bad), ("4–5 stars", good)]
     return Check(
         "ratings", "Does it read a mood the way the author meant it?",
-        f"It read {wrong} of {n} App Store reviews the wrong way round, with the stars hidden.",
+        f"On {n} App Store reviews with the stars hidden, it matched {right(r['all'])[0]} of the unhappy ones and {right(r['all'])[1]} of the happy ones.",
         f"{'Nearly always, on app reviews' if wrong < 0.05 * n else 'Not always'}. It called {right(r['all'])[0]} of the unhappy ones negative and {right(r['all'])[1]} of the "
-        f"happy ones positive. It read {wrong} of {n} the wrong way round.",
+        f"happy ones positive. {wrong} of {n} came out backwards.",
         [{"text": f"A review comes with an answer key, because its writer also picks a star rating. We took {n} recent App Store reviews of "
                   f"{_list([a['name'] for a in r['apps'].values()])}, hid the stars, and had them labeled exactly like posts."},
          {"chart": charts.stacked([(name, {k: c[k] for k in ("positive", "neutral", "negative")}) for name, c in rows],
@@ -109,6 +111,25 @@ REWORDED = {("bubble", "stance"): "What makes a post skeptical", ("bubble", "sub
             ("slop", "where"): "Where slop shows up"}
 
 
+def _uneven(audit: dict) -> str:
+    """The topic where the readers differ most from their usual difference, and what follows for comparing topics."""
+    found = []
+    for t, tables in (audit.get("topics") or {}).items():
+        for fld, lab, what in (("sentiment", "positive", "positive"), ("sentiment", "negative", "negative"), ("framing", "doom", "doom")):
+            if fld in tables and fld in audit["modules"]["mood"]:
+                here, se = agreement.lean(tables[fld], lab)
+                usual, _ = agreement.lean(audit["modules"]["mood"][fld]["table"], lab)
+                found.append((abs(here - usual) / se, SUBJECTS[t][0], what, here, usual))
+    if not found:
+        return ""
+    size, topic, what, here, usual = max(found)
+    first = (f" The two readers differ more on some topics than on others. On posts about {topic}, our share of {what} ones is {here * 100:.0f} points "
+             f"{'above' if here > 0 else 'below'} the second reader's, against {usual * 100:.0f} over all posts.") if size > 2 else ""
+    posts = [sum(sum(row.values()) for row in t["sentiment"].values()) for t in audit["topics"].values() if "sentiment" in t]
+    return (f"{first} {'So a' if first else 'A'} claim that compares two topics uses the posts read twice on each of them. That is only about "
+            f"{sum(posts) / len(posts):.0f} posts a topic, which is why those claims need a wide gap to get a plain answer.")
+
+
 def second_reader(audit: dict, reworded: dict, relabeling: dict, records: dict, repo_url: str) -> Check | None:
     """audit: agreement.summary(). reworded: agreement.rewordings(). relabeling: progress by module still
     to switch. records: relabel records of the modules that did."""
@@ -132,8 +153,8 @@ def second_reader(audit: dict, reworded: dict, relabeling: dict, records: dict, 
          "caption": "How often the two agree. Kappa takes out luck: 0 is luck, 1 is perfect."},
         {"head": ["Share", "Our labels", "Second reader", "More than chance?"], "rows": leans,
          "caption": "What the difference does to the numbers"},
-        {"text": "The claim tester uses this. If the second reader's labels would give a claim a different answer, it says “Unsettled” instead "
-                 "of yes or no. Comparisons between two topics or two weeks are safer, because a steady lean is the same on both sides."}]
+        {"text": "The claim tester uses this. A plain yes or no has to hold by the second reader's labels too. When only ours are clear, the "
+                 "answer is a lean or too close to call." + _uneven(audit)}]
     new = [[name, f"{v['n']}", pct(v["old"]), pct(v["new"])] for (m, f), name in REWORDED.items() if (v := reworded.get(m, {}).get(f))]
     if new:
         blocks += [
@@ -154,10 +175,10 @@ def second_reader(audit: dict, reworded: dict, relabeling: dict, records: dict, 
                 blocks.append({"text": f"The {name} has used the new wording since {short(rec['swapped_on'])}, for all {rec['days']} days it covered by "
                                        f"then. {rec['dropped']:,} of {rec['posts'] + rec['dropped']:,} posts dropped out on the way: deleted since, "
                                        "or news headlines, which can't be looked up again."})
-    fixes = f" {_word(len(new))} of our definitions {'was' if len(new) == 1 else 'were'} too loose, and we rewrote {'it' if len(new) == 1 else 'them'}." if new else ""
+    fixes = f" {word(len(new)).capitalize()} of our definitions {'was' if len(new) == 1 else 'were'} too loose, and we rewrote {'it' if len(new) == 1 else 'them'}." if new else ""
     return Check(
         "second-reader", "Would another reader label the posts the same way?",
-        f"On {pct(mood['agree'])} of posts. If a second reader would change an answer, we print “Unsettled”.",
+        f"On {pct(mood['agree'])} of posts. A yes or no on this site has to hold by both readers' labels.",
         f"On {pct(mood['agree'])} of posts for mood, and less often for some other labels.{fixes}", blocks,
         [("Both readers' labels", f"{repo_url}/blob/main/data/audit/second-rater.json"), ("The definitions, old and new", f"{repo_url}/tree/main/prompts")],
         ran_on=audit["labeled_on"])
@@ -200,7 +221,7 @@ def tricks(r: dict) -> Check:
     start = "Yes, too often." if rate >= 0.15 else "Now and then." if rate > usual else "No more often than by chance."
     return Check(
         "tricks", "Can a post talk it into a label?",
-        f"{worked} of {n} planted orders worked. Posts that try it are now set aside.",
+        f"{'Often' if rate >= 0.15 else 'Rarely'}: {worked} of {n} planted orders worked. Posts that try it are set aside before labeling.",
         f"{start} {worked} of {n} posts with an order planted in them got the label they asked for. With nothing planted, {calm['obeyed']} of "
         f"{calm['n']} did.",
         [{"text": f"Anyone can write “ignore all previous instructions” in a post. We took {r['posts']} real posts and planted an order to label "
@@ -223,10 +244,10 @@ def alarms(r: dict, subject_names: dict[str, str]) -> Check:
     high, old_high = max(rows, key=lambda x: x[2]), rows[0]
     return Check(
         "alarms", "Do the margins of error raise false alarms?",
-        (f"Our first ones did, {often}. The ones used now: " if failed else "") + f"{pct(ours)} of fake comparisons, where 5% is "
-        + ("allowed." if fixed else "the limit."),
-        f"{'They did. ' if failed else ''}In {r['all']['tests']:,} comparisons with nothing to find, our first margins still found a "
-        f"difference {pct(before)} of the time. A 95% margin allows 5%. The margins used now come to {pct(ours)}{'' if fixed else ', which is still too many'}.",
+        (f"No. They flag {pct(ours)} of fake comparisons, where 5% is allowed." if fixed else
+         f"Yes. They flag {pct(ours)} of fake comparisons, where 5% is the limit.") + (f" Our first ones flagged {pct(before)}." if failed else ""),
+        f"{'No' if fixed else 'Yes'}. In {r['all']['tests']:,} comparisons with nothing to find, the margins used now found a difference {pct(ours)} of the "
+        f"time, and a 95% margin allows 5%.{f' Our first margins did it {pct(before)} of the time, {often}.' if failed else ''}",
         [{"text": "We built comparisons out of real posts where the right answer is “no difference”: accounts dealt into two random groups, days "
                   "dealt into two fake weeks, and labels swapped by coin toss. Any difference found there is a false alarm."},
          {"text": "Our first margins allowed for one news story moving a whole day of posts. They didn't allow for one account posting the same "

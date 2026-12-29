@@ -60,7 +60,7 @@ TRACKER_PROVIDER=gemini make eval
 | `src/tracker/classify.py` | Batches, request budget, sampling, reply validation |
 | `src/tracker/stats.py` | Margins of error clustered by day and by account, differences, paired differences, Benjamini-Hochberg, Wilson |
 | `src/tracker/claims.py` | "Test a claim": the counts table (`/data/claims.json`), the test, its robustness checks, the standing claims |
-| `src/tracker/agreement.py` | The second reader (`data/audit/second-rater.json`): agreement, and how far its labels would move a share (`lean`) |
+| `src/tracker/agreement.py` | The second reader (`data/audit/second-rater.json`): agreement, how far its labels would move a share (`lean`), and what a share or gap would be by its labels (`reread`) |
 | `src/tracker/checks/` | Tests that try to break our own numbers: `ratings`, `names`, `repeat`, `tricks`, `alarms`. Results in `data/checks/`, shown on `/checks/` |
 | `src/tracker/relabel.py` | Labels a module's whole history again when its definition changes, then switches (see "Change a definition") |
 | `src/tracker/human_check.py`, `labeling/` | Private page (127.0.0.1 only) where the owner labels 100 random posts blind. Text and progress stay in `data/raw/human-check/`; `--publish` writes `data/audit/human.json` and the marked block in `docs/methodology.md`, only when the owner asks |
@@ -90,7 +90,7 @@ TRACKER_PROVIDER=gemini make eval
 | `docs/methodology.md` | Public methodology (also rendered on the site) |
 | `src/tracker/web/` | Website build: `build.py` (pages), `findings.py` (headline sentences), `periods.py` (time frames, weekly points, what changed), `checks.py` (the /checks/ page, sentences built from the results), `charts.py` (SVG), `og.py` (share images) |
 | `site/design-tokens.json` | Shared colors, fonts, sizes, spacing (matched to traviszane.com); the build generates `tokens.css` |
-| `site/templates/`, `site/static/`, `site/fonts/`, `site/content/` | Page templates, CSS and theme toggle, self-hosted OFL fonts, About text (`about.md`), "What we got wrong" (`corrections.md`) |
+| `site/templates/`, `site/static/`, `site/fonts/`, `site/content/` | Page templates, CSS and theme toggle, self-hosted OFL fonts, About text (`about.md`), the corrections list (`corrections.md`) |
 | `briefings/YYYY-MM-DD.md`, `-spike.md` | Briefings; `#` title on the first line. Automatic ones carry an `<!-- eyesonai: {...} -->` metadata line; files without it are the owner's and win for their week. `unpublished/` = taken down |
 | `src/tracker/autobrief.py` | Automatic briefings and spike notes: significance check, ranking, one `ask("auto_briefing")`, number/claim/style checks, template fallback, `data/briefings/log.json` |
 | `src/tracker/notify.py`, `takedown.py` | GitHub issue after each automatic publish (text, LinkedIn draft, takedown label); moving a briefing to `briefings/unpublished/` |
@@ -155,12 +155,14 @@ Project rules:
     rankings or as market or product-quality scores.
 18. **No change without its margin.** Never state that a share rose, fell or differs unless the gap
     clears its margin (`stats.py`); otherwise show the margin and say it could be chance. Margins need
-    both the daily counts and `claims.Accounts.se()` (heavy posters). A level ("most posts are X") that a
-    second reader's labels would change is "Unsettled", or carries a caution. Post counts are capped
-    by the sources, so never present them as volume or as a trend.
+    both the daily counts and `claims.Accounts.se()` (heavy posters). A plain yes or no, and any headline
+    that says one thing beats another, has to hold by the second reader's labels too (`claims.judged`,
+    `claims.shown`); otherwise it is a lean or too close to call. Post counts are capped by the sources,
+    so never present them as volume or as a trend.
 19. **`claims.py`/`stats.py` and `site/static/claims.js` are the same math and wording twice.** Change
     both together; `tests/test_claims.py` runs them side by side with node.
-20. **Copy:** plain, specific, no filler. Say "posts about AI slop", not "complaints"; name the real
+20. **Copy:** plain, specific, no filler. Lead with what the data shows. Doubt goes in one short sentence with a number, never in a warning
+    box or a label like "Unsettled" (the owner asked). Say "posts about AI slop", not "complaints"; name the real
     source mix (mostly Bluesky and Hacker News). A published error gets a visible correction on the page
     and a line in `site/content/corrections.md`.
 21. **Nobody labels by hand.** The owner doesn't want manual labeling. Prove quality with automatic
@@ -205,7 +207,7 @@ people said.
 2. Set `next_prompt` in `modules/<id>.toml`. Every night `upkeep.yml` then labels some past days again
    beside the old labels (`tracker.relabel`), with whatever is left of the request budget.
 3. When all days are done it switches everything at once, and `load_modules()` uses the new prompt from
-   then on. Until then nothing on the site changes, except a caution that says how many days are done. Older
+   then on. Until then nothing on the site changes; `/checks/#second-reader` says how many days are done. Older
    briefings about that module get a line saying the posts were labeled again.
 
 ## Checks
@@ -305,9 +307,11 @@ so Claude Code and Antigravity read the same files. On Windows, enable symlinks 
   `tests/test_site.py` plants text in the inputs and checks it never reaches the output.
 - Mood topics under the minimum sample show "not enough data"; company topics are never ranked
   (fixed order, conversation-not-quality note).
-- Page order: the question as h1, the answer with its margin as the lede, a caution when a second reader
-  puts the main number elsewhere (`Site.caution`), charts, by-source breakdown, what changed, links
-  into the claim tester.
+- Page order: the question as h1, the answer with its margin as the lede, one small line with the second
+  reader's numbers when they differ (`Site.second_line`), charts, by-source breakdown, what changed, links
+  into the claim tester. A home card uses the same days as the page it opens (`Site.this_week`).
+- The 16 standing claims (`claims.STANDING`) are fixed and all on `/claims/`. The home page shows the ones
+  with a clear answer (`clear` in `claims.standing`), and says so.
 - No tracking scripts. `site/static/theme.js` (light/dark toggle) is on every page;
   `site/static/claims.js` only on the home page and `/claims/`. Pages must read without them.
 - Visitor safety: every page has a Content-Security-Policy meta tag (`base.html`): only the site's

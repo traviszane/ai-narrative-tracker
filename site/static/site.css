@@ -2,7 +2,8 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--background);color:var(--foreground);font:400 var(--size-base)/1.6 var(--font-body);
-  font-feature-settings:"tnum" 1,"cv11" 1}
+  font-feature-settings:"cv11" 1}
+p,li,dd{text-wrap:pretty}
 a{color:var(--accent);text-underline-offset:3px}
 a:hover{color:var(--accent-strong)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:2px}
@@ -75,7 +76,8 @@ h3{font-weight:700;font-size:var(--size-lg)}
 .result h3{margin:var(--space-5) 0 0}
 .result .chart{margin:var(--space-5) 0 var(--space-3);max-width:44rem}
 .verdict{font-weight:700;font-size:var(--size-3xl);line-height:1.1;letter-spacing:-.02em;margin:0 0 var(--space-3)}
-.verdict-yes,.verdict-no{color:var(--accent)}
+.page-head .verdict{font-size:var(--size-2xl);color:var(--accent);margin:var(--space-4) 0 0}
+.verdict-yes,.verdict-no,.verdict-leans-yes,.verdict-leans-no{color:var(--accent)}
 .answer{font-size:var(--size-lg);margin:0}
 .actions{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-5) 0 0}
 .quiet-button{font:inherit;font-size:var(--size-sm);font-weight:600;padding:8px 14px;border:1px solid var(--rule);border-radius:var(--radius-sm);background:var(--background);color:var(--foreground);cursor:pointer}
@@ -89,6 +91,7 @@ h3{font-weight:700;font-size:var(--size-lg)}
 .claims p{margin:var(--space-1) 0 0;font-size:var(--size-sm);color:var(--muted)}
 .pill{flex:none;font-size:var(--size-sm);font-weight:600;color:var(--muted)}
 .pill-yes,.pill-no{color:var(--accent);font-weight:700}
+.pill-leans-yes,.pill-leans-no{color:var(--accent)}
 .module h2 a,.latest h2 a{color:inherit;text-decoration:none}
 .module h2 a:hover,.latest h2 a:hover{color:var(--accent)}
 .latest p{max-width:var(--layout-text-width)}
@@ -117,6 +120,8 @@ section.block .small{margin:0 0 var(--space-4)}
 .chart .tick{font:12px var(--font-mono);fill:var(--subtle)}
 .chart .lab{font:500 13px var(--font-body);fill:var(--muted)}
 .chart .lab.hot{fill:var(--accent);font-weight:700}
+.chart .lab{paint-order:stroke;stroke:var(--background);stroke-width:4px;stroke-linejoin:round}
+.result .chart .lab{stroke:var(--surface)}
 .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .ln.c-accent{stroke:var(--accent);stroke-width:3.2}
 .ln.c-grey{stroke:var(--chart-grey)}

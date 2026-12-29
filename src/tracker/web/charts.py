@@ -53,7 +53,8 @@ def line(series: list[Series], x_labels: list[str], *, label: str, height: int =
 
 
 def _line_svg(series, xs, w, h, top, fmt, *, ticks_every, label_all) -> str:
-    left, right, bottom, topm = 40, (118 if label_all else 64), 26, 12
+    ends = [f"{s.name} {fmt(v)}" for s in series if (v := next((v for v in reversed(s.values) if v is not None), None)) is not None]
+    left, right, bottom, topm = 40, (max(118, 18 + 7 * max(map(len, ends), default=0)) if label_all else 64), 26, 12      # room for the end labels
     n = max(len(xs), 1)
     x = (lambda i: left + i * (w - left - right) / (n - 1)) if n > 1 else (lambda i: left + (w - left - right) / 2)
     y = lambda v: topm + (h - topm - bottom) * (1 - v / top)
@@ -208,9 +209,9 @@ def diverging(values: list[float | None], x_labels: list[str], *, label: str, fm
               pos_name: str = "more doom", neg_name: str = "more utopia") -> str:
     """Columns above/below zero (above = accent)."""
     def svg(w, h):
-        left, right, bottom, topm = 44, 12, 26, 14
         vals = [abs(v) for v in values if v is not None] or [0.01]
         top = _nice_max(max(vals) * 1.15)
+        left, right, bottom, topm = max(44, 8 + 7.3 * len(f"+{fmt(top)}")), 12, 26, 14
         n = max(len(values), 1)
         bw = (w - left - right) / n * 0.62
         cx = lambda i: left + (i + 0.5) * (w - left - right) / n

@@ -2,9 +2,10 @@
 {% block main %}
 <header class="page-head">
   <p class="kicker">AI Mood Index{% if when %} · {{ when }}{% endif %}</p>
-  <h1>Is AI talk getting more negative?</h1>
+  <h1>Is AI talk more negative or positive?</h1>
+  {% if finding %}<p class="verdict">{{ finding }}</p>{% endif %}
   <p class="lede">{{ answer or description }}</p>
-  {% if caution %}<p class="callout">{{ caution }} <a href="/checks/#second-reader">How we checked</a></p>{% endif %}
+  {% if second %}<p class="small">{{ second }} <a href="/checks/#second-reader">How we check the labels</a></p>{% endif %}
 </header>
 {% include "_period.html" %}
 {% if empty %}
@@ -17,7 +18,7 @@
 </section>
 <section class="block" aria-labelledby="topics">
   <h2 id="topics">{{ topics_title }}</h2>
-  <p class="small">Negative share of the talk about each topic {{ phrase }}, with 95% margins of error. The dashed line is all ten topics together; highlighted topics sit clear of it.</p>
+  <p class="small">Negative share of the talk about each topic {{ phrase }}, with 95% margins of error. The dashed line is all ten topics together. Highlighted topics sit clear of it{% if audit %}, by our labels and by a second AI reader's{% endif %}.</p>
   {{ topics_chart | safe }}
   <p class="callout">Topics are in a fixed order. For companies this describes how they are talked about on the sites we track. It is not a ranking, and says nothing about their products.</p>
   <details class="changes"><summary>All numbers by topic</summary>

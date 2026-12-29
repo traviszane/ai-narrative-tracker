@@ -2,10 +2,10 @@
 
 data/audit/second-rater.json holds random samples of posts labeled again, blind, by another model (ids
 and labels only, never text). It can't say which reader is right. It says two useful things: how often
-the two agree, and how far a share would move if the second reader had labeled every post. `lean()`
-turns that second part into a number with its own error, so a claim such as "most posts are negative"
-has to survive both chance and the choice of labeler (claims.py). The idea is prediction-powered
-inference (Angelopoulos et al., 2023): many machine labels, a few careful ones, and an error for the gap.
+the two agree, and what a number would be if the second reader had labeled every post. `reread()` works
+out that second part with its own error, so a claim such as "most posts are negative" has to survive
+both chance and the choice of labeler (claims.py). The idea is prediction-powered inference
+(Angelopoulos et al., 2023): many machine labels, a few careful ones, and an error for the gap.
 
 A post drawn while a new prompt was being written carries that prompt's label as `next`. It replaces
 `first` once the prompt is in use (relabel.py). Posts the new wording was written on are marked `tuned`
@@ -21,7 +21,8 @@ from pathlib import Path
 
 
 def summary(data: Path) -> dict:
-    """{"rater", "labeled_on", "posts", "modules": {module: {field: {n, agree, kappa, first, second, table}}}}
+    """{"rater", "labeled_on", "posts", "modules": {module: {field: {n, agree, kappa, first, second, table}}},
+    "topics": {topic: {field: table}}}
     `n`, `agree` and `kappa` leave out posts the prompt was tuned on; the rest is over all posts."""
     path = data / "audit" / "second-rater.json"
     if not path.is_file():
@@ -33,7 +34,9 @@ def summary(data: Path) -> dict:
         every, fresh = compare(rows), compare(rows, tuned=False)
         modules[module] = {fld: {**v, **{k: (fresh.get(fld) or v)[k] for k in ("n", "agree", "kappa")}, "all": v["n"]}
                            for fld, v in every.items()}
-    return {"rater": raw["rater"], "labeled_on": raw["labeled_on"], "posts": len(raw["posts"]), "modules": modules}
+    topics = {t: {fld: v["table"] for fld, v in compare([p for p in raw["posts"] if t in p.get("topics", [])]).items()}
+              for t in sorted({t for p in raw["posts"] for t in p.get("topics", [])})}
+    return {"rater": raw["rater"], "labeled_on": raw["labeled_on"], "posts": len(raw["posts"]), "modules": modules, "topics": topics}
 
 
 def in_use(data: Path, module: str, posts: list[dict]) -> list[dict]:
@@ -96,3 +99,40 @@ def lean(table: dict[str, dict[str, int]] | None, label: str, minus: str | None 
     shift = sum((w(a) - w(b)) * n for a, b, n in cells) / total
     square = (sum((w(a) - w(b)) ** 2 * n for a, b, n in cells) + 1) / total
     return shift, math.sqrt(max(square - shift ** 2, 0) / total)
+
+
+def _mean(cells: list[tuple[float, int]]) -> tuple[float, float]:
+    """(mean, its variance) of values given with their counts. Like lean(), it counts one more
+    disagreement than was seen."""
+    n = sum(k for _, k in cells)
+    mean = sum(v * k for v, k in cells) / n
+    return mean, max((sum(v * v * k for v, k in cells) + 1) / n - mean ** 2, 0) / n
+
+
+def reread(sides: list[tuple[int, dict[str, float], dict, dict | None]], label: str, minus: str | None = None) -> tuple[float, float]:
+    """The share of posts the second reader would call `label` (less the share it would call `minus`), for
+    one group of posts or for one group less another: (value, variance).
+
+    sides: (1 or -1, our labels' shares of the group, the table of every post read twice, the table of
+    those on the group's own topic or None).
+
+    The second reader keeps some of our labels more often than others, so each label counts for the share
+    of such posts it would call `label`. Then comes what is left over in the posts on the topic itself,
+    which catches a topic the two read differently from the rest. The value is right on average whatever
+    the pattern, and the variance says how few posts it rests on (about forty for a topic)."""
+    w = lambda x: (x == label) - (x == minus)
+    value = variance = 0.0
+    parts: dict[int, tuple[dict, Counter]] = {}      # by table, since two topics of one module share their rates
+    for sign, shares, table, topic in sides:
+        rates, weights = parts.setdefault(id(table), (
+            {ours: _mean([(w(b), n) for b, n in row.items()]) for ours, row in table.items()}, Counter()))
+        for ours, share in shares.items():
+            weights[ours] += sign * share
+        if topic:
+            left, var = _mean([(w(b) - rates[a][0], n) for a, row in topic.items() for b, n in row.items()])
+            value, variance = value + sign * left, variance + var
+    for rates, weights in parts.values():
+        for ours, weight in weights.items():
+            rate, var = rates.get(ours, (w(ours), 1.0))      # a label it never saw from us: anything is possible
+            value, variance = value + weight * rate, variance + weight ** 2 * var
+    return value, variance

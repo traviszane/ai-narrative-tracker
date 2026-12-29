@@ -4,11 +4,11 @@ A daily pipeline that measures how people talk about AI, using free, official so
 Gemini free tier, and the website that publishes it: **[Eyes on AI](https://eyesonai.traviszane.com)**
 by Travis Zane. Type a claim about how people talk about AI and it answers yes, no or too close to
 call, with a margin of error and links to the posts. An AI model labels every post, so the site also
-publishes [the tests we ran on it](https://eyesonai.traviszane.com/checks/), including the ones it failed.
+publishes [the tests we ran on it](https://eyesonai.traviszane.com/checks/), with every result.
 
 - **Test a claim:** free text or a sentence builder, run in the browser against daily counts, with
-  checks by source, by account and by day (`claims.py`, ported to `site/static/claims.js`). An answer that
-  a second reader's labels would change is "Unsettled".
+  checks by source, by account and by day (`claims.py`, ported to `site/static/claims.js`). A plain yes or
+  no has to hold by our labels and by a second AI model's; when only ours are clear, the answer is a lean.
 - **Checks:** does the labeler read a mood as its author meant it, does it go easy on Google, would another model
   agree, does it repeat itself, can a post trick it, and do the margins raise false alarms? They run
   again by themselves every four weeks (`src/tracker/checks/`, results in `data/checks/`).

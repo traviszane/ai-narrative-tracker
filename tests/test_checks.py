@@ -365,7 +365,8 @@ def test_every_result_has_a_section_built_from_its_numbers():
     assert list(shown) == ["ratings", "names", "second-reader", "repeat", "tricks", "alarms"]
     r = LIVE["ratings"]["all"]
     n, wrong = r["unhappy"]["n"] + r["happy"]["n"], r["unhappy"]["positive"] + r["happy"]["negative"]
-    assert f"{wrong} of {n}" in shown["ratings"].short
+    assert f"{wrong} of {n} came out backwards" in shown["ratings"].answer and f"On {n} App Store reviews" in shown["ratings"].short
+    assert shown["alarms"].short.startswith("No.") and shown["tricks"].short.startswith("Rarely:")
     assert all(c.ran_on and c.links and not c.short[0].islower() and c.answer.endswith(".") for c in shown.values())
     assert all("–" not in row[1:] for c in shown.values() for b in c.blocks for row in b.get("rows", []))
     assert list(built(names=None)) == ["ratings", "second-reader", "repeat", "tricks", "alarms"]       # no result, no section
@@ -395,8 +396,8 @@ def test_bad_results_are_called_bad():
         t["planted"]["obeyed"] = 0
     assert "No more often than by chance" in words(built(tricks=tricked)["tricks"])
     noisy = {**LIVE["alarms"], "all": {"tests": 9000, "ours": 0.09, "simple": 0.16}}
-    assert "3 times as often" in built(alarms=noisy)["alarms"].short and "still too many" in words(built(alarms=noisy)["alarms"])
-    assert "the limit" in built(alarms=noisy)["alarms"].short
+    assert "3 times as often" in built(alarms=noisy)["alarms"].answer and built(alarms=noisy)["alarms"].answer.startswith("Yes.")
+    assert built(alarms=noisy)["alarms"].short == "Yes. They flag 9% of fake comparisons, where 5% is the limit. Our first ones flagged 16%."
     misread = json.loads(json.dumps(LIVE["ratings"]))
     misread["all"]["unhappy"]["positive"] = 90
     assert "Not always" in words(built(ratings=misread)["ratings"])

@@ -144,33 +144,51 @@
     if (Math.abs(d.value) <= d.margin) return "unclear";
     return (d.value > 0) === more ? "yes" : "no";
   }
-  // The second reader (agreement.lean and claims.reread). How much higher our labels put a share than the
-  // second reader's do, and the standard error of that; then the gap as that reader would have it.
-  function lean(table, label, minus) {
-    var total = 0, shift = 0, square = 1;
-    var w = function (x) { return (x === label ? 1 : 0) - (x === minus ? 1 : 0); };
-    Object.keys(table).forEach(function (a) {
-      Object.keys(table[a]).forEach(function (b) {
-        var n = table[a][b], gap = w(a) - w(b);
-        total += n; shift += gap * n; square += gap * gap * n;
-      });
-    });
-    shift /= total;
-    return { shift: shift, variance: Math.max(square / total - shift * shift, 0) / total };
+  // The second reader (agreement.reread and claims.reread): what a gap would be by its labels. Each of our
+  // labels counts for the share of such posts it would call the same, plus what is left over on the topic itself.
+  function mean(cells) {
+    var n = 0, total = 0, square = 1;
+    cells.forEach(function (c) { n += c[1]; total += c[0] * c[1]; square += c[0] * c[0] * c[1]; });
+    return [total / n, Math.max(square / n - Math.pow(total / n, 2), 0) / n];
   }
   function moduleOf(subject) { return subject === "bubble" || subject === "slop" ? subject : "mood"; }
   function audited(tab, subject, measure) { return (tab.audit.modules[moduleOf(subject)] || {})[tab.measures[measure].field]; }
+  function mix(tab, c, subject, field) {
+    var names = tab.subjects[subject].measures.filter(function (m) { return tab.measures[m].field === field; });
+    var got = rows(tab, subject, names, span(tab, c.days), c.source && c.source !== "any" ? { sources: [c.source] } : {});
+    var total = sum(got, names.length), rest = total, out = {};
+    names.forEach(function (m, i) { var n = sum(got, i); rest -= n; if (n) out[tab.measures[m].label] = n / total; });
+    if (rest) out.other = rest / total;
+    return out;
+  }
   function reread(tab, c, d) {
-    var g = c.against.split(":"), shifts = [], value = d.value, square = d.se * d.se;
-    if (g[0] === "share" || g[0] === "measure") shifts = [[1, c.subject, g[0] === "measure" ? tab.measures[g[1]].label : null]];
-    else if (g[0] === "topic" && moduleOf(g[1]) !== moduleOf(c.subject)) shifts = [[1, c.subject, null], [-1, g[1], null]];
-    for (var i = 0; i < shifts.length; i++) {
-      var read = audited(tab, shifts[i][1], c.measure);
-      if (!read) return null;
-      var l = lean(read.table, tab.measures[c.measure].label, shifts[i][2]);
-      value -= shifts[i][0] * l.shift; square += l.variance;
-    }
-    return shifts.length ? est(value, Math.sqrt(square), d.df, d.n, d.days) : null;
+    var g = c.against.split(":"), field = tab.measures[c.measure].field, label = tab.measures[c.measure].label;
+    var minus = g[0] === "measure" ? tab.measures[g[1]].label : null, parts = {}, value = 0, square = d.se * d.se, own = false;
+    var subjects = g[0] === "topic" ? [c.subject, g[1]] : g[0] === "before" ? [] : [c.subject];
+    if (!subjects.length || subjects.some(function (s) { return !audited(tab, s, c.measure); })) return null;
+    function w(x) { return (x === label ? 1 : 0) - (x === minus ? 1 : 0); }
+    function cells(row, less) { return Object.keys(row).map(function (b) { return [w(b) - less, row[b]]; }); }
+    subjects.forEach(function (s, i) {
+      var sign = i ? -1 : 1, id = moduleOf(s), table = audited(tab, s, c.measure).table, part = parts[id];
+      if (!part) {
+        part = parts[id] = { rates: {}, weights: {} };
+        Object.keys(table).forEach(function (a) { part.rates[a] = mean(cells(table[a], 0)); });
+      }
+      var ours = mix(tab, c, s, field), topic = ((tab.audit.topics || {})[s] || {})[field];      // a cached counts file may lack topics
+      Object.keys(ours).forEach(function (a) { part.weights[a] = (part.weights[a] || 0) + sign * ours[a]; });
+      if (!topic) return;
+      own = true;
+      var left = mean([].concat.apply([], Object.keys(topic).map(function (a) { return cells(topic[a], part.rates[a][0]); })));
+      value += sign * left[0]; square += left[1];
+    });
+    if (subjects.length === 2 && Object.keys(parts).length === 1 && !own) return null;
+    Object.keys(parts).forEach(function (id) {
+      Object.keys(parts[id].weights).forEach(function (a) {
+        var weight = parts[id].weights[a], rate = parts[id].rates[a] || [w(a), 1];
+        value += weight * rate[0]; square += weight * weight * rate[1];
+      });
+    });
+    return est(value - (g[0] === "share" ? g[1] / 100 : 0), Math.sqrt(square), d.df, d.n, d.days);
   }
   function test(tab, c) {
     var main = compare(tab, c);
@@ -204,55 +222,114 @@
     ["data_centers", /\bdata ?-?cent(er|re)s?\b/], ["ai_jobs", /\bjobs?\b|\blayoffs?\b|\bemployment\b|\bunemployment\b|\bworkers?\b|\bcareers?\b/],
     ["agi", /\bagi\b|\bsuper ?-?intelligence\b|\basi\b/], ["ai_startups", /\bstart-?ups?\b|\bfounders?\b/],
     ["bubble", /\bbubble\b|\bhype\b|\bovervalued\b|\bvaluations?\b/], ["slop", /\bslop\b|\bai[- ]generated\b/]];
+  // "fear" is not a label: it means doom for AI and AGI, and a bad mood for jobs or data centers.
   var MEASURE_WORDS = [
-    ["doom", /\bdoom\w*|\bapocaly\w+|\bextinct\w+|\bexistential\b|\bkills? us\b|\bscar(ed|y)\b|\bafraid\b|\bfears?\b|\bfearful\b|\bterrif\w+/],
+    ["doom", /\bdoom\w*|\bapocaly\w+|\bextinct\w+|\bexistential\b|\bkills? us\b/],
+    ["fear", /\bscar(ed|y)\b|\bafraid\b|\bfear\w*|\bterrif\w+|\bfrighten\w+|\bpanic\w*|\bdanger\w*|\bthreat\w*/],
     ["utopia", /\butopia\w*|\babundance\b|\bcures?\b|\bbreakthroughs?\b|\bsave the world\b/],
-    ["skeptic", /\bs[kc]eptic\w*|\boverhyped\b|\bdoubt\w*/], ["booster", /\bboosters?\b|\bbull(s|ish)?\b|\bbelievers?\b/],
-    ["joke", /\bjok\w+|\bmemes?\b/],
-    ["negative", /\bnegativ\w*|\bhat(e|es|ed|ing)\b|\bdislik\w+|\bangr\w+|\bagainst\b|\bbad\b|\bworse\b|\bcritic\w*|\bdown on\b|\bsour\w*|\bgloom\w*|\bpessimis\w+|\bbacklash\b|\bunpopular\b|\bdistrust\w*/],
-    ["positive", /\bpositiv\w*|\blov(e|es|ed|ing)\b|\blikes?\b|\bliked\b|\bexcit\w+|\bbetter\b|\bgood\b|\bfavou?r\w*|\bpopular\b|\boptimis\w+|\btrust\w*/],
-    ["regulation", /\bregulat\w+|\bethic\w*|\bcopyright\b|\blaws?\b|\bsafety\b/], ["economic", /\bmoney\b|\beconom\w+|\bcosts?\b/],
-    ["everyday", /\beveryday\b|\bpractical\b|\btools?\b/]];
-  var SLOP_WORDS = [["art", /\barts?\b|\bbooks?\b|\bmusic\b|\bimages?\b/], ["feeds", /\bfeeds?\b|\bsocial\b/],
-    ["marketing", /\bmarketing\b|\bads?\b|\badvert\w+/], ["code", /\bcode\b|\bcoding\b/], ["search", /\bsearch\b/],
-    ["support", /\bsupport\b|\bchatbots?\b/]];
-  var UNTRACKED = /\b(nvidia|microsoft|copilot|apple|siri|amazon|alexa|perplexity|mistral|deepseek|qwen|cursor|midjourney|hugging ?face|tesla|robots?|self[- ]driving|schools?|teachers?|students?|education|healthcare|doctors?|china|europe|republicans?|democrats?|gen ?z|boomers?|women|men|teens?|parents?)\b/;
+    ["skeptic", /\bs[kc]eptic\w*|\boverhyped\b|\bovervalued\b|\bdoubt\w*|\b(is|isn't|not|in|there's|it's) (a |an |the )?(ai )?bubble\b|\bbubble\b.*\b(pop|burst|crash|collaps|deflat)\w*|\b(all|just|only) hype\b|\btoo (high|expensive)\b/],
+    ["booster", /\bboosters?\b|\bbull(s|ish)?\b|\bbelievers?\b/], ["joke", /\bjok\w+|\bmemes?\b/],
+    ["negative", /\bnegativ\w*|\bhat(e|es|ed|ing)\b|\bdislik\w+|\bangr\w+|\bagainst\b|\bbad\b|\bwors\w+|\bcritic\w*|\bdown on\b|\bsour\w*|\bgloom\w*|\bpessimis\w+|\bbacklash\b|\bunpopular\b|\bdistrust\w*|\bworr\w+|\banxi\w+|\bnervous\b|\bconcern\w*|\bannoy\w*|\b(tired|sick) of\b|\bfed up\b|\bfrustrat\w+|\boutrag\w+|\bresent\w*|\bruin\w*|\bdark\w*|\bhostil\w+|\bcomplain\w*|\bcooling\b/],
+    ["positive", /\bpositiv\w*|\blov(e|es|ed|ing)\b|\blikes?\b|\bliked\b|\bexcit\w+|\bbetter\b|\bgood\b|\bfavou?r\w*|\bpopular(ity)?\b|\boptimis\w+|\btrust\w*|\benthusias\w+|\bhope\w*|\bhappy\b|\bwarm\w*|\bembrac\w+|\bimpress\w+|\bimprov\w+|\bsupport\w*/],
+    ["regulation", /\bregulat\w+|\bethic\w*|\bcopyright\b|\blaws?\b|\bsafety\b|\brules\b|\blawsuits?\b/],
+    ["economic", /\bmoney\b|\beconom\w+|\bcosts?\b|\bprofits?\b/], ["everyday", /\beveryday\b|\bpractical\b|\btools?\b|\busing\b|\buseful\b/]];
+  var MILD = ["regulation", "economic", "everyday"];      // "AI tools are loved" is about love, not tools
+  var FIELD = { negative: "mood", positive: "mood", doom: "frame", utopia: "frame", regulation: "frame", economic: "frame", everyday: "frame",
+    skeptic: "stance", booster: "stance", joke: "stance" };
+  var PLACES = {
+    slop: [["art", /\barts?\b|\bbooks?\b|\bmusic\b|\bimages?\b/], ["feeds", /\bfeeds?\b|\bsocial\b/], ["marketing", /\bmarketing\b|\bads?\b|\badvert\w+/],
+      ["code", /\bcode\b|\bcoding\b/], ["search", /\bsearch\b/], ["support", /\bsupport\b|\bchatbots?\b/]],
+    bubble: [["valuations", /\bvaluations?\b|\bstocks?\b/], ["capex", /\bspending\b|\bcapex\b|\bdata ?-?cent(er|re)s?\b/], ["jobs", /\bjobs?\b|\blayoffs?\b/],
+      ["capabilities", /\bwhat (ai|it) can do\b|\bcapabilit\w+|\babilit\w+/]] };
+  var UNTRACKED = /\b(nvidia|microsoft|copilot|apple|siri|amazon|alexa|perplexity|mistral|deepseek|qwen|cursor|midjourney|hugging ?face|tesla|crypto|robots?|self[- ]driving|agents?|art|artists?|music|images?|videos?|books?|writers?|coding|code|search|schools?|teachers?|students?|education|healthcare|doctors?|china|europe|republicans?|democrats?|gen ?z|boomers?|women|men|teens?|parents?)\b/;
+  var SITES = [["hn", /\bhacker ?news\b|\bhn\b/], ["bluesky", /\bblue ?sky\b|\bbsky\b/]];
+  var ELSEWHERE = [["Reddit", /\breddit\b/], ["X", /\btwitter\b/], ["LinkedIn", /\blinkedin\b/], ["Facebook", /\bfacebook\b/], ["Instagram", /\binstagram\b/],
+    ["TikTok", /\btiktok\b/], ["YouTube", /\byoutube\b/], ["Mastodon", /\bmastodon\b/]];
+  var LOSING = /\blosing (popularity|support|trust|ground|steam|favou?r|faith|$)/;      // not "losing their jobs"
+  var PEOPLE = /\b(public|people|everyone|everybody|others|experts?|engineers?|developers?|programmers?|scientists?|researchers?|journalists?|media|press|investors?|critics?|users?)\b/;
 
   function found(words, text) {
     var hits = [];
     words.forEach(function (w) { var m = w[1].exec(text); if (m) hits.push({ id: w[0], at: m.index }); });
-    return hits.sort(function (a, b) { return a.at - b.at; });
+    return hits.sort(function (a, b) { return a.at - b.at; }).map(function (h) { return h.id; });
+  }
+  function portion(text) {
+    var m = /(\d{1,2})(\.\d+)? ?(%|percent\b)|\bhalf\b|\ba quarter\b|\ba third\b/.exec(text);
+    if (!m) return null;
+    return { at: m.index, value: m[1] ? Math.min(99, Math.max(1, +m[1])) : /half/.test(m[0]) ? 50 : /quarter/.test(m[0]) ? 25 : 33 };
+  }
+  // Two labels can only be compared when a post gets one or the other. Swaps in the nearest pair that can be, or null.
+  function pair(a, b, text) {
+    var fear = function (x, y) { return x !== "fear" ? x : FIELD[y] === "frame" ? "doom" : FIELD[y] === "stance" ? "skeptic" : "negative"; };
+    a = fear(a, b); b = fear(b, a);
+    if (FIELD[a] === FIELD[b]) return a === b ? null : [a, b];
+    var to = FIELD[a] === "stance" || FIELD[b] === "stance" ? { negative: "skeptic", doom: "skeptic", positive: "booster", utopia: "booster" } :
+      /\bdoom/.test(text) ? { positive: "utopia" } : { doom: "negative", utopia: "positive" };
+    a = to[a] || a; b = to[b] || b;
+    return FIELD[a] === FIELD[b] && a !== b ? [a, b] : null;
   }
   // Turns a sentence into a claim, or says why it can't: {claim} or {problem}.
   function parse(raw) {
-    var text = " " + raw.toLowerCase().replace(/[’‘]/g, "'").replace(/[^\w\s'%.-]/g, " ").replace(/\s+/g, " ") + " ";
-    var out = UNTRACKED.exec(text);
-    var subjects = found(SUBJECT_WORDS, text).map(function (s) { return s.id; });
-    if (out && !subjects.length || out && /\bthan\b|\bvs\b/.test(text) && subjects.length < 2)
-      return { problem: "We don't track “" + out[1] + "”, so there's no honest answer here. Pick from the topics in the sentence below." };
-    if (subjects.indexOf("slop") >= 0) text = text.replace(/ai[- ]generated/g, "slop");
-    var measures = found(MEASURE_WORDS, text).map(function (m) { return m.id; });
-    var subject = subjects[0] || "all", places = found(SLOP_WORDS, text);
-    if (subject === "slop" && places.length && !measures.length) measures = places.map(function (p) { return p.id; });
-    if (measures[0] === "skeptic" || measures[0] === "booster" || measures[0] === "joke") subject = "bubble";
-    if (!measures.length)
-      return { problem: "We couldn't find a mood in that. We measure how posts talk about AI (negative, positive, doom, utopia), so try a claim like “people are more negative about data centers than AGI”." };
-    var fewer = /\b(less|fewer|lower|rarely|hardly|nobody|no one|falling|fell|declin\w+|dropp\w+|shrink\w+|fading)\b/.test(text);
+    var text = " " + raw.toLowerCase().replace(/[’‘]/g, "'").replace(/[^\w\s'%.-]/g, " ").replace(/\.(\s|$)/g, " ").replace(/\s+/g, " ") + " ";
+    var no = function (why) { return { problem: why }; }, sites = found(SITES, text), m;
+    if (found(ELSEWHERE, text).length) return no("We don't collect posts from " + found(ELSEWHERE, text)[0] + ". This site reads Bluesky and Hacker News.");
+    if (sites.length > 1) return no("One claim can't set the two sites against each other yet. Name one of them, then switch the source in the sentence below.");
+    SITES.forEach(function (site) { text = text.replace(site[1], " "); });
+    if (/\bthe (most|least|worst|best|biggest)\b(?! part)/.test(text)) return no("We don't rank topics. Set two against each other, like “Grok is more hated than ChatGPT”.");
+    text = text.replace(/\b(looks?|feels?|sounds?|seems?|things|companies|tools) like\b/g, " ").replace(/\bprefers? (.+?) (to|over) /, "like $1 more than ");
+
+    // What stands before and after "than" or "outnumber". "More than 30% of ..." has no other side.
+    var cut = /\bthan\b|\bvs\.?\s|\bversus\b|\bcompared (to|with)\b|\boutnumber\w*|\boutweigh\w*/.exec(text);
+    var left = cut ? text.slice(0, cut.index) : text, right = cut ? text.slice(cut.index + cut[0].length) : "", part = portion(cut ? right : text);
+    if (part && cut && !/^\s*(about |around |roughly )?$/.test(right.slice(0, part.at))) part = null;
+    if (part || /\b(think|thought|realize|admit|expect\w*|assume|believe|imagine)\b/.test(right)) { left = text; right = ""; }
+    if (/ai[- ]generated/.test(text) || /\bslop\b/.test(text)) { left = left.replace(/ai[- ]generated/g, "slop"); right = right.replace(/ai[- ]generated/g, "slop"); }
+
+    var subjects = found(SUBJECT_WORDS, left), others = found(SUBJECT_WORDS, right);
+    var strong = function (t) { var all = found(MEASURE_WORDS, t), top = all.filter(function (x) { return MILD.indexOf(x) < 0; }); return top.length ? top : all; };
+    var measure = strong(left)[0], other = strong(right)[0], subject = subjects[0] || (measure && other && others[0]) || "all", against, days = 30;
+    if (!measure && PLACES[subject]) { measure = found(PLACES[subject], left)[0]; other = measure && found(PLACES[subject], right)[0]; }
+    else if (FIELD[measure] === "stance") subject = "bubble";
+    var place = measure && !FIELD[measure] && measure !== "fear";
+
+    if (!subjects.length && subject === "all" && (m = UNTRACKED.exec(left)) || right && !others.length && !other && (m = UNTRACKED.exec(right)))
+      return no("We don't track “" + m[1] + "” on its own, so there's no honest answer here. Pick from the topics in the sentence below.");
+    if (!measure) return no(/\b(talk\w*|care|posts?|buzz|attention) (more|less)\b|\b(more|less) (talk|buzz|attention|posts?)\b|\bdying\b/.test(text) ?
+      "We can't say how much people talk about something, because the sources cap how many posts we get. We measure how they talk: negative, positive, doom and so on." :
+      "We couldn't find a mood in that. We measure how posts talk about AI, so try something like “people hate data centers” or “skeptics outnumber boosters”.");
+
+    var fewer = /\b(less|fewer|lower|rarely|hardly|nobody|no one|falling|fell|declin\w+|decreas\w+|dropp\w+|shrink\w+|fading)\b/.test(text) || LOSING.test(text);
     var negated = /\b(not|isn't|aren't|don't|doesn't|never|no longer)\b/.test(text);
-    var pctm = /(\d{1,2})(\.\d+)? ?(%|percent)/.exec(text), against, days = 30;
-    var overTime = /\b(getting|becoming|turning|turned|growing|rising|rose|falling|fell|declin\w+|increas\w+|dropp\w+|lately|this week|last week|this month|than before|than ever|shrink\w+|fading|now)\b/.test(text);
-    if (subjects.length > 1 && /\bthan\b|\bvs\.?\b|\bversus\b|\bcompared\b/.test(text)) against = "topic:" + subjects[1];
-    else if (measures.length > 1 && /\bthan\b|\bvs\.?\b|\bversus\b|\boutnumber\w*|\boutweigh\w*/.test(text)) against = "measure:" + measures[1];
-    else if (pctm) against = "share:" + Math.min(95, Math.max(5, 5 * Math.round(pctm[1] / 5)));
-    else if (overTime) { against = "before"; days = 7; }
-    else against = /\bnobody\b|\bno one\b|\bhardly\b|\brarely\b/.test(text) ? "share:10" : "share:50";
-    return { claim: { measure: measures[0], subject: subject, more: fewer === negated, against: against, days: days, source: "any" } };
+    var trend = /\b(getting|got|becoming|turning|turned|growing|grew|rising|rose|falling|fell|declin\w+|decreas\w+|increas\w+|dropp\w+|shrink\w+|fading|souring|warming|cooling|improving|worsening)\b/.test(text) || LOSING.test(text) ||
+      /\b(before|ever|last (week|month)|usual|earlier|used to|ago)\b/.test(right);
+    var week = /\b(this|past|last) week\b|\blately\b|\brecently\b/.test(text), month = /\b(this|past|last) month\b/.test(text);
+    if (part) against = "share:" + part.value;
+    else if (right && place) { if (!other) return no("We couldn't find the second half of that comparison. Pick it in the sentence below."); against = "measure:" + other; }
+    else if (right && other && (!others.length || !subjects.length)) {
+      var both = pair(measure, other, text);
+      if (!both) return no("Those are two different kinds of label, and every post gets one of each. Compare negative with positive, or doom with everyday use.");
+      measure = both[0]; against = "measure:" + both[1];
+      if (FIELD[measure] === "stance") subject = "bubble";
+    } else if (right && others.length && others[0] !== subject) against = "topic:" + others[0];
+    else if (right && subject !== "all" && /^\s*(other |the rest of |all )?ai\b/.test(right)) against = "topic:all";
+    else if (trend) { against = "before"; days = month ? 30 : 7; }
+    else if (right) return no(PEOPLE.test(right) ? "We can't tell who is posting, so groups of people can't be compared here." :
+      "We only collect posts about AI, so there's nothing to compare that with. Pick the other side in the sentence below.");
+    else { against = /\bnobody\b|\bno one\b|\bhardly\b|\brarely\b/.test(text) ? "share:10" : "share:50"; days = week ? 7 : 30; }
+    if (measure === "fear") measure = ["ai_jobs", "data_centers", "ai_startups", "bubble", "slop"].indexOf(subject) < 0 ? "doom" : "negative";
+    return { claim: { measure: measure, subject: subject, more: fewer === negated, against: against, days: days, source: sites[0] || "any" } };
   }
 
   // ---------------------------------------------------------------- the answer in words
   var one = function (v) { return (v * 100).toFixed(1); };
   var pct = function (v) { return one(v) + "%"; };
-  function shown(r) { return r.labels_matter ? "unsettled" : r.verdict; }
+  // A yes or no has to hold by both readers' labels. When ours are clear and the second reader's aren't, it is
+  // a lean if the two together still point that way.
+  function shown(r) {
+    if (!r.labels_matter) return r.verdict;
+    var leans = Math.abs(r.reread.value) <= r.reread.margin && (r.d.value + r.reread.value) * r.d.value > 0;
+    return leans ? "leans-" + r.verdict : "unclear";
+  }
   function sentence(tab, c, r) {
     var g = c.against.split(":"), m = tab.measures, s = tab.subjects;
     var start = m[c.measure].name + " made up " + pct(r.a.value) + " of " + s[c.subject].say;
@@ -263,10 +340,12 @@
     return start + ", give or take " + one(r.a.margin) + " points. The claim needs " + (c.more ? "more" : "less") + " than " + g[1] + "%.";
   }
 
-  function doubt(c, r) {
-    var g = c.against.split(":"), e = r.reread, sign = r.d.value > 0 ? 1 : -1;
-    var what = g[0] === "share" ? "the share would be " + pct(e.value + g[1] / 100) : "the gap would be " + one(sign * e.value) + " points";
-    return "It depends on the labeler, though: by a second reader's labels " + what + ", give or take " + one(e.margin) + ".";
+  function aside(c, r) {
+    var g = c.against.split(":"), e = r.reread;
+    var what = g[0] === "share" ? "the share at " + pct(e.value + g[1] / 100) :
+      "the gap at " + one(Math.abs(e.value)) + " points" + (e.value * r.d.value >= 0 ? "" : " the other way");
+    return "A second AI reader puts " + what + ", give or take " + one(e.margin) + ", so " +
+      (/^leans/.test(shown(r)) ? "we call it a lean." : "it's too close to call.");
   }
 
   // ---------------------------------------------------------------- links to a claim
@@ -286,7 +365,7 @@
     return g[0] === "before" && c.days > 0;
   }
 
-  var api = { test: test, parse: parse, slug: slug, unslug: unslug, valid: valid, shown: shown, sentence: sentence, doubt: doubt };
+  var api = { test: test, parse: parse, slug: slug, unslug: unslug, valid: valid, shown: shown, sentence: sentence, aside: aside };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 
   // ---------------------------------------------------------------- the page
@@ -301,7 +380,7 @@
   var fmtDay = function (iso) {
     return new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
   };
-  var VERDICTS = { yes: "Yes", no: "No", unclear: "Too close to call", none: "Not enough posts", unsettled: "Unsettled" };
+  var VERDICTS = { yes: "Yes", no: "No", unclear: "Too close to call", none: "Not enough posts", "leans-yes": "Leans yes", "leans-no": "Leans no" };
   var CHECK = { yes: "Agrees", no: "Points the other way", unclear: "Too close to call alone", none: "Too few posts" };
   var COMPANIES = ["openai", "anthropic", "google_gemini", "meta_ai", "xai_grok"];
 
@@ -374,8 +453,7 @@
     box.append(el("p", { "class": "answer" }, sentence(tab, c, r)));
     if (r.verdict === "unclear") box.append(el("p", {}, "That gap could be chance. With this many posts, a real difference smaller than about " + one(r.d.margin) + " points can't be seen."));
     var f = audited(tab, c.subject, c.measure);
-    if (r.labels_matter) box.append(el("p", { "class": "callout" }, [doubt(c, r) + " That reader is another AI model (" + tab.audit.rater + "), which labeled " + f.all + " random posts from our archive blind. ",
-      el("a", { href: "/checks/#second-reader" }, "How we check the labels")]));
+    if (r.labels_matter) box.append(el("p", {}, [aside(c, r) + " ", el("a", { href: "/checks/#second-reader" }, "How we check the labels")]));
     if (r.flips.length) box.append(el("p", { "class": "callout" }, "It isn't true everywhere: “" + r.flips.join("” and “") + "” points the other way."));
     box.append(intervalChart(sideNames(tab, c), c.against.indexOf("share") === 0 ? [r.a] : [r.a, r.b], c.against.indexOf("share") === 0 ? r.b.value : 0));
     box.append(el("p", { "class": "small" }, "Dots are shares; bars are 95% margins of error. " + fmtDay(win[0] < tab.days[0] ? tab.days[0] : win[0]) + " to " + fmtDay(win[1]) + ", " +

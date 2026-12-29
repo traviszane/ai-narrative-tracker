@@ -251,7 +251,7 @@ def test_checks_page_shows_every_result_and_the_mistakes(live):
         assert f'id="{name}"' in page, name
         assert name == "corrections" or f'href="#{name}"' in page
     assert "no person has labeled the posts" in page and "made by Anthropic" in page        # who the second reader is
-    assert "What we got wrong" in page and 'href="/briefing/2026-12-16-spike/"' in page
+    assert ">Corrections</h2>" in page and 'href="/briefing/2026-12-16-spike/"' in page
     home = (live / "index.html").read_text()
     assert 'href="/checks/#names"' in home and ">Checks</a>" in home
     assert "eyesonai.traviszane.com/checks/" in (live / "llms.txt").read_text() and "/checks/" in (live / "sitemap.xml").read_text()
@@ -286,35 +286,96 @@ def week(tmp_path):
     return data
 
 
-def test_a_number_the_second_reader_disputes_carries_a_caution(project, repo, week, tmp_path):
+def test_pages_give_the_second_readers_number_in_one_plain_line(project, repo, week, tmp_path):
     read = lambda out, page: unescape((out / page / "index.html").read_text())
     out = build(repo, week, tmp_path)
-    assert all("Another AI model" not in read(out, p) for p in ("mood", "bubble", "slop", "."))      # no second reading, no caution
+    assert all("second AI model read" not in read(out, p) for p in ("mood", "bubble", "slop"))      # no second reading, nothing to say
     reader_says(week, "mood", "negative", "neutral", "sentiment")
     reader_says(week, "bubble", "skeptic", "other", "stance")
     reader_says(week, "slop", "books_and_art", "other", "where")
     out = build(repo, week, tmp_path)
-    for page, name in (("mood", "negative"), ("bubble", "skeptical"), ("slop", "posts about books and art")):
+    # By our labels 50%, 60% and 40%. The second reader takes one in five of those away.
+    for page, says in (("mood", "the negative share nearer 40%, with the positive share at 50%."), ("bubble", "skeptics nearer 48%, with boosters at 10%."),
+                       ("slop", "books and art nearer 32%, with social feeds next at 30%.")):
         html = read(out, page)
-        assert f"called 80% of them {name}, against 100% by our labels" in html and "Read this as an upper estimate" in html, page
-        assert 'href="/checks/#second-reader"' in html
-    assert "days done" not in read(out, "bubble")
-    # On the cards, this week's own share minus those 20 points: 50%, 60% and 40% by our labels.
-    assert re.findall(r"By a second AI model's labels, it would be nearer (\d+%)", read(out, ".")) == ["30%", "40%", "20%"]
+        assert f"It would put {says}" in html, page
+        assert html.count("A second AI model read") == 1 and 'href="/checks/#second-reader"' in html
+        assert not re.search("unsettled|upper estimate|isn't settled|days done", html, re.I)
 
 
-def test_doom_against_utopia_says_whether_the_gap_holds(project, repo, week, tmp_path):
+def test_a_card_and_the_page_it_opens_agree(live):
+    """Both say "this week", so both have to mean the same days."""
+    read = lambda page: unescape((live / page / "index.html").read_text())
+    for page in ("mood", "bubble", "slop"):
+        card = re.search(rf'<a href="/{page}/">([^<]+)</a></h2>\s*<p>([^<]+)</p>', read("."))
+        first, second = re.findall(r"\d+\.\d% \(±\d+\.\d\)", card[2])[:2]
+        lede = re.search(r'<p class="lede">([^<]+)</p>', read(page))[1]
+        assert first in lede and (second in lede or page == "slop"), page
+        assert re.sub(r" about AI ", " ", card[1]) in re.sub(r" about AI ", " ", read(page)), page
+
+
+def test_doom_against_utopia_says_how_firm_the_lead_is(project, repo, week, tmp_path):
     read = lambda out: unescape((out / "mood" / "index.html").read_text())
-    assert "Over the whole period the gap is 25.0 points, give or take" in read(build(repo, week, tmp_path))
-    reader_says(week, "mood", "doom", "economic", "framing")                     # 20 points less doom: a gap of 5 left
-    assert re.search(r"By a second AI model's labels, it would be 5\.0 points, give or take \d\.\d, so the lead isn't settled", read(build(repo, week, tmp_path)))
+    assert "Over the whole period doom leads by 25.0 points, give or take" in read(build(repo, week, tmp_path))
+    reader_says(week, "mood", "doom", "utopia", "framing")                       # a fifth of the doom moves across
+    html = read(build(repo, week, tmp_path))
+    assert re.search(r"doom leads by 25\.0 points, give or take \d\.\d\. A second AI reader puts the gap at \d+\.\d points, give or take \d+\.\d, "
+                     r"so (we call it a lean|it's too close to call)\.", html)
+
+
+def test_what_came_up_most():
+    from tracker.web.findings import ahead, came_up, outnumber
+    words = {"a": "social feeds", "b": "code", "c": "search", "other": "other"}
+    assert came_up(words, {"a": 60, "b": 20, "c": 1, "other": 90}, 200, "posts") == ("Social feeds came up 3.0 times as often as code in posts", "a", "b")
+    assert came_up(words, {"a": 38, "b": 46, "c": 1, "other": 0}, 100, "posts")[0] == "Code and social feeds came up most in posts: 46% and 38% of posts"
+    assert came_up(words, {"a": 38, "b": 0, "c": 0, "other": 0}, 100, "posts")[0] == "Social feeds came up most in posts: 38% of posts"
+    assert outnumber("negative", "positive", 30, 10, 100, "today") == "Negative posts outnumbered positive ones about 3 to 1 today"
+    assert outnumber("negative", "positive", 10, 30, 100, "today", "posts about AI") == "Positive posts about AI outnumbered negative ones about 3 to 1 today"
+    assert outnumber("negative", "positive", 70, 15, 100, "today") == "Negative posts outnumbered positive ones about 5 to 1 today"
+    assert ahead("Skeptics", "Believers", 12, 58, True) == "Believers, by about 5 to 1" and ahead("Skeptics", "Believers", 5, 0, True) == "Skeptics"
+    assert ahead("Negative", "Positive", 40, 30, True) == "Negative, by 1.3 to 1" and ahead("Negative", "Positive", 40, 38, False) == "About even"
+    assert outnumber("negative", "positive", 30, 28, 100, "today") == "Negative and positive posts ran close today: 30% vs. 28%"
+
+
+def test_topic_title_names_topics_and_only_counts_companies():
+    from types import SimpleNamespace
+    from tracker.web.build import _topics_title
+    overall = SimpleNamespace(value=0.4)
+    row = lambda name, v, clear=True: (name, v, 0.05, clear)
+    assert _topics_title([row("Data centers", 0.6), row("AI and jobs", 0.55), row("AI startups", 0.2), row("OpenAI", 0.7)], overall, "this week") == \
+        "Data centers and “AI and jobs” drew more negative talk than AI overall this week, and AI startups less"
+    assert _topics_title([row("OpenAI", 0.7), row("AGI", 0.4, False)], overall, "this week").startswith("1 of 2 topics differ")
+    assert _topics_title([row("AGI", 0.4, False)], overall, "this week").startswith("No topic differs")
+
+
+def test_site_breakdown_says_whether_the_sites_differ(live):
+    for page in ("mood", "bubble", "slop", "mood/30-days", "bubble/30-days"):
+        html = unescape((live / page / "index.html").read_text())
+        title = re.search(r"Bluesky and Hacker News looked alike [^<]+|More posts were [^<]+ on [^<]+ than on [^<]+", html)
+        gap, margin = map(float, re.search(r"are (\d+\.\d) points apart, give or take (\d+\.\d)", html).groups())
+        assert title and title[0].startswith("Bluesky and Hacker News looked alike") == (gap <= margin), page
+
+
+def test_home_shows_the_clear_answers_and_says_how_many_were_checked(live):
+    home, claims_page = (unescape((live / p / "index.html").read_text()) for p in (".", "claims"))
+    pills = lambda html: re.findall(r'class="pill pill-([\w-]+)"', html)
+    assert len(pills(claims_page)) == 16 and set(pills(claims_page)) <= {"yes", "no", "leans-yes", "leans-no", "unclear", "none"}
+    assert set(pills(home)) <= {"yes", "no"} and 0 < len(pills(home)) <= 8 and "All 16 we check" in home
+    for page in (home, claims_page):
+        assert "nsettled" not in page
 
 
 def test_a_page_being_relabeled_says_how_far_it_is(project, repo, week, tmp_path):
     reader_says(week, "bubble", "skeptic", "other", "stance")
+    reader_says(week, "mood", "negative", "neutral", "sentiment")
+    rewritten = json.loads((week / "audit" / "second-rater.json").read_text())
+    changed = {"module": "bubble", "first": {"stance": "skeptic"}, "next": {"stance": "other"}, "second": {"stance": "other"}}
+    rewritten["posts"] += [changed] * 30 + [{**changed, "tuned": ["stance"]}]
+    write_json(week / "audit" / "second-rater.json", rewritten)
     state = {"bubble": {"days": ["a", "b", "c", "d"], "todo": ["d"]}}
     site_build.Site(repo, week, tmp_path / "out", 20, state).build()
-    assert "3 of 4 days done." in (tmp_path / "out" / "bubble" / "index.html").read_text()
+    page, on_checks = ((tmp_path / "out" / p / "index.html").read_text() for p in ("bubble", "checks"))
+    assert "Bubble Meter: 3 of 4 days." in on_checks and "days done" not in page and "3 of 4 days" not in page
 
 
 def test_older_briefings_say_when_their_posts_were_labeled_again(project, repo, week, tmp_path):

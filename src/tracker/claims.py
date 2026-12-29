@@ -3,8 +3,8 @@
 A claim is a measure, a subject, a direction and something to compare with: another subject, the
 period just before, another measure, or a fixed share. The verdict comes from the 95% interval of
 the difference (stats.py). Then the same test is repeated on slices of the data (each source
-alone, one post per account per day, without the most influential day) and, where it matters, with the
-labels a second reader would have given (agreement.py), to see if it holds.
+alone, one post per account per day, without the most influential day) and with the labels a second
+reader would have given (agreement.py). A plain yes or no has to hold by both readers' labels.
 
 Days a main source failed, or where most posts went unlabeled, are left out (`aggregate.left_out`).
 A label added later (mood and framing for bubble and slop posts, from Nov 28) counts only on days
@@ -76,17 +76,25 @@ class Claim:
                          str(self.days), "any"])
 
 
-# Checked on every build and shown on the home page and /claims/. The list is fixed: a claim is not
-# dropped or swapped when its answer is dull or changes.
+# Checked on every build. The list is fixed: a claim is not dropped or swapped when its answer is dull or
+# changes. /claims/ shows all of them; the home page shows the first ones with a clear answer (`standing`).
 STANDING = [
     Claim("Most talk about AI is negative", "negative", "all", True, "share:50"),
-    Claim("There is more doom than utopia in AI talk", "doom", "all", True, "measure:utopia"),
-    Claim("Talk about AI turned more negative this week", "negative", "all", True, "before", 7),
-    Claim("Data centers draw more negativity than AI in general", "negative", "data_centers", True, "topic:ai_general"),
-    Claim("AI startups get more positive talk than negative", "positive", "ai_startups", True, "measure:negative"),
+    Claim("Skeptics outnumber boosters in talk of an AI bubble", "skeptic", "bubble", True, "measure:booster"),
+    Claim("AI talk is more about doom than everyday use", "doom", "all", True, "measure:everyday"),
+    Claim("Data centers draw more negativity than AI overall", "negative", "data_centers", True, "topic:all"),
     Claim("Most talk about AGI is doom", "doom", "agi", True, "share:50"),
+    Claim("AI startups draw less negativity than AI overall", "negative", "ai_startups", False, "topic:all"),
+    Claim("Doom comes up more than rules and ethics", "doom", "all", True, "measure:regulation"),
+    Claim("AI slop is more about books and art than code", "art", "slop", True, "measure:code"),
+    Claim("AGI draws more doom than AI overall", "doom", "agi", True, "topic:all"),
+    Claim("Talk about AI slop is more negative than AI talk overall", "negative", "slop", True, "topic:all"),
     Claim("Most talk about an AI bubble is skeptical", "skeptic", "bubble", True, "share:50"),
+    Claim("There is more doom than utopia in AI talk", "doom", "all", True, "measure:utopia"),
     Claim("Talk about AI and jobs is mostly gloomy", "negative", "ai_jobs", True, "share:50"),
+    Claim("AI startups get more positive talk than negative", "positive", "ai_startups", True, "measure:negative"),
+    Claim("Talk about AI turned more negative this week", "negative", "all", True, "before", 7),
+    Claim("Talk of an AI bubble turned more skeptical this week", "skeptic", "bubble", True, "before", 7),
 ]
 
 
@@ -109,8 +117,8 @@ def posts(data: Path) -> dict[str, dict[str, list[dict]]]:
             for r in json.loads(path.read_text()):
                 if r.get("off_topic") is not False or not r.get("labels"):
                     continue
-                row = {"id": r["id"], "source": r["source"], "url": r.get("url") or "", "labels": r["labels"],
-                       "account": _account(r)}
+                row = {"id": r["id"], "source": r["source"], "url": r.get("url") or "", "labels": r["labels"], "account": _account(r),
+                       "keys": [k for kv in r["labels"].items() for k in (kv[0], kv)]}      # what _Voices counts: the field, and the label
                 for s in (["all", *r.get("topics", [])] if module == "mood" else [module]):
                     if s in out:
                         out[s].setdefault(path.stem, []).append(row)
@@ -151,15 +159,15 @@ class _Voices:
     one pass. tests/test_claims.py checks it against the plain formula."""
 
     def __init__(self, by_day: dict[str, list[dict]]):
-        cells: dict[str, dict[str, Counter]] = {}
+        cells: dict[str, dict[str, list]] = {}
         self.total: dict[str, Counter] = {}
         for day, rows in by_day.items():
-            total = self.total.setdefault(day, Counter())
+            seen = []
             for r in rows:
-                keys = [k for fld, lab in r["labels"].items() for k in (fld, (fld, lab))]
-                cells.setdefault(r["account"], {}).setdefault(day, Counter()).update(keys)
-                total.update(keys)
-        self.often = [days for days in cells.values() if len(days) > 1]      # the rest add nothing
+                seen += r["keys"]
+                cells.setdefault(r["account"], {}).setdefault(day, []).extend(r["keys"])
+            self.total[day] = Counter(seen)
+        self.often = [{d: (keys, Counter(keys)) for d, keys in days.items()} for days in cells.values() if len(days) > 1]      # the rest add nothing
 
     def lean(self, wanted: list[tuple[str, str, str | None]], span: tuple[str, str] = ("", "~")) -> list[float]:
         """The account part of the standard error of each (field, label, label to subtract or None)."""
@@ -170,12 +178,11 @@ class _Voices:
                 total.update(c)
         across: Counter = Counter()       # (key, key) -> sum over accounts of the products on different days
         for by in self.often:
-            days = [c for d, c in by.items() if lo <= d <= hi]
-            if len(days) < 2:
+            within = [day for d, day in by.items() if lo <= d <= hi]
+            if len(within) < 2:
                 continue
-            every = Counter()
-            for c in days:
-                every.update(c)
+            every = Counter([k for keys, _ in within for k in keys])
+            days = [c for _, c in within]
             fields: dict[str, list] = {}
             for k in every:
                 fields.setdefault(k if isinstance(k, str) else k[0], []).append(k)
@@ -294,7 +301,7 @@ def table(data: Path, by_subject: dict | None = None) -> tuple[dict, dict[str, l
     second = {m: {f: {"agree": round(v["agree"], 3), "n": v["n"], "all": v["all"], "table": v["table"]} for f, v in fields.items()}
               for m, fields in audit.get("modules", {}).items()}
     return ({"updated": days[-1] if days else None, "days": days, "sources": SOURCES, "min_posts": MIN_POSTS,
-             "audit": {"rater": audit.get("rater"), "modules": second},
+             "audit": {"rater": audit.get("rater"), "modules": second, "topics": audit.get("topics", {})},
              "measures": {m: {"name": v[2], "field": v[0], "label": v[1]} for m, v in MEASURES.items()},
              "subjects": subjects}, samples)
 
@@ -357,38 +364,58 @@ def verdict(d: stats.Estimate, more: bool) -> str:
     return "yes" if (d.value > 0) == more else "no"
 
 
-VERDICTS = {"yes": "Yes", "no": "No", "unclear": "Too close to call", "none": "Not enough posts",
-            "unsettled": "Unsettled"}
+VERDICTS = {"yes": "Yes", "no": "No", "leans-yes": "Leans yes", "leans-no": "Leans no",
+            "unclear": "Too close to call", "none": "Not enough posts"}
 
 
-def shown(result: dict) -> str:
-    """The verdict to print: a yes or no that hangs on the labeler is "unsettled"."""
-    return "unsettled" if result["labels_matter"] else result["verdict"]
+def judged(d: stats.Estimate, theirs: stats.Estimate | None, more: bool = True) -> dict:
+    """Our gap and the second reader's, with the verdict by our labels and whether theirs would change it."""
+    v = verdict(d, more)
+    return {"verdict": v, "d": d, "reread": theirs,
+            "labels_matter": bool(theirs and v in ("yes", "no") and verdict(theirs, more) != v)}
+
+
+def shown(r: dict) -> str:
+    """The verdict to print. A yes or no has to hold by both readers' labels. When ours are clear and the
+    second reader's aren't, it is a lean if the two together still point that way."""
+    if not r["labels_matter"]:
+        return r["verdict"]
+    ours, theirs = r["d"], r["reread"]
+    leans = abs(theirs.value) <= theirs.margin() and (ours.value + theirs.value) * ours.value > 0
+    return f"leans-{r['verdict']}" if leans else "unclear"
 
 
 def module_of(subject: str) -> str:
     return subject if subject in ("bubble", "slop") else "mood"
 
 
+def _mix(tab: dict, subject: str, fld: str, days: int) -> dict[str, float]:
+    """The share of every label of one kind among a subject's posts."""
+    names = [m for m in tab["subjects"][subject]["measures"] if MEASURES[m][0] == fld]
+    got = rows(tab, subject, names, window(tab, days))
+    total = sum(r[-1] for r in got)
+    hits = {MEASURES[m][1]: sum(r[i] for r in got) for i, m in enumerate(names)}
+    return {k: n / total for k, n in {**hits, "other": total - sum(hits.values())}.items() if n}
+
+
 def reread(tab: dict, c: Claim, d: stats.Estimate) -> stats.Estimate | None:
-    """The same gap if the second reader had labeled every post, with the added error of knowing that
-    from a sample only. A lean in the labels moves a level (against a fixed share, or against another
-    label). Between two topics or two weeks labeled the same way it cancels out, so there it is None."""
+    """The same gap if the second reader had labeled every post (agreement.reread), with the added error
+    of knowing that from a sample only. A claim about topics uses the posts read twice on those topics.
+    None for two weeks, where a lean is on both sides and cancels out, and where nothing was read twice."""
     kind, _, arg = c.against.partition(":")
-    shifts = []
-    if kind in ("share", "measure"):
-        shifts = [(1, c.subject, c.measure, arg if kind == "measure" else None)]
-    elif kind == "topic" and module_of(arg) != module_of(c.subject):
-        shifts = [(1, c.subject, c.measure, None), (-1, arg, c.measure, None)]
-    value, square = d.value, d.se ** 2
-    for sign, subject, measure, minus in shifts:
-        fld, label, _ = MEASURES[measure]
+    subjects = {"share": [c.subject], "measure": [c.subject], "topic": [c.subject, arg]}.get(kind, [])
+    fld, label, _ = MEASURES[c.measure]
+    sides = []
+    for sign, subject in zip((1, -1), subjects):
         read = tab["audit"]["modules"].get(module_of(subject), {}).get(fld)
         if not read:
             return None
-        shift, se = agreement.lean(read["table"], label, minus and MEASURES[minus][1])
-        value, square = value - sign * shift, square + se ** 2
-    return stats.Estimate(value, math.sqrt(square), d.df, d.n, d.days) if shifts else None
+        sides.append((sign, _mix(tab, subject, fld, c.days), read["table"], tab["audit"]["topics"].get(subject, {}).get(fld)))
+    if not sides or len(sides) == 2 and sides[0][2] is sides[1][2] and not (sides[0][3] or sides[1][3]):
+        return None
+    value, variance = agreement.reread(sides, label, MEASURES[arg][1] if kind == "measure" else None)
+    line = float(arg) / 100 if kind == "share" else 0.0
+    return stats.Estimate(value - line, math.sqrt(d.se ** 2 + variance), d.df, d.n, d.days)
 
 
 def sentence(tab: dict, c: Claim, r: dict) -> str:
@@ -410,24 +437,31 @@ def sentence(tab: dict, c: Claim, r: dict) -> str:
             f"{'more' if c.more else 'less'} than {arg}%.")
 
 
-def doubt(c: Claim, r: dict) -> str:
-    """Why an answer is unsettled. claims.js has the same wording (tested)."""
+def aside(c: Claim, r: dict) -> str:
+    """What keeps an answer from being a plain yes or no. claims.js has the same wording (tested)."""
     kind, _, arg = c.against.partition(":")
     e = r["reread"]
-    value, sign = (e.value + float(arg) / 100, 1) if kind == "share" else (e.value, 1 if r["d"].value > 0 else -1)
-    what = f"the share would be {value * 100:.1f}%" if kind == "share" else f"the gap would be {sign * value * 100:.1f} points"
-    return f"It depends on the labeler, though: by a second reader's labels {what}, give or take {e.margin() * 100:.1f}."
+    if kind == "share":
+        what = f"the share at {(e.value + float(arg) / 100) * 100:.1f}%"
+    else:
+        what = f"the gap at {abs(e.value) * 100:.1f} points{'' if e.value * r['d'].value >= 0 else ' the other way'}"
+    end = "we call it a lean" if shown(r).startswith("leans") else "it's too close to call"
+    return f"A second AI reader puts {what}, give or take {e.margin() * 100:.1f}, so {end}."
 
 
 def standing(tab: dict) -> list[dict]:
-    """The standing claims with tonight's answers, for the pages that show them without a script."""
+    """The standing claims with tonight's answers, for the pages that show them without a script.
+    `clear`: a yes or no by both readers' labels that is also safe from having checked this many claims at
+    once. Picking those out for the home page would otherwise pick out the lucky ones too."""
+    got = [(c, test(tab, c)) for c in STANDING]
+    lasting = stats.discoveries({c.slug: r["d"].p for c, r in got if r["verdict"] != "none"}, 0.05)
     out = []
-    for c in STANDING:
-        r = test(tab, c)
+    for c, r in got:
         v = shown(r)
         out.append({"text": c.text, "slug": c.slug, "verdict": v, "name": VERDICTS[v],
+                    "clear": v in ("yes", "no") and c.slug in lasting,
                     "sentence": f"This needs {tab['min_posts']} labeled posts on each side." if v == "none" else
-                    sentence(tab, c, r) + (f" {doubt(c, r)}" if v == "unsettled" else "")})
+                    sentence(tab, c, r) + (f" {aside(c, r)}" if r["labels_matter"] else "")})
     return out
 
 
@@ -467,10 +501,9 @@ def test(tab: dict, c: Claim) -> dict:
     # A check that points the other way, beyond its own margin, qualifies the answer.
     opposite = {"yes": "no", "no": "yes"}.get(out["verdict"])
     out["flips"] = [k["name"] for k in out["checks"] if opposite and k["verdict"] == opposite]
-    # An answer the second reader's labels would not give is not settled.
-    out["reread"] = reread(tab, c, main["d"])
+    # A yes or no that the second reader's labels would not give is not printed as one (shown).
+    out |= judged(main["d"], reread(tab, c, main["d"]), c.more)
     if out["reread"]:
         out["checks"].append({"name": "As a second reader would label it", "d": out["reread"],
                               "verdict": verdict(out["reread"], c.more)})
-    out["labels_matter"] = bool(out["reread"] and opposite and verdict(out["reread"], c.more) != out["verdict"])
     return out

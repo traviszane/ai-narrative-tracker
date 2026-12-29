@@ -28,8 +28,8 @@
 
 {% if standing %}
 <section class="block" aria-labelledby="checked">
-  <h2 id="checked">Common beliefs, checked nightly</h2>
-  <p class="small">The same claims every night, whatever the answer. Data through {{ updated }}.</p>
+  <h2 id="checked">Common beliefs, checked every night</h2>
+  <p class="small">The same {{ standing | length }} every night, whatever the answer. Data through {{ updated }}.</p>
   {% include "_claims.html" %}
 </section>
 {% else %}
@@ -39,9 +39,9 @@
 <section class="block prose" aria-labelledby="reading-it">
   <h2 id="reading-it">How to read an answer</h2>
   <ul>
-    <li><b>Yes or No</b> means the gap is larger than its 95% margin of error. The margin counts days and accounts, not posts, because one story can move a whole day and one account can post the same thing forty times.</li>
-    <li><b>Too close to call</b> means chance could explain the gap. It does not mean there is no difference.</li>
-    <li><b>Unsettled</b> means the gap is clear by our labels, but <a href="/checks/#second-reader">a second AI model that read the same posts</a> would give a different answer.</li>
+    <li><b>Yes or No</b> means the gap is larger than its 95% margin of error, by our labels and by those of <a href="/checks/#second-reader">a second AI model</a>. The margin counts days and accounts, not posts, because one story can move a whole day and one account can post the same thing forty times.</li>
+    <li><b>Leans yes or Leans no</b> means our labels give a clear answer, the second model's don't, and the two together still point that way. Claims that compare two topics often end up here, because the second model has read only about forty posts on each.</li>
+    <li><b>Too close to call</b> means chance could explain the gap, or the two models point different ways. It does not mean there is no difference.</li>
     <li><b>Try enough claims and one will come out “yes” by luck.</b> About 1 in 20 will when nothing is there. Be harder on a small gap you went looking for than on a claim you wrote down first.</li>
     <li><b>These are posts, not people.</b> Bluesky and Hacker News are not the public, and people who post are not everyone who has a view. An answer here describes the talk on those sites.</li>
   </ul>
