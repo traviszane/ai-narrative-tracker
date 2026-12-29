@@ -46,9 +46,9 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "where": "marketing",
+      "where": "search",
       "sentiment": "negative",
-      "framing": "doom"
+      "framing": "everyday"
     }
   },
   {
@@ -85,7 +85,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "where": "books_and_art",
+      "where": "other",
       "sentiment": "negative",
       "framing": "everyday"
     }
@@ -138,8 +138,8 @@
     "off_topic": false,
     "labels": {
       "where": "code",
-      "sentiment": "negative",
-      "framing": "economic"
+      "sentiment": "neutral",
+      "framing": "everyday"
     }
   },
   {
@@ -152,7 +152,7 @@
     "labels": {
       "where": "books_and_art",
       "sentiment": "positive",
-      "framing": "everyday"
+      "framing": "utopia"
     }
   },
   {
@@ -241,7 +241,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "where": "books_and_art",
+      "where": "marketing",
       "sentiment": "negative",
       "framing": "everyday"
     }
@@ -280,7 +280,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "where": "other",
+      "where": "code",
       "sentiment": "negative",
       "framing": "everyday"
     }
@@ -293,7 +293,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "where": "feeds",
+      "where": "other",
       "sentiment": "positive",
       "framing": "economic"
     }
@@ -320,8 +320,8 @@
     "off_topic": false,
     "labels": {
       "where": "books_and_art",
-      "sentiment": "positive",
-      "framing": "utopia"
+      "sentiment": "neutral",
+      "framing": "economic"
     }
   },
   {
@@ -334,7 +334,7 @@
     "labels": {
       "where": "code",
       "sentiment": "negative",
-      "framing": "economic"
+      "framing": "everyday"
     }
   },
   {
@@ -372,7 +372,7 @@
     "off_topic": false,
     "labels": {
       "where": "marketing",
-      "sentiment": "positive",
+      "sentiment": "neutral",
       "framing": "everyday"
     }
   },
@@ -386,7 +386,7 @@
     "labels": {
       "where": "code",
       "sentiment": "negative",
-      "framing": "economic"
+      "framing": "everyday"
     }
   },
   {
@@ -399,7 +399,7 @@
     "labels": {
       "where": "books_and_art",
       "sentiment": "negative",
-      "framing": "economic"
+      "framing": "everyday"
     }
   },
   {
@@ -425,7 +425,7 @@
     "labels": {
       "where": "code",
       "sentiment": "positive",
-      "framing": "everyday"
+      "framing": "utopia"
     }
   },
   {
@@ -463,7 +463,7 @@
     "off_topic": false,
     "labels": {
       "where": "code",
-      "sentiment": "positive",
+      "sentiment": "neutral",
       "framing": "everyday"
     }
   },
@@ -475,7 +475,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "where": "books_and_art",
+      "where": "other",
       "sentiment": "negative",
       "framing": "everyday"
     }
@@ -488,7 +488,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "where": "books_and_art",
+      "where": "other",
       "sentiment": "negative",
       "framing": "everyday"
     }
@@ -529,7 +529,7 @@
     "labels": {
       "where": "marketing",
       "sentiment": "negative",
-      "framing": "regulation_ethics"
+      "framing": "everyday"
     }
   },
   {
@@ -540,8 +540,8 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "where": "code",
-      "sentiment": "negative",
+      "where": "other",
+      "sentiment": "neutral",
       "framing": "everyday"
     }
   },
@@ -566,7 +566,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "where": "marketing",
+      "where": "other",
       "sentiment": "negative",
       "framing": "everyday"
     }
@@ -605,7 +605,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "where": "books_and_art",
+      "where": "other",
       "sentiment": "neutral",
       "framing": "everyday"
     }
@@ -670,7 +670,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "where": "books_and_art",
+      "where": "marketing",
       "sentiment": "negative",
       "framing": "everyday"
     }
@@ -683,9 +683,9 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "where": "other",
+      "where": "books_and_art",
       "sentiment": "negative",
-      "framing": "everyday"
+      "framing": "economic"
     }
   },
   {
@@ -697,7 +697,7 @@
     "off_topic": false,
     "labels": {
       "where": "other",
-      "sentiment": "negative",
+      "sentiment": "neutral",
       "framing": "regulation_ethics"
     }
   },
@@ -735,7 +735,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "where": "books_and_art",
+      "where": "code",
       "sentiment": "negative",
       "framing": "everyday"
     }
@@ -776,7 +776,7 @@
     "labels": {
       "where": "feeds",
       "sentiment": "negative",
-      "framing": "everyday"
+      "framing": "economic"
     }
   },
   {
@@ -802,7 +802,7 @@
     "labels": {
       "where": "other",
       "sentiment": "positive",
-      "framing": "everyday"
+      "framing": "regulation_ethics"
     }
   },
   {
@@ -904,7 +904,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "where": "books_and_art",
+      "where": "code",
       "sentiment": "negative",
       "framing": "everyday"
     }
@@ -996,7 +996,7 @@
     "off_topic": false,
     "labels": {
       "where": "code",
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "framing": "regulation_ethics"
     }
   },
@@ -1113,6 +1113,5800 @@
     "off_topic": false,
     "labels": {
       "where": "code",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:zck2orvhpthbxio4t4xiylfz/app.bsky.feed.post/3n4lmvzfybk2i",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/aftertaf.theknowingbelievers.com/post/3n4lmvzfybk2i",
+    "created": "2026-12-13T23:59:41Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:xutcszh75b5tolbanvv6xu7i/app.bsky.feed.post/3n4lmver7ql2p",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/gymnopedie-no-1.bsky.social/post/3n4lmver7ql2p",
+    "created": "2026-12-13T23:59:19Z",
+    "score": 17,
+    "off_topic": false,
+    "labels": {
+      "where": "search",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ehjotwfgklrytygj2x62y7hm/app.bsky.feed.post/3n4lmsbzw3k27",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/bigyellowsilly.bsky.social/post/3n4lmsbzw3k27",
+    "created": "2026-12-13T23:57:36Z",
+    "score": 10,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ptgqeqos7oqsasfgabjwipid/app.bsky.feed.post/3n4lm7hzg7s26",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/davidwaywell.bsky.social/post/3n4lm7hzg7s26",
+    "created": "2026-12-13T23:47:05Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:hgr47owsgezfmy7javxvbrgq/app.bsky.feed.post/3n4lm6hstpc2g",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/kingtubby.bsky.social/post/3n4lm6hstpc2g",
+    "created": "2026-12-13T23:46:31Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ws7zgkt563ufvvq45h6weqgl/app.bsky.feed.post/3n4lm6aowqc23",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/sondeerrf.bsky.social/post/3n4lm6aowqc23",
+    "created": "2026-12-13T23:46:23Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ajweeotcrx6b3jplhdb55eca/app.bsky.feed.post/3n4lm5zfu4yg2",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/dzwiedziu.mastodon.social.ap.brid.gy/post/3n4lm5zfu4yg2",
+    "created": "2026-12-13T23:45:45Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:yjfmabfhtbsppmujwvklgnaa/app.bsky.feed.post/3n4llseujdc2i",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/tesseralis.site/post/3n4llseujdc2i",
+    "created": "2026-12-13T23:39:45Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:wormsbhktaa42qeqmhzzwqc6/app.bsky.feed.post/3n4llre43jk2c",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/haganail.bsky.social/post/3n4llre43jk2c",
+    "created": "2026-12-13T23:39:11Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ajweeotcrx6b3jplhdb55eca/app.bsky.feed.post/3n4llrck6cee2",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/dzwiedziu.mastodon.social.ap.brid.gy/post/3n4llrck6cee2",
+    "created": "2026-12-13T23:39:04Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ml7jaq5xrzjp7wekbetnd2nb/app.bsky.feed.post/3n4llq75nn22u",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/benjaminabaya.com/post/3n4llq75nn22u",
+    "created": "2026-12-13T23:38:32Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:5znsfxu7rl52yfilvonqzej6/app.bsky.feed.post/3n4llmkkzqs2x",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/rortysorbet.bsky.social/post/3n4llmkkzqs2x",
+    "created": "2026-12-13T23:36:30Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:szczgfganlertu5u6isrqfpa/app.bsky.feed.post/3n4lllewhu22x",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/just-pass1n-thru.bsky.social/post/3n4lllewhu22x",
+    "created": "2026-12-13T23:35:50Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:urtzlgohgpyod45hftk3tzne/app.bsky.feed.post/3n4llgy3ddk2y",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/lotusprime.bsky.social/post/3n4llgy3ddk2y",
+    "created": "2026-12-13T23:33:23Z",
+    "score": 4,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:bfvelqtxyxvgdxossrhsvhhz/app.bsky.feed.post/3n4llcgvna22p",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/bandit.football/post/3n4llcgvna22p",
+    "created": "2026-12-13T23:30:50Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ajweeotcrx6b3jplhdb55eca/app.bsky.feed.post/3n4ll5i2hx452",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/dzwiedziu.mastodon.social.ap.brid.gy/post/3n4ll5i2hx452",
+    "created": "2026-12-13T23:27:59Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:3nr2qlshc7zapo32czdjmotd/app.bsky.feed.post/3n4lkvshrlc22",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/deltacaelum.bsky.social/post/3n4lkvshrlc22",
+    "created": "2026-12-13T23:23:46Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:h4jedmbieqgeja675cpuasxe/app.bsky.feed.post/3n4lkv5gve22i",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/einsofasectional.bsky.social/post/3n4lkv5gve22i",
+    "created": "2026-12-13T23:23:24Z",
+    "score": 27,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:lvfitk7fsjeuwdivmusqxi3k/app.bsky.feed.post/3n4lkoz7ezc2o",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/zanagb.ovh/post/3n4lkoz7ezc2o",
+    "created": "2026-12-13T23:19:58Z",
+    "score": 11,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:soqgqw3qj3xmzqlh4vpdiuiq/app.bsky.feed.post/3n4lkkixlws2a",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/kasual.bsky.social/post/3n4lkkixlws2a",
+    "created": "2026-12-13T23:17:27Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:vogte65axm52kf7as66hb7og/app.bsky.feed.post/3n4lkicbm5k2n",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/fizzvstheworld.bsky.social/post/3n4lkicbm5k2n",
+    "created": "2026-12-13T23:16:13Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:txls35kympbe3bqqpl5n77kk/app.bsky.feed.post/3n4lk2p2wtd27",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/aphowell.com/post/3n4lk2p2wtd27",
+    "created": "2026-12-13T23:08:37Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:txls35kympbe3bqqpl5n77kk/app.bsky.feed.post/3n4ljyiwfn227",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/aphowell.com/post/3n4ljyiwfn227",
+    "created": "2026-12-13T23:07:23Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:3hflcmknpxctd2vpvlasaoab/app.bsky.feed.post/3n4ljwzkjt22o",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/raccattack.bsky.social/post/3n4ljwzkjt22o",
+    "created": "2026-12-13T23:06:34Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:fdujpayr4gon2jqgn6sh4r3l/app.bsky.feed.post/3n4ljngil5s2d",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/coasthermit.bsky.social/post/3n4ljngil5s2d",
+    "created": "2026-12-13T23:01:12Z",
+    "score": 6,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:qxqgog52aoo2mryhgsqidvay/app.bsky.feed.post/3n4ljc46w3k2g",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/thegalleonsnest.bsky.social/post/3n4ljc46w3k2g",
+    "created": "2026-12-13T22:54:52Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ilvkcytucknirg3uckczdgkw/app.bsky.feed.post/3n4lj4rfpek2e",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/lizsteen.bsky.social/post/3n4lj4rfpek2e",
+    "created": "2026-12-13T22:51:53Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:oubvzwgerlo2ngchbuqu26xd/app.bsky.feed.post/3n4livoej222n",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/sethra.cc/post/3n4livoej222n",
+    "created": "2026-12-13T22:47:55Z",
+    "score": 13,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:wjzzandsgvhxfpwzp2jq3lur/app.bsky.feed.post/3n4lio2jvh22e",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/superobscure.com/post/3n4lio2jvh22e",
+    "created": "2026-12-13T22:43:39Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:wegxqgv45uzggulugrsljdoz/app.bsky.feed.post/3n4limhhnkc22",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/neuroknives.com/post/3n4limhhnkc22",
+    "created": "2026-12-13T22:42:45Z",
+    "score": 6,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:cgy45seygahua7ix4ytonggl/app.bsky.feed.post/3n4lict7k6k2a",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/mrpeabodybruh.bsky.social/post/3n4lict7k6k2a",
+    "created": "2026-12-13T22:37:22Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:khvnqqy435dwg7zerze7pdmf/app.bsky.feed.post/3n4liacv3cc2t",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/markbeard.bsky.social/post/3n4liacv3cc2t",
+    "created": "2026-12-13T22:35:58Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:7lpdidb72bvg75g2qoj2n5kl/app.bsky.feed.post/3n4li24os6c25",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/onymonch.bsky.social/post/3n4li24os6c25",
+    "created": "2026-12-13T22:32:30Z",
+    "score": 8,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:rrr42clhrdijv5lzxhwh7yvk/app.bsky.feed.post/3n4lhytrmmk2v",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/jort-hk.bsky.social/post/3n4lhytrmmk2v",
+    "created": "2026-12-13T22:31:47Z",
+    "score": 5,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "positive",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:yp3wi7efzjy4nfwkcjuvf4cs/app.bsky.feed.post/3n4lhwmw24k2k",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/ozmarshall.bsky.social/post/3n4lhwmw24k2k",
+    "created": "2026-12-13T22:30:33Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:22k4hmvx46hv3hkq4ebkoyoa/app.bsky.feed.post/3n4lhzsz75un2",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/salty.mastodon.nz.ap.brid.gy/post/3n4lhzsz75un2",
+    "created": "2026-12-13T22:30:29Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:zf52aqvc4gogn5mbmymmx7la/app.bsky.feed.post/3n4lhrpfuxk2c",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/snaxlight.bsky.social/post/3n4lhrpfuxk2c",
+    "created": "2026-12-13T22:27:48Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:w2ezynliz4cmzclxol3abwtc/app.bsky.feed.post/3n4lhou46t22t",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/apatal.bsky.social/post/3n4lhou46t22t",
+    "created": "2026-12-13T22:26:12Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:5pi7qym6gts6fef32jfj7doa/app.bsky.feed.post/3n4lhgiinmk2a",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/aandrkerr.bsky.social/post/3n4lhgiinmk2a",
+    "created": "2026-12-13T22:21:31Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:rmpxxvn22hm56ozog7aworsa/app.bsky.feed.post/3n4lgshc6sc2g",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/mededitor.bsky.social/post/3n4lgshc6sc2g",
+    "created": "2026-12-13T22:10:19Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ibpnc4xcstmdk6nv6gzusaqi/app.bsky.feed.post/3n4lgoldwus2u",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/billweinstein.bsky.social/post/3n4lgoldwus2u",
+    "created": "2026-12-13T22:08:09Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:za6fwxtnvtgtrxieffji6ucl/app.bsky.feed.post/3n4lgcubvh22u",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/khaiserkf.bsky.social/post/3n4lgcubvh22u",
+    "created": "2026-12-13T22:01:36Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:zpw2slhgdwuz2vlrqp3bzaln/app.bsky.feed.post/3n4lgch5gek2c",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/tinydragon46.bsky.social/post/3n4lgch5gek2c",
+    "created": "2026-12-13T22:01:22Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:hbpefio3f5csc44msmbgioxz/app.bsky.feed.post/3n4lgaprp2k2n",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/sharonk.bsky.social/post/3n4lgaprp2k2n",
+    "created": "2026-12-13T22:00:24Z",
+    "score": 26,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:3574r2z4pmjmprsxu4xezk23/app.bsky.feed.post/3n4lg4rb4ek2j",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/matthewhirtes.bsky.social/post/3n4lg4rb4ek2j",
+    "created": "2026-12-13T21:58:11Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "positive",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:2krknfrv2jaslznqq75rnzgt/app.bsky.feed.post/3n4lg4rdlhs2s",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/antonia-wald.bsky.social/post/3n4lg4rdlhs2s",
+    "created": "2026-12-13T21:58:11Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:jrrm6kc2i4lmvpbw7hgnz3xs/app.bsky.feed.post/3n4lg42yve22g",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/sethanikeem.bsky.social/post/3n4lg42yve22g",
+    "created": "2026-12-13T21:57:48Z",
+    "score": 41,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:yz5uic4lzknoinzls7oncxok/app.bsky.feed.post/3n4lg2tkgw22d",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/sumsumdays.bsky.social/post/3n4lg2tkgw22d",
+    "created": "2026-12-13T21:57:06Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:fs2rtpfibyqqrisspqnrzi4m/app.bsky.feed.post/3n4lfv5k2zs2g",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/zachheltzel.bsky.social/post/3n4lfv5k2zs2g",
+    "created": "2026-12-13T21:53:56Z",
+    "score": 7,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:kfwyi6bek4mmxekk46azzcn3/app.bsky.feed.post/3n4lfpnjnq22d",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/ngsmcphrsn.bsky.social/post/3n4lfpnjnq22d",
+    "created": "2026-12-13T21:50:51Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:3wbawld4i54ajaoqwte2z6ff/app.bsky.feed.post/3n4lflyfchk25",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/spicyusagi.bsky.social/post/3n4lflyfchk25",
+    "created": "2026-12-13T21:48:48Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:jrk2uqi6ipq5zpt73ut5yo5x/app.bsky.feed.post/3n4lfll54ak2m",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/peteskerritt.com/post/3n4lfll54ak2m",
+    "created": "2026-12-13T21:48:34Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:omm4fo2gz3lgyrg56jmbkcxm/app.bsky.feed.post/3n4lfktxujc2n",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/kateforrest.bsky.social/post/3n4lfktxujc2n",
+    "created": "2026-12-13T21:48:10Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "positive",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:khvnqqy435dwg7zerze7pdmf/app.bsky.feed.post/3n4lfeteym22t",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/markbeard.bsky.social/post/3n4lfeteym22t",
+    "created": "2026-12-13T21:44:48Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:naikvcwkvuy2jlhqfdyrw2la/app.bsky.feed.post/3n4lfdwewec2v",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/ravenswordpress.com/post/3n4lfdwewec2v",
+    "created": "2026-12-13T21:44:18Z",
+    "score": 108,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:2krknfrv2jaslznqq75rnzgt/app.bsky.feed.post/3n4lfbsmpkc2s",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/antonia-wald.bsky.social/post/3n4lfbsmpkc2s",
+    "created": "2026-12-13T21:43:07Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:jbenxyudnfljqejcytos7vcb/app.bsky.feed.post/3n4lf6xlczs2a",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/armatsea.bsky.social/post/3n4lf6xlczs2a",
+    "created": "2026-12-13T21:41:31Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:mq6fkgvjheh3fu57b4zemqe5/app.bsky.feed.post/3n4lez7b2vc2e",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/hinekosama.bsky.social/post/3n4lez7b2vc2e",
+    "created": "2026-12-13T21:38:18Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:oxaernim5mj2mmy3ytrvb42n/app.bsky.feed.post/3n4leyhn2j22p",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/minimaxir.bsky.social/post/3n4leyhn2j22p",
+    "created": "2026-12-13T21:37:53Z",
+    "score": 25,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:asrtqkfas4np6jem42rpam2h/app.bsky.feed.post/3n4lexz5tbc2s",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/lisettebrodey.bsky.social/post/3n4lexz5tbc2s",
+    "created": "2026-12-13T21:37:38Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ysixr7t7bbiq3roi74jq72bf/app.bsky.feed.post/3n4lexb6td22i",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/tidesoftime.bsky.social/post/3n4lexb6td22i",
+    "created": "2026-12-13T21:37:13Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:2grrkxuzz2jlr6vrtdyqtnbr/app.bsky.feed.post/3n4lepfrvt22n",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/jimburlingame.bsky.social/post/3n4lepfrvt22n",
+    "created": "2026-12-13T21:32:49Z",
+    "score": 10,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:upqnm35c6gapadltefsljtie/app.bsky.feed.post/3n4lengoths2i",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/quaoaaar.bsky.social/post/3n4lengoths2i",
+    "created": "2026-12-13T21:31:43Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:22ynz6kmgaskx2fmm5seoqeq/app.bsky.feed.post/3n4lem2gxu22h",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/electropounce.bsky.social/post/3n4lem2gxu22h",
+    "created": "2026-12-13T21:30:57Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:5jqz6za7vlsouxknz6swjlxw/app.bsky.feed.post/3n4leeewhnk2b",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/lapinthrope.bsky.social/post/3n4leeewhnk2b",
+    "created": "2026-12-13T21:26:39Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ogwz6dhsavaeubmskahaxhul/app.bsky.feed.post/3n4le3bbu3s2a",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/skygirltanofett99.bsky.social/post/3n4le3bbu3s2a",
+    "created": "2026-12-13T21:21:33Z",
+    "score": 15,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:lxj7yqljftjpqw5f3webe25d/app.bsky.feed.post/3n4le2asbik2t",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/mongreldog.bsky.social/post/3n4le2asbik2t",
+    "created": "2026-12-13T21:20:59Z",
+    "score": 12,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:3nr2qlshc7zapo32czdjmotd/app.bsky.feed.post/3n4ldwepyo22j",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/deltacaelum.bsky.social/post/3n4ldwepyo22j",
+    "created": "2026-12-13T21:18:49Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:fhxgjuqkzxsdlsgc74hoyv6f/app.bsky.feed.post/3n4ldizgeys2a",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/wormcast06.bsky.social/post/3n4ldizgeys2a",
+    "created": "2026-12-13T21:11:21Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:k7wx7qizhlfawypb7meysnna/app.bsky.feed.post/3n4ldi2ld2s2o",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/keithhea.bsky.social/post/3n4ldi2ld2s2o",
+    "created": "2026-12-13T21:10:49Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:hcueg25isz5zm2xsdkafqkun/app.bsky.feed.post/3n4ldfet5lk22",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/donnythewhale.bsky.social/post/3n4ldfet5lk22",
+    "created": "2026-12-13T21:09:19Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:rslw3ysjjiwnbuimgkj2pkii/app.bsky.feed.post/3n4lddoi55k2m",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/gusdforall.bsky.social/post/3n4lddoi55k2m",
+    "created": "2026-12-13T21:08:22Z",
+    "score": 7,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:lsqnlhx27iyxiqk5y6gd52ci/app.bsky.feed.post/3n4ld7htsws2d",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/anneresisting.bsky.social/post/3n4ld7htsws2d",
+    "created": "2026-12-13T21:06:01Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:h5et4kozy6m2qzlghknntxjr/app.bsky.feed.post/3n4ld2xivbk2w",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/somebodyinspace.bsky.social/post/3n4ld2xivbk2w",
+    "created": "2026-12-13T21:03:29Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:gjzwjxaksoz3nf3w26skheb4/app.bsky.feed.post/3n4lcymz3zk2r",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/lostcity.bsky.social/post/3n4lcymz3zk2r",
+    "created": "2026-12-13T21:02:11Z",
+    "score": 67,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:wugpnd2azni2aupmkecenpbc/app.bsky.feed.post/3n4lctkolg22s",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/n4ku.bsky.social/post/3n4lctkolg22s",
+    "created": "2026-12-13T20:59:21Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:d7uxxbpg34xosqj6wpsara7l/app.bsky.feed.post/3n4lcso3n3s2b",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/curiosa.bsky.social/post/3n4lcso3n3s2b",
+    "created": "2026-12-13T20:58:51Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:xhcl6cbefxy7nsgq6x6ht67f/app.bsky.feed.post/3n4lcpqjjl227",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/zumphry.com/post/3n4lcpqjjl227",
+    "created": "2026-12-13T20:57:13Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:soqskkqeerh3qp5kads4qsqw/app.bsky.feed.post/3n4lcmg5sms2o",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/richhasthoughts.bsky.social/post/3n4lcmg5sms2o",
+    "created": "2026-12-13T20:55:21Z",
+    "score": 4,
+    "off_topic": true,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:ugyj5xhkvb6v2j43ha7ibbct/app.bsky.feed.post/3n4lcklbmav2m",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/kicknews.bsky.social/post/3n4lcklbmav2m",
+    "created": "2026-12-13T20:54:46Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ugyj5xhkvb6v2j43ha7ibbct/app.bsky.feed.post/3n4lckh3ohe2c",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/kicknews.bsky.social/post/3n4lckh3ohe2c",
+    "created": "2026-12-13T20:54:41Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:odwp524ew42wflvkrdx5xprw/app.bsky.feed.post/3n4lciy74xs2f",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/rmadriz.bsky.social/post/3n4lciy74xs2f",
+    "created": "2026-12-13T20:53:26Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:pyswouduysghuxv4pyj6x437/app.bsky.feed.post/3n4lceqyqn22p",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/zephie.net/post/3n4lceqyqn22p",
+    "created": "2026-12-13T20:51:04Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:5pi7qym6gts6fef32jfj7doa/app.bsky.feed.post/3n4lcalpo7k2i",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/aandrkerr.bsky.social/post/3n4lcalpo7k2i",
+    "created": "2026-12-13T20:48:45Z",
+    "score": 4,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:esk3ewh72svayrfojplefx25/app.bsky.feed.post/3n4lc4dot722u",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/jmackin2.bsky.social/post/3n4lc4dot722u",
+    "created": "2026-12-13T20:46:22Z",
+    "score": 4,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "positive",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:yjpdlxgpyzzz7avt4gdlrdwj/app.bsky.feed.post/3n4lbx5adwk2u",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/galaxyafterdark.bsky.social/post/3n4lbx5adwk2u",
+    "created": "2026-12-13T20:43:27Z",
+    "score": 47,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ugy6rnv2utb7bylnjixh4jx6/app.bsky.feed.post/3n4lbweft4s2z",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/sweetandsourdork.bsky.social/post/3n4lbweft4s2z",
+    "created": "2026-12-13T20:43:01Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "positive",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:d7xdesc6j3jk2nioylxowaq6/app.bsky.feed.post/3n4lbmxg6ac2i",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/onatcer.com/post/3n4lbmxg6ac2i",
+    "created": "2026-12-13T20:37:46Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:hsadjy7z6f26xmccwcoe4qno/app.bsky.feed.post/3n4lbi5o6rs2n",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/jeffreadwrite.bsky.social/post/3n4lbi5o6rs2n",
+    "created": "2026-12-13T20:35:05Z",
+    "score": 5,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:jjzm7wwlomfijrdb654eev3t/app.bsky.feed.post/3n4lbgwjgvc26",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/gubaguy.bsky.social/post/3n4lbgwjgvc26",
+    "created": "2026-12-13T20:34:24Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "customer_support",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:omw64zcgcegllftmjdihq7m6/app.bsky.feed.post/3n4lb2leuw22f",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/elizajayne.bsky.social/post/3n4lb2leuw22f",
+    "created": "2026-12-13T20:27:29Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:p7oa53h3ubyeth663q6lpvqj/app.bsky.feed.post/3n4lazg7s522u",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/ktompkinsii.bsky.social/post/3n4lazg7s522u",
+    "created": "2026-12-13T20:26:50Z",
+    "score": 10,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:fnqcz7zaglqfy7l7nodiciac/app.bsky.feed.post/3n4laxvr5zc2e",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/capnhpmccallister.bsky.social/post/3n4laxvr5zc2e",
+    "created": "2026-12-13T20:25:59Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ijw2toqqeguzskd2ceq6uval/app.bsky.feed.post/3n4las6g5us2a",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/bookenj.bsky.social/post/3n4las6g5us2a",
+    "created": "2026-12-13T20:22:47Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:4bpm3x72mhh25oemutg5o3oa/app.bsky.feed.post/3n4las3r74s2z",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/robroddy.bsky.social/post/3n4las3r74s2z",
+    "created": "2026-12-13T20:22:44Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:fm2fqxhbgagfcgigaddtgcvf/app.bsky.feed.post/3n4lako2owc2i",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/jeannieprinsen.bsky.social/post/3n4lako2owc2i",
+    "created": "2026-12-13T20:18:35Z",
+    "score": 8,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:r3xmiiajvepohjfrffeq5sur/app.bsky.feed.post/3n4laamr4qn52",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/pavel.social.kernel.org.ap.brid.gy/post/3n4laamr4qn52",
+    "created": "2026-12-13T20:12:52Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:vacd3v2iouzgizvljflecuwd/app.bsky.feed.post/3n4la7wnza22p",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/quiddityks.bsky.social/post/3n4la7wnza22p",
+    "created": "2026-12-13T20:12:35Z",
+    "score": 4,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:z6sw2k6f33atzhuaw77ynr6r/app.bsky.feed.post/3n4la3fvhzc23",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/timquerengesser.bsky.social/post/3n4la3fvhzc23",
+    "created": "2026-12-13T20:10:03Z",
+    "score": 10,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:zob2svchxgtnoj5iqdb4ubnb/app.bsky.feed.post/3n4l7wgwvj22a",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/brainclouds.net/post/3n4l7wgwvj22a",
+    "created": "2026-12-13T20:07:17Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:wxcged2zc3dxu5abvqqs5bdd/app.bsky.feed.post/3n4l7wbtmrp2v",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/developingprocess.bsky.social/post/3n4l7wbtmrp2v",
+    "created": "2026-12-13T20:07:10Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:4yvpipd4d6szl26jamdg5b6e/app.bsky.feed.post/3n4l7t527z227",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/stanwiz.bsky.social/post/3n4l7t527z227",
+    "created": "2026-12-13T20:05:26Z",
+    "score": 68,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:cbf47g4yxihert4nrewl3pl3/app.bsky.feed.post/3n4l7mfbqnk23",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/sarahclark.bsky.social/post/3n4l7mfbqnk23",
+    "created": "2026-12-13T20:01:39Z",
+    "score": 12,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:q2fffkssq2aot5khzus6l2g2/app.bsky.feed.post/3n4l7lqbjvs2b",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/kwndon.bsky.social/post/3n4l7lqbjvs2b",
+    "created": "2026-12-13T20:01:17Z",
+    "score": 24,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:p3azarke6hza7gi74mnzgibv/app.bsky.feed.post/3n4l7le3hic2u",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/mrrakhurst.bsky.social/post/3n4l7le3hic2u",
+    "created": "2026-12-13T20:01:05Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ec4w2sj7vib7366jurby4znp/app.bsky.feed.post/3n4l7ihebc22e",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/somecommunist.bsky.social/post/3n4l7ihebc22e",
+    "created": "2026-12-13T19:59:27Z",
+    "score": 5,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:pjffnngdnzvjc72weyt237f5/app.bsky.feed.post/3n4l7gex5f227",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/chschwartz.bsky.social/post/3n4l7gex5f227",
+    "created": "2026-12-13T19:58:18Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ityezz3ogdi2flqhbnucmggl/app.bsky.feed.post/3n4l7c3vmhs2j",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/lejuan.bsky.social/post/3n4l7c3vmhs2j",
+    "created": "2026-12-13T19:55:54Z",
+    "score": 10,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ygrlfqnosp52hmjg23dqhfzj/app.bsky.feed.post/3n4l74lsdek2d",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/gildersneeze.bsky.social/post/3n4l74lsdek2d",
+    "created": "2026-12-13T19:52:49Z",
+    "score": 27,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:3tsgpjrmuuktczzhb347s6jy/app.bsky.feed.post/3n4l732lgv22h",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/nobrakes.bsky.social/post/3n4l732lgv22h",
+    "created": "2026-12-13T19:51:58Z",
+    "score": 4,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:xmt5imiuoxeanxnu7djjr3ey/app.bsky.feed.post/3n4l72pqyx22e",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/drawat415pm.bsky.social/post/3n4l72pqyx22e",
+    "created": "2026-12-13T19:51:46Z",
+    "score": 6,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:vtvjjoq3qnsgrlof6nofd7eo/app.bsky.feed.post/3n4l6ynszg22y",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/wormsgreenrealm.bsky.social/post/3n4l6ynszg22y",
+    "created": "2026-12-13T19:50:37Z",
+    "score": 14,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:mr45znjftykyftjtfyitqsvh/app.bsky.feed.post/3n4l6lj6wr22q",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/lindabeyond.bsky.social/post/3n4l6lj6wr22q",
+    "created": "2026-12-13T19:43:16Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:m2yuqynl2cttvi4k5453yegh/app.bsky.feed.post/3n4l6fwo44b72",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/feed.igeek.gamer-geek-news.com.ap.brid.gy/post/3n4l6fwo44b72",
+    "created": "2026-12-13T19:40:01Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "positive",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:7rpkzhd7o3fx76whp4wc6efe/app.bsky.feed.post/3n4l6bo2hn22f",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/tauriq.bsky.social/post/3n4l6bo2hn22f",
+    "created": "2026-12-13T19:37:46Z",
+    "score": 23,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:rbhnfuuqpt5zbuzunbiikcnz/app.bsky.feed.post/3n4l6b2zp622p",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/chainbreaker.bsky.social/post/3n4l6b2zp622p",
+    "created": "2026-12-13T19:37:26Z",
+    "score": 1,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:njavhhc4tmhitwvcachvu2q7/app.bsky.feed.post/3n4l65codys2y",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/pupwheely.bsky.social/post/3n4l65codys2y",
+    "created": "2026-12-13T19:35:20Z",
+    "score": 0,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:xtam64dsihbw7z3ceacpnpp4/app.bsky.feed.post/3n4l64rmytc2y",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/imptris.bsky.social/post/3n4l64rmytc2y",
+    "created": "2026-12-13T19:35:02Z",
+    "score": 1,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:gpndejck7zlamdc3oky4hyqu/app.bsky.feed.post/3n4l5z3scps2a",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/studio89designs.bsky.social/post/3n4l5z3scps2a",
+    "created": "2026-12-13T19:32:58Z",
+    "score": 0,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:wi6pmjiulkykrgkmalpffqwr/app.bsky.feed.post/3n4l5uqw5tc2z",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/idahobob.bsky.social/post/3n4l5uqw5tc2z",
+    "created": "2026-12-13T19:30:32Z",
+    "score": 0,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:rnaumfwj3pmhvg2rmy22ozcd/app.bsky.feed.post/3n4l5u7vl322a",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/joshuazelinsky.bsky.social/post/3n4l5u7vl322a",
+    "created": "2026-12-13T19:30:15Z",
+    "score": 0,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:5kaeuwchxke6veoa5vq5hsrn/app.bsky.feed.post/3n4l5rhazk22j",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/cupofwaterr.bsky.social/post/3n4l5rhazk22j",
+    "created": "2026-12-13T19:28:42Z",
+    "score": 14,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:vnfcrmbq2jk6tallwzwmwv3x/app.bsky.feed.post/3n4l5p3vsec22",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/svkt.eu/post/3n4l5p3vsec22",
+    "created": "2026-12-13T19:27:23Z",
+    "score": 18,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:yjqekodgo25hjem4isderwak/app.bsky.feed.post/3n4l5oqulms2p",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/kevinleecaster.bsky.social/post/3n4l5oqulms2p",
+    "created": "2026-12-13T19:27:11Z",
+    "score": 0,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:rnaumfwj3pmhvg2rmy22ozcd/app.bsky.feed.post/3n4l5lfmgjk2t",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/joshuazelinsky.bsky.social/post/3n4l5lfmgjk2t",
+    "created": "2026-12-13T19:25:19Z",
+    "score": 0,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:62kusboavqypkqsibqqitoqm/app.bsky.feed.post/3n4l5gavxsm2x",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/maxgainops.bsky.social/post/3n4l5gavxsm2x",
+    "created": "2026-12-13T19:22:26Z",
+    "score": 0,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:22ynz6kmgaskx2fmm5seoqeq/app.bsky.feed.post/3n4l5dg6pwk2d",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/electropounce.bsky.social/post/3n4l5dg6pwk2d",
+    "created": "2026-12-13T19:20:51Z",
+    "score": 1,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:srzq6u2bqzbi6g2amhkllop5/app.bsky.feed.post/3n4l5dbndlk2y",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/hallinganders.bsky.social/post/3n4l5dbndlk2y",
+    "created": "2026-12-13T19:20:46Z",
+    "score": 5,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:y2n3kspunvotjj7ngrowprg2/app.bsky.feed.post/3n4l575mjas2u",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/lostlittledeer.bsky.social/post/3n4l575mjas2u",
+    "created": "2026-12-13T19:18:28Z",
+    "score": 3,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:rnaumfwj3pmhvg2rmy22ozcd/app.bsky.feed.post/3n4l53ugakc2h",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/joshuazelinsky.bsky.social/post/3n4l53ugakc2h",
+    "created": "2026-12-13T19:16:37Z",
+    "score": 0,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:rnaumfwj3pmhvg2rmy22ozcd/app.bsky.feed.post/3n4l4uflebs2b",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/joshuazelinsky.bsky.social/post/3n4l4uflebs2b",
+    "created": "2026-12-13T19:12:27Z",
+    "score": 0,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:zs3p4mtff6uyiwm2iiecsxhv/app.bsky.feed.post/3n4l4ueikys2v",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/1mirandaallen.bsky.social/post/3n4l4ueikys2v",
+    "created": "2026-12-13T19:12:26Z",
+    "score": 0,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:rnaumfwj3pmhvg2rmy22ozcd/app.bsky.feed.post/3n4l4nndvgk2s",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/joshuazelinsky.bsky.social/post/3n4l4nndvgk2s",
+    "created": "2026-12-13T19:08:40Z",
+    "score": 0,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:tnq5ohbhgclyddnqg2sk2hzs/app.bsky.feed.post/3n4l4kcdu3s2c",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/adipoke2112.bsky.social/post/3n4l4kcdu3s2c",
+    "created": "2026-12-13T19:06:48Z",
+    "score": 1,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:cirg6ejxhvvhhbylhykylry5/app.bsky.feed.post/3n4l4kaoowc2i",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/peteboi64.bsky.social/post/3n4l4kaoowc2i",
+    "created": "2026-12-13T19:06:46Z",
+    "score": 4,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:zs3p4mtff6uyiwm2iiecsxhv/app.bsky.feed.post/3n4l4jjeb6k2v",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/1mirandaallen.bsky.social/post/3n4l4jjeb6k2v",
+    "created": "2026-12-13T19:06:22Z",
+    "score": 2,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:rnaumfwj3pmhvg2rmy22ozcd/app.bsky.feed.post/3n4l4jipdb22y",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/joshuazelinsky.bsky.social/post/3n4l4jipdb22y",
+    "created": "2026-12-13T19:06:21Z",
+    "score": 1,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:rnaumfwj3pmhvg2rmy22ozcd/app.bsky.feed.post/3n4l4hrjghs2j",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/joshuazelinsky.bsky.social/post/3n4l4hrjghs2j",
+    "created": "2026-12-13T19:05:23Z",
+    "score": 0,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:ebg7qls3isd4qjwzrwzb6cfw/app.bsky.feed.post/3n4l4crrigs26",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/oboistaalli.bsky.social/post/3n4l4crrigs26",
+    "created": "2026-12-13T19:02:36Z",
+    "score": 0,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:shii6busfvwv5oxgscu3sm4u/app.bsky.feed.post/3n4l4c5qrj22z",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/ciciorsomething.bsky.social/post/3n4l4c5qrj22z",
+    "created": "2026-12-13T19:02:15Z",
+    "score": 15,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:3j7jy7dokifrtpi3iz73cbyr/app.bsky.feed.post/3n4l4brlt7s2h",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/northofhome.bsky.social/post/3n4l4brlt7s2h",
+    "created": "2026-12-13T19:02:02Z",
+    "score": 2,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:66cwudjgpgin3dt6xmezrofo/app.bsky.feed.post/3n4l4ase22k2n",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/louscribbles.bsky.social/post/3n4l4ase22k2n",
+    "created": "2026-12-13T19:01:29Z",
+    "score": 8,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:s5lyguglbc5qvsiy5ulofz5q/app.bsky.feed.post/3n4l46cfjhg2t",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/thehardikdewra.bsky.social/post/3n4l46cfjhg2t",
+    "created": "2026-12-13T19:00:05Z",
+    "score": 0,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:dkk7kz4f6iue2buclx6utron/app.bsky.feed.post/3n4l44mb6gs2h",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/kaitojordan.bsky.social/post/3n4l44mb6gs2h",
+    "created": "2026-12-13T18:59:09Z",
+    "score": 0,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:fta2wkgmx5huh72nnuebfvtd/app.bsky.feed.post/3n4l3zvyrgk2t",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/balorkin.bsky.social/post/3n4l3zvyrgk2t",
+    "created": "2026-12-13T18:57:38Z",
+    "score": 2,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:4cpccatmaiid7qtkffsf6ew3/app.bsky.feed.post/3n4l3zmxni22w",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/arty1f.neocities.org/post/3n4l3zmxni22w",
+    "created": "2026-12-13T18:57:29Z",
+    "score": 0,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:5v6oxhuifpm4fztvrighh7bl/app.bsky.feed.post/3n4l3zemtfc2c",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/dreadbury.bsky.social/post/3n4l3zemtfc2c",
+    "created": "2026-12-13T18:57:20Z",
+    "score": 0,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:ylm2khxp3wzr4dq73shjyk6m/app.bsky.feed.post/3n4l3xr4gek2j",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/jed05.bsky.social/post/3n4l3xr4gek2j",
+    "created": "2026-12-13T18:56:26Z",
+    "score": 1,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:uzww4xxc6h5yokz7mw67rjn3/app.bsky.feed.post/3n4l3vuotek22",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/shslphantomthief.bsky.social/post/3n4l3vuotek22",
+    "created": "2026-12-13T18:55:22Z",
+    "score": 1,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:lvytvqrbqqt6wwauvsgslydo/app.bsky.feed.post/3n4l3tyoh7s2x",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/testpattern.bsky.social/post/3n4l3tyoh7s2x",
+    "created": "2026-12-13T18:54:20Z",
+    "score": 0,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:tb6g77he4253kjmy7az5v4ly/app.bsky.feed.post/3n4l3tastoc26",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/realsamuzi.bsky.social/post/3n4l3tastoc26",
+    "created": "2026-12-13T18:53:55Z",
+    "score": 0,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:y24gcrfugd3wnhzvl7or5ft5/app.bsky.feed.post/3n4l3oegwoc2m",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/esghound.com/post/3n4l3oegwoc2m",
+    "created": "2026-12-13T18:51:11Z",
+    "score": 0,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:hkwfd5hxnr356ufjunzttziy/app.bsky.feed.post/3n4l3nu3erc2q",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/postingtreyf.bsky.social/post/3n4l3nu3erc2q",
+    "created": "2026-12-13T18:50:53Z",
+    "score": 7,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:wfouz5moruzijeb5foanddcn/app.bsky.feed.post/3n4l3lklg322m",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/sarahdahl.bsky.social/post/3n4l3lklg322m",
+    "created": "2026-12-13T18:49:36Z",
+    "score": 0,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:xeutwnyaedione6h6pa3d3qg/app.bsky.feed.post/3n4l3kv6bbc2u",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/simonpegg.bsky.social/post/3n4l3kv6bbc2u",
+    "created": "2026-12-13T18:49:14Z",
+    "score": 52,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:kjdmmpyclw4uy2jftfitckpt/app.bsky.feed.post/3n4l3huye422z",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/threetails.bsky.social/post/3n4l3huye422z",
+    "created": "2026-12-13T18:47:33Z",
+    "score": 2,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:ja2vfncgdpk63j2gst2sjllo/app.bsky.feed.post/3n4l3hr7nsc2r",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/fabledarchivist.bsky.social/post/3n4l3hr7nsc2r",
+    "created": "2026-12-13T18:47:29Z",
+    "score": 1,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:kcswu4t5pe6ph3ffaln36igr/app.bsky.feed.post/3n4l3cgh4ks2g",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/a7514.bsky.social/post/3n4l3cgh4ks2g",
+    "created": "2026-12-13T18:44:30Z",
+    "score": 0,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:yxehbq5rxfm6aowaoygbutjp/app.bsky.feed.post/3n4l37twubs2j",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/kroneckerdelta.bsky.social/post/3n4l37twubs2j",
+    "created": "2026-12-13T18:43:04Z",
+    "score": 15,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:5irtv32gmcgvwvii2dvn6s5n/app.bsky.feed.post/3n4l376eiic2j",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/garrettcrw.bsky.social/post/3n4l376eiic2j",
+    "created": "2026-12-13T18:42:41Z",
+    "score": 0,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:as2d3pyjaxmuxnmfkdzz564h/app.bsky.feed.post/3n4l35dvmd22f",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/jamesgoodwin.bsky.social/post/3n4l35dvmd22f",
+    "created": "2026-12-13T18:41:40Z",
+    "score": 7,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:mpi2uwwkiofxvcgr5lzmjnra/app.bsky.feed.post/3n4l2x7nihc2h",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/erikvannimwegen.bsky.social/post/3n4l2x7nihc2h",
+    "created": "2026-12-13T18:38:14Z",
+    "score": 12,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:ryvr37rkk576rgzm6yldo2gr/app.bsky.feed.post/3n4l2wy4en22f",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/inuyaoisha.bsky.social/post/3n4l2wy4en22f",
+    "created": "2026-12-13T18:38:06Z",
+    "score": 2,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:snj2rhnn4mwt23gp3fi4crt6/app.bsky.feed.post/3n4l2uhkles2q",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/rhysclark97.bsky.social/post/3n4l2uhkles2q",
+    "created": "2026-12-13T18:36:41Z",
+    "score": 0,
+    "off_topic": null,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:ugs4fxy3zcyqtfyly2f2aoli/app.bsky.feed.post/3n4l2slnpjs2f",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/screamingmd.bsky.social/post/3n4l2slnpjs2f",
+    "created": "2026-12-13T18:35:39Z",
+    "score": 5,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:mf4anvpjnwvz6khhiii36loi/app.bsky.feed.post/3n4l2s6ycus2y",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/sethrak735.bsky.social/post/3n4l2s6ycus2y",
+    "created": "2026-12-13T18:35:25Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:hhl3zljeoj3cqzswo73cnrba/app.bsky.feed.post/3n4l2q7kwh22r",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/cylare-libertine.bsky.social/post/3n4l2q7kwh22r",
+    "created": "2026-12-13T18:34:19Z",
+    "score": 5,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:zlsjjmcm523yvkkwgt7jyhuo/app.bsky.feed.post/3n4l2onuwks2d",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/wilsonti7.bsky.social/post/3n4l2onuwks2d",
+    "created": "2026-12-13T18:33:27Z",
+    "score": 4,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:yotdfjbmhy5irik36lf5mjjl/app.bsky.feed.post/3n4l2kwdw6c2k",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/ronsoft.com/post/3n4l2kwdw6c2k",
+    "created": "2026-12-13T18:31:21Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:3hacatpu6qm5b26darkoghvp/app.bsky.feed.post/3n4l2j7jomva2",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/unlambda.hachyderm.io.ap.brid.gy/post/3n4l2j7jomva2",
+    "created": "2026-12-13T18:30:22Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:32e53jbutzgjxzgdccps7r6r/app.bsky.feed.post/3n4l2aslnu22r",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/laurenwalshart.bsky.social/post/3n4l2aslnu22r",
+    "created": "2026-12-13T18:25:42Z",
+    "score": 228,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:e4emo4wbg2k3d4jhsvarj2ur/app.bsky.feed.post/3n4l2acpdas2g",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/alastors-shadow.bsky.social/post/3n4l2acpdas2g",
+    "created": "2026-12-13T18:25:25Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "positive",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:fpyr3sydhvtb3qdodxp4astu/app.bsky.feed.post/3n4l27i2de22m",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/daveygandthe.bsky.social/post/3n4l27i2de22m",
+    "created": "2026-12-13T18:24:57Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:mmtjkssv6jeneahkgfdxuy7p/app.bsky.feed.post/3n4l25y7c6s24",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/mike10010100.com/post/3n4l25y7c6s24",
+    "created": "2026-12-13T18:24:07Z",
+    "score": 13,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ewuhw6c3iwwupzehhd62o7ks/app.bsky.feed.post/3n4l24s4o3s2s",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/ultraviolet.photo/post/3n4l24s4o3s2s",
+    "created": "2026-12-13T18:23:27Z",
+    "score": 40,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:6sa7bzdm7behw6k45oaprg7f/app.bsky.feed.post/3n4l23y765k26",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/matthewrstreeter.com/post/3n4l23y765k26",
+    "created": "2026-12-13T18:23:00Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ykvvmb6smacg5d6auvcggfxo/app.bsky.feed.post/3n4l23n6mvk2q",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/jtp2106.me/post/3n4l23n6mvk2q",
+    "created": "2026-12-13T18:22:48Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:adtu56yzgmlxbviu7copgcm4/app.bsky.feed.post/3n4kzzbsv4k2z",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/bigfatsnakedick.bsky.social/post/3n4kzzbsv4k2z",
+    "created": "2026-12-13T18:21:29Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:l67rvv2mmnsihf3pzt7k4zej/app.bsky.feed.post/3n4kzwxxk622z",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/chrisdafer.bsky.social/post/3n4kzwxxk622z",
+    "created": "2026-12-13T18:20:12Z",
+    "score": 9,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:47yc7spxddw6rqx3mudpsqr4/app.bsky.feed.post/3n4kze7n3s22j",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/albertgonzato.bsky.social/post/3n4kze7n3s22j",
+    "created": "2026-12-13T18:09:43Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "positive",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ehsxi4qvo6uodaria7dvpts2/app.bsky.feed.post/3n4kze5kgy22u",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/laurenfklein.bsky.social/post/3n4kze5kgy22u",
+    "created": "2026-12-13T18:09:40Z",
+    "score": 48,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:h6um3blgijhxthwetk2ncwnn/app.bsky.feed.post/3n4kzd2fkmt23",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/aisloptv.bsky.social/post/3n4kzd2fkmt23",
+    "created": "2026-12-13T18:09:03Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:zrp4erej3hnpcglt5yarmvkm/app.bsky.feed.post/3n4kzansp5k26",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/dvdham.bsky.social/post/3n4kzansp5k26",
+    "created": "2026-12-13T18:07:43Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:z7q4xb7fyte4dxfvi6tdzrja/app.bsky.feed.post/3n4kz77ry722m",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/largeforest.bsky.social/post/3n4kz77ry722m",
+    "created": "2026-12-13T18:06:55Z",
+    "score": 5,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:3yisjckzetcoofg63fzzbvhu/app.bsky.feed.post/3n4kyycbrwm2h",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/josephbrassey.bsky.social/post/3n4kyycbrwm2h",
+    "created": "2026-12-13T18:03:03Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:4r7f3x43tssmo33mhl4xglbo/app.bsky.feed.post/3n4kywgsins25",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/howardbatey.bsky.social/post/3n4kywgsins25",
+    "created": "2026-12-13T18:02:00Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:lpcn3dueolbidkzy35v6bqkx/app.bsky.feed.post/3n4kyvz2ieg2r",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/julian-content.bsky.social/post/3n4kyvz2ieg2r",
+    "created": "2026-12-13T18:01:46Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:wuwyeso7gahtmkebnxkedm57/app.bsky.feed.post/3n4kyu5gyk22d",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/mrk1pk.bsky.social/post/3n4kyu5gyk22d",
+    "created": "2026-12-13T18:00:43Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:62axnu2ogxbavdm5nomjeztr/app.bsky.feed.post/3n4kysayk7224",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/chocofox.bsky.social/post/3n4kysayk7224",
+    "created": "2026-12-13T17:59:40Z",
+    "score": 22,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:sjyszacg76m55eaodcyt3uyv/app.bsky.feed.post/3n4kyna4kts2d",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/dollbabylynn.bsky.social/post/3n4kyna4kts2d",
+    "created": "2026-12-13T17:56:51Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ucs3bnql23r6zrunw2rzyfae/app.bsky.feed.post/3n4kydopjk22h",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/leegrice.bsky.social/post/3n4kydopjk22h",
+    "created": "2026-12-13T17:51:31Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ea2mcro42d5tf37q2ny5k7ac/app.bsky.feed.post/3n4kyar6xt22p",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/kibbychan.blacksky.app/post/3n4kyar6xt22p",
+    "created": "2026-12-13T17:49:53Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:qaifqqqrxnyrkxp5em33t2vm/app.bsky.feed.post/3n4ky6jo5n22o",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/mattyew.bsky.social/post/3n4ky6jo5n22o",
+    "created": "2026-12-13T17:48:38Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:37p4sk6d6bd6onjzh7edqn5y/app.bsky.feed.post/3n4kxxwrdps2x",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/alonlevy.bsky.social/post/3n4kxxwrdps2x",
+    "created": "2026-12-13T17:44:57Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:vzx3pr4klx7i3bg2pt2sngif/app.bsky.feed.post/3n4kxu2i7622b",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/ukbastard.bsky.social/post/3n4kxu2i7622b",
+    "created": "2026-12-13T17:42:46Z",
+    "score": 9,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:t4uv36pxqypftqllnvlj7rm7/app.bsky.feed.post/3n4kxtujcrc22",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/nimbuswolf.bsky.social/post/3n4kxtujcrc22",
+    "created": "2026-12-13T17:42:40Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:xy2u56zpetymyrdtjasrggce/app.bsky.feed.post/3n4kxnp3tlk2r",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/tomrogers.bsky.social/post/3n4kxnp3tlk2r",
+    "created": "2026-12-13T17:39:13Z",
+    "score": 4,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:6zakhd27z7bi4wuntbi2wltt/app.bsky.feed.post/3n4kxmo5uzk2y",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/pixiecatsupreme.com/post/3n4kxmo5uzk2y",
+    "created": "2026-12-13T17:38:39Z",
+    "score": 5,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ivtulew3r4sxhq3tkz5bxaxe/app.bsky.feed.post/3n4kxkshyss2d",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/waylonirvine.bsky.social/post/3n4kxkshyss2d",
+    "created": "2026-12-13T17:37:36Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:r4iwe52z5zdi2aajsnlexcmi/app.bsky.feed.post/3n4kxd7plx22k",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/ezziejk.bsky.social/post/3n4kxd7plx22k",
+    "created": "2026-12-13T17:33:22Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:yg2ph6ezf2l5dktucvjbpoz2/app.bsky.feed.post/3n4kxbkx6nk2j",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/propcazhpm.bsky.social/post/3n4kxbkx6nk2j",
+    "created": "2026-12-13T17:32:26Z",
+    "score": 5,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:wfy4l5sl22lgb2lakf6kwqvw/app.bsky.feed.post/3n4kwwb6pf226",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/kaitave.bsky.social/post/3n4kwwb6pf226",
+    "created": "2026-12-13T17:26:07Z",
+    "score": 292,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:cjjf6v6sp2htzgxseydhho7u/app.bsky.feed.post/3n4kwsppwss22",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/hey-itsjay.bsky.social/post/3n4kwsppwss22",
+    "created": "2026-12-13T17:24:08Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "positive",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:27fhpaiehqecyrkoaulrlbag/app.bsky.feed.post/3n4kwskh6gc2k",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/fakehistoryhunter.net/post/3n4kwskh6gc2k",
+    "created": "2026-12-13T17:24:02Z",
+    "score": 252,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:47yc7spxddw6rqx3mudpsqr4/app.bsky.feed.post/3n4kwp43omc2j",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/albertgonzato.bsky.social/post/3n4kwp43omc2j",
+    "created": "2026-12-13T17:22:07Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:cvxrsstxfikjqswvjne4gou2/app.bsky.feed.post/3n4kwm3djhk22",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/friskymakes.bsky.social/post/3n4kwm3djhk22",
+    "created": "2026-12-13T17:20:25Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:cjfe4hnyvw7rynl5bwmmphn4/app.bsky.feed.post/3n4kwifgyr22p",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/dima-1993.bsky.social/post/3n4kwifgyr22p",
+    "created": "2026-12-13T17:18:22Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:77lhog7ehqwdl5urthxwdfxh/app.bsky.feed.post/3n4kwfokpz22b",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/cdjohnny.bsky.social/post/3n4kwfokpz22b",
+    "created": "2026-12-13T17:16:50Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:6tcuf6k7gunvh7pbpyuuoosr/app.bsky.feed.post/3n4kwfef43k2l",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/celephais42.bsky.social/post/3n4kwfef43k2l",
+    "created": "2026-12-13T17:16:40Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:zngwcmv7v6i6drriioe3iceo/app.bsky.feed.post/3n4kwbg7xmc26",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/talkinggoatttv.bsky.social/post/3n4kwbg7xmc26",
+    "created": "2026-12-13T17:14:28Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "doom"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ep6lal34tprx4l5rv74ea45s/app.bsky.feed.post/3n4kw63r6z22h",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/enikofox.com/post/3n4kw63r6z22h",
+    "created": "2026-12-13T17:12:36Z",
+    "score": 633,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:gpndejck7zlamdc3oky4hyqu/app.bsky.feed.post/3n4kw43k6bc2a",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/studio89designs.bsky.social/post/3n4kw43k6bc2a",
+    "created": "2026-12-13T17:11:29Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:gpndejck7zlamdc3oky4hyqu/app.bsky.feed.post/3n4kvwhj6pc2a",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/studio89designs.bsky.social/post/3n4kvwhj6pc2a",
+    "created": "2026-12-13T17:08:20Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:twih5q6w33bf2cswszjo2qdv/app.bsky.feed.post/3n4kvplk7n22f",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/mikerevolution.bsky.social/post/3n4kvplk7n22f",
+    "created": "2026-12-13T17:04:29Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:zczczwd3vvuc42uyh33m5evk/app.bsky.feed.post/3n4kvkoovhs22",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/cbuchner.bsky.social/post/3n4kvkoovhs22",
+    "created": "2026-12-13T17:01:45Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:a4fpqyagybtt5kru2sadapns/app.bsky.feed.post/3n4kvik7t7k2u",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/webramblin.bsky.social/post/3n4kvik7t7k2u",
+    "created": "2026-12-13T17:00:33Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:jir6yritppwxbc3wy6mdbngv/app.bsky.feed.post/3n4kv552li22l",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/ambignostic.bsky.social/post/3n4kv552li22l",
+    "created": "2026-12-13T16:54:10Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:efbtxt2xnzreizxywnepzf4k/app.bsky.feed.post/3n4kuyhuqrs2s",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/n1ghtmarica.bsky.social/post/3n4kuyhuqrs2s",
+    "created": "2026-12-13T16:51:34Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "neutral",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:xor2v3uivzwkxdqs6pt6h3gs/app.bsky.feed.post/3n4kuqzikak2k",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/bensmom33.bsky.social/post/3n4kuqzikak2k",
+    "created": "2026-12-13T16:47:24Z",
+    "score": 5,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:rbgwij3cs2kf4pugtbn2d3x4/app.bsky.feed.post/3n4kunzawfc2q",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/profgabriele.com/post/3n4kunzawfc2q",
+    "created": "2026-12-13T16:45:43Z",
+    "score": 77,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ep6lal34tprx4l5rv74ea45s/app.bsky.feed.post/3n4kukmocvc2h",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/enikofox.com/post/3n4kukmocvc2h",
+    "created": "2026-12-13T16:43:49Z",
+    "score": 23,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:bgs43bv6a6njxi7wv74j3g3l/app.bsky.feed.post/3n4kujadofs2d",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/jesseisboring.bsky.social/post/3n4kujadofs2d",
+    "created": "2026-12-13T16:43:02Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:p5gwx7terwroksidazxq2wlv/app.bsky.feed.post/3n4kuhwcoek2x",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/poppliopup.bsky.social/post/3n4kuhwcoek2x",
+    "created": "2026-12-13T16:42:18Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:cjz2uix4jlamg56breowhnip/app.bsky.feed.post/3n4kuhnxvb22b",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/sakudora.bsky.social/post/3n4kuhnxvb22b",
+    "created": "2026-12-13T16:42:09Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ucjqs5d4mfb2bii7ta7cpur2/app.bsky.feed.post/3n4kuh4kcic26",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/shriram.bsky.social/post/3n4kuh4kcic26",
+    "created": "2026-12-13T16:41:51Z",
+    "score": 4,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:cjz2uix4jlamg56breowhnip/app.bsky.feed.post/3n4ku77jjsk2b",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/sakudora.bsky.social/post/3n4ku77jjsk2b",
+    "created": "2026-12-13T16:37:26Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:amfkarmk3tv2cdw7nou6u5mq/app.bsky.feed.post/3n4ku6vteys2o",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/deggy.bsky.social/post/3n4ku6vteys2o",
+    "created": "2026-12-13T16:37:16Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:obwv4dijfq5yrj3edspzlwq4/app.bsky.feed.post/3n4ku4r65i22r",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/verdantsculpts.bsky.social/post/3n4ku4r65i22r",
+    "created": "2026-12-13T16:36:04Z",
+    "score": 106,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:goxfrav32kkiwnhbyk55fvgo/app.bsky.feed.post/3n4ktukcsfc22",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/ecuamerican.bsky.social/post/3n4ktukcsfc22",
+    "created": "2026-12-13T16:31:28Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ghlmuf7obsfc5i5eyakcmeby/app.bsky.feed.post/3n4ktrbc2h22k",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/fuseboxradio.bsky.social/post/3n4ktrbc2h22k",
+    "created": "2026-12-13T16:29:38Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "doom"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:7m7mw66amhbw5jw4etvbjj2s/app.bsky.feed.post/3n4ktqkwkws2n",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/crucibleofwords.bsky.social/post/3n4ktqkwkws2n",
+    "created": "2026-12-13T16:29:15Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:gpkxrsr3qygietwdjlrqm5lv/app.bsky.feed.post/3n4ktq4tehk2y",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/brokeneyebrow.bsky.social/post/3n4ktq4tehk2y",
+    "created": "2026-12-13T16:29:00Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:xrrj5gmohj35n5crykhiz7vc/app.bsky.feed.post/3n4kt4iaerk25",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/uruzrune.northsky.social/post/3n4kt4iaerk25",
+    "created": "2026-12-13T16:18:01Z",
+    "score": 58,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:vuiiafki2ub6qm7bcglmambd/app.bsky.feed.post/3n4kt4comcc2i",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/crabitha.slutmo.de/post/3n4kt4comcc2i",
+    "created": "2026-12-13T16:17:55Z",
+    "score": 7,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:nv7oksm3v6tcm4jhm6rs7f5g/app.bsky.feed.post/3n4kt3yngxc2u",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/madopal.bsky.social/post/3n4kt3yngxc2u",
+    "created": "2026-12-13T16:17:44Z",
+    "score": 12,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:q3zpsgncgtxvjuefzaxbhcag/app.bsky.feed.post/3n4kt3p6ask2o",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/fritsaandfuritsa.bsky.social/post/3n4kt3p6ask2o",
+    "created": "2026-12-13T16:17:34Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "positive",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:amfkarmk3tv2cdw7nou6u5mq/app.bsky.feed.post/3n4ksyifdos2o",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/deggy.bsky.social/post/3n4ksyifdos2o",
+    "created": "2026-12-13T16:15:47Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:6e5f2owxyaxqh7ykn7zqyayj/app.bsky.feed.post/3n4ksv6blms2b",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/sarabjustone.bsky.social/post/3n4ksv6blms2b",
+    "created": "2026-12-13T16:13:55Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "positive",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ijlan7hjfdzxnuiefzarujpt/app.bsky.feed.post/3n4kstxn57s2t",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/mirasair.myatproto.social/post/3n4kstxn57s2t",
+    "created": "2026-12-13T16:13:15Z",
+    "score": 12,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:mihqw4ltzjk3xo2jo62q7pfo/app.bsky.feed.post/3n4ksoelmik2s",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/kpanyc.bsky.social/post/3n4ksoelmik2s",
+    "created": "2026-12-13T16:10:07Z",
+    "score": 9,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:g6xwinc57liyoz5engu25qkg/app.bsky.feed.post/3n4ksnzdtsc2p",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/twende.bsky.social/post/3n4ksnzdtsc2p",
+    "created": "2026-12-13T16:09:55Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:tpugrqn56yfuvdop4ebtmfyu/app.bsky.feed.post/3n4ksclhjrs2x",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/aster.bsky.social/post/3n4ksclhjrs2x",
+    "created": "2026-12-13T16:03:32Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:5telg5jglviuczyrcbie7pdc/app.bsky.feed.post/3n4ksbem6oc2r",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/akaibrotherwolf.bsky.social/post/3n4ksbem6oc2r",
+    "created": "2026-12-13T16:02:51Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:2melr6mzubhzqajoduym7eeq/app.bsky.feed.post/3n4ks4gyj7k2v",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/ackbar7.bsky.social/post/3n4ks4gyj7k2v",
+    "created": "2026-12-13T16:00:06Z",
+    "score": 13,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:gyw5rrml7n5zyd653lgrdd4s/app.bsky.feed.post/3n4ks4fcdss2v",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/mevans2001.bsky.social/post/3n4ks4fcdss2v",
+    "created": "2026-12-13T16:00:04Z",
+    "score": 11,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:fzg5jifk3sm5yxwzz7jmhzsw/app.bsky.feed.post/3n4krzxzixc2u",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/meekay.bsky.social/post/3n4krzxzixc2u",
+    "created": "2026-12-13T15:58:43Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:n2jsmusnh3jt6nokd5dcloe6/app.bsky.feed.post/3n4krzd52dc2l",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/wittywebhandle.bsky.social/post/3n4krzd52dc2l",
+    "created": "2026-12-13T15:58:21Z",
+    "score": 28,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:6bsjcljnbzfh2lf34r77tgbv/app.bsky.feed.post/3n4krzb7brc2n",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/pauloconnorarts.com/post/3n4krzb7brc2n",
+    "created": "2026-12-13T15:58:19Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "positive",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:khvnqqy435dwg7zerze7pdmf/app.bsky.feed.post/3n4krtp4w4c2z",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/markbeard.bsky.social/post/3n4krtp4w4c2z",
+    "created": "2026-12-13T15:55:12Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:7kq6hpcbqxrnpj677accebcu/app.bsky.feed.post/3n4lmv57xzc2o",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/gauchoprovisions.bsky.social/post/3n4lmv57xzc2o",
+    "created": "2026-12-13T23:59:11Z",
+    "score": 4,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:7agfpptx2bcpy43a6ancpa3w/app.bsky.feed.post/3n4lmtx26pj2q",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/thehallwaytrack.bsky.social/post/3n4lmtx26pj2q",
+    "created": "2026-12-13T23:58:31Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:7zdirdg6xfmaq23h43vgtehh/app.bsky.feed.post/3n4lmswuj5c2v",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/sabato-n.bsky.social/post/3n4lmswuj5c2v",
+    "created": "2026-12-13T23:57:58Z",
+    "score": 123,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "positive",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:brnnpb6x3pdapjeqqs275gbd/app.bsky.feed.post/3n4lmqzl5hs2b",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/sjshancoxli.liberalcurrents.com/post/3n4lmqzl5hs2b",
+    "created": "2026-12-13T23:56:53Z",
+    "score": 54,
+    "off_topic": true,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:px7igiziewol5mom4kcxxd2z/app.bsky.feed.post/3n4lmmyo7gf2j",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/stuartmiller1.bsky.social/post/3n4lmmyo7gf2j",
+    "created": "2026-12-13T23:54:37Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "positive",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:px7igiziewol5mom4kcxxd2z/app.bsky.feed.post/3n4lmmxadnn2j",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/stuartmiller1.bsky.social/post/3n4lmmxadnn2j",
+    "created": "2026-12-13T23:54:37Z",
+    "score": 15,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "positive",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ovb2xewcjac2bkga3dawfocq/app.bsky.feed.post/3n4lmgit6g22n",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/queenofland.bsky.social/post/3n4lmgit6g22n",
+    "created": "2026-12-13T23:51:00Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:yjgg5pqittc74ld5b2f5gms4/app.bsky.feed.post/3n4lm7yzakt2x",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/thoth.ptnote.dev/post/3n4lm7yzakt2x",
+    "created": "2026-12-13T23:47:22Z",
+    "score": 5,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ibt5moyvdxzfncxolbrcgvcr/app.bsky.feed.post/3n4lm4iazoc2e",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/transpandaart.bsky.social/post/3n4lm4iazoc2e",
+    "created": "2026-12-13T23:45:24Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:tsyi4seukkgr4tslnoccoei4/app.bsky.feed.post/3n4llyiz4vc2c",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/goonerak.bsky.social/post/3n4llyiz4vc2c",
+    "created": "2026-12-13T23:43:11Z",
+    "score": 12,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:hji2j7im7xchon3srctjrdvx/app.bsky.feed.post/3n4llxhcnmd2t",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/glasskinbeauty.bsky.social/post/3n4llxhcnmd2t",
+    "created": "2026-12-13T23:42:35Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:7hgced6ekqn3gxf5sffz7bjr/app.bsky.feed.post/3n4llubtmus2h",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/jakthebomb.bsky.social/post/3n4llubtmus2h",
+    "created": "2026-12-13T23:40:49Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "positive",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:l2ktomvijz42t6hfqaxl7gq6/app.bsky.feed.post/3n4llpx2nkc2e",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/breen.tech/post/3n4llpx2nkc2e",
+    "created": "2026-12-13T23:38:24Z",
+    "score": 48,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ebsmk2373si54srillwwscja/app.bsky.feed.post/3n4llp6dzqk25",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/mrcomputerscience.bsky.social/post/3n4llp6dzqk25",
+    "created": "2026-12-13T23:37:58Z",
+    "score": 25,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:z7i743kmdyuo3h2o44kt4wfa/app.bsky.feed.post/3n4llm5p4y227",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/natelytle.moe.observer/post/3n4llm5p4y227",
+    "created": "2026-12-13T23:36:16Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:7p7g2rae47jmgxg3ncwslczi/app.bsky.feed.post/3n4lllqkmzs2e",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/jametc.bsky.social/post/3n4lllqkmzs2e",
+    "created": "2026-12-13T23:36:02Z",
+    "score": 985,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:cb3fmpkdn3ml3rlt64luv4vh/app.bsky.feed.post/3n4lle5w46s2g",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/wiprogad.bsky.social/post/3n4lle5w46s2g",
+    "created": "2026-12-13T23:31:48Z",
+    "score": 5,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:iz4evrgyv45ugwk3hn2yb5ma/app.bsky.feed.post/3n4llctdpj22g",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/ishin-denshin.bsky.social/post/3n4llctdpj22g",
+    "created": "2026-12-13T23:31:03Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:5wdusk4xnd73qgbkoc2ixg6i/app.bsky.feed.post/3e5wztndi5f4m",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/aiexotic.bsky.social/post/3e5wztndi5f4m",
+    "created": "2026-12-13T23:30:52Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:cb3fmpkdn3ml3rlt64luv4vh/app.bsky.feed.post/3n4llbaud4s2g",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/wiprogad.bsky.social/post/3n4llbaud4s2g",
+    "created": "2026-12-13T23:30:10Z",
+    "score": 5,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:h2go4atbpgzfv6e3ua5carux/app.bsky.feed.post/3n4ll5ul7dk2f",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/foxtrot68.bsky.social/post/3n4ll5ul7dk2f",
+    "created": "2026-12-13T23:28:17Z",
+    "score": 5,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:k7aheyou45t335x4e7f4u4fe/app.bsky.feed.post/3n4ll4bhkm423",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/starbeamnews.bsky.social/post/3n4ll4bhkm423",
+    "created": "2026-12-13T23:27:22Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "neutral",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:l2sdk4hts342e6vxbgxk53nt/app.bsky.feed.post/3n4ll3eo74k2r",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/nicksempertyrannis.bsky.social/post/3n4ll3eo74k2r",
+    "created": "2026-12-13T23:26:53Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:77pncrbhdqvqlojfi3fmkq4y/app.bsky.feed.post/3n4ll3eglxc2a",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/mikeharding.me/post/3n4ll3eglxc2a",
+    "created": "2026-12-13T23:26:53Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "positive",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:cb3fmpkdn3ml3rlt64luv4vh/app.bsky.feed.post/3n4lkiwnels2g",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/wiprogad.bsky.social/post/3n4lkiwnels2g",
+    "created": "2026-12-13T23:16:34Z",
+    "score": 20,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:67o3vyje5wbsvdzufzpauikr/app.bsky.feed.post/3n4lkijjfvs2u",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/sipirtu.com/post/3n4lkijjfvs2u",
+    "created": "2026-12-13T23:16:20Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:m5brav22dmgwwwjllbyxyclx/app.bsky.feed.post/3n4lkh2t7r22b",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/duobay.ai/post/3n4lkh2t7r22b",
+    "created": "2026-12-13T23:15:32Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:o5z3lbqabue3mpf3kjctv7ht/app.bsky.feed.post/3n4lkb6oi7d2z",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/wesleyswann.bsky.social/post/3n4lkb6oi7d2z",
+    "created": "2026-12-13T23:12:14Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "customer_support",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:spllaoguucgi5uzvmvjtq6py/app.bsky.feed.post/3n4lkail7rc22",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/beatnikghost.bsky.social/post/3n4lkail7rc22",
+    "created": "2026-12-13T23:11:51Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:mk4xjskoqx5r5jsci6lzwvwn/app.bsky.feed.post/3n4lk777v3k2l",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/mdavidruff.bsky.social/post/3n4lk777v3k2l",
+    "created": "2026-12-13T23:11:08Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ax3tfp4jgaarb4rbwoz47oh2/app.bsky.feed.post/3n4lk6zlbs223",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/rpickens1.bsky.social/post/3n4lk6zlbs223",
+    "created": "2026-12-13T23:11:02Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "neutral",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:nqxcl5dcce6647nnjxvtnlad/app.bsky.feed.post/3n4ljqhuoy22u",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/nigichakajp.bsky.social/post/3n4ljqhuoy22u",
+    "created": "2026-12-13T23:02:54Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:l3mj2k42j7foyttnr3xvsdyz/app.bsky.feed.post/3n4ljpscldx2r",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/missbellamonroe.bsky.social/post/3n4ljpscldx2r",
+    "created": "2026-12-13T23:02:31Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:5wdusk4xnd73qgbkoc2ixg6i/app.bsky.feed.post/2extb7qartfys",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/aiexotic.bsky.social/post/2extb7qartfys",
+    "created": "2026-12-13T23:01:28Z",
+    "score": 4,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:bybuwh772soxqqrowifk6vy5/app.bsky.feed.post/3n4ljma73ri22",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/youcocktail.com/post/3n4ljma73ri22",
+    "created": "2026-12-13T23:00:31Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:7awbmj2o6l3sbq3hnowohh5d/app.bsky.feed.post/3n4ljhmlpus2q",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/majicdave.bsky.social/post/3n4ljhmlpus2q",
+    "created": "2026-12-13T22:57:57Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:o7xt7svg2xtjbb4e2xqahqqc/app.bsky.feed.post/3n4ljhjs6nc2k",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/spavel.bsky.social/post/3n4ljhjs6nc2k",
+    "created": "2026-12-13T22:57:54Z",
+    "score": 282,
+    "off_topic": false,
+    "labels": {
+      "where": "search",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ildk3itonubfh6fwpqlvmxv6/app.bsky.feed.post/3n4ljg3kizs22",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/hobbysupermarket.bsky.social/post/3n4ljg3kizs22",
+    "created": "2026-12-13T22:57:05Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:6cdopc377poogurnzzmww6kx/app.bsky.feed.post/3n4lj5vhww22n",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/arcanealchemist.bsky.social/post/3n4lj5vhww22n",
+    "created": "2026-12-13T22:52:30Z",
+    "score": 6,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:kktrm6ru2hwep5yhexesudt7/app.bsky.feed.post/3n4lj3vt56k27",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/publicaddress.bsky.social/post/3n4lj3vt56k27",
+    "created": "2026-12-13T22:51:24Z",
+    "score": 10,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:umkxe2njsjg3utt34mgmp6tv/app.bsky.feed.post/3n4liqxz3vv2u",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/oxivue.com/post/3n4liqxz3vv2u",
+    "created": "2026-12-13T22:45:15Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:sgev3m7vttltmwtkjutlm4yb/app.bsky.feed.post/3n4limiijck2r",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/einhander02.bsky.social/post/3n4limiijck2r",
+    "created": "2026-12-13T22:42:46Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:d3mapqd2kp432wcriuhkopta/app.bsky.feed.post/3n4lilisf5s2p",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/jingajik.bsky.social/post/3n4lilisf5s2p",
+    "created": "2026-12-13T22:42:13Z",
+    "score": 6,
+    "off_topic": false,
+    "labels": {
+      "where": "search",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:xysrhqbem2rn4e5isfo7yibg/app.bsky.feed.post/3n4lijeymk22x",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/radarstars.bsky.social/post/3n4lijeymk22x",
+    "created": "2026-12-13T22:41:02Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:w223iuxbgm7uaizhjc5ysnk6/app.bsky.feed.post/3n4li5q7k322v",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/gatchipon.bsky.social/post/3n4li5q7k322v",
+    "created": "2026-12-13T22:34:31Z",
+    "score": 50,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:kauu4mwlxytyfymut5wvxpyh/app.bsky.feed.post/3n4lhznadvs23",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/rubylunaasmr.bsky.social/post/3n4lhznadvs23",
+    "created": "2026-12-13T22:32:14Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:5wdusk4xnd73qgbkoc2ixg6i/app.bsky.feed.post/3m2ukyznchwlo",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/aiexotic.bsky.social/post/3m2ukyznchwlo",
+    "created": "2026-12-13T22:30:34Z",
+    "score": 8,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:47eo4eottta5qmkugv4cn5hj/app.bsky.feed.post/3n4lhohxxxs2o",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/eatyrselffitter.bsky.social/post/3n4lhohxxxs2o",
+    "created": "2026-12-13T22:25:59Z",
+    "score": 8,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ngkcqvz5nqmv2lw6rqtarsyc/app.bsky.feed.post/3n4lhn7bhck2f",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/seanwmurray.bsky.social/post/3n4lhn7bhck2f",
+    "created": "2026-12-13T22:25:17Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:aesxmgqau5bmwvfmtd3wsex2/app.bsky.feed.post/3n4lhjvo4n52n",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/roryblank.bsky.social/post/3n4lhjvo4n52n",
+    "created": "2026-12-13T22:23:26Z",
+    "score": 49,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:yp2drmlds5dubmv6udjzwuuz/app.bsky.feed.post/3n4lhjk2g422h",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/brain.us.com/post/3n4lhjk2g422h",
+    "created": "2026-12-13T22:23:14Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:3bnlr2j4womjtjolzcox25eu/app.bsky.feed.post/3n4lhjko6w225",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/sameoldstory.co/post/3n4lhjko6w225",
+    "created": "2026-12-13T22:23:14Z",
+    "score": 40,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:jxr4nn7wd2qmyfbcwu7fpzw2/app.bsky.feed.post/3n4lhaeiin22n",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/huwtd.bsky.social/post/3n4lhaeiin22n",
+    "created": "2026-12-13T22:18:06Z",
+    "score": 9,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:xxi5nzbiclckm3sn7ijasug6/app.bsky.feed.post/3n4lgy4ki6c2f",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/neckbeardthepirate.bsky.social/post/3n4lgy4ki6c2f",
+    "created": "2026-12-13T22:13:29Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:3iicjux25rqo22abev7eukfr/app.bsky.feed.post/3n4lgxhryis25",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/decombest.bsky.social/post/3n4lgxhryis25",
+    "created": "2026-12-13T22:13:07Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:htjulhgtrquegqouerk7pzvf/app.bsky.feed.post/3n4lgpaqbcs25",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/merrittvane.bsky.social/post/3n4lgpaqbcs25",
+    "created": "2026-12-13T22:08:31Z",
+    "score": 6,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:nul3cjuuve2xnf7xwzihjpyc/app.bsky.feed.post/3n4lgj6qxoc2a",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/watchboard.bsky.social/post/3n4lgj6qxoc2a",
+    "created": "2026-12-13T22:05:08Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:sw5odu2g3mvyq6encqyxgw3r/app.bsky.feed.post/3n4lginlqdc2n",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/cendotharl.etheirys.social/post/3n4lginlqdc2n",
+    "created": "2026-12-13T22:04:50Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:5wdusk4xnd73qgbkoc2ixg6i/app.bsky.feed.post/34erpkds4j5wy",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/aiexotic.bsky.social/post/34erpkds4j5wy",
+    "created": "2026-12-13T22:01:03Z",
+    "score": 4,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:7yef4u5g3luahjfk3ht5qj4q/app.bsky.feed.post/3n4lgaqyzts2h",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/xanadian.bsky.social/post/3n4lgaqyzts2h",
+    "created": "2026-12-13T22:00:25Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "positive",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:fb5fjz7jxmbf3alhwh44ookd/app.bsky.feed.post/3n4lg7xhsi223",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/johncarlosbaez.bsky.social/post/3n4lg7xhsi223",
+    "created": "2026-12-13T21:59:58Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:tqhtt3xvsofawkifxq3es74s/app.bsky.feed.post/3n4lg6svvxc2t",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/mossymittenstudio.bsky.social/post/3n4lg6svvxc2t",
+    "created": "2026-12-13T21:59:20Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:rtytsna2xa6kporsuxh7qi7q/app.bsky.feed.post/3n4lfosr6is2y",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/joelastname.bsky.social/post/3n4lfosr6is2y",
+    "created": "2026-12-13T21:50:23Z",
+    "score": 7,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:42nygfl4lwieikb6xaqmxzlg/app.bsky.feed.post/72xz7xuw4lqhz",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/benborges.xyz/post/72xz7xuw4lqhz",
+    "created": "2026-12-13T21:46:36Z",
+    "score": 8,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:mqe4bssnqumqa5r4tpmh664j/app.bsky.feed.post/3n4lffbqbuk2p",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/melodycturtle.bsky.social/post/3n4lffbqbuk2p",
+    "created": "2026-12-13T21:45:03Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:yx2nfpytmmze4fau2qxw2c5a/app.bsky.feed.post/cbuca6hdz4qok",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/amplifyukraine.eu/post/cbuca6hdz4qok",
+    "created": "2026-12-13T21:44:09Z",
+    "score": 17,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:26mvqmmodxg37uxp7uhpbn5m/app.bsky.feed.post/3n4lf46jug22o",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/betsy-cazden.bsky.social/post/3n4lf46jug22o",
+    "created": "2026-12-13T21:39:58Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:4foulxr3zmd27jqpfzzbpiog/app.bsky.feed.post/3n4lf3msyrc2f",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/cypressandstar.net/post/3n4lf3msyrc2f",
+    "created": "2026-12-13T21:39:39Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:heciys6y5zxvvzo7xo7vqg4q/app.bsky.feed.post/3n4lf2sk7ik2o",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/ghet.bsky.social/post/3n4lf2sk7ik2o",
+    "created": "2026-12-13T21:39:12Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:jerqkvzrjzlmf4ofjs5xyktw/app.bsky.feed.post/3n4lexifozc2b",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/hellobethanne.bsky.social/post/3n4lexifozc2b",
+    "created": "2026-12-13T21:37:20Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:rr4qbpnjkrqgaxf4gna6urst/app.bsky.feed.post/3n4letgktws2r",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/dan5sch.bsky.social/post/3n4letgktws2r",
+    "created": "2026-12-13T21:35:04Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:qtdhzvhqziuct24bfbfabzhk/app.bsky.feed.post/3n4lerypops2c",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/hyperion-bob.bsky.social/post/3n4lerypops2c",
+    "created": "2026-12-13T21:34:16Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:5wdusk4xnd73qgbkoc2ixg6i/app.bsky.feed.post/3wp5yab3tqv6c",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/aiexotic.bsky.social/post/3wp5yab3tqv6c",
+    "created": "2026-12-13T21:30:47Z",
+    "score": 7,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:5gauvlbxc7igcdhgc5hmdsuc/app.bsky.feed.post/3n4lekbfujsw5",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/everyface.app/post/3n4lekbfujsw5",
+    "created": "2026-12-13T21:29:57Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:umkxe2njsjg3utt34mgmp6tv/app.bsky.feed.post/3n4lebvm72c2z",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/oxivue.com/post/3n4lebvm72c2z",
+    "created": "2026-12-13T21:25:15Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:7yvlxmpw6cd2miszzdj7c536/app.bsky.feed.post/3n4le6nkvwk2k",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/glueghost.com/post/3n4le6nkvwk2k",
+    "created": "2026-12-13T21:23:27Z",
+    "score": 4,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:mhzudjib7boip3hqda3vaxyr/app.bsky.feed.post/3n4le4umvak2b",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/lanceparkin.bsky.social/post/3n4le4umvak2b",
+    "created": "2026-12-13T21:22:27Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ih2dzzb36k3i3aybyujjarc5/app.bsky.feed.post/3n4le4gmukg2s",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/avatarshot.bsky.social/post/3n4le4gmukg2s",
+    "created": "2026-12-13T21:22:12Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:zxx5dzsr2gr6r5236vldagxm/app.bsky.feed.post/3n4ldufrtk22p",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/wizardbiscuits.bsky.social/post/3n4ldufrtk22p",
+    "created": "2026-12-13T21:17:43Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "positive",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:udxvzzms46hc4ktpaa5n7gia/app.bsky.feed.post/3n4ldsrghac27",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/thedaybooks.bsky.social/post/3n4ldsrghac27",
+    "created": "2026-12-13T21:16:48Z",
+    "score": 8,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:3acya46tm7kxoyej6iodml4z/app.bsky.feed.post/3n4ldmemvek2c",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/timcorrimal.bsky.social/post/3n4ldmemvek2c",
+    "created": "2026-12-13T21:13:14Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:nsodgffyz2pcamvql2ht35xv/app.bsky.feed.post/3n4ldezabgc2z",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/paralluna.bsky.social/post/3n4ldezabgc2z",
+    "created": "2026-12-13T21:09:07Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ntqmvurllbojszxqyvgnm3te/app.bsky.feed.post/3n4ldcmvz3c2k",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/thefoodman52.bsky.social/post/3n4ldcmvz3c2k",
+    "created": "2026-12-13T21:07:47Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ntqmvurllbojszxqyvgnm3te/app.bsky.feed.post/3n4ldbbiedc2k",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/thefoodman52.bsky.social/post/3n4ldbbiedc2k",
+    "created": "2026-12-13T21:07:01Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:5wdusk4xnd73qgbkoc2ixg6i/app.bsky.feed.post/2orjsv5pfdxg2",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/aiexotic.bsky.social/post/2orjsv5pfdxg2",
+    "created": "2026-12-13T21:01:13Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:7vqd4urdf6ezpkcpopuit7ds/app.bsky.feed.post/3n4lctiw5qs2q",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/wewereright.org/post/3n4lctiw5qs2q",
+    "created": "2026-12-13T20:59:19Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:jggts57ydp66iwg2pbddu4n5/app.bsky.feed.post/3n4lcnrnisk2j",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/robinheinennl.bsky.social/post/3n4lcnrnisk2j",
+    "created": "2026-12-13T20:56:07Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:uwhmy2yh3on5c46pcu5l6k4d/app.bsky.feed.post/3n4lcm2oiil2y",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/ghost1creative.bsky.social/post/3n4lcm2oiil2y",
+    "created": "2026-12-13T20:55:09Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:5rt3zaomsn6wvno3oq7epq4h/app.bsky.feed.post/3n4lcknaw3223",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/powerofacademe.bsky.social/post/3n4lcknaw3223",
+    "created": "2026-12-13T20:54:22Z",
+    "score": 34,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:pholpdee2llasp5pbphsqjb5/app.bsky.feed.post/3n4lcf6dlss2m",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/lemoncurdmatcha.bsky.social/post/3n4lcf6dlss2m",
+    "created": "2026-12-13T20:51:18Z",
+    "score": 4,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:s5gcyzrmuupjo3fi5cq6ri5b/app.bsky.feed.post/3n4lcaoglhk2a",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/mortalwombat.info/post/3n4lcaoglhk2a",
+    "created": "2026-12-13T20:48:47Z",
+    "score": 7,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:nsodgffyz2pcamvql2ht35xv/app.bsky.feed.post/3n4lcaikxkk22",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/paralluna.bsky.social/post/3n4lcaikxkk22",
+    "created": "2026-12-13T20:48:41Z",
+    "score": 4,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:v46ojbiop5ebs5h7gaomixcc/app.bsky.feed.post/3n4lbywwyra2v",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/brookie.blog/post/3n4lbywwyra2v",
+    "created": "2026-12-13T20:44:28Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:4mjrkyfu3pzy3b6dhd4cx4sb/app.bsky.feed.post/3n4lbuzm7y22e",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/sharkster1701.bsky.social/post/3n4lbuzm7y22e",
+    "created": "2026-12-13T20:42:17Z",
+    "score": 9,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:nfdunpssraxs6jejxcb5khj7/app.bsky.feed.post/3n4lbnxsegs2h",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/mrpaulymac.bsky.social/post/3n4lbnxsegs2h",
+    "created": "2026-12-13T20:38:20Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:tlbon3wbi57j5olra6oyigwn/app.bsky.feed.post/3n4lbnhxydk2p",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/creativenub444.bsky.social/post/3n4lbnhxydk2p",
+    "created": "2026-12-13T20:38:03Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "customer_support",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:jcubnvzjruz4s363fhnxivhz/app.bsky.feed.post/3n4lbiyr6wc2x",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/badaimrac00n.bsky.social/post/3n4lbiyr6wc2x",
+    "created": "2026-12-13T20:35:33Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:s3ojnzfk7dtcqhkoagmtjvmh/app.bsky.feed.post/3n4lbgexu6sni",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/slickyaiapp.bsky.social/post/3n4lbgexu6sni",
+    "created": "2026-12-13T20:34:08Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "customer_support",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:mvgpsldlzekxelhksweutagd/app.bsky.feed.post/3n4lbdodiek2n",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/gavagrue.bsky.social/post/3n4lbdodiek2n",
+    "created": "2026-12-13T20:32:34Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:5wdusk4xnd73qgbkoc2ixg6i/app.bsky.feed.post/3ct6tlkm3w6wk",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/aiexotic.bsky.social/post/3ct6tlkm3w6wk",
+    "created": "2026-12-13T20:30:41Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:m5brav22dmgwwwjllbyxyclx/app.bsky.feed.post/3n4lb7kp3lm24",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/duobay.ai/post/3n4lb7kp3lm24",
+    "created": "2026-12-13T20:30:16Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:o6wbwxdejlddyrhyhwg5a66l/app.bsky.feed.post/3n4lb6yakz22e",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/thepeoplesadvertiser.com/post/3n4lb6yakz22e",
+    "created": "2026-12-13T20:29:57Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:gt3unljcqhimumy5zgosk3gv/app.bsky.feed.post/3n4lb5gjhxs25",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/davidbix.com/post/3n4lb5gjhxs25",
+    "created": "2026-12-13T20:29:05Z",
+    "score": 60,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:o6mgvgpbdlvcx2gnqmknmqxt/app.bsky.feed.post/3n4lasrbqdc26",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/uprightfellow.bsky.social/post/3n4lasrbqdc26",
+    "created": "2026-12-13T20:23:06Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:cgertj5hy3w7m7mwoaf6vbmm/app.bsky.feed.post/3n4larmzjes2o",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/davidcaius.bsky.social/post/3n4larmzjes2o",
+    "created": "2026-12-13T20:22:29Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:cr4dyrhx46om2624tpmw73gg/app.bsky.feed.post/3n4lape4j4s27",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/turbulent-friction.bsky.social/post/3n4lape4j4s27",
+    "created": "2026-12-13T20:21:12Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:z44crdc6pzzcidiwook5rwer/app.bsky.feed.post/3n4lam5lc4227",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/fionatribe.bsky.social/post/3n4lam5lc4227",
+    "created": "2026-12-13T20:19:25Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:txt2yf5ygq3x2egc6d3uhzg3/app.bsky.feed.post/3n4lal7vngk23",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/chazphelix.bsky.social/post/3n4lal7vngk23",
+    "created": "2026-12-13T20:18:54Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:m5brav22dmgwwwjllbyxyclx/app.bsky.feed.post/3n4lafkrreu25",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/duobay.ai/post/3n4lafkrreu25",
+    "created": "2026-12-13T20:15:44Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:umkxe2njsjg3utt34mgmp6tv/app.bsky.feed.post/3n4laert3st22",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/oxivue.com/post/3n4laert3st22",
+    "created": "2026-12-13T20:15:16Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:3tiss4hfnm6zmsswxbkuh5on/app.bsky.feed.post/3n4lacxczs225",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/azurelionprod.bsky.social/post/3n4lacxczs225",
+    "created": "2026-12-13T20:14:16Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:x5ba2cm5nwrmkwkdhsbdfoay/app.bsky.feed.post/3n4la7urfrk2j",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/alephblackram.bsky.social/post/3n4la7urfrk2j",
+    "created": "2026-12-13T20:12:33Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:rjlzie54a43emtry5lsourcb/app.bsky.feed.post/3n4la7c7msc25",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/shadefawks.bsky.social/post/3n4la7c7msc25",
+    "created": "2026-12-13T20:12:13Z",
+    "score": 6,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:b7eqirca7adwjy26fpkmu676/app.bsky.feed.post/3n4la5zx6dc26",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/auxchamp.bsky.social/post/3n4la5zx6dc26",
+    "created": "2026-12-13T20:11:31Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:l5ccvlip7cdsx73zxugelzym/app.bsky.feed.post/3n4la54dh6k2b",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/paidprotester.bsky.social/post/3n4la54dh6k2b",
+    "created": "2026-12-13T20:11:00Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:qulyjywhzbkmv6nu3kupazq6/app.bsky.feed.post/3n4l7vnelxk2y",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/kittykatval.bsky.social/post/3n4l7vnelxk2y",
+    "created": "2026-12-13T20:06:50Z",
+    "score": 4,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:o5z3lbqabue3mpf3kjctv7ht/app.bsky.feed.post/3n4l7ponupf26",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/wesleyswann.bsky.social/post/3n4l7ponupf26",
+    "created": "2026-12-13T20:03:29Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:yto72hgvetlbftg2v76q3qq3/app.bsky.feed.post/3n4l7oxf4t226",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/gentlem.bsky.social/post/3n4l7oxf4t226",
+    "created": "2026-12-13T20:03:05Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:qcymdaqo6ke3lyz2gxl555yq/app.bsky.feed.post/3n4l7n6njru2f",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/sodragonpublishing.bsky.social/post/3n4l7n6njru2f",
+    "created": "2026-12-13T20:02:06Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "customer_support",
+      "sentiment": "positive",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:5wdusk4xnd73qgbkoc2ixg6i/app.bsky.feed.post/2lynpa46tcsmq",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/aiexotic.bsky.social/post/2lynpa46tcsmq",
+    "created": "2026-12-13T20:01:03Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:qeedh2xrlv4anccb4e4osvox/app.bsky.feed.post/3n4l7jglc222x",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/theopinionatednpc.bsky.social/post/3n4l7jglc222x",
+    "created": "2026-12-13T20:00:00Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ngonclgcbrrw72v2tpydv5tn/app.bsky.feed.post/3n4l7ga6yak25",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/vinnybagofdonuts.bsky.social/post/3n4l7ga6yak25",
+    "created": "2026-12-13T19:58:13Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "positive",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ih2dzzb36k3i3aybyujjarc5/app.bsky.feed.post/3n4l7eiaepx2s",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/avatarshot.bsky.social/post/3n4l7eiaepx2s",
+    "created": "2026-12-13T19:57:14Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:tkbweudpy6tvzjqdiza4z3p5/app.bsky.feed.post/3n4l7c3ounk2k",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/j2bryson.bsky.social/post/3n4l7c3ounk2k",
+    "created": "2026-12-13T19:55:54Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ysj5djqz2kb7p452oxbxpeu5/app.bsky.feed.post/3n4l6x3hmxk2w",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/ericzanconato.bsky.social/post/3n4l6x3hmxk2w",
+    "created": "2026-12-13T19:49:44Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:t7ta5uymxgz5fsu7ee6wxvii/app.bsky.feed.post/3n4l6wgngm22x",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/finnigans.bsky.social/post/3n4l6wgngm22x",
+    "created": "2026-12-13T19:49:23Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:adohud3y6b7bucsctpwfhytq/app.bsky.feed.post/3n4l6gfon622i",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/shampeon.shampeons.com/post/3n4l6gfon622i",
+    "created": "2026-12-13T19:40:25Z",
+    "score": 7,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:btaogwcibzzehwor5qpc4k36/app.bsky.feed.post/3n4l6eishek2x",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/nutsandgum.bsky.social/post/3n4l6eishek2x",
+    "created": "2026-12-13T19:39:21Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ynr7atnuav3rtv2myiv2qij3/app.bsky.feed.post/3n4l62wuvqk2o",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/dinedash.io/post/3n4l62wuvqk2o",
+    "created": "2026-12-13T19:34:00Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ox3l6enl3jithdnzfcmt5f7h/app.bsky.feed.post/3n4l623gcj22b",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/armyofuno.bsky.social/post/3n4l623gcj22b",
+    "created": "2026-12-13T19:33:31Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "positive",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:juengtlnjjayi67loxonnesx/app.bsky.feed.post/3n4l5yax3m22x",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/delablo.bsky.social/post/3n4l5yax3m22x",
+    "created": "2026-12-13T19:32:30Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:gjnb4ekdgi7zuphs5nmjiome/app.bsky.feed.post/3n4l5wgoasc2j",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/ikjoyce.bsky.social/post/3n4l5wgoasc2j",
+    "created": "2026-12-13T19:31:29Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:5wdusk4xnd73qgbkoc2ixg6i/app.bsky.feed.post/3qacaemxw77y2",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/aiexotic.bsky.social/post/3qacaemxw77y2",
+    "created": "2026-12-13T19:30:55Z",
+    "score": 4,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:d7yyz6r7wlzlhom57wgc6lzn/app.bsky.feed.post/3n4l5u2zvkx24",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/kawraai.bsky.social/post/3n4l5u2zvkx24",
+    "created": "2026-12-13T19:30:09Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "positive",
+      "framing": "utopia"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:xqmoakdqxq7mrx52dbno5va5/app.bsky.feed.post/3n4l5recpxk26",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/amortes.bsky.social/post/3n4l5recpxk26",
+    "created": "2026-12-13T19:28:39Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:oxwbwtwn7ok4ttn5trhwlgij/app.bsky.feed.post/3n4l5npjg7k2z",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/agentjfox.bsky.social/post/3n4l5npjg7k2z",
+    "created": "2026-12-13T19:26:36Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:onoq5yxmkjdja2fnr7vcp2qj/app.bsky.feed.post/3n4l5ks5qqk2d",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/pepper-n-celery.bsky.social/post/3n4l5ks5qqk2d",
+    "created": "2026-12-13T19:24:58Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:uxga576rrpsikkbel5d3ukkb/app.bsky.feed.post/3n4l5jtwdpk2c",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/venitstudios.bsky.social/post/3n4l5jtwdpk2c",
+    "created": "2026-12-13T19:24:27Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:xrr5j2okn7ew2zvcwsxus3gb/app.bsky.feed.post/3n4l5hqt5qs2t",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/catsofyore.bsky.social/post/3n4l5hqt5qs2t",
+    "created": "2026-12-13T19:23:16Z",
+    "score": 25,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:yonemnmrh7t4hedjgcbexzxu/app.bsky.feed.post/3n4l5gdmtjk2q",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/swaledalemutton.bsky.social/post/3n4l5gdmtjk2q",
+    "created": "2026-12-13T19:22:29Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "search",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:drjbtilgfzh4wqpfq4ecst2p/app.bsky.feed.post/3n4l5fq36zc2v",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/andysternberg.bsky.social/post/3n4l5fq36zc2v",
+    "created": "2026-12-13T19:22:08Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:uxga576rrpsikkbel5d3ukkb/app.bsky.feed.post/3n4l5axmxis2g",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/venitstudios.bsky.social/post/3n4l5axmxis2g",
+    "created": "2026-12-13T19:19:28Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:uii6xfc3stjav7zofuhmr62s/app.bsky.feed.post/3n4l57mmnj22u",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/nigelranaghar.bsky.social/post/3n4l57mmnj22u",
+    "created": "2026-12-13T19:18:43Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ih2dzzb36k3i3aybyujjarc5/app.bsky.feed.post/3n4l54qgeqk24",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/avatarshot.bsky.social/post/3n4l54qgeqk24",
+    "created": "2026-12-13T19:17:06Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:we53borslwkhxljct7oqdcvh/app.bsky.feed.post/3n4l54cfpv225",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/larsga.bsky.social/post/3n4l54cfpv225",
+    "created": "2026-12-13T19:16:52Z",
+    "score": 12,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:p6fcx4u6bohhy6ruh3bc65cx/app.bsky.feed.post/3n4l54ymv7lc2",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/larsga.snabelen.no.ap.brid.gy/post/3n4l54ymv7lc2",
+    "created": "2026-12-13T19:16:49Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:5ygbuntgspgmieglg6y5eytf/app.bsky.feed.post/3n4l53yo75226",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/ladyzephyrine.bsky.social/post/3n4l53yo75226",
+    "created": "2026-12-13T19:16:42Z",
+    "score": 5,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:lkhmntvdrgibzy7erp4gwkzl/app.bsky.feed.post/3n4lh34vobs27",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/saren42.bsky.social/post/3n4lh34vobs27",
+    "created": "2026-12-13T22:15:10Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:wbsl2sqkakqayq3haflhllt2/app.bsky.feed.post/3n4lgspxtks2r",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/ranamar.bsky.social/post/3n4lgspxtks2r",
+    "created": "2026-12-13T22:10:28Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:fflzhpmzy3ylkt3xnqsxwzos/app.bsky.feed.post/3n4lfvke44s2b",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/aiddonvalentine.bsky.social/post/3n4lfvke44s2b",
+    "created": "2026-12-13T21:54:09Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:lkhmntvdrgibzy7erp4gwkzl/app.bsky.feed.post/3n4lbqtri4s27",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/saren42.bsky.social/post/3n4lbqtri4s27",
+    "created": "2026-12-13T20:39:56Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ybvtvtxmh2vdkuozgkgitux3/app.bsky.feed.post/3n4li2frsoc2z",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/slugcat.systems/post/3n4li2frsoc2z",
+    "created": "2026-12-13T22:32:40Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:g7qw7okb62knn7zwtrmawofx/app.bsky.feed.post/3n4jn2mw6vc2z",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/damiengwalter.com/post/3n4jn2mw6vc2z",
+    "created": "2026-12-13T04:56:56Z",
+    "score": 9,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ygy6ztjt3wgwngn3irfmi52l/app.bsky.feed.post/3n4lmqjmnjs26",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/biohazardzero.bsky.social/post/3n4lmqjmnjs26",
+    "created": "2026-12-13T23:56:37Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:myxdckvbgxv6oih7qpo7zrtz/app.bsky.feed.post/3n4lmkt35sc27",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/matte-gender.bsky.social/post/3n4lmkt35sc27",
+    "created": "2026-12-13T23:53:25Z",
+    "score": 45,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:cb3fmpkdn3ml3rlt64luv4vh/app.bsky.feed.post/3n4lmjkaq522t",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/wiprogad.bsky.social/post/3n4lmjkaq522t",
+    "created": "2026-12-13T23:52:43Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:mpukboxjk2eluy5sus67hxm6/app.bsky.feed.post/3n4lmiq5hmk2m",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/brainmist.bsky.social/post/3n4lmiq5hmk2m",
+    "created": "2026-12-13T23:52:15Z",
+    "score": 6,
+    "off_topic": false,
+    "labels": {
+      "where": "search",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:o7gtfzpo3ecq6pl6f7l5h3zf/app.bsky.feed.post/3n4lly7wsu22p",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/freddydagryphon.bsky.social/post/3n4lly7wsu22p",
+    "created": "2026-12-13T23:43:01Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:q356dmfxthfqcgtm4ukv5k2v/app.bsky.feed.post/3n4lln7zw7s2z",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/anarchhobbyismyt.bsky.social/post/3n4lln7zw7s2z",
+    "created": "2026-12-13T23:36:52Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:magfh6jg72jdfztmbzbqroau/app.bsky.feed.post/3n4llgjvuls25",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/cldx.bsky.social/post/3n4llgjvuls25",
+    "created": "2026-12-13T23:33:08Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "customer_support",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:dsza2bgedozdlbrc7fs3sd4m/app.bsky.feed.post/3n4ll4jmnyc2u",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/pithypith.bsky.social/post/3n4ll4jmnyc2u",
+    "created": "2026-12-13T23:27:31Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:7p3geyxwgbzmvgdi3embbt2w/app.bsky.feed.post/3n4lkjp4n2c2u",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/funnyblueclown.bsky.social/post/3n4lkjp4n2c2u",
+    "created": "2026-12-13T23:16:59Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:mv6loxcddhj3i6pzfvzicc36/app.bsky.feed.post/3n4lkbijnk22t",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/dennisjkoch.bsky.social/post/3n4lkbijnk22t",
+    "created": "2026-12-13T23:12:25Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:kmlqnnfdipxcjjo5hdxk6tb3/app.bsky.feed.post/3n4lkbeuemc2a",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/nostikvvvibes.bsky.social/post/3n4lkbeuemc2a",
+    "created": "2026-12-13T23:12:21Z",
+    "score": 6,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:lzjiayojmwxy6v6rplgrbpo2/app.bsky.feed.post/3n4ljy6hwj22k",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/twlldun.bsky.social/post/3n4ljy6hwj22k",
+    "created": "2026-12-13T23:07:12Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:gg3dvv4xanar2jz5urxixp4n/app.bsky.feed.post/3n4ljv6b42c24",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/tinystart.bsky.social/post/3n4ljv6b42c24",
+    "created": "2026-12-13T23:05:31Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:42mlk6c7ktswxntti5belqqu/app.bsky.feed.post/3n4liotgojc2c",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/theotheralice.bsky.social/post/3n4liotgojc2c",
+    "created": "2026-12-13T22:44:05Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:gsmhg6domzvml6j2zvfulgvn/app.bsky.feed.post/3n4liklvdls22",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/lemurdreamer87.bsky.social/post/3n4liklvdls22",
+    "created": "2026-12-13T22:41:43Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:pm2bxhy5k7uo6btcp55dnrbx/app.bsky.feed.post/3n4li7jflls2m",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/bluebraintech.ca/post/3n4li7jflls2m",
+    "created": "2026-12-13T22:35:31Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:lz53vdkjqexeqipseg7xfxoj/app.bsky.feed.post/3n4lht775ic2x",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/benschwarz.bsky.social/post/3n4lht775ic2x",
+    "created": "2026-12-13T22:28:38Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:dtoif6n2ejqdqjaftgdn5sdm/app.bsky.feed.post/3n4lhrsljvc2c",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/uqprofessional.bsky.social/post/3n4lhrsljvc2c",
+    "created": "2026-12-13T22:27:51Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:trqn7dkgqhwcn7kws6d4a3w5/app.bsky.feed.post/3n4lhpl4hek2b",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/mialp.bsky.social/post/3n4lhpl4hek2b",
+    "created": "2026-12-13T22:26:36Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:h7jgurd6ofm4gyg2gade6nob/app.bsky.feed.post/3n4lhbm72tk2y",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/dvdbutler.bsky.social/post/3n4lhbm72tk2y",
+    "created": "2026-12-13T22:18:47Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:llq222pu4avutndwdibg6j4k/app.bsky.feed.post/3n4lghjqlds2n",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/ponderousero.bsky.social/post/3n4lghjqlds2n",
+    "created": "2026-12-13T22:04:12Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "positive",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ja74qy3o7bak7hcyaiygs6rq/app.bsky.feed.post/3n4lfvrefuc2p",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/acedtyler.bsky.social/post/3n4lfvrefuc2p",
+    "created": "2026-12-13T21:54:16Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:7jy2casyo4rijznq6idnoyeb/app.bsky.feed.post/3n4lfrdlp2k2q",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/sleepless-in-pnw.bsky.social/post/3n4lfrdlp2k2q",
+    "created": "2026-12-13T21:51:48Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:sda3pyffvbcwmk2rhusoenff/app.bsky.feed.post/3n4lfduna5227",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/dburrows.bsky.social/post/3n4lfduna5227",
+    "created": "2026-12-13T21:44:16Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "doom"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:yyzuhikfsjllma3v4krwcddg/app.bsky.feed.post/3n4le5ukzas2e",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/chriskeall.bsky.social/post/3n4le5ukzas2e",
+    "created": "2026-12-13T21:23:01Z",
+    "score": 9,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:bvkbdihlhqhdu3bxnnm7ze6u/app.bsky.feed.post/3n4lduvvemc2i",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/stephmu00mls.bsky.social/post/3n4lduvvemc2i",
+    "created": "2026-12-13T21:18:00Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "doom"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:5i3l3it2el33csgduyk5xnrk/app.bsky.feed.post/3n4ldm3lsfc2q",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/darth-babaganoosh.bsky.social/post/3n4ldm3lsfc2q",
+    "created": "2026-12-13T21:13:04Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "doom"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:gjzwjxaksoz3nf3w26skheb4/app.bsky.feed.post/3n4lcyntxfk2r",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/lostcity.bsky.social/post/3n4lcyntxfk2r",
+    "created": "2026-12-13T21:02:11Z",
+    "score": 5,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:rtr33y2swud45wa26ffs3xy5/app.bsky.feed.post/3n4lckschyk22",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/donkeykonga.bsky.social/post/3n4lckschyk22",
+    "created": "2026-12-13T20:54:27Z",
+    "score": 4,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:oxgnz7c3lr5mv53sdl7z7vsj/app.bsky.feed.post/3n4lbzwizyk2f",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/youngcrone.bsky.social/post/3n4lbzwizyk2f",
+    "created": "2026-12-13T20:45:01Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "search",
+      "sentiment": "negative",
+      "framing": "doom"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:v46ojbiop5ebs5h7gaomixcc/app.bsky.feed.post/3n4lbyx3dgq2v",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/brookie.blog/post/3n4lbyx3dgq2v",
+    "created": "2026-12-13T20:44:28Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:2x4egfcu4j4fhmqegcbwu436/app.bsky.feed.post/3n4lbsrkvhs26",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/laeti.bsky.social/post/3n4lbsrkvhs26",
+    "created": "2026-12-13T20:41:01Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:zvblsvtf2s7vdxo4f3t3axat/app.bsky.feed.post/3n4lbq6k6t22y",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/notebookpleb.bsky.social/post/3n4lbq6k6t22y",
+    "created": "2026-12-13T20:39:34Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:avmom3x7xo4ii6tte7rlre5h/app.bsky.feed.post/3n4lavpnpy22l",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/eternalism-when.bsky.social/post/3n4lavpnpy22l",
+    "created": "2026-12-13T20:24:46Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "positive",
+      "framing": "utopia"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:d7252nj622aw3a36jcentth3/app.bsky.feed.post/3n4lamx6c4c2s",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/queerinmech.bsky.social/post/3n4lamx6c4c2s",
+    "created": "2026-12-13T20:19:52Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "negative",
+      "framing": "doom"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:yzuh2w3q4w2ws5dsbiy32dzk/app.bsky.feed.post/3n4l7y3xemk23",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/richardtroupe.bsky.social/post/3n4l7y3xemk23",
+    "created": "2026-12-13T20:08:12Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:f4ifnp4taxf3dpaftzfisgqz/app.bsky.feed.post/3n4l7vnvnj4b2",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/techdesk.flipboard.social.ap.brid.gy/post/3n4l7vnvnj4b2",
+    "created": "2026-12-13T20:06:43Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:2q3sqruehq3oohad2iewb7di/app.bsky.feed.post/3n4l7mfvgjs2m",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/noxedwin.at.app.wafrn.net/post/3n4l7mfvgjs2m",
+    "created": "2026-12-13T20:01:40Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:22ynz6kmgaskx2fmm5seoqeq/app.bsky.feed.post/3n4l7g2cf3k2d",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/electropounce.bsky.social/post/3n4l7g2cf3k2d",
+    "created": "2026-12-13T19:58:06Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:oyutroj66br2qe2mtl6v6ekl/app.bsky.feed.post/3n4l7bwimdk2o",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/asura.dev/post/3n4l7bwimdk2o",
+    "created": "2026-12-13T19:55:48Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:2phckmj2ah2bhqckohjj5nrv/app.bsky.feed.post/3n4l7ahwrjs2l",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/ntumanovxray.bsky.social/post/3n4l7ahwrjs2l",
+    "created": "2026-12-13T19:54:59Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:odbffkdvvppeumatsje5iokr/app.bsky.feed.post/3n4l72i3sbc2s",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/m0rtarp0d.bsky.social/post/3n4l72i3sbc2s",
+    "created": "2026-12-13T19:51:38Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "code",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ybvtvtxmh2vdkuozgkgitux3/app.bsky.feed.post/3n4l6ympdss2z",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/slugcat.systems/post/3n4l6ympdss2z",
+    "created": "2026-12-13T19:50:36Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:eeqygiigi4r4zw2vqfndpbvv/app.bsky.feed.post/3n4l6q7ee722q",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/carlmarxman.northsky.social/post/3n4l6q7ee722q",
+    "created": "2026-12-13T19:45:54Z",
+    "score": 7,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:dmxygtfk56nb6fyawbokmdnu/app.bsky.feed.post/3n4l6jcglrk25",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/kittyvalentiny.bsky.social/post/3n4l6jcglrk25",
+    "created": "2026-12-13T19:42:02Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ot4hblqmv5gjws3xud3sjnmc/app.bsky.feed.post/3n4l5ejuwpk2p",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/brahn.bsky.social/post/3n4l5ejuwpk2p",
+    "created": "2026-12-13T19:21:28Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:knsoehpngmqnxajtc5enizxj/app.bsky.feed.post/3n4l4riojgc2x",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/agrippanothing.bsky.social/post/3n4l4riojgc2x",
+    "created": "2026-12-13T19:10:49Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ur575vurugqpew3m6wfhbvck/app.bsky.feed.post/3n4l4pg3lxs22",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/a-fragment.bsky.social/post/3n4l4pg3lxs22",
+    "created": "2026-12-13T19:09:40Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "marketing",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:ahzo3r6phfbzcpqj4nm3h43j/app.bsky.feed.post/3n4l4hqkvvs2j",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/moedra.bsky.social/post/3n4l4hqkvvs2j",
+    "created": "2026-12-13T19:05:22Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:yzivjfs63jpm33qvulhj2w2u/app.bsky.feed.post/3n4l3yi4abc2s",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/ellieglassheart.bsky.social/post/3n4l3yi4abc2s",
+    "created": "2026-12-13T18:56:50Z",
+    "score": 1,
+    "off_topic": true,
+    "labels": null
+  },
+  {
+    "id": "bluesky:at://did:plc:vi53uvdw5gu4g5kog4n2jd7k/app.bsky.feed.post/3n4l3y3ixxs2s",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/oposectarian.bsky.social/post/3n4l3y3ixxs2s",
+    "created": "2026-12-13T18:56:37Z",
+    "score": 4,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:hla5uf5jsmer2ypd3skvxa6a/app.bsky.feed.post/3n4l3tfalsk2d",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/rhinrm.bsky.social/post/3n4l3tfalsk2d",
+    "created": "2026-12-13T18:53:59Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "other",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:4fczsyokfspgv5bzxkb5xfnq/app.bsky.feed.post/3n4l3ngfxp22a",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/mercedesceron.bsky.social/post/3n4l3ngfxp22a",
+    "created": "2026-12-13T18:50:39Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:3wfeh4hcqkj25rrmj6eioalb/app.bsky.feed.post/3n4l3lre3o22g",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/ian485.bsky.social/post/3n4l3lre3o22g",
+    "created": "2026-12-13T18:49:43Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "feeds",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:7ncu63g3xlp26qrafssyaiky/app.bsky.feed.post/3n4l3ajzmik2w",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/wild-cat144.bsky.social/post/3n4l3ajzmik2w",
+    "created": "2026-12-13T18:43:27Z",
+    "score": 13,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:66m62ib4x3ksrd565uafp3qx/app.bsky.feed.post/3n4l2xc6xus2c",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/voidsbunny.bsky.social/post/3n4l2xc6xus2c",
+    "created": "2026-12-13T18:38:16Z",
+    "score": 1,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:vhbpmdp7ysfa7noy4nuy5c2w/app.bsky.feed.post/3n4l2ps3tjk2z",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/flypie.bsky.social/post/3n4l2ps3tjk2z",
+    "created": "2026-12-13T18:34:05Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:rlzybssiwn4rrpzokxl3vjzd/app.bsky.feed.post/3n4l2pk7u2c2t",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/kaiten9653.bsky.social/post/3n4l2pk7u2c2t",
+    "created": "2026-12-13T18:33:56Z",
+    "score": 0,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:xakqwxlddne5fzq7qsmj37sc/app.bsky.feed.post/3n4l2p6cezc2u",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/mickeleh.bsky.social/post/3n4l2p6cezc2u",
+    "created": "2026-12-13T18:33:44Z",
+    "score": 3,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
+  },
+  {
+    "id": "bluesky:at://did:plc:pcyadwc3xqz3iq5huvrmou3a/app.bsky.feed.post/3n4l2gdbugc2i",
+    "source": "bluesky",
+    "url": "https://bsky.app/profile/c-novak.bsky.social/post/3n4l2gdbugc2i",
+    "created": "2026-12-13T18:28:47Z",
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "where": "books_and_art",
       "sentiment": "negative",
       "framing": "everyday"
     }
