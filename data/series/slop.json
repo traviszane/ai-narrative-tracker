@@ -1,6 +1,6 @@
 {
   "module": "slop",
-  "updated": "2026-12-29T16:20:48+00:00",
+  "updated": "2026-12-30T15:32:43+00:00",
   "left_out": [
     {
       "date": "2026-12-15",
@@ -2648,6 +2648,86 @@
           "economic": 62,
           "everyday": 499,
           "regulation_ethics": 84
+        }
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "collected": 662,
+      "off_topic": 3,
+      "on_topic": 659,
+      "classified": 659,
+      "by_source": {
+        "bluesky": 549,
+        "hn": 110
+      },
+      "labels": {
+        "where": {
+          "search": 24,
+          "feeds": 95,
+          "marketing": 93,
+          "books_and_art": 233,
+          "code": 108,
+          "customer_support": 11,
+          "other": 95
+        },
+        "sentiment": {
+          "positive": 43,
+          "negative": 417,
+          "neutral": 199
+        },
+        "framing": {
+          "doom": 8,
+          "utopia": 6,
+          "economic": 67,
+          "everyday": 509,
+          "regulation_ethics": 69
+        }
+      },
+      "shares": {
+        "where": {
+          "search": 0.0364,
+          "feeds": 0.1442,
+          "marketing": 0.1411,
+          "books_and_art": 0.3536,
+          "code": 0.1639,
+          "customer_support": 0.0167,
+          "other": 0.1442
+        },
+        "sentiment": {
+          "positive": 0.0653,
+          "negative": 0.6328,
+          "neutral": 0.302
+        },
+        "framing": {
+          "doom": 0.0121,
+          "utopia": 0.0091,
+          "economic": 0.1017,
+          "everyday": 0.7724,
+          "regulation_ethics": 0.1047
+        }
+      },
+      "estimated": {
+        "where": {
+          "search": 24,
+          "feeds": 95,
+          "marketing": 93,
+          "books_and_art": 233,
+          "code": 108,
+          "customer_support": 11,
+          "other": 95
+        },
+        "sentiment": {
+          "positive": 43,
+          "negative": 417,
+          "neutral": 199
+        },
+        "framing": {
+          "doom": 8,
+          "utopia": 6,
+          "economic": 67,
+          "everyday": 509,
+          "regulation_ethics": 69
         }
       }
     }

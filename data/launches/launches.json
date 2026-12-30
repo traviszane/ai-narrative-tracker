@@ -1,6 +1,247 @@
 {
-  "updated": "2026-12-29T16:21:36+00:00",
+  "updated": "2026-12-30T16:36:47+00:00",
   "launches": {
+    "kanti-kanti-tts-neural-tts-model": {
+      "id": "kanti-kanti-tts-neural-tts-model",
+      "company": "Kanti",
+      "name": "Kanti TTS Neural TTS Model",
+      "kind": "model",
+      "keywords": [
+        "Kanti TTS"
+      ],
+      "members": [
+        {
+          "id": "hn:51104266",
+          "source": "hn",
+          "url": "https://kantiai.com/",
+          "hn_url": "https://news.ycombinator.com/item?id=51104266",
+          "date": "2026-12-29",
+          "points": 242,
+          "comments": 86
+        }
+      ],
+      "official": {
+        "url": "https://kantiai.com/",
+        "date": "2026-12-29"
+      },
+      "found": "2026-12-30",
+      "summary": "The Kanti Tiny neural text-to-speech model was announced, featuring an open-source design that fits entirely within 254 kilobytes including its engine. It runs on microcontrollers like the ESP32 and executes locally on CPUs without cloud connectivity. This allows developers to integrate speech generation into small offline hardware projects and web applications.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-30",
+        "window": [
+          "2026-12-29",
+          "2026-12-29"
+        ],
+        "collected": 81,
+        "sent": 81,
+        "labeled": 80,
+        "off_topic": 1,
+        "by_source": {
+          "bluesky": 6,
+          "hn": 74
+        },
+        "counts": {
+          "positive": 37,
+          "negative": 3,
+          "mixed": 40
+        },
+        "shares": {
+          "positive": 0.4625,
+          "negative": 0.0375,
+          "mixed": 0.5
+        },
+        "verdict": "Leans positive",
+        "reaction_summary": "Users expressed significant fascination with the extremely compact footprint and ability to run locally on low-power microcontrollers. Commenters discussed potential integrations for hobbyist projects, while exploring technical comparisons with other lightweight speech tools.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-29",
+      "attention": 242,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=51104266",
+          "points": 242,
+          "comments": 86
+        }
+      ],
+      "page": "https://kantiai.com/"
+    },
+    "anthropic-removing-a-fraud-prevention-test-from-claude": {
+      "id": "anthropic-removing-a-fraud-prevention-test-from-claude",
+      "company": "Anthropic",
+      "name": "Removing a fraud prevention test from Claude",
+      "kind": "feature",
+      "keywords": [
+        "fraud prevention test",
+        "Claude Desktop system checks"
+      ],
+      "members": [
+        {
+          "id": "hn:51101985",
+          "source": "hn",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+          "hn_url": "https://news.ycombinator.com/item?id=51101985",
+          "date": "2026-12-29",
+          "points": 657,
+          "comments": 259
+        },
+        {
+          "id": "hn:51097445",
+          "source": "hn",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+          "hn_url": "https://news.ycombinator.com/item?id=51097445",
+          "date": "2026-12-29",
+          "points": 1108,
+          "comments": 300
+        },
+        {
+          "id": "hn:51092266",
+          "source": "hn",
+          "url": "https://www.neowin.net/news/claude-desktop-quietly-ran-hidden-system-checks-on-users-pcs/",
+          "hn_url": "https://news.ycombinator.com/item?id=51092266",
+          "date": "2026-12-28",
+          "points": 83,
+          "comments": 14
+        }
+      ],
+      "official": {
+        "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+        "date": "2026-12-29"
+      },
+      "found": "2026-12-30",
+      "summary": "Anthropic removed an undocumented fraud prevention test from Claude Desktop that ran on a subset of personal accounts between December 15 and 27. The company stated that the test collected device identifiers, hardware details, and network settings without reading user chats or documents. Users must update their desktop application to remove the inactive code, while Anthropic stated it is deleting the data collected during the test.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-30",
+        "window": [
+          "2026-12-29",
+          "2026-12-29"
+        ],
+        "collected": 584,
+        "sent": 120,
+        "labeled": 117,
+        "off_topic": 3,
+        "by_source": {
+          "bluesky": 6,
+          "hn": 111
+        },
+        "counts": {
+          "positive": 1,
+          "negative": 73,
+          "mixed": 43
+        },
+        "shares": {
+          "positive": 0.0085,
+          "negative": 0.6239,
+          "mixed": 0.3675
+        },
+        "verdict": "Leans negative",
+        "reaction_summary": "Most commentators expressed deep concern and anger over the secret data collection and the broad scope of system queries performed by the application. Users strongly criticized the company's lack of transparency, with many drawing comparisons to malware or spyware and declaring they would stop using the software.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-29",
+      "attention": 1848,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=51097445",
+          "points": 1108,
+          "comments": 300
+        },
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=51101985",
+          "points": 657,
+          "comments": 259
+        },
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=51092266",
+          "points": 83,
+          "comments": 14
+        }
+      ],
+      "page": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+    },
+    "meta-stem-fission-music-source-separation-model": {
+      "id": "meta-stem-fission-music-source-separation-model",
+      "company": "Meta",
+      "name": "Stem Fission music source separation model",
+      "kind": "model",
+      "keywords": [
+        "Stem Fission"
+      ],
+      "members": [
+        {
+          "id": "hn:51094636",
+          "source": "hn",
+          "url": "https://github.com/facebookresearch/stem-fission",
+          "hn_url": "https://news.ycombinator.com/item?id=51094636",
+          "date": "2026-12-28",
+          "points": 155,
+          "comments": 47
+        }
+      ],
+      "official": {
+        "url": "https://github.com/facebookresearch/stem-fission",
+        "date": "2026-12-28"
+      },
+      "found": "2026-12-30",
+      "summary": "Meta released Stem Fission, an open-source music source separation model that splits songs into vocals, drums, bass, and other instruments using pre-learned embeddings. The model is available in different sizes optimized for either high-quality studio processing or fast on-device inference under the MIT license.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2026-12-30",
+        "window": [
+          "2026-12-28",
+          "2026-12-29"
+        ],
+        "collected": 57,
+        "sent": 57,
+        "labeled": 57,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 12,
+          "hn": 45
+        },
+        "counts": {
+          "positive": 26,
+          "negative": 2,
+          "mixed": 29
+        },
+        "shares": {
+          "positive": 0.4561,
+          "negative": 0.0351,
+          "mixed": 0.5088
+        },
+        "verdict": "Leans positive",
+        "reaction_summary": "Users were generally impressed by the audio quality and the permissive licensing, comparing it favorably to existing models while discussing potential future improvements for more granular stem separation.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-28",
+      "attention": 155,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=51094636",
+          "points": 155,
+          "comments": 47
+        }
+      ],
+      "page": "https://github.com/facebookresearch/stem-fission"
+    },
     "google-dedicated-cryptanalysis-safeguards-for-gemini": {
       "id": "google-dedicated-cryptanalysis-safeguards-for-gemini",
       "company": "Google",
@@ -247,30 +488,34 @@
         "date": "2026-12-23"
       },
       "found": "2026-12-24",
-      "summary": "Perplexity has announced a new coding agent offering called Perplexity for Engineering. The service enters a competitive market landscape for developer-focused artificial intelligence tools.",
+      "summary": "Perplexity has launched a coding agent called Perplexity for Engineering that allows users to switch between different frontier models during a single task while maintaining context. The tool supports running workflows on local or remote machines and delegating long jobs to persistent agents for Pro and Max subscribers.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-24",
+        "status": "final",
+        "analyzed": "2026-12-30",
         "window": [
           "2026-12-23",
-          "2026-12-23"
+          "2026-12-29"
         ],
-        "collected": 17,
-        "sent": 17,
-        "labeled": 17,
+        "collected": 46,
+        "sent": 46,
+        "labeled": 46,
         "off_topic": 0,
         "by_source": {
-          "bluesky": 2,
-          "hn": 15
+          "bluesky": 6,
+          "hn": 40
         },
         "counts": {
-          "positive": 0,
-          "negative": 10,
-          "mixed": 7
+          "positive": 4,
+          "negative": 19,
+          "mixed": 23
         },
-        "shares": null,
-        "verdict": null,
-        "reaction_summary": null,
+        "shares": {
+          "positive": 0.087,
+          "negative": 0.413,
+          "mixed": 0.5
+        },
+        "verdict": "Leans negative",
+        "reaction_summary": "Commenters largely ignored the technical features of the new release and instead expressed deep skepticism about the company's business model, longevity, and past privacy practices.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
@@ -283,8 +528,8 @@
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=51028620",
-          "points": 87,
-          "comments": 38
+          "points": 98,
+          "comments": 40
         }
       ],
       "page": null
@@ -404,34 +649,34 @@
         "date": "2026-12-23"
       },
       "found": "2026-12-24",
-      "summary": "Anthropic shared early results from its opt-in OSS Scanner tool, which uses its AI models to identify security vulnerabilities in open-source projects and suggest patches. Since its launch, hundreds of enrolled projects have received tens of thousands of automated vulnerability reports and patched a significant portion of the flagged issues. The company also introduced new features, including reporting through GitHub Security Advisories and dependency risk alerts.",
+      "summary": "Anthropic has released early updates and patch statistics for its OSS Scanner, an opt-in tool that uses AI models to identify and report vulnerabilities in open-source projects. Since October, the program has generated tens of thousands of automated reports, leading project maintainers to patch a significant portion of the flagged security flaws.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-24",
+        "status": "final",
+        "analyzed": "2026-12-30",
         "window": [
           "2026-12-23",
-          "2026-12-23"
+          "2026-12-29"
         ],
-        "collected": 41,
-        "sent": 41,
-        "labeled": 41,
+        "collected": 59,
+        "sent": 59,
+        "labeled": 59,
         "off_topic": 0,
         "by_source": {
-          "bluesky": 15,
-          "hn": 26
+          "bluesky": 32,
+          "hn": 27
         },
         "counts": {
-          "positive": 5,
-          "negative": 10,
-          "mixed": 26
+          "positive": 11,
+          "negative": 16,
+          "mixed": 32
         },
         "shares": {
-          "positive": 0.122,
-          "negative": 0.2439,
-          "mixed": 0.6341
+          "positive": 0.1864,
+          "negative": 0.2712,
+          "mixed": 0.5424
         },
         "verdict": "No clear lean",
-        "reaction_summary": "Commenters focused heavily on the massive volume of vulnerability reports, the high API costs associated with running the scans, and practical issues with report verbosity. Reactions were mixed, with some praising the security benefits while others expressed skepticism about corporate motives, dependence on frontier labs, and potential shifts in open-source maintenance.",
+        "reaction_summary": "Commenters expressed a mix of interest, skepticism, and concern regarding the high volume of automated reports. While some noted that the tool successfully uncovered real bugs, others worried about report quality, high API costs, and the broader implications of relying heavily on large tech companies for software security.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
@@ -470,8 +715,8 @@
           "url": "https://thinkingmachines.ai/news/inkling-interaction/",
           "hn_url": "https://news.ycombinator.com/item?id=51011477",
           "date": "2026-12-22",
-          "points": 242,
-          "comments": 45
+          "points": 264,
+          "comments": 47
         }
       ],
       "official": {
@@ -479,41 +724,48 @@
         "date": "2026-12-22"
       },
       "found": "2026-12-24",
-      "summary": "Thinking Machines released Inkling Interaction, a real-time multimodal model designed to collaborate through live audio, video, and actions. It features built-in context awareness for timely interventions and parallel output streams for multitasking. Users can test the model in a playground, while developers can join a waitlist for the Interaction API.",
+      "summary": "Thinking Machines released Inkling Interaction, a real-time multimodal interaction model designed to collaborate through live audio, video, and tool use with parallel task execution. Users can test the model in a web playground, while developers can join a waitlist for upcoming API access. The release includes improvements to pretraining, inference efficiency, and full-duplex conversational capabilities.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-24",
+        "status": "final",
+        "analyzed": "2026-12-30",
         "window": [
           "2026-12-22",
-          "2026-12-23"
+          "2026-12-28"
         ],
-        "collected": 0,
-        "sent": 0,
-        "labeled": 0,
-        "off_topic": 0,
-        "by_source": {},
-        "counts": {
-          "positive": 0,
-          "negative": 0,
-          "mixed": 0
+        "collected": 49,
+        "sent": 49,
+        "labeled": 48,
+        "off_topic": 1,
+        "by_source": {
+          "bluesky": 2,
+          "hn": 46
         },
-        "shares": null,
-        "verdict": null,
-        "reaction_summary": null,
+        "counts": {
+          "positive": 5,
+          "negative": 11,
+          "mixed": 32
+        },
+        "shares": {
+          "positive": 0.1042,
+          "negative": 0.2292,
+          "mixed": 0.6667
+        },
+        "verdict": "No clear lean",
+        "reaction_summary": "Commenters focused heavily on deployment limitations, regional restrictions, hardware requirements, and financial backing. While some were impressed by the technical capabilities, many expressed frustration over restricted access and raised broader questions about monetization, local hardware costs, and business models in the tech industry.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-22",
-      "attention": 242,
+      "attention": 264,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=51011477",
-          "points": 140,
-          "comments": 26
+          "points": 264,
+          "comments": 47
         }
       ],
       "page": "https://thinkingmachines.ai/news/inkling-interaction/"
@@ -533,8 +785,8 @@
           "url": "https://openrouter.ai/blog/announcements/verified-zdr/",
           "hn_url": "https://news.ycombinator.com/item?id=51012951",
           "date": "2026-12-22",
-          "points": 528,
-          "comments": 229
+          "points": 529,
+          "comments": 233
         }
       ],
       "official": {
@@ -542,48 +794,48 @@
         "date": "2026-12-22"
       },
       "found": "2026-12-23",
-      "summary": "OpenRouter launched a new tier called Verified ZDR, which adds mandatory independent audits or vendor security assessments on top of its standard zero data retention agreements. When enabled, user requests are routed exclusively to providers that meet these higher verification standards across 127 models. The program is designed to provide greater transparency and assurance regarding how providers handle prompt and completion data.",
+      "summary": "OpenRouter announced a new Verified ZDR tier designed to confirm that AI providers actually adhere to zero data retention practices rather than just making contractual promises. The program requires participating providers to undergo quarterly independent audits or pass strict security assessments, covering 127 models at launch. This gives customers a way to route requests exclusively to endpoints whose data handling has been verified through technical reviews.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-24",
+        "status": "final",
+        "analyzed": "2026-12-30",
         "window": [
           "2026-12-22",
-          "2026-12-23"
+          "2026-12-28"
         ],
-        "collected": 242,
+        "collected": 252,
         "sent": 120,
         "labeled": 120,
         "off_topic": 0,
         "by_source": {
-          "bluesky": 9,
-          "hn": 111
+          "bluesky": 10,
+          "hn": 110
         },
         "counts": {
-          "positive": 13,
-          "negative": 33,
-          "mixed": 74
+          "positive": 15,
+          "negative": 46,
+          "mixed": 59
         },
         "shares": {
-          "positive": 0.1083,
-          "negative": 0.275,
-          "mixed": 0.6167
+          "positive": 0.125,
+          "negative": 0.3833,
+          "mixed": 0.4917
         },
         "verdict": "Leans negative",
-        "reaction_summary": "Commenters debated the reliability of audits versus technical solutions like trusted execution environments. Many expressed skepticism about whether any third-party review can truly guarantee zero data retention.",
+        "reaction_summary": "Commenters debated the true meaning and reliability of zero data retention, with many expressing deep skepticism about any cloud-based privacy claims. While some welcomed the step up from mere contractual promises, others argued that true privacy requires local execution or cryptographic methods rather than third-party audits.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-22",
-      "attention": 528,
+      "attention": 529,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=51012951",
-          "points": 528,
-          "comments": 225
+          "points": 529,
+          "comments": 233
         }
       ],
       "page": "https://openrouter.ai/blog/announcements/verified-zdr/"
@@ -603,7 +855,7 @@
           "url": "https://openai.com/index/openai-safety-cases-update/",
           "hn_url": "https://news.ycombinator.com/item?id=51015090",
           "date": "2026-12-22",
-          "points": 80,
+          "points": 81,
           "comments": 29
         }
       ],
@@ -612,43 +864,48 @@
         "date": "2026-12-22"
       },
       "found": "2026-12-23",
-      "summary": "OpenAI announced that it now requires approved safety cases for all research jobs involving inference to better manage training and deployment risks. These structured safety cases address alignment, perimeter security, and monitoring, and are enforced automatically across research infrastructure. The company also published a redacted safety case from a recent frontier training run to provide transparency into its review process.",
+      "summary": "OpenAI published an update regarding its safety cases, which are now automatically enforced through a central system called Control Room for every research job involving inference. The company also released a redacted safety case from a recent frontier training run to illustrate how risks are evaluated and managed prior to execution.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-23",
+        "status": "final",
+        "analyzed": "2026-12-30",
         "window": [
           "2026-12-22",
-          "2026-12-22"
+          "2026-12-28"
         ],
-        "collected": 6,
-        "sent": 6,
-        "labeled": 5,
-        "off_topic": 1,
+        "collected": 63,
+        "sent": 63,
+        "labeled": 59,
+        "off_topic": 4,
         "by_source": {
-          "bluesky": 5
+          "bluesky": 32,
+          "hn": 27
         },
         "counts": {
-          "positive": 0,
-          "negative": 0,
-          "mixed": 5
+          "positive": 2,
+          "negative": 25,
+          "mixed": 32
         },
-        "shares": null,
-        "verdict": null,
-        "reaction_summary": null,
+        "shares": {
+          "positive": 0.0339,
+          "negative": 0.4237,
+          "mixed": 0.5424
+        },
+        "verdict": "Leans negative",
+        "reaction_summary": "Commenters focused heavily on the technical and architectural security of frontier AI models, debating sandbox limitations, network isolation, and accountability. Public sentiment was largely skeptical or critical concerning past infrastructure vulnerabilities, though a few expressed interest in the new regulatory proposals.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-22",
-      "attention": 80,
+      "attention": 81,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=51015090",
-          "points": 76,
-          "comments": 25
+          "points": 81,
+          "comments": 29
         }
       ],
       "page": "https://openai.com/index/openai-safety-cases-update/"
@@ -699,8 +956,8 @@
           "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
           "hn_url": "https://news.ycombinator.com/item?id=51000756",
           "date": "2026-12-22",
-          "points": 936,
-          "comments": 186
+          "points": 939,
+          "comments": 189
         },
         {
           "id": "hn:51019176",
@@ -708,8 +965,8 @@
           "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
           "hn_url": "https://news.ycombinator.com/item?id=51019176",
           "date": "2026-12-23",
-          "points": 532,
-          "comments": 198
+          "points": 534,
+          "comments": 201
         }
       ],
       "official": {
@@ -717,58 +974,59 @@
         "date": "2026-12-22"
       },
       "found": "2026-12-23",
-      "summary": "Moonshot AI has released Kimi K3.2 Flash, a smaller, speed-optimized model designed for high-volume workloads and cost efficiency. It features a 1-million-token context window with native image and video input support, and is available across multiple Kimi platforms with API access and open weights planned for the coming weeks.",
+      "summary": "Moonshot AI has released Kimi K3.2 Flash, its first smaller flash model designed for speed and cost efficiency. The model features a 1-million-token context window, native image and video input, and optimization for domestic chips like Huawei Ascend. It is available across Kimi's core products for high-volume and latency-sensitive everyday tasks, with API access and open weights planned for the coming weeks.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-23",
+        "status": "final",
+        "analyzed": "2026-12-30",
         "window": [
           "2026-12-22",
-          "2026-12-22"
+          "2026-12-28"
         ],
-        "collected": 225,
+        "collected": 511,
         "sent": 120,
-        "labeled": 119,
-        "off_topic": 1,
+        "labeled": 120,
+        "off_topic": 0,
         "by_source": {
-          "bluesky": 27,
-          "hn": 92
+          "bluesky": 32,
+          "hn": 88
         },
         "counts": {
-          "positive": 28,
-          "negative": 6,
-          "mixed": 85
+          "positive": 42,
+          "negative": 14,
+          "mixed": 64
         },
         "shares": {
-          "positive": 0.2353,
-          "negative": 0.0504,
-          "mixed": 0.7143
+          "positive": 0.35,
+          "negative": 0.1167,
+          "mixed": 0.5333
         },
         "verdict": "Leans positive",
-        "reaction_summary": "Commentators discussed the model's low pricing, speed, and hardware optimization, while debating the broader landscape of competing mid-tier and open-weight models.",
+        "reaction_summary": "People primarily discussed the model's high context window, low cost, and strong performance relative to larger frontier alternatives. While many praised its speed and efficiency for everyday workflows, others expressed frustration regarding delayed API availability and open weights.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-22",
-      "attention": 1468,
+      "attention": 1473,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=51000756",
-          "points": 920,
-          "comments": 183
+          "points": 939,
+          "comments": 189
+        },
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=51019176",
+          "points": 534,
+          "comments": 201
         },
         {
           "source": "bluesky",
-          "url": "https://bsky.app/profile/kimi-moonshot.xmirror.bot/post/3n57zwo6mnx2i",
-          "points": 70
-        },
-        {
-          "source": "bluesky",
-          "url": "https://bsky.app/profile/jrw14.whnc.me/post/3n5aogginbs2w",
-          "points": 37
+          "url": "https://bsky.app/profile/personhood.removal.surgery/post/3n5ns4lg4lc2z",
+          "points": 40
         }
       ],
       "page": "https://www.kimi.ai/blog/kimi-k3-2-flash"
@@ -789,7 +1047,7 @@
           "hn_url": "https://news.ycombinator.com/item?id=51014479",
           "date": "2026-12-22",
           "points": 417,
-          "comments": 128
+          "comments": 129
         }
       ],
       "official": {
@@ -797,30 +1055,34 @@
         "date": "2026-12-22"
       },
       "found": "2026-12-23",
-      "summary": "Mistral has introduced new pricing tiers for Vibe, featuring free, Pro, Max, and Team options alongside pay-as-you-go API pricing. The plans provide access to Mistral 5 Flash and Nano models with varying usage limits, storage capacities, and tools across web, mobile, CLI, and IDE interfaces. The announcement outlines features such as automated task scheduling, document uploads, and spreadsheet creation capabilities for different subscription levels.",
+      "summary": "Mistral announced its new pricing tiers for Vibe, including a Max-Tier subscription designed for heavy usage. The updates outline feature allowances across free, pro, max, and team plans, utilizing Mistral's latest models.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-23",
+        "status": "final",
+        "analyzed": "2026-12-30",
         "window": [
           "2026-12-22",
-          "2026-12-22"
+          "2026-12-28"
         ],
-        "collected": 14,
-        "sent": 14,
-        "labeled": 14,
-        "off_topic": 0,
+        "collected": 133,
+        "sent": 120,
+        "labeled": 119,
+        "off_topic": 1,
         "by_source": {
-          "bluesky": 1,
-          "hn": 13
+          "bluesky": 3,
+          "hn": 116
         },
         "counts": {
-          "positive": 2,
-          "negative": 3,
-          "mixed": 9
+          "positive": 23,
+          "negative": 25,
+          "mixed": 71
         },
-        "shares": null,
-        "verdict": null,
-        "reaction_summary": null,
+        "shares": {
+          "positive": 0.1933,
+          "negative": 0.2101,
+          "mixed": 0.5966
+        },
+        "verdict": "No clear lean",
+        "reaction_summary": "Commenters primarily discussed subscription costs, usage limits, and the restriction of third-party coding harnesses. Many users expressed frustration over policies favoring proprietary interfaces while sharing varied experiences with model performance.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
@@ -833,8 +1095,8 @@
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=51014479",
-          "points": 390,
-          "comments": 111
+          "points": 417,
+          "comments": 129
         }
       ],
       "page": "https://mistral.ai/pricing/"
@@ -863,8 +1125,8 @@
           "url": "https://mistral.ai/news/mistral-discovery/",
           "hn_url": "https://news.ycombinator.com/item?id=51008586",
           "date": "2026-12-22",
-          "points": 1589,
-          "comments": 335
+          "points": 1597,
+          "comments": 300
         }
       ],
       "official": {
@@ -872,47 +1134,47 @@
         "date": "2026-12-22"
       },
       "found": "2026-12-22",
-      "summary": "Mistral has announced Mistral Discovery, a dedicated research team focused on advancing scientific progress through open, sovereign AI models. The initiative brings together scientists and engineers to tackle fundamental challenges and build novel simulation and reasoning tools for researchers. The company stated that these efforts are designed to provide accessible computational instruments that can run efficiently on standard academic hardware.",
+      "summary": "Mistral has launched Mistral Discovery, a dedicated research team and partnership initiative focused on advancing scientific discovery through open and accessible artificial intelligence models. The team aims to tackle fundamental scientific problems in physics, chemistry, and mathematics while collaborating with public research institutions to provide open tools and workflows for scientists.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-23",
+        "status": "final",
+        "analyzed": "2026-12-30",
         "window": [
           "2026-12-22",
-          "2026-12-22"
+          "2026-12-28"
         ],
-        "collected": 264,
+        "collected": 335,
         "sent": 120,
-        "labeled": 120,
-        "off_topic": 0,
+        "labeled": 115,
+        "off_topic": 5,
         "by_source": {
           "bluesky": 11,
-          "hn": 109
+          "hn": 104
         },
         "counts": {
-          "positive": 45,
-          "negative": 19,
+          "positive": 35,
+          "negative": 24,
           "mixed": 56
         },
         "shares": {
-          "positive": 0.375,
-          "negative": 0.1583,
-          "mixed": 0.4667
+          "positive": 0.3043,
+          "negative": 0.2087,
+          "mixed": 0.487
         },
-        "verdict": "Leans positive",
-        "reaction_summary": "Commenters discussed the broader geopolitical and competitive landscape of AI development, sharing mixed perspectives on the organization's open-weight approach relative to larger labs. Many expressed enthusiasm for the new models and tools, while others debated the firm's historical momentum and market positioning.",
+        "verdict": "No clear lean",
+        "reaction_summary": "Commenters focused heavily on Mistral's open-weight ethos and its position as an independent alternative to major American and Chinese AI labs. Many expressed strong support and enthusiasm for the new scientific focus, while others debated benchmark performance and the practical utility of the models.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-22",
-      "attention": 1589,
+      "attention": 1597,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=51008586",
-          "points": 1538,
+          "points": 1597,
           "comments": 300
         }
       ],
@@ -1033,8 +1295,8 @@
           "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
           "hn_url": "https://news.ycombinator.com/item?id=51009951",
           "date": "2026-12-22",
-          "points": 669,
-          "comments": 285
+          "points": 671,
+          "comments": 288
         }
       ],
       "official": {
