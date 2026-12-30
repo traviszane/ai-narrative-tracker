@@ -341,11 +341,11 @@
   }
 
   function aside(c, r) {
-    var g = c.against.split(":"), e = r.reread;
-    var what = g[0] === "share" ? "the share at " + pct(e.value + g[1] / 100) :
-      "the gap at " + one(Math.abs(e.value)) + " points" + (e.value * r.d.value >= 0 ? "" : " the other way");
-    return "A second AI reader puts " + what + ", give or take " + one(e.margin) + ", so " +
-      (/^leans/.test(shown(r)) ? "we call it a lean." : "it's too close to call.");
+    var g = c.against.split(":"), e = r.reread, size = one(Math.abs(e.value)), margin = ", give or take " + one(e.margin);
+    var what = g[0] === "share" ? "puts the share at " + pct(e.value + g[1] / 100) + margin :
+      size === "0.0" ? "finds no gap" + margin + " points" :
+      "puts the gap at " + size + " points" + (e.value * r.d.value >= 0 ? "" : " the other way") + margin;
+    return "A second AI reader " + what + ", so " + (/^leans/.test(shown(r)) ? "we call it a lean." : "it's too close to call.");
   }
 
   // ---------------------------------------------------------------- links to a claim
@@ -381,7 +381,7 @@
     return new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
   };
   var VERDICTS = { yes: "Yes", no: "No", unclear: "Too close to call", none: "Not enough posts", "leans-yes": "Leans yes", "leans-no": "Leans no" };
-  var CHECK = { yes: "Agrees", no: "Points the other way", unclear: "Too close to call alone", none: "Too few posts" };
+  var CHECK = { yes: "Yes", no: "No", unclear: "Too close to call", none: "Too few posts" };
   var COMPANIES = ["openai", "anthropic", "google_gemini", "meta_ai", "xai_grok"];
 
   function sideNames(tab, c) {
@@ -402,11 +402,12 @@
       });
       if (line) g.append(el("line", { x1: x(line), x2: x(line), y1: 4, y2: h - 22, "class": "ref" }));
       sides.forEach(function (s, i) {
-        var y = 26 + i * 44, c = i ? "c-grey" : "c-accent";
+        var y = 26 + i * 44, c = i ? "c-grey" : "c-accent", end = x(s.value + s.margin) + 10;
+        var start = x(s.value - s.margin) - 10, before = line && x(line) > end - 6 && x(line) < end + 54 && start - 54 > left;   // the line would cross the number
         g.append(el("text", { x: 0, y: left ? y + 5 : y - 10, "class": "lab" + (i ? "" : " hot") }, names[i]),
           el("line", { x1: x(s.value - s.margin), x2: x(s.value + s.margin), y1: y, y2: y, "class": "whisker " + c }),
           el("circle", { cx: x(s.value), cy: y, r: 6, "class": "dot " + c }),
-          el("text", { x: x(s.value + s.margin) + 10, y: y + 5, "class": "lab" + (i ? "" : " hot") }, pct(s.value)));
+          el("text", { x: before ? start : end, y: y + 5, "class": "lab" + (i ? "" : " hot"), "text-anchor": before ? "end" : "start" }, pct(s.value)));
       });
       return g;
     }
@@ -454,7 +455,7 @@
     if (r.verdict === "unclear") box.append(el("p", {}, "That gap could be chance. With this many posts, a real difference smaller than about " + one(r.d.margin) + " points can't be seen."));
     var f = audited(tab, c.subject, c.measure);
     if (r.labels_matter) box.append(el("p", {}, [aside(c, r) + " ", el("a", { href: "/checks/#second-reader" }, "How we check the labels")]));
-    if (r.flips.length) box.append(el("p", { "class": "callout" }, "It isn't true everywhere: “" + r.flips.join("” and “") + "” points the other way."));
+    if (r.flips.length) box.append(el("p", { "class": "callout" }, "The answer isn't the same everywhere: “" + r.flips.join("” and “") + "” points the other way."));
     box.append(intervalChart(sideNames(tab, c), c.against.indexOf("share") === 0 ? [r.a] : [r.a, r.b], c.against.indexOf("share") === 0 ? r.b.value : 0));
     box.append(el("p", { "class": "small" }, "Dots are shares; bars are 95% margins of error. " + fmtDay(win[0] < tab.days[0] ? tab.days[0] : win[0]) + " to " + fmtDay(win[1]) + ", " +
       (r.a.n + (/^(topic|before)/.test(c.against) ? r.b.n : 0)).toLocaleString("en-US") + " labeled posts." +
@@ -464,7 +465,7 @@
         el("td", {}, k.d ? (k.d.value > 0 ? "+" : "−") + one(Math.abs(k.d.value)) + " ± " + one(k.d.margin) : "–")]);
     });
     box.append(el("h3", {}, "Does it hold up?"), el("div", { "class": "table-wrap" }, el("table", {}, [
-      el("thead", {}, el("tr", {}, ["Same test on", "Result", "Gap (points)"].map(function (t) { return el("th", { scope: "col" }, t); }))), el("tbody", {}, body)])));
+      el("thead", {}, el("tr", {}, ["Same test on", "Answer", "Gap (points)"].map(function (t) { return el("th", { scope: "col" }, t); }))), el("tbody", {}, body)])));
     if (COMPANIES.indexOf(c.subject) >= 0) box.append(el("p", { "class": "small" }, "This is about how a company is discussed on two sites. It says nothing about how good its products are."));
     var links = el("div", { "class": "posts" }), open = el("button", { type: "button", "class": "quiet-button" }, "Read the posts behind this");
     open.addEventListener("click", function () { page = 0; showPosts(tab, c, links); open.remove(); });

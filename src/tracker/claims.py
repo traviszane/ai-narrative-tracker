@@ -441,12 +441,15 @@ def aside(c: Claim, r: dict) -> str:
     """What keeps an answer from being a plain yes or no. claims.js has the same wording (tested)."""
     kind, _, arg = c.against.partition(":")
     e = r["reread"]
+    size, margin = f"{abs(e.value) * 100:.1f}", f"give or take {e.margin() * 100:.1f}"
     if kind == "share":
-        what = f"the share at {(e.value + float(arg) / 100) * 100:.1f}%"
+        what = f"puts the share at {(e.value + float(arg) / 100) * 100:.1f}%, {margin}"
+    elif size == "0.0":
+        what = f"finds no gap, {margin} points"
     else:
-        what = f"the gap at {abs(e.value) * 100:.1f} points{'' if e.value * r['d'].value >= 0 else ' the other way'}"
+        what = f"puts the gap at {size} points{'' if e.value * r['d'].value >= 0 else ' the other way'}, {margin}"
     end = "we call it a lean" if shown(r).startswith("leans") else "it's too close to call"
-    return f"A second AI reader puts {what}, give or take {e.margin() * 100:.1f}, so {end}."
+    return f"A second AI reader {what}, so {end}."
 
 
 def standing(tab: dict) -> list[dict]:

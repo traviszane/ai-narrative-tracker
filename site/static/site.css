@@ -245,5 +245,5 @@ section.block{scroll-margin-top:var(--space-4)}
 .figure-title{font-size:var(--size-sm);font-weight:600;margin:var(--space-5) 0 var(--space-3);max-width:var(--layout-text-width)}
 table.plain{max-width:46rem}
 table.plain th[scope=row]{font-weight:400;white-space:normal}
-@media (max-width:560px){table.plain th,table.plain td{white-space:normal}}
+@media (max-width:560px){table.plain th,table.plain td,.result th,.result td:not(:last-child){white-space:normal}}
 .whisker.c-grey{stroke:var(--chart-grey)}

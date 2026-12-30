@@ -7,7 +7,8 @@ out that second part with its own error, so a claim such as "most posts are nega
 both chance and the choice of labeler (claims.py). The idea is prediction-powered inference
 (Angelopoulos et al., 2023): many machine labels, a few careful ones, and an error for the gap.
 
-A post drawn while a new prompt was being written carries that prompt's label as `next`. It replaces
+A post shown to the second reader a second time carries those labels as `again`: two readers can't agree
+more often than their own steadiness allows. A post drawn while a new prompt was being written carries that prompt's label as `next`. It replaces
 `first` once the prompt is in use (relabel.py). Posts the new wording was written on are marked `tuned`
 with the labels it was written for: they count for the lean, but not for how well the readers agree.
 """
@@ -21,8 +22,8 @@ from pathlib import Path
 
 
 def summary(data: Path) -> dict:
-    """{"rater", "labeled_on", "posts", "modules": {module: {field: {n, agree, kappa, first, second, table}}},
-    "topics": {topic: {field: table}}}
+    """{"rater", "labeled_on", "posts", "modules": {module: {field: {n, agree, kappa, first, second, table, again}}},
+    "topics": {topic: {field: table}}}. again: {"n", "agree"} for the posts the second reader read twice.
     `n`, `agree` and `kappa` leave out posts the prompt was tuned on; the rest is over all posts."""
     path = data / "audit" / "second-rater.json"
     if not path.is_file():
@@ -34,6 +35,8 @@ def summary(data: Path) -> dict:
         every, fresh = compare(rows), compare(rows, tuned=False)
         modules[module] = {fld: {**v, **{k: (fresh.get(fld) or v)[k] for k in ("n", "agree", "kappa")}, "all": v["n"]}
                            for fld, v in every.items()}
+        for fld, v in compare([{"first": p["second"], "second": p["again"]} for p in rows if p.get("again")]).items():
+            modules[module][fld]["again"] = {"n": v["n"], "agree": v["agree"]}
     topics = {t: {fld: v["table"] for fld, v in compare([p for p in raw["posts"] if t in p.get("topics", [])]).items()}
               for t in sorted({t for p in raw["posts"] for t in p.get("topics", [])})}
     return {"rater": raw["rater"], "labeled_on": raw["labeled_on"], "posts": len(raw["posts"]), "modules": modules, "topics": topics}
@@ -119,7 +122,7 @@ def reread(sides: list[tuple[int, dict[str, float], dict, dict | None]], label: 
     The second reader keeps some of our labels more often than others, so each label counts for the share
     of such posts it would call `label`. Then comes what is left over in the posts on the topic itself,
     which catches a topic the two read differently from the rest. The value is right on average whatever
-    the pattern, and the variance says how few posts it rests on (about forty for a topic)."""
+    the pattern, and the variance says how few posts it rests on (about a hundred for a topic)."""
     w = lambda x: (x == label) - (x == minus)
     value = variance = 0.0
     parts: dict[int, tuple[dict, Counter]] = {}      # by table, since two topics of one module share their rates

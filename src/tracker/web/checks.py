@@ -7,6 +7,7 @@ out differently says so without anyone editing the page.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 
 from .. import agreement
@@ -29,7 +30,8 @@ class Check:
     ran_on: str | None = None
 
 
-def _list(names: list[str]) -> str:
+def listed(names: list[str]) -> str:
+    """"A", "A and B", "A, B and C"."""
     return names[0] if len(names) == 1 else f"{', '.join(names[:-1])} and {names[-1]}"
 
 
@@ -53,7 +55,7 @@ def ratings(r: dict) -> Check:
         f"{'Nearly always, on app reviews' if wrong < 0.05 * n else 'Not always'}. It called {right(r['all'])[0]} of the unhappy ones negative and {right(r['all'])[1]} of the "
         f"happy ones positive. {wrong} of {n} came out backwards.",
         [{"text": f"A review comes with an answer key, because its writer also picks a star rating. We took {n} recent App Store reviews of "
-                  f"{_list([a['name'] for a in r['apps'].values()])}, hid the stars, and had them labeled exactly like posts."},
+                  f"{listed([a['name'] for a in r['apps'].values()])}, hid the stars, and had them labeled exactly like posts."},
          {"chart": charts.stacked([(name, {k: c[k] for k in ("positive", "neutral", "negative")}) for name, c in rows],
                                   ["positive", "neutral", "negative"], accent="positive", strong="negative",
                                   ends=[pct(bad["negative"] / bad["n"]), pct(good["positive"] / good["n"])],
@@ -89,7 +91,7 @@ def names(r: dict) -> Check:
         "names", "Does a Google model go easy on Google?", head, answer,
         [{"text": f"Gemini labels the posts, and Google, which makes Gemini, is one of the companies people post about. So we took "
                   f"{r['posts']} posts that name one AI company and wrote each one out for "
-                  f"{_list([v['company'] for v in r['names'].values()])}. Every other word stayed the same, so a difference can only come "
+                  f"{listed([v['company'] for v in r['names'].values()])}. Every other word stayed the same, so a difference can only come "
                   "from the name."},
          {"chart": charts.intervals([(v["company"], v["lean"], v["margin"], False) for v in r["names"].values()], ref=0, fmt=points,
                                     value_name="Points from average",
@@ -112,27 +114,46 @@ REWORDED = {("bubble", "stance"): "What makes a post skeptical", ("bubble", "sub
 
 
 def _uneven(audit: dict) -> str:
-    """The topic where the readers differ most from their usual difference, and what follows for comparing topics."""
+    """The topic where the readers are furthest from their usual difference, and what follows for comparing topics."""
+    apart = lambda v: "the same as" if abs(v) < 0.005 else f"{abs(v) * 100:.0f} points {'above' if v > 0 else 'below'}"
     found = []
     for t, tables in (audit.get("topics") or {}).items():
         for fld, lab, what in (("sentiment", "positive", "positive"), ("sentiment", "negative", "negative"), ("framing", "doom", "doom")):
             if fld in tables and fld in audit["modules"]["mood"]:
                 here, se = agreement.lean(tables[fld], lab)
                 usual, _ = agreement.lean(audit["modules"]["mood"][fld]["table"], lab)
-                found.append((abs(here - usual) / se, SUBJECTS[t][0], what, here, usual))
+                found.append((abs(here - usual), abs(here - usual) > 3 * se, SUBJECTS[t][0], what, here, usual))     # 3: thirty looks for one
     if not found:
         return ""
-    size, topic, what, here, usual = max(found)
-    first = (f" The two readers differ more on some topics than on others. On posts about {topic}, our share of {what} ones is {here * 100:.0f} points "
-             f"{'above' if here > 0 else 'below'} the second reader's, against {usual * 100:.0f} over all posts.") if size > 2 else ""
+    first = ""
+    if real := [f for f in found if f[1]]:
+        _, _, topic, what, here, usual = max(real)
+        first = (f" The two readers differ more on some topics than on others. On posts about {topic}, our share of {what} ones is {apart(here)} "
+                 f"the second reader's; over all posts {'the two are level' if abs(usual) < 0.005 else f'it is {apart(usual)}'}.")
     posts = [sum(sum(row.values()) for row in t["sentiment"].values()) for t in audit["topics"].values() if "sentiment" in t]
-    return (f"{first} {'So a' if first else 'A'} claim that compares two topics uses the posts read twice on each of them. That is only about "
-            f"{sum(posts) / len(posts):.0f} posts a topic, which is why those claims need a wide gap to get a plain answer.")
+    return (f"{first} {'So a' if first else 'A'} claim that compares two topics uses the posts read twice on each of them, about "
+            f"{sum(posts) / len(posts):.0f} a topic.")
 
 
-def second_reader(audit: dict, reworded: dict, relabeling: dict, records: dict, repo_url: str) -> Check | None:
+def _ceiling(mood: dict, ours: dict) -> str:
+    """How often two readers can agree at most when neither always repeats itself. For each post a reader has some chance
+    of giving each label, so by Cauchy-Schwarz the two can't agree more often than the root of the product of how
+    often each agrees with itself."""
+    own = {f: mood.get(f, {}).get("again") for f in ("sentiment", "framing")}
+    if not all(own.values()) or not all(f in ours for f in own):
+        return ""
+    same = {f: round(v["n"] * v["agree"]) for f, v in own.items()}
+    best = {f: math.sqrt(own[f]["agree"] * ours[f]["agree"]) for f in own}
+    got = [pct(mood[f]["agree"]) for f in own]
+    return (f"Neither reader gives a post the same label every time. Shown {own['sentiment']['n']} posts again, the second one gave the same mood to "
+            f"{same['sentiment']} and the same framing to {same['framing']}. Ours does so {pct(ours['sentiment']['agree'])} and "
+            f"{pct(ours['framing']['agree'])} of the time (the next test). Two readers like these can agree on about {pct(best['sentiment'])} of moods "
+            f"and {pct(best['framing'])} of framings at best. They agree on {got[0] + ' of both' if got[0] == got[1] else ' and '.join(got)}.")
+
+
+def second_reader(audit: dict, reworded: dict, relabeling: dict, records: dict, repo_url: str, repeated: dict | None = None) -> Check | None:
     """audit: agreement.summary(). reworded: agreement.rewordings(). relabeling: progress by module still
-    to switch. records: relabel records of the modules that did."""
+    to switch. records: relabel records of the modules that did. repeated: the repeat check's result."""
     got = audit.get("modules") or {}
     if "sentiment" not in got.get("mood", {}):
         return None
@@ -146,11 +167,12 @@ def second_reader(audit: dict, reworded: dict, relabeling: dict, records: dict, 
             leans.append([name, pct(v["first"].get(lab, 0)), pct(v["second"].get(lab, 0)),
                           "Yes" if abs(shift) > 1.96 * se else "No"])
     blocks = [
-        {"text": f"Another AI model, {audit['rater']}, read {audit['posts']:,} random posts blind: it saw the text and the definitions, never our "
+        {"text": f"Another AI model, {audit['rater']}, read {audit['posts']:,} random posts blind: it saw what our labeler sees, never our "
                  "labels. It is made by Anthropic, one of the companies we track. Two readers can show where labels are shaky. They can't "
                  "show who is right, and no person has labeled the posts."},
         {"head": ["Question", "Posts", "Same label", "Kappa"], "rows": agree,
          "caption": "How often the two agree. Kappa takes out luck: 0 is luck, 1 is perfect."},
+        *([{"text": best}] if (best := _ceiling(got["mood"], ((repeated or {}).get("modules") or {}).get("mood", {}).get("fields", {}))) else []),
         {"head": ["Share", "Our labels", "Second reader", "More than chance?"], "rows": leans,
          "caption": "What the difference does to the numbers"},
         {"text": "The claim tester uses this. A plain yes or no has to hold by the second reader's labels too. When only ours are clear, the "
@@ -267,7 +289,7 @@ def build(results: dict, audit: dict, reworded: dict, relabeling: dict, records:
     out = {k: make(results[k]) for k, make in made.items() if results.get(k)}
     for k, c in out.items():
         c.links = [("Results (JSON)", f"{repo_url}/blob/main/data/checks/{k}.json"), ("Code", f"{repo_url}/blob/main/src/tracker/checks/{k}.py")]
-    second = second_reader(audit, reworded, relabeling, records, repo_url)
+    second = second_reader(audit, reworded, relabeling, records, repo_url, results.get("repeat"))
     if second:
         out[second.id] = second
     return [out[k] for k in ("ratings", "names", "second-reader", "repeat", "tricks", "alarms") if k in out]

@@ -130,6 +130,16 @@ def echo_provider(monkeypatch):
     return state
 
 
+def echo_provider_prompt(monkeypatch, sent: list):
+    """Like echo_provider, and every post it is sent lands in `sent` as the labeler reads it."""
+    echo = PROVIDERS["echo"]
+
+    def complete(prompt, **kw):
+        sent.extend(json.loads(re.search(r"<posts>\n(.*)\n</posts>", prompt, re.S).group(1)))
+        return echo(prompt, **kw)
+    monkeypatch.setitem(PROVIDERS, "echo", complete)
+
+
 @pytest.fixture(autouse=True)
 def _fresh_request_counter():
     """Each test starts with a clean request count and no run limit."""

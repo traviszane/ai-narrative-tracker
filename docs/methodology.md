@@ -89,8 +89,15 @@ would give the same one, or another. Applying those rates to all our labels give
 have found, and the margin grows by how well the rates are known. This is the idea behind
 [prediction-powered inference](https://arxiv.org/abs/2301.09633). The two readers don't differ evenly
 across topics, so a claim about a topic also uses what is left over in the posts read twice on that
-topic, about 40 each. We simulated this with one topic that stands out, and the 95% margins held 96%
-of the time. A claim that compares two periods skips this step, because the same model read both.
+topic, about 100 each. In simulations with topics that stand out, the 95% margins held at least 96% of
+the time. A claim that compares two periods skips this step, because the same model read both.
+
+It read about 40 posts per topic at first, and about 100 since December 30, 2026. We picked that number
+before reading, from a list of 250 claims: one topic against another, against all ten or against half, or
+its positive posts against its negative ones. Our labels alone answer 187 of them clearly. With 40 posts
+per topic, 86 of those held by the second reader's labels too. With 100, 104 do. Reading ten times as many
+would add only about 20. Most of the rest are about praise and doom, two labels it gives less often than
+ours does.
 
 Then the same test runs again on Bluesky alone, on Hacker News alone, on one post per Bluesky
 account per day, and without the single day that matters most
@@ -117,8 +124,8 @@ No person has checked them. We test the labeler in other ways, and the
   labeler read the mood the writer meant?
 - **Names swapped.** The same posts, rewritten to be about OpenAI, Anthropic, Google, Meta and xAI
   in turn. Does a Google model go easy on Google?
-- **A second reader.** Claude Opus 5.6 labeled about a thousand random posts from the same
-  definitions, without seeing our labels. Where would its answers change ours?
+- **A second reader.** Claude Opus 5.6 labeled about 1,500 random posts from the same definitions. It
+  was shown what our labeler is shown, and never our labels. Where would its answers change ours?
 - **The same question twice.** Random posts labeled again, in a new order.
 - **Planted orders.** Posts that tell the labeler what to answer.
 - **False alarms.** Comparisons where the right answer is "no difference".

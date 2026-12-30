@@ -344,6 +344,8 @@ def test_topic_title_names_topics_and_only_counts_companies():
     row = lambda name, v, clear=True: (name, v, 0.05, clear)
     assert _topics_title([row("Data centers", 0.6), row("AI and jobs", 0.55), row("AI startups", 0.2), row("OpenAI", 0.7)], overall, "this week") == \
         "Data centers and “AI and jobs” drew more negative talk than AI overall this week, and AI startups less"
+    assert _topics_title([row("AGI", 0.6), row("Data centers", 0.6), row("AI and jobs", 0.55)], overall, "this week") == \
+        "AGI, data centers and “AI and jobs” drew more negative talk than AI overall this week"
     assert _topics_title([row("OpenAI", 0.7), row("AGI", 0.4, False)], overall, "this week").startswith("1 of 2 topics differ")
     assert _topics_title([row("AGI", 0.4, False)], overall, "this week").startswith("No topic differs")
 
@@ -393,6 +395,16 @@ def test_older_briefings_say_when_their_posts_were_labeled_again(project, repo, 
     note = "every post behind the Bubble Meter has been labeled again"
     assert [note in page(f"2026-12-0{d}") for d in (2, 3, 4, 7)] == [True, True, False, False]
     assert "<svg" not in page("2026-12-03") and "<svg" in page("2026-12-07")          # no chart of new labels under old numbers
+
+
+def test_the_dashed_line_never_runs_through_a_number():
+    line = lambda svg: float(re.search(r'x1="([\d.]+)" x2="\1" y1="4" y2="\d+" class="ref"', svg).group(1))
+    for share in (0.02, 0.2, 0.3, 0.32, 0.34, 0.36, 0.4, 0.5):
+        whole = charts.intervals([("A", share, 0.045, False), ("B", 0.6, 0.03, True)], label="x", ref=0.4)
+        for svg in re.findall(r"<svg.*?</svg>", whole, re.S):
+            at, anchor = re.search(rf'<text x="([\d.]+)"( text-anchor="end")? y="[\d.]+" class="lab">{charts.pct(share)}</text>', svg).groups()
+            left = float(at) - 34 if anchor else float(at)
+            assert left >= 0 and not left <= line(svg) <= left + 34, (share, svg[:40])
 
 
 def test_charts_of_differences_and_of_before_and_after():

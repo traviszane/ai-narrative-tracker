@@ -39,7 +39,7 @@ We publish counts and links, never quotes from posts. See the
 | `data/series/mood.json` | Mood Index per topic, plus daily doom share, utopia share and balance |
 | `briefings/YYYY-MM-DD.md` | Briefings: automatic ones (weeks when something moved), spike notes (`-spike.md`) and your own |
 | `data/checks/<name>.json` | Results of the tests on the [checks page](https://eyesonai.traviszane.com/checks/) (counts only) |
-| `data/audit/second-rater.json` | 966 random posts labeled again, blind, by a second model (labels only) |
+| `data/audit/second-rater.json` | 1,540 random posts labeled again, blind, by a second model (labels only) |
 | `data/relabel/` | Past days labeled again under a clearer definition, until all of them are done; then a record of the switch |
 | `data/briefings/log.json` | Every weekly check (published, quiet, yours, taken down) and spike note |
 | `data/launches/launches.json` | Launches: announcements, summaries, reaction counts and conversation links (no post text) |

@@ -61,9 +61,9 @@ TRACKER_PROVIDER=gemini make eval
 | `src/tracker/stats.py` | Margins of error clustered by day and by account, differences, paired differences, Benjamini-Hochberg, Wilson |
 | `src/tracker/claims.py` | "Test a claim": the counts table (`/data/claims.json`), the test, its robustness checks, the standing claims |
 | `src/tracker/agreement.py` | The second reader (`data/audit/second-rater.json`): agreement, how far its labels would move a share (`lean`), and what a share or gap would be by its labels (`reread`) |
+| `src/tracker/second_reader.py` | Draws posts for the second reader exactly as the labeler sees them, and files its answers |
 | `src/tracker/checks/` | Tests that try to break our own numbers: `ratings`, `names`, `repeat`, `tricks`, `alarms`. Results in `data/checks/`, shown on `/checks/` |
 | `src/tracker/relabel.py` | Labels a module's whole history again when its definition changes, then switches (see "Change a definition") |
-| `src/tracker/human_check.py`, `labeling/` | Private page (127.0.0.1 only) where the owner labels 100 random posts blind. Text and progress stay in `data/raw/human-check/`; `--publish` writes `data/audit/human.json` and the marked block in `docs/methodology.md`, only when the owner asks |
 | `src/tracker/aggregate.py` | Public item records (no text), daily totals, series |
 | `src/tracker/spikes.py` | Spike rule and top links |
 | `src/tracker/feeds.py` | Official company feeds (RSS/Atom, news pages) |
@@ -214,8 +214,10 @@ people said.
 
 `python -m tracker.checks <name> ...` runs one now; `--due` runs those older than 28 days (`upkeep.yml`
 does this nightly; nothing runs while posts are being relabeled). `web/checks.py` writes the /checks/ page from the results, with
-wording for good and bad outcomes, so never hand-edit its numbers. The second reading doesn't repeat by itself:
-it needs another model to label a new random sample without seeing ours. When a check fails, fix the cause if you can, and add
+wording for good and bad outcomes, so never hand-edit its numbers. The second reading doesn't repeat by itself.
+`python -m tracker.second_reader draw` writes a list of posts as the labeler sees them, without our labels. Another
+model labels them by the prompts named in the list, and `add` files its answers. Never show it posts cut or
+prepared any other way: a first reading did, and long posts lost their point. When a check fails, fix the cause if you can, and add
 a line to `site/content/corrections.md` if something published was wrong.
 
 ## How `ask()` works

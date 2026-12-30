@@ -135,10 +135,13 @@ def intervals(items: list[tuple[str, float, float, bool]], *, label: str, ref: f
         for i, (name, v, m, hot) in enumerate(items):
             y = i * row + (row * 0.5 if left else row * 0.68) + 4
             cls, on = ("c-accent", " hot") if hot else ("c-grey-strong", "")
+            start, end = x(v - m) - 8, x(v + m) + 8
+            crossed = ref is not None and end - 5 < x(ref) < end + 40 and start - 40 > left      # the dashed line would run through the number
+            place = f'x="{start:.1f}" text-anchor="end"' if crossed else f'x="{end:.1f}"'
             out.append(f'<text x="0" y="{y + 5 if left else y - 11:.1f}" class="lab{on}">{escape(name)}</text>'
                        f'<line x1="{x(v - m):.1f}" x2="{x(v + m):.1f}" y1="{y:.1f}" y2="{y:.1f}" class="whisker {cls}"/>'
                        f'<circle cx="{x(v):.1f}" cy="{y:.1f}" r="5" class="dot {cls}"/>'
-                       f'<text x="{x(v + m) + 8:.1f}" y="{y + 5:.1f}" class="lab{on}">{fmt(v)}</text>')
+                       f'<text {place} y="{y + 5:.1f}" class="lab{on}">{fmt(v)}</text>')
         out.append("</svg>")
         return "".join(out)
     exact = (lambda v: pct(v, 1)) if fmt is pct else fmt

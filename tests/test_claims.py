@@ -158,6 +158,8 @@ def test_when_a_yes_becomes_a_lean(ours, theirs, margin, want):
     assert C.shown({**r, "labels_matter": False}) == "yes"
     says = C.aside(C.Claim("", "doom", "all", True, "measure:utopia"), r)
     assert ("the other way" in says) == (theirs < 0) and ("we call it a lean" in says) == (want == "leans-yes")
+    level = {**r, "reread": e(-0.0002, 0.06)}
+    assert C.aside(C.Claim("", "doom", "all", True, "measure:utopia"), level) == "A second AI reader finds no gap, give or take 6.0 points, so we call it a lean."
 
 
 def test_home_claims_are_the_ones_with_a_clear_answer(tab, monkeypatch):
@@ -239,6 +241,16 @@ def node(script: str, payload) -> object:
                          input=json.dumps(payload), capture_output=True, text=True, timeout=60)
     assert run.returncode == 0, run.stderr
     return json.loads(run.stdout)
+
+
+@pytest.mark.skipif(not NODE, reason="node is not installed")
+@pytest.mark.parametrize("theirs", [0.04, -0.04, 0.0002, -0.0002])
+def test_browser_and_python_word_the_second_reader_the_same(theirs):
+    r = {"verdict": "yes", "labels_matter": True, "d": C.stats.Estimate(0.08, 0.01, 29), "reread": C.stats.Estimate(theirs, 0.03, 29)}
+    js = {**r, **{k: {"value": r[k].value, "margin": r[k].margin()} for k in ("d", "reread")}}
+    for against in ("topic:openai", "share:50"):
+        c = C.Claim("", "positive", "agi", True, against)
+        assert node("C.aside(I.c,I.r)", {"c": {"against": against}, "r": js}) == C.aside(c, r)
 
 
 @pytest.mark.skipif(not NODE, reason="node is not installed")

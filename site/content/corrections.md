@@ -1,5 +1,9 @@
 Newest first. A briefing with a mistake stays up, with a correction on it.
 
+**December 30, 2026**
+
+- **The second reader saw only part of some long posts.** Our labeler reads up to 600 characters around the keyword. [The second reader](#second-reader) was shown the first 280 to 420, which cut 133 of its 966 posts short. It has now read those as our labeler does. None of the 16 claims we repeat every night changed because of it.
+
 **December 29, 2026**
 
 - **Claims that compare two topics sounded too sure.** We assumed our labels and the second reader's differ by the same amount on every topic. They don't: on AI startups we find far more praise than it does. These claims now use the posts both have read on the topics compared. “Data centers draw more negativity than AI in general” went from yes to a lean. The home page now compares data centers with all ten topics, where it is a yes by both.

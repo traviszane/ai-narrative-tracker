@@ -7,17 +7,18 @@ from datetime import date, timedelta
 
 import pytest
 
-from tracker import agreement, claims, relabel, usage
+from tracker import agreement, claims, relabel, second_reader, usage
 from tracker.aggregate import write_json
 from tracker.checks import TooFew, alarms, label, need, names, ratings, repeat, results, save, samples, tricks
 from tracker.checks import __main__ as cli
+from tracker.classify import classify_batch
 from tracker.config import load_config
 from tracker.http import SourceError
 from tracker.modules import load_modules
 from tracker.sources.lookup import fetch_texts
 from tracker.web import checks as page
 
-from conftest import REPO, RecordedClient
+from conftest import REPO, RecordedClient, echo_provider_prompt
 
 LIVE = {p.stem: json.loads(p.read_text()) for p in (REPO / "data" / "checks").glob("*.json")}
 
@@ -348,6 +349,57 @@ def test_agreement_follows_the_labels_in_use(project):
     assert agreement.summary(project / "nowhere") == {}
 
 
+# ---------------------------------------------------------------- the second reader's reading list and answers
+def test_the_second_reader_sees_exactly_what_the_labeler_sees(project, echo_provider, monkeypatch):
+    """Our first readings showed it the start of a long post only, so it missed what the post was about."""
+    history(project, days=3)
+    audited(project, [{"module": "mood", "id": "hn:m0x0", "topics": ["openai"], "first": {}, "second": {}}])
+    text = lambda r: f"{'Before. ' * 200}Then OpenAI <b>did it</b> in {r['id']}. {'After. ' * 200}"
+    monkeypatch.setattr(second_reader, "with_text", lambda rows, config, client: [{**r, "text": text(r)} for r in rows if r["id"] != "hn:m1x1"])
+    config = load_config()
+    rows = second_reader.to_read(config, None, per_topic=12)
+    assert len({r["id"] for r in rows}) == len(rows) == 11 and "hn:m0x0" not in {r["id"] for r in rows}       # one of the twelve was read before
+    assert {r["module"] for r in rows} == {"mood"}                          # Bubble and Slop wait for their new labels
+    assert all(set(r) == {"module", "prompt", "id", "topics", "text"} for r in rows)                          # never our label
+    sent = []
+    echo_provider_prompt(monkeypatch, sent)
+    mood = load_modules(config)["mood"]
+    topic = next(t for t in second_reader.load_topics(mood) if t.id == "openai")
+    for r in rows:
+        full = text(r)
+        classify_batch(mood, [{"text": full, "focus": topic.first_match(" ".join(full.split())), "topic_names": [topic.name]}], config, {})
+    assert [(p["topics"], p["text"]) for p in sent] == [(r["topics"], r["text"]) for r in rows]
+    assert all("Then OpenAI <b>did it</b>" in r["text"] and len(r["text"]) <= config.max_chars for r in rows)
+
+
+def test_answers_are_filed_beside_our_labels(project):
+    history(project, modules=("mood",), days=1)
+    data = audited(project, [{"module": "mood", "id": "hn:m0x0", "topics": ["openai"], "first": {"sentiment": "negative"}, "second": {"sentiment": "neutral"}}])
+    path, config = data / "audit" / "second-rater.json", load_config()
+    before = path.read_text()
+    good = {"sentiment": "negative", "framing": "economic"}
+    answer = lambda k, labels: {"module": "mood", "id": f"hn:m0x{k}", "labels": labels}
+    for bad, why in ((answer(0, good), "read already"), (answer(99, good), "no post of ours"), (answer(1, {"sentiment": "negative"}), "doesn't fit"),
+                     (answer(1, {**good, "sentiment": "angry"}), "doesn't fit"), (answer(2, good), "read already")):
+        with pytest.raises(ValueError, match=why):
+            second_reader.add(config, [answer(2, good), bad], "Second")
+    with pytest.raises(ValueError, match="can't share"):
+        second_reader.add(config, [answer(2, good)], "Another")
+    assert path.read_text() == before                                       # one bad answer and nothing is filed
+    assert second_reader.add(config, [answer(1, good), answer(2, None)], "Second") == {"mood": 1, "off topic": 1}
+    kept, new = json.loads(path.read_text())["posts"]
+    assert kept["id"] == "hn:m0x0" and new["second"] == good and new["first"]["framing"] == "doom" and new["topics"] == ["openai"]
+    assert agreement.summary(data)["topics"]["openai"]["framing"] == {"doom": {"economic": 1}}
+
+
+def test_the_published_reading_is_one_post_per_line(tmp_path):
+    live = REPO / "data" / "audit" / "second-rater.json"
+    second_reader.write(tmp_path / "copy.json", json.loads(live.read_text()))
+    assert (tmp_path / "copy.json").read_bytes() == live.read_bytes()
+    keys = [(p["module"], p["id"]) for p in json.loads(live.read_text())["posts"]]
+    assert len(keys) == len(set(keys)) and "text" not in json.loads(live.read_text())["posts"][0]
+
+
 # ---------------------------------------------------------------- the page
 def built(**change):
     data = REPO / "data"
@@ -386,6 +438,23 @@ def with_names(lean, p):
 ])
 def test_the_names_section_says_what_was_found(lean, p, says):
     assert says in built(names=with_names(lean, p))["names"].short
+
+
+def test_two_readers_can_only_agree_as_often_as_each_repeats_itself():
+    mood = {"sentiment": {"agree": 0.76, "again": {"n": 50, "agree": 0.82}}, "framing": {"agree": 0.76, "again": {"n": 50, "agree": 0.96}}}
+    says = page._ceiling(mood, {"sentiment": {"agree": 0.86}, "framing": {"agree": 0.83}})
+    assert "the same mood to 41 and the same framing to 48" in says and "about 84% of moods and 89% of framings at best. They agree on 76% of both." in says
+    assert "76% and 70%." in page._ceiling({**mood, "framing": {**mood["framing"], "agree": 0.7}}, {"sentiment": {"agree": 0.86}, "framing": {"agree": 0.83}})
+    assert page._ceiling({"sentiment": {"agree": 0.76}}, {}) == page._ceiling(mood, {}) == ""
+    assert "at best" in words(built()["second-reader"]) and "at best" not in words(built(repeat=None)["second-reader"])
+
+
+def test_a_topic_the_readers_see_differently_is_named():
+    same, praise = {"negative": {"negative": 60}, "positive": {"positive": 40}}, {"negative": {"negative": 60}, "positive": {"positive": 10, "neutral": 30}}
+    audit = lambda one, usual: {"modules": {"mood": {"sentiment": {"table": usual}}}, "topics": {"ai_startups": {"sentiment": one}, "agi": {"sentiment": usual}}}
+    assert "about AI startups, our share of positive ones is 30 points above the second reader's; over all posts the two are level." in page._uneven(audit(praise, same))
+    assert "about AI startups, our share of positive ones is the same as the second reader's; over all posts it is 30 points above." in page._uneven(audit(same, praise))
+    assert page._uneven(audit(same, same)).strip().startswith("A claim that compares two topics uses the posts read twice on each of them, about 100 a topic.")
 
 
 def test_bad_results_are_called_bad():

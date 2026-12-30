@@ -822,11 +822,12 @@ def _topics_title(spread: list[tuple[str, float, float, bool]], overall: stats.E
     if not out:
         return "No topic differs from AI talk overall by more than its margin of error"
     names = [v[0] for k, v in claims.SUBJECTS.items() if k not in COMPANIES]
-    more, less = ([f"“{x[0]}”" if " and " in x[0] else x[0] for x in out if x[0] in names and (x[1] > overall.value) == up] for up in (True, False))
-    both = [f"{' and '.join(who)} drew {word} negative talk than AI overall" for who, word in ((more, "more"), (less, "less")) if who]
+    inside = lambda name: f"“{name}”" if " and " in name else name[0].lower() + name[1:] if name[1].islower() else name
+    more, less = ([inside(x[0]) for x in out if x[0] in names and (x[1] > overall.value) == up] for up in (True, False))
+    both = [f"{checks.listed(who)} drew {word} negative talk than AI overall" for who, word in ((more, "more"), (less, "less")) if who]
     if not both:
         return f"{len(out)} of {len(spread)} topics differ from AI talk overall by more than the margin of error"
-    return f"{both[0]} {phrase}" + (f", and {' and '.join(less)} less" if len(both) == 2 else "")
+    return f"{both[0][0].upper()}{both[0][1:]} {phrase}" + (f", and {checks.listed(less)} less" if len(both) == 2 else "")
 
 
 def with_margin(e: stats.Estimate | None, value: float | None = None) -> str:
