@@ -8,6 +8,9 @@ id = "mood"
 name = "AI Mood Index"
 kind = "mood"
 prompt = "classify_mood"
+# Good news is no longer "positive" by itself, and a mention of superintelligence no longer "doom". Takes over once
+# every past day has been labeled again (tracker/relabel.py). data/audit/second-rater.json has the test.
+next_prompt = "classify_mood_v2"
 schema = "classify_mood"
 sources = ["hn", "bluesky", "gdelt"]
 

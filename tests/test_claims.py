@@ -254,6 +254,12 @@ def test_browser_and_python_word_the_second_reader_the_same(theirs):
 
 
 @pytest.mark.skipif(not NODE, reason="node is not installed")
+def test_browser_and_python_round_the_same():
+    shares = [a / b for b in (40, 80, 400, 800, 97) for a in range(b + 1)]        # 1 in 80 is exactly 1.25%
+    assert node("I.map(C.one)", shares) == [f"{v * 100:.1f}" for v in shares]
+
+
+@pytest.mark.skipif(not NODE, reason="node is not installed")
 def test_browser_and_python_agree(tab):
     cases = [C.Claim("", m, s, more, against, days)
              for s, m, against in [("agi", "negative", "topic:openai"), ("agi", "negative", "topic:ai_jobs"), ("ai_jobs", "negative", "topic:all"),

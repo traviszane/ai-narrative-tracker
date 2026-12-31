@@ -77,7 +77,7 @@ class Site:
         self.claims, self.claim_posts = claims.table(data, by_subject)
         self.standing = claims.standing(self.claims) if self.claims["days"] else []
         self.audit = agreement.summary(data)
-        self.relabeled = {m: r for m in ("bubble", "slop") if (r := relabel.record(data, m))}
+        self.relabeled = {m: r for m in MODULE_NAMES if (r := relabel.record(data, m))}
         self.checks = checks.build(check_results(data), self.audit, agreement.rewordings(data), self.relabeling, self.relabeled,
                                    {k: v[0] for k, v in claims.SUBJECTS.items()}, REPO_URL)
         self.today = datetime.now(timezone.utc).date()
@@ -134,7 +134,7 @@ class Site:
 
     def claims_page(self) -> None:
         self.write("/claims/", "claims.html", title="Test a claim about AI talk", standing=self.standing,
-                   examples=EXAMPLES, min_posts=claims.MIN_POSTS, audit=self.audit, scripts=["/assets/claims.js"],
+                   examples=EXAMPLES, min_posts=claims.MIN_POSTS, audit=self.audit, loose="mood" in self.relabeling, scripts=["/assets/claims.js"],
                    updated=short(self.claims["days"][-1]) if self.claims["days"] else None,
                    description="Say what you think about AI talk. Get an answer from labeled posts, with a margin of "
                                "error, checks that try to break it, and links to the posts.")

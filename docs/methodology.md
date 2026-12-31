@@ -135,9 +135,13 @@ change without notice. The code is in [`src/tracker/checks/`](../src/tracker/che
 in [`data/checks/`](../data/checks), and both readers' labels are in
 [`data/audit/second-rater.json`](../data/audit/second-rater.json).
 
-**New definitions.** The second reader showed that three definitions were too loose: what makes a
-bubble post skeptical, what it is about, and where slop shows up. We rewrote them on December 29,
-2026 (Bubble Meter: [before](../prompts/classify_bubble.md) and
+**New definitions.** The second reader showed that some definitions were too loose. We rewrote what
+makes a bubble post skeptical, what it is about, and where slop shows up on December 29, 2026, and
+what makes a post positive or doom on December 31. Good news about a company no longer counts as
+positive unless the author adds an opinion, and "superintelligence" alone no longer counts as doom.
+On 469 posts we hadn't looked at while writing, agreement with the second reader rose from 77% to
+83% on mood and from 75% to 83% on framing (Mood Index: [before](../prompts/classify_mood.md) and
+[after](../prompts/classify_mood_v2.md); Bubble Meter: [before](../prompts/classify_bubble.md) and
 [after](../prompts/classify_bubble_v2.md); Slop Index: [before](../prompts/classify_slop.md) and
 [after](../prompts/classify_slop_v2.md)). Old and new labels can't share a chart, so every past post
 is labeled again first, a few days a night, and a page switches over when all of its days are done.

@@ -5,8 +5,8 @@ look like a change in what people said. So `next_prompt` in modules/<id>.toml na
 this step, run after the nightly job, labels every past day again beside the old labels
 (data/relabel/<id>/<date>.json: ids and labels, no text), a few days a night with whatever is left of
 the request budget. When every day is done they are all swapped in at once, and from then on the nightly
-run uses the new prompt too (`modules.load_modules`). data/relabel/<id>.json keeps the record. With two
-modules waiting, the one whose labels a second reader disputes most goes first.
+run uses the new prompt too (`modules.load_modules`). data/relabel/<id>.json keeps the record. With several
+modules waiting, the one with the fewest posts left goes first, so each page switches as early as it can.
 
 Texts come from data/raw/ when they are still there, otherwise from the official APIs, so posts deleted
 since then drop out. So do news headlines, which can't be looked up.
@@ -22,10 +22,10 @@ import logging
 import math
 import shutil
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
-from . import agreement, ai, usage
+from . import ai, mood, usage
 from .aggregate import GOOD_ENOUGH, UNLABELED, build_series, day_totals, read_json, split_days, write_json
 from .classify import Group, classify_groups
 from .config import Config, load_config
@@ -56,9 +56,10 @@ def _done(staged: dict | None, rows: list[dict]) -> bool:
 def waiting(config: Config) -> list[tuple[Module, Module]]:
     """(module as it is, module with its new prompt) for every module not switched yet."""
     found = [(m, dataclasses.replace(m, prompt=m.settings["next_prompt"])) for m in load_modules(config).values()
-             if m.kind == "topic" and m.settings.get("next_prompt") not in (None, m.prompt)]
-    read = agreement.summary(config.path("data")).get("modules", {})
-    return sorted(found, key=lambda pair: read.get(pair[0].id, {}).get(next(iter(pair[0].labels)), {}).get("agree", 1.0))
+             if m.settings.get("next_prompt") not in (None, m.prompt)]
+    data = config.path("data")
+    left = {m.id: sum(len(read_json(data / "labels" / m.id / f"{day}.json", [])) for day in progress(data, m)["todo"]) for m, _ in found}
+    return sorted(found, key=lambda pair: left[pair[0].id])
 
 
 def progress(data: Path, module: Module) -> dict:
@@ -82,6 +83,26 @@ def texts(config: Config, module: Module, day: str, ids: list[str], client: Http
     return {i: saved[i] for i in ids if i in saved} | fetch_texts([i for i in ids if i not in saved], config, client)
 
 
+def _items(module: Module, rows: list[dict], got: dict[str, str]) -> list[dict]:
+    """The rows as the nightly run sends them: cut around the same keyword, and for mood with their topics."""
+    topics = {t.id: t for t in mood.load_topics(module)} if module.kind == "mood" else {}
+    out = []
+    for r in rows:
+        first = topics[r["topics"][0]].first_match if topics else module.first_match
+        out.append({"id": r["id"], "text": got[r["id"]], "focus": first(" ".join(got[r["id"]].split())),
+                    **({"topic_names": [topics[t].name for t in r["topics"]]} if topics else {})})
+    return out
+
+
+def _totals(config: Config, module: Module, rows: list[dict], old: dict) -> dict:
+    """The day's totals from its new labels. How much was collected, and from where, stays as it was."""
+    if module.kind != "mood":
+        return day_totals(module, rows, day=old["date"], sampled=len(rows), sources=old["sources"])
+    pools = {t: v.get("pool", 0) for t, v in old["topics"].items()}
+    return mood.day_totals(mood.load_topics(module), rows, pools, {}, day=date.fromisoformat(old["date"]),
+                           sample_size=old["sample_size"], sources=old["sources"], min_labeled=config.min_labeled)
+
+
 def label_day(config: Config, module: Module, day: str, client: HttpClient) -> dict:
     """Label one day with the new prompt and keep the result beside the old one."""
     data = config.path("data")
@@ -91,8 +112,7 @@ def label_day(config: Config, module: Module, day: str, client: HttpClient) -> d
     before = read_json(path) or {}
     tries = (before["tries"] if before.get("of") == of else 0) + 1
     got = texts(config, module, day, [r["id"] for r in rows], client)
-    items = [{"id": r["id"], "text": got[r["id"]], "focus": module.first_match(" ".join(got[r["id"]].split()))}
-             for r in rows if r["id"] in got]
+    items = _items(module, [r for r in rows if r["id"] in got], got)
     group = Group(module=module, key=f"relabel/{module.id}/{day}/{tries}", items=items)
     classify_groups([group], config)
     done = [i for i in items if i["off_topic"] is not None]
@@ -123,9 +143,9 @@ def swap(config: Config, modules: dict[str, Module], module: Module, new: Module
         posts, dropped = posts + len(kept), dropped + len(rows) - len(kept)
         old = read_json(data / "daily" / module.id / f"{day}.json")
         write_json(path, kept)
-        write_json(data / "daily" / module.id / f"{day}.json",
-                   day_totals(new, kept, day=day, sampled=len(kept), sources=old["sources"]))
-    series = build_series(data / "daily" / module.id, module.id)
+        write_json(data / "daily" / module.id / f"{day}.json", _totals(config, new, kept, old))
+    folder = data / "daily" / module.id
+    series = mood.build_series(folder, config.min_labeled) if module.kind == "mood" else build_series(folder, module.id)
     write_json(data / "series" / f"{module.id}.json", series)
     every = {m.id: read_json(data / "series" / f"{m.id}.json", {}) for m in modules.values() if m.kind == "topic"}
     rebuild_spikes(config, modules, every, data)
@@ -141,7 +161,7 @@ def _shares(data: Path, module_id: str) -> dict[str, dict[str, float]]:
     """Each label's share over all days that count."""
     totals: dict[str, Counter] = {}
     for d in (read_json(data / "series" / f"{module_id}.json", {}) or {}).get("days", []):
-        for fld, counts in (d.get("labels") or {}).items():
+        for fld, counts in (d.get("labels") or d.get("counts") or {}).items():
             totals.setdefault(fld, Counter()).update(counts)
     return {fld: {k: round(v / c.total(), 4) for k, v in c.items()} for fld, c in totals.items() if c.total()}
 

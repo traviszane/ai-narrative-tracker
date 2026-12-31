@@ -37,7 +37,8 @@ def summary(data: Path) -> dict:
                            for fld, v in every.items()}
         for fld, v in compare([{"first": p["second"], "second": p["again"]} for p in rows if p.get("again")]).items():
             modules[module][fld]["again"] = {"n": v["n"], "agree": v["agree"]}
-    topics = {t: {fld: v["table"] for fld, v in compare([p for p in raw["posts"] if t in p.get("topics", [])]).items()}
+    mood = in_use(data, "mood", [p for p in raw["posts"] if p["module"] == "mood"])
+    topics = {t: {fld: v["table"] for fld, v in compare([p for p in mood if t in p.get("topics", [])]).items()}
               for t in sorted({t for p in raw["posts"] for t in p.get("topics", [])})}
     return {"rater": raw["rater"], "labeled_on": raw["labeled_on"], "posts": len(raw["posts"]), "modules": modules, "topics": topics}
 

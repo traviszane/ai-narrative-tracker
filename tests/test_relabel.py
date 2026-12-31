@@ -2,16 +2,17 @@
 
 import json
 import re
+from datetime import date
 
 import pytest
 
-from tracker import daily, relabel, usage
+from tracker import daily, mood, relabel, usage
 from tracker.aggregate import build_series, day_totals, public_item, write_json
 from tracker.config import load_config
 from tracker.http import SourceError
 from tracker.modules import load_modules
 
-from conftest import REPO, write_config
+from conftest import REPO, echo_provider_prompt, write_config
 
 DAYS = ["2026-11-24", "2026-11-25", "2026-11-26"]
 OLD = {"bubble": {"stance": "booster", "subject": "jobs"}, "slop": {"where": "code"}}
@@ -138,13 +139,13 @@ def test_an_outage_is_not_read_as_deleted_posts(history):
     assert len(series(project)) == 3 and sum(d["classified"] for d in series(project)) == 12
 
 
-def test_the_worst_labels_go_first_and_broken_days_wait_for_the_nightly_run(history):
+def test_the_shortest_job_goes_first_and_broken_days_wait_for_the_nightly_run(history):
     project, *_ = history
     data = project / "data"
-    write_json(data / "audit" / "second-rater.json", {"rater": "B", "labeled_on": "2026-12-01", "posts": [
-        {"module": m, "first": {f: "x"}, "second": {f: s}} for m, f, s in
-        [("bubble", "stance", "x"), ("bubble", "stance", "y"), ("slop", "where", "y"), ("slop", "where", "y")]]})
-    assert [m.id for m, _ in relabel.waiting(load_config())] == ["slop", "bubble"]
+    config = load_config()
+    assert [m.id for m, _ in relabel.waiting(config)] == ["bubble", "slop"]
+    relabel.label_day(config, next(new for m, new in relabel.waiting(config) if m.id == "slop"), DAYS[0], None)
+    assert [m.id for m, _ in relabel.waiting(config)] == ["slop", "bubble"]              # one day less to do
     path = data / "daily" / "slop" / f"{DAYS[1]}.json"
     path.write_text(json.dumps({**json.loads(path.read_text()), "sources": {"hn": "ok", "bluesky": "down"}}))
     slop = load_modules(load_config())["slop"]
@@ -159,6 +160,37 @@ def test_the_nightly_run_uses_the_new_prompt_after_the_swap(history, monkeypatch
     from test_daily import StubSource, TODAY
     daily.run(TODAY, sources={"hn": StubSource("hn")}, find_launches=False)
     assert set(seen) == {"classify_bubble_v2", "classify_slop_v2"}
+
+
+def test_mood_posts_keep_their_topics_and_totals(history, monkeypatch):
+    """Mood posts are sent with their topics, like every night, and each topic's counts are rebuilt."""
+    project, state, _ = history
+    (project / "modules" / "mood.toml").write_text((REPO / "modules" / "mood.toml").read_text())
+    config, data = load_config(), project / "data"
+    module = load_modules(config)["mood"]
+    topics = mood.load_topics(module)
+    for day in DAYS:
+        rows = [{"id": f"hn:m{day[-2:]}{n}", "source": "hn", "url": f"https://m/{n}", "created": day, "score": n, "off_topic": False,
+                 "labels": {"sentiment": "negative", "framing": "doom"}, "topics": ["agi"] if n % 2 else ["openai", "agi"]} for n in range(30)]
+        write_json(data / "labels" / "mood" / f"{day}.json", [{**public_item(r), "topics": r["topics"]} for r in rows])
+        write_json(data / "daily" / "mood" / f"{day}.json", mood.day_totals(topics, rows, {"agi": 99}, {}, day=date.fromisoformat(day),
+                   sample_size=40, sources={"hn": "ok", "bluesky": "ok"}, min_labeled=config.min_labeled))
+        state["texts"] |= {r["id"]: "x " * 500 + "OpenAI and AGI" + " y" * 500 for r in rows}
+    write_json(data / "series" / "mood.json", mood.build_series(data / "daily" / "mood", config.min_labeled))
+    del state["texts"]["hn:m240"]
+    sent = []
+    echo_provider_prompt(monkeypatch, sent)
+    assert relabel.run(config)["mood"] == {"days": 3, "todo": 0, "swapped": True}
+    posts = [p for p in sent if "topics" in p]
+    assert len(posts) == 89 and all("OpenAI and AGI" in p["text"] for p in posts)
+    assert {tuple(p["topics"]) for p in posts} == {("AGI",), ("OpenAI", "AGI")}
+    assert load_modules(config)["mood"].prompt == "classify_mood_v2"
+    first = series(project, "mood")[0]
+    assert first["total_items"] == 29 and first["counts"]["sentiment"] == {"positive": 29, "negative": 0, "neutral": 0}
+    assert (first["topics"]["agi"]["labeled"], first["topics"]["agi"]["pool"], first["topics"]["openai"]["labeled"]) == (29, 99, 14)
+    kept = relabel.record(data, "mood")
+    assert kept["before"]["framing"]["doom"] == 1 and kept["after"]["sentiment"]["positive"] == 1 and kept["dropped"] == 1
+    assert json.loads((data / "labels" / "mood" / f"{DAYS[0]}.json").read_text())[0]["topics"] == ["agi"]
 
 
 def test_command_line(history, capsys):

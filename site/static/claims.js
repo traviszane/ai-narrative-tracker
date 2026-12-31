@@ -321,7 +321,11 @@
   }
 
   // ---------------------------------------------------------------- the answer in words
-  var one = function (v) { return (v * 100).toFixed(1); };
+  // One decimal, rounded as Python does: an exact tie goes to the even digit (1.25 is 1.2), where toFixed goes up.
+  var one = function (v) {
+    var x = v * 100, low = Math.floor(x * 10);
+    return Math.abs(x * 4 % 2) === 1 ? ((low % 2 ? low + 1 : low) / 10).toFixed(1) : x.toFixed(1);
+  };
   var pct = function (v) { return one(v) + "%"; };
   // A yes or no has to hold by both readers' labels. When ours are clear and the second reader's aren't, it is
   // a lean if the two together still point that way.
@@ -365,7 +369,7 @@
     return g[0] === "before" && c.days > 0;
   }
 
-  var api = { test: test, parse: parse, slug: slug, unslug: unslug, valid: valid, shown: shown, sentence: sentence, aside: aside };
+  var api = { test: test, parse: parse, slug: slug, unslug: unslug, valid: valid, shown: shown, sentence: sentence, aside: aside, one: one };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 
   // ---------------------------------------------------------------- the page

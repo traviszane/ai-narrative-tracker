@@ -15,7 +15,8 @@ from ..providers import QuotaExhaustedError
 from . import TooFew, results, save
 
 CHECKS = {"ratings": 15, "names": 24, "repeat": 9, "tricks": 20, "alarms": 0}     # requests one run takes
-ON_OUR_LABELS = ("repeat", "alarms")      # these start from the site's own labels, so a new definition ends their result
+ON_OUR_LABELS = ("repeat", "alarms")      # these start from the site's own labels, so a new definition ends their result.
+                                          # The others label with the mood prompt, so only a new mood definition ends theirs
 EVERY = 28                                # days between two runs of the same check
 
 
@@ -26,11 +27,11 @@ def due(config: Config, today: date | None = None) -> list[str]:
         return []
     data = config.path("data")
     today, last = today or usage.utc_today(), results(data)
-    swapped = max((relabel.record(data, m).get("swapped_on", "") for m in ("bubble", "slop")), default="")
+    swapped = {m: relabel.record(data, m).get("swapped_on", "") for m in ("mood", "bubble", "slop")}
     out = []
     for name in CHECKS:
         ran = last.get(name, {}).get("ran_on", "2000-01-01")
-        if (today - date.fromisoformat(ran)).days >= EVERY or (name in ON_OUR_LABELS and ran < swapped):
+        if (today - date.fromisoformat(ran)).days >= EVERY or ran < (max(swapped.values()) if name in ON_OUR_LABELS else swapped["mood"]):
             out.append(name)
     return out
 

@@ -263,6 +263,8 @@ def test_checks_are_due_after_four_weeks_or_a_new_definition(project, monkeypatc
     assert cli.due(config, date(2026, 12, 28)) == [] and cli.due(config, date(2026, 12, 29)) == ["names"]
     write_json(config.path("data") / "relabel" / "bubble.json", {"swapped_on": "2027-01-03"})
     assert cli.due(config, date(2027, 1, 4)) == ["names", "repeat", "alarms"]      # those two start from our own labels
+    write_json(config.path("data") / "relabel" / "mood.json", {"swapped_on": "2027-01-03"})
+    assert cli.due(config, date(2027, 1, 4)) == list(cli.CHECKS)                   # and all five label with the mood prompt
     monkeypatch.setattr(relabel, "waiting", lambda config: ["bubble"])
     assert cli.due(config, date(2027, 3, 1)) == []                     # relabeling has first call on the requests
 
@@ -347,13 +349,24 @@ def test_agreement_follows_the_labels_in_use(project):
     after = agreement.summary(audited(project, POSTS, switched=True))["modules"]["bubble"]["stance"]
     assert (after["n"], after["all"], after["agree"]) == (10, 20, 1.0)      # the new ones: without the posts they were tuned on
     assert agreement.summary(project / "nowhere") == {}
+    row = {"module": "mood", "topics": ["agi"], "first": {"framing": "doom"}, "next": {"framing": "economic"}, "second": {"framing": "economic"}}
+    data = audited(project, [row, {**row, "next": None}])
+    assert agreement.summary(data)["topics"]["agi"]["framing"] == {"doom": {"economic": 2}}
+    write_json(data / "relabel" / "mood.json", {"swapped_on": "2027-01-04"})
+    assert agreement.summary(data)["topics"]["agi"]["framing"] == {"economic": {"economic": 1}}      # each topic's table follows too
 
 
 # ---------------------------------------------------------------- the second reader's reading list and answers
 def test_the_second_reader_sees_exactly_what_the_labeler_sees(project, echo_provider, monkeypatch):
     """Our first readings showed it the start of a long post only, so it missed what the post was about."""
     history(project, days=3)
+    write_json(project / "data" / "relabel" / "mood.json", {"prompt": "classify_mood_v2", "swapped_on": "2027-01-04"})
     audited(project, [{"module": "mood", "id": "hn:m0x0", "topics": ["openai"], "first": {}, "second": {}}])
+    switched = project / "data" / "relabel" / "mood.json"
+    record = switched.read_text()
+    switched.unlink()
+    assert second_reader.to_read(load_config(), None) == []                 # nothing to read while every module waits for new labels
+    switched.write_text(record)
     text = lambda r: f"{'Before. ' * 200}Then OpenAI <b>did it</b> in {r['id']}. {'After. ' * 200}"
     monkeypatch.setattr(second_reader, "with_text", lambda rows, config, client: [{**r, "text": text(r)} for r in rows if r["id"] != "hn:m1x1"])
     config = load_config()

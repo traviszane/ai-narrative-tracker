@@ -109,7 +109,8 @@ READ = [("mood", "sentiment", "Mood", "negative, neutral or positive"), ("mood",
 LEANS = [("mood", "sentiment", "negative", "AI talk that is negative"), ("mood", "framing", "doom", "AI talk that is doom"),
          ("bubble", "stance", "skeptic", "Bubble talk that is skeptical"), ("slop", "where", "books_and_art", "Slop posts about books and art"),
          ("slop", "where", "other", "Slop posts that name no one place")]
-REWORDED = {("bubble", "stance"): "What makes a post skeptical", ("bubble", "subject"): "What a bubble post is about",
+REWORDED = {("mood", "sentiment"): "What makes a post positive or negative", ("mood", "framing"): "What a post is mainly about: doom, money, rules and so on",
+            ("bubble", "stance"): "What makes a post skeptical", ("bubble", "subject"): "What a bubble post is about",
             ("slop", "where"): "Where slop shows up"}
 
 
@@ -181,13 +182,14 @@ def second_reader(audit: dict, reworded: dict, relabeling: dict, records: dict, 
     if new:
         blocks += [
             {"text": "The biggest splits had a cause we could fix. Asked which side a post takes on the bubble, what it is about, or where slop "
-                     "showed up, our labeler picked an answer even when the post didn't give one. We rewrote those definitions, then tested them "
+                     "showed up, our labeler picked an answer even when the post didn't give one. It also called company news and ads "
+                     "positive, and most mentions of superintelligence doom. We rewrote those definitions, then tested them "
                      "on posts kept aside while writing."},
             {"head": ["Definition", "Posts", "Agreed before", "Agrees now"], "rows": new,
              "caption": "Agreement with the second reader on the posts kept aside"},
             {"text": "The second reader helped write the new wording and judged by it. So this shows that our labeler now follows the definitions, "
                      "and says nothing about whether they are the right ones. Both versions are public, linked below."}]
-        names_of = {"slop": "Slop Index", "bubble": "Bubble Meter"}
+        names_of = {"mood": "Mood Index", "slop": "Slop Index", "bubble": "Bubble Meter"}
         done = [f"{name}: {len(s['days']) - len(s['todo'])} of {len(s['days'])} days." for m, name in names_of.items() if (s := relabeling.get(m))]
         if done:
             blocks.append({"text": "Every past post is being labeled again with the new wording, a few days a night. A page switches over once all of "

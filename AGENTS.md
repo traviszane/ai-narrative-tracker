@@ -205,7 +205,9 @@ people said.
 1. Write `prompts/<name>_v2.md` and its `prompts/fake/` answer. Tune it on some posts of
    `data/audit/second-rater.json`, test it on others, and mark the ones you tuned on (`tuned`).
 2. Set `next_prompt` in `modules/<id>.toml`. Every night `upkeep.yml` then labels some past days again
-   beside the old labels (`tracker.relabel`), with whatever is left of the request budget.
+   beside the old labels (`tracker.relabel`), with whatever is left of the request budget. It works for topic
+   modules and for mood; the module with the fewest posts left goes first. News headlines can't be looked up
+   again, so they drop out of days whose raw text isn't on the machine that runs it.
 3. When all days are done it switches everything at once, and `load_modules()` uses the new prompt from
    then on. Until then nothing on the site changes; `/checks/#second-reader` says how many days are done. Older
    briefings about that module get a line saying the posts were labeled again.
