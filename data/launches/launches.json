@@ -1,6 +1,36 @@
 {
-  "updated": "2026-12-30T16:36:47+00:00",
+  "updated": "2026-12-31T16:32:32+00:00",
   "launches": {
+    "qwen-qwen-image-3-5-model-release": {
+      "id": "qwen-qwen-image-3-5-model-release",
+      "company": "Qwen",
+      "name": "Qwen-Image-3.5 model release",
+      "kind": "model",
+      "keywords": [
+        "Qwen-Image-3.5"
+      ],
+      "members": [
+        {
+          "id": "hn:51116555",
+          "source": "hn",
+          "url": "https://qwen.ai/blog?id=qwen-image-3.5",
+          "hn_url": "https://news.ycombinator.com/item?id=51116555",
+          "date": "2026-12-30",
+          "points": 22,
+          "comments": 2
+        }
+      ],
+      "official": {
+        "url": "https://qwen.ai/blog?id=qwen-image-3.5",
+        "date": "2026-12-30"
+      },
+      "found": "2026-12-31",
+      "summary": null,
+      "analysis": null,
+      "date": "2026-12-30",
+      "attention": 22,
+      "listed": false
+    },
     "kanti-kanti-tts-neural-tts-model": {
       "id": "kanti-kanti-tts-neural-tts-model",
       "company": "Kanti",
@@ -16,8 +46,8 @@
           "url": "https://kantiai.com/",
           "hn_url": "https://news.ycombinator.com/item?id=51104266",
           "date": "2026-12-29",
-          "points": 242,
-          "comments": 86
+          "points": 252,
+          "comments": 91
         }
       ],
       "official": {
@@ -59,7 +89,7 @@
         }
       },
       "date": "2026-12-29",
-      "attention": 242,
+      "attention": 252,
       "listed": true,
       "conversations": [
         {
@@ -87,8 +117,8 @@
           "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
           "hn_url": "https://news.ycombinator.com/item?id=51101985",
           "date": "2026-12-29",
-          "points": 657,
-          "comments": 259
+          "points": 665,
+          "comments": 265
         },
         {
           "id": "hn:51097445",
@@ -96,8 +126,8 @@
           "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
           "hn_url": "https://news.ycombinator.com/item?id=51097445",
           "date": "2026-12-29",
-          "points": 1108,
-          "comments": 300
+          "points": 1128,
+          "comments": 790
         },
         {
           "id": "hn:51092266",
@@ -148,7 +178,7 @@
         }
       },
       "date": "2026-12-29",
-      "attention": 1848,
+      "attention": 1876,
       "listed": true,
       "conversations": [
         {
@@ -187,8 +217,8 @@
           "url": "https://github.com/facebookresearch/stem-fission",
           "hn_url": "https://news.ycombinator.com/item?id=51094636",
           "date": "2026-12-28",
-          "points": 155,
-          "comments": 47
+          "points": 158,
+          "comments": 51
         }
       ],
       "official": {
@@ -230,7 +260,7 @@
         }
       },
       "date": "2026-12-28",
-      "attention": 155,
+      "attention": 158,
       "listed": true,
       "conversations": [
         {
@@ -1304,54 +1334,59 @@
         "date": "2026-12-22"
       },
       "found": "2026-12-23",
-      "summary": "Anthropic announced a mandatory data retention policy for certain advanced models, including Claude Opus 5.6. Under this policy, prompts and outputs are retained for 30 days to monitor for misuse and safety risks. Consumer plans and organizations without legacy zero data retention configurations are unaffected.",
+      "summary": "Anthropic announced a mandatory 30-day data retention and review policy for specific advanced models like Claude Opus 5.6 to support safety monitoring and misuse detection. Consumer plans and most standard workspaces are unaffected, as data is already retained on those surfaces. The update primarily impacts certain organizations using legacy zero data retention configurations across cloud platforms or API integrations, which now require retention enabled or specific exceptions to avoid request errors.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-24",
+        "status": "final",
+        "analyzed": "2026-12-31",
         "window": [
           "2026-12-22",
-          "2026-12-23"
+          "2026-12-28"
         ],
-        "collected": 327,
+        "collected": 367,
         "sent": 120,
-        "labeled": 116,
-        "off_topic": 4,
+        "labeled": 115,
+        "off_topic": 5,
         "by_source": {
-          "bluesky": 15,
-          "hn": 101
+          "bluesky": 20,
+          "hn": 95
         },
         "counts": {
-          "positive": 2,
-          "negative": 50,
-          "mixed": 64
+          "positive": 8,
+          "negative": 55,
+          "mixed": 52
         },
         "shares": {
-          "positive": 0.0172,
-          "negative": 0.431,
-          "mixed": 0.5517
+          "positive": 0.0696,
+          "negative": 0.4783,
+          "mixed": 0.4522
         },
         "verdict": "Leans negative",
-        "reaction_summary": "Users expressed strong frustration and skepticism regarding the new data retention and model restriction rules, with many discussing alternative platforms and questioning the transparency of these security measures.",
+        "reaction_summary": "Commenters expressed strong frustration and skepticism regarding the new data retention requirements, viewing them as a privacy intrusion and questioning the stated safety justifications. Many discussed switching to alternative providers or open models due to growing dissatisfaction with company policies.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-22",
-      "attention": 700,
+      "attention": 702,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=51009951",
-          "points": 667,
-          "comments": 282
+          "points": 671,
+          "comments": 288
         },
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=51012824",
           "points": 31,
           "comments": 2
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/banditelli.org/post/3n5cxzf47zs27",
+          "points": 13
         }
       ],
       "page": "https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models"

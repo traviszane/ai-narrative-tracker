@@ -1,0 +1,171 @@
+{
+  "run_date": "2026-12-31",
+  "days": [
+    "2026-12-15",
+    "2026-12-30"
+  ],
+  "provider": "gemini",
+  "generated_at": "2026-12-31T16:32:32+00:00",
+  "gemini_requests": 87,
+  "request_cap": 200,
+  "daily_cap": 200,
+  "used_today_before_run": 41,
+  "repaired": {
+    "2026-12-15": [
+      "bubble",
+      "mood",
+      "slop"
+    ]
+  },
+  "classification": {
+    "batches_ok": 45,
+    "batches_failed": 0,
+    "set_aside": 0,
+    "stopped": null,
+    "errors": []
+  },
+  "sources": {
+    "bluesky": {
+      "status": "ok",
+      "ok_queries": 160,
+      "errors": [],
+      "error_count": 0
+    },
+    "gdelt": {
+      "status": "partial",
+      "ok_queries": 12,
+      "errors": [
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429"
+      ],
+      "error_count": 12
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 160,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [
+    {
+      "key": "bubble/2026-12-15",
+      "collected": 390,
+      "sampled": 390,
+      "classified": 390,
+      "off_topic": 9,
+      "by_source": {
+        "bluesky": 367,
+        "gdelt": 4,
+        "hn": 19
+      }
+    },
+    {
+      "key": "bubble/2026-12-30",
+      "collected": 454,
+      "sampled": 454,
+      "classified": 454,
+      "off_topic": 42,
+      "by_source": {
+        "bluesky": 305,
+        "gdelt": 121,
+        "hn": 28
+      }
+    },
+    {
+      "key": "slop/2026-12-15",
+      "collected": 611,
+      "sampled": 611,
+      "classified": 611,
+      "off_topic": 1,
+      "by_source": {
+        "bluesky": 506,
+        "hn": 105
+      }
+    },
+    {
+      "key": "slop/2026-12-30",
+      "collected": 683,
+      "sampled": 683,
+      "classified": 683,
+      "off_topic": 19,
+      "by_source": {
+        "bluesky": 547,
+        "gdelt": 35,
+        "hn": 101
+      }
+    }
+  ],
+  "off_topic_rate": {
+    "bluesky": {
+      "labeled": 1725,
+      "off_topic": 20,
+      "rate": 0.0116
+    },
+    "gdelt": {
+      "labeled": 160,
+      "off_topic": 51,
+      "rate": 0.3187
+    },
+    "hn": {
+      "labeled": 253,
+      "off_topic": 0,
+      "rate": 0.0
+    }
+  },
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-12-15.json",
+    "spikes/2026-12-30.json"
+  ],
+  "mood": {
+    "sample_size": 40,
+    "days": [
+      {
+        "date": "2026-12-15",
+        "sample_size": 40,
+        "total_items": 390,
+        "doom_share": 0.1051,
+        "utopia_share": 0.0615,
+        "doom_utopia_balance": 0.0436
+      },
+      {
+        "date": "2026-12-30",
+        "sample_size": 40,
+        "total_items": 389,
+        "doom_share": 0.144,
+        "utopia_share": 0.0257,
+        "doom_utopia_balance": 0.1183
+      }
+    ],
+    "queued": [],
+    "requests": 22,
+    "batches_failed": 0,
+    "stopped": null,
+    "kept_previous": []
+  },
+  "launches": {
+    "errors": {},
+    "candidates": 42,
+    "stories": 232,
+    "feed_posts": 3,
+    "triage": {
+      "requests": 2,
+      "failed": 0,
+      "stopped": null
+    },
+    "changed": [
+      "qwen-qwen-image-3-5-model-release"
+    ],
+    "listed": 94,
+    "analyzed": [
+      "anthropic-mandatory-data-retention-policy-on-claude-plans (final)"
+    ],
+    "analysis_failed": [],
+    "stopped": null,
+    "requests": 3
+  }
+}
