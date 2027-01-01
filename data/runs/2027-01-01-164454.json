@@ -1,0 +1,174 @@
+{
+  "run_date": "2027-01-01",
+  "days": [
+    "2026-12-27",
+    "2026-12-31"
+  ],
+  "provider": "gemini",
+  "generated_at": "2027-01-01T16:44:54+00:00",
+  "gemini_requests": 64,
+  "request_cap": 200,
+  "daily_cap": 200,
+  "used_today_before_run": 0,
+  "repaired": {
+    "2026-12-27": [
+      "bubble",
+      "mood",
+      "slop"
+    ]
+  },
+  "classification": {
+    "batches_ok": 39,
+    "batches_failed": 0,
+    "set_aside": 0,
+    "stopped": null,
+    "errors": []
+  },
+  "sources": {
+    "bluesky": {
+      "status": "ok",
+      "ok_queries": 160,
+      "errors": [],
+      "error_count": 0
+    },
+    "gdelt": {
+      "status": "partial",
+      "ok_queries": 19,
+      "errors": [
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429"
+      ],
+      "error_count": 5
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 160,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [
+    {
+      "key": "bubble/2026-12-27",
+      "collected": 232,
+      "sampled": 232,
+      "classified": 232,
+      "off_topic": 7,
+      "by_source": {
+        "bluesky": 193,
+        "hn": 39
+      }
+    },
+    {
+      "key": "bubble/2026-12-31",
+      "collected": 330,
+      "sampled": 330,
+      "classified": 330,
+      "off_topic": 5,
+      "by_source": {
+        "bluesky": 292,
+        "hn": 38
+      }
+    },
+    {
+      "key": "slop/2026-12-27",
+      "collected": 657,
+      "sampled": 657,
+      "classified": 657,
+      "off_topic": 22,
+      "by_source": {
+        "bluesky": 530,
+        "gdelt": 30,
+        "hn": 97
+      }
+    },
+    {
+      "key": "slop/2026-12-31",
+      "collected": 630,
+      "sampled": 630,
+      "classified": 630,
+      "off_topic": 1,
+      "by_source": {
+        "bluesky": 533,
+        "hn": 97
+      }
+    }
+  ],
+  "off_topic_rate": {
+    "bluesky": {
+      "labeled": 1548,
+      "off_topic": 13,
+      "rate": 0.0084
+    },
+    "gdelt": {
+      "labeled": 30,
+      "off_topic": 22,
+      "rate": 0.7333
+    },
+    "hn": {
+      "labeled": 271,
+      "off_topic": 0,
+      "rate": 0.0
+    }
+  },
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-12-27.json",
+    "spikes/2026-12-31.json"
+  ],
+  "mood": {
+    "sample_size": 40,
+    "days": [
+      {
+        "date": "2026-12-27",
+        "sample_size": 40,
+        "total_items": 383,
+        "doom_share": 0.1149,
+        "utopia_share": 0.0366,
+        "doom_utopia_balance": 0.0783
+      },
+      {
+        "date": "2026-12-31",
+        "sample_size": 40,
+        "total_items": 366,
+        "doom_share": 0.1038,
+        "utopia_share": 0.0437,
+        "doom_utopia_balance": 0.0601
+      }
+    ],
+    "queued": [],
+    "requests": 18,
+    "batches_failed": 0,
+    "stopped": null,
+    "kept_previous": []
+  },
+  "launches": {
+    "errors": {},
+    "candidates": 45,
+    "stories": 198,
+    "feed_posts": 2,
+    "triage": {
+      "requests": 2,
+      "failed": 0,
+      "stopped": null
+    },
+    "changed": [
+      "moonshot-kimi-k3-2-flash-model-release",
+      "river-river-1-base-2-66t-parameter-open-weight-model",
+      "xai-grok-5-model-release"
+    ],
+    "listed": 96,
+    "analyzed": [
+      "xai-grok-5-model-release (early)",
+      "river-river-1-base-2-66t-parameter-open-weight-model (early)",
+      "tencent-hy4-1-flash-model-release (final)",
+      "perplexity-faster-sessions-optimization (final)"
+    ],
+    "analysis_failed": [],
+    "stopped": null,
+    "requests": 6
+  }
+}

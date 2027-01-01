@@ -1,145 +1,145 @@
 {
   "module": "bubble",
   "date": "2026-12-27",
-  "collected": 62,
+  "collected": 232,
   "off_topic": 7,
-  "on_topic": 26,
-  "sampled": 62,
-  "classified": 5,
+  "on_topic": 225,
+  "sampled": 232,
+  "classified": 225,
   "by_source": {
-    "gdelt": 16,
+    "bluesky": 186,
     "hn": 39
   },
   "off_topic_by_source": {
-    "gdelt": 7
+    "bluesky": 7
   },
   "labels": {
     "stance": {
-      "skeptic": 0,
-      "booster": 2,
-      "analysis": 3,
-      "joke": 0,
-      "other": 0
+      "skeptic": 132,
+      "booster": 26,
+      "analysis": 44,
+      "joke": 17,
+      "other": 6
     },
     "subject": {
-      "valuations": 5,
-      "capex": 0,
-      "jobs": 0,
-      "capabilities": 0,
-      "other": 0
+      "valuations": 70,
+      "capex": 23,
+      "jobs": 9,
+      "capabilities": 110,
+      "other": 13
     },
     "sentiment": {
-      "positive": 2,
-      "negative": 0,
-      "neutral": 3
+      "positive": 28,
+      "negative": 138,
+      "neutral": 59
     },
     "framing": {
-      "doom": 0,
-      "utopia": 0,
-      "economic": 5,
-      "everyday": 0,
-      "regulation_ethics": 0
+      "doom": 24,
+      "utopia": 19,
+      "economic": 106,
+      "everyday": 63,
+      "regulation_ethics": 13
     }
   },
   "shares": {
     "stance": {
-      "skeptic": 0.0,
-      "booster": 0.4,
-      "analysis": 0.6,
-      "joke": 0.0,
-      "other": 0.0
+      "skeptic": 0.5867,
+      "booster": 0.1156,
+      "analysis": 0.1956,
+      "joke": 0.0756,
+      "other": 0.0267
     },
     "subject": {
-      "valuations": 1.0,
-      "capex": 0.0,
-      "jobs": 0.0,
-      "capabilities": 0.0,
-      "other": 0.0
+      "valuations": 0.3111,
+      "capex": 0.1022,
+      "jobs": 0.04,
+      "capabilities": 0.4889,
+      "other": 0.0578
     },
     "sentiment": {
-      "positive": 0.4,
-      "negative": 0.0,
-      "neutral": 0.6
+      "positive": 0.1244,
+      "negative": 0.6133,
+      "neutral": 0.2622
     },
     "framing": {
-      "doom": 0.0,
-      "utopia": 0.0,
-      "economic": 1.0,
-      "everyday": 0.0,
-      "regulation_ethics": 0.0
+      "doom": 0.1067,
+      "utopia": 0.0844,
+      "economic": 0.4711,
+      "everyday": 0.28,
+      "regulation_ethics": 0.0578
     }
   },
   "estimated": {
     "stance": {
-      "skeptic": 0,
-      "booster": 10,
-      "analysis": 16,
-      "joke": 0,
-      "other": 0
+      "skeptic": 132,
+      "booster": 26,
+      "analysis": 44,
+      "joke": 17,
+      "other": 6
     },
     "subject": {
-      "valuations": 26,
-      "capex": 0,
-      "jobs": 0,
-      "capabilities": 0,
-      "other": 0
+      "valuations": 70,
+      "capex": 23,
+      "jobs": 9,
+      "capabilities": 110,
+      "other": 13
     },
     "sentiment": {
-      "positive": 10,
-      "negative": 0,
-      "neutral": 16
+      "positive": 28,
+      "negative": 138,
+      "neutral": 59
     },
     "framing": {
-      "doom": 0,
-      "utopia": 0,
-      "economic": 26,
-      "everyday": 0,
-      "regulation_ethics": 0
+      "doom": 24,
+      "utopia": 19,
+      "economic": 106,
+      "everyday": 63,
+      "regulation_ethics": 13
     }
   },
   "sources": {
     "hn": "ok",
-    "bluesky": "down",
-    "gdelt": "ok"
+    "bluesky": "ok",
+    "gdelt": "error"
   },
   "matrix": {
     "rows": "stance",
     "columns": "subject",
     "counts": {
       "skeptic": {
-        "valuations": 0,
-        "capex": 0,
-        "jobs": 0,
-        "capabilities": 0,
-        "other": 0
+        "valuations": 55,
+        "capex": 18,
+        "jobs": 5,
+        "capabilities": 48,
+        "other": 6
       },
       "booster": {
-        "valuations": 2,
-        "capex": 0,
+        "valuations": 3,
+        "capex": 2,
         "jobs": 0,
-        "capabilities": 0,
+        "capabilities": 21,
         "other": 0
       },
       "analysis": {
-        "valuations": 3,
-        "capex": 0,
-        "jobs": 0,
-        "capabilities": 0,
-        "other": 0
+        "valuations": 6,
+        "capex": 3,
+        "jobs": 4,
+        "capabilities": 29,
+        "other": 2
       },
       "joke": {
-        "valuations": 0,
+        "valuations": 5,
         "capex": 0,
         "jobs": 0,
-        "capabilities": 0,
-        "other": 0
+        "capabilities": 11,
+        "other": 1
       },
       "other": {
-        "valuations": 0,
+        "valuations": 1,
         "capex": 0,
         "jobs": 0,
-        "capabilities": 0,
-        "other": 0
+        "capabilities": 1,
+        "other": 4
       }
     }
   }

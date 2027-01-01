@@ -1,6 +1,163 @@
 {
-  "updated": "2026-12-31T16:32:32+00:00",
+  "updated": "2027-01-01T16:44:54+00:00",
   "launches": {
+    "xai-grok-5-model-release": {
+      "id": "xai-grok-5-model-release",
+      "company": "xAI",
+      "name": "Grok 5 model release",
+      "kind": "model",
+      "keywords": [
+        "Grok 5"
+      ],
+      "members": [
+        {
+          "id": "hn:51138528",
+          "source": "hn",
+          "url": "https://spacexsi.com/news/grok-5",
+          "hn_url": "https://news.ycombinator.com/item?id=51138528",
+          "date": "2026-12-31",
+          "points": 1158,
+          "comments": 300
+        }
+      ],
+      "official": null,
+      "found": "2027-01-01",
+      "summary": "xAI has launched a beta for Grok 5, its new frontier model designed for complex coding, engineering, and knowledge work. According to the announcement, the model performs at the highest levels on multiple industry benchmarks and supports advanced interactive capabilities like 3D environment generation and fast terminal tasks. Users who join the beta gain access with discounted API pricing and higher usage limits in exchange for feedback.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2027-01-01",
+        "window": [
+          "2026-12-31",
+          "2026-12-31"
+        ],
+        "collected": 260,
+        "sent": 120,
+        "labeled": 117,
+        "off_topic": 3,
+        "by_source": {
+          "bluesky": 32,
+          "hn": 85
+        },
+        "counts": {
+          "positive": 37,
+          "negative": 19,
+          "mixed": 61
+        },
+        "shares": {
+          "positive": 0.3162,
+          "negative": 0.1624,
+          "mixed": 0.5214
+        },
+        "verdict": "Leans positive",
+        "reaction_summary": "Commenters expressed a mix of fascination with the technical achievements and skepticism over limited beta access, benchmark verification, and training methods. While some welcomed increased competition at the frontier level, others raised concerns about corporate motives and safety policies.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-31",
+      "attention": 1158,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=51138528",
+          "points": 1158,
+          "comments": 300
+        }
+      ],
+      "page": "https://spacexsi.com/news/grok-5"
+    },
+    "river-river-1-base-2-66t-parameter-open-weight-model": {
+      "id": "river-river-1-base-2-66t-parameter-open-weight-model",
+      "company": "River",
+      "name": "River-1-Base 2.66T-parameter open-weight model",
+      "kind": "open_source",
+      "keywords": [
+        "River-1-Base"
+      ],
+      "members": [
+        {
+          "id": "hn:51136885",
+          "source": "hn",
+          "url": "https://river.ai/river-1-base",
+          "hn_url": "https://news.ycombinator.com/item?id=51136885",
+          "date": "2026-12-31",
+          "points": 989,
+          "comments": 249
+        },
+        {
+          "id": "hn:51140320",
+          "source": "hn",
+          "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+          "hn_url": "https://news.ycombinator.com/item?id=51140320",
+          "date": "2026-12-31",
+          "points": 118,
+          "comments": 34
+        }
+      ],
+      "official": {
+        "url": "https://river.ai/river-1-base",
+        "date": "2026-12-31"
+      },
+      "found": "2027-01-01",
+      "summary": null,
+      "analysis": {
+        "status": "early",
+        "analyzed": "2027-01-01",
+        "window": [
+          "2026-12-31",
+          "2026-12-31"
+        ],
+        "collected": 123,
+        "sent": 120,
+        "labeled": 120,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 19,
+          "hn": 101
+        },
+        "counts": {
+          "positive": 24,
+          "negative": 13,
+          "mixed": 83
+        },
+        "shares": {
+          "positive": 0.2,
+          "negative": 0.1083,
+          "mixed": 0.6917
+        },
+        "verdict": "No clear lean",
+        "reaction_summary": "Observers reacted with strong interest and some skepticism toward the massive parameter count and hardware requirements, discussing the practicality of running such large models locally and debating licensing terms. Many also engaged directly with company leadership on costs, training efficiency, and data privacy policies.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2026-12-31",
+      "attention": 1107,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=51136885",
+          "points": 989,
+          "comments": 249
+        },
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=51140320",
+          "points": 118,
+          "comments": 34
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/timkellogg.me/post/3n5yj752wcs2p",
+          "points": 207
+        }
+      ],
+      "page": "https://river.ai/river-1-base"
+    },
     "qwen-qwen-image-3-5-model-release": {
       "id": "qwen-qwen-image-3-5-model-release",
       "company": "Qwen",
@@ -46,7 +203,7 @@
           "url": "https://kantiai.com/",
           "hn_url": "https://news.ycombinator.com/item?id=51104266",
           "date": "2026-12-29",
-          "points": 252,
+          "points": 254,
           "comments": 91
         }
       ],
@@ -89,7 +246,7 @@
         }
       },
       "date": "2026-12-29",
-      "attention": 252,
+      "attention": 254,
       "listed": true,
       "conversations": [
         {
@@ -117,7 +274,7 @@
           "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
           "hn_url": "https://news.ycombinator.com/item?id=51101985",
           "date": "2026-12-29",
-          "points": 665,
+          "points": 666,
           "comments": 265
         },
         {
@@ -126,8 +283,8 @@
           "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
           "hn_url": "https://news.ycombinator.com/item?id=51097445",
           "date": "2026-12-29",
-          "points": 1128,
-          "comments": 790
+          "points": 1131,
+          "comments": 801
         },
         {
           "id": "hn:51092266",
@@ -178,7 +335,7 @@
         }
       },
       "date": "2026-12-29",
-      "attention": 1876,
+      "attention": 1880,
       "listed": true,
       "conversations": [
         {
@@ -377,54 +534,59 @@
           "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash",
           "hn_url": "https://news.ycombinator.com/item?id=51053113",
           "date": "2026-12-25",
-          "points": 195,
+          "points": 198,
           "comments": 66
         }
       ],
       "official": null,
       "found": "2026-12-26",
-      "summary": "Tencent released Hy4.1 Flash, a multimodal open-weights model featuring 220 billion total parameters with 12 billion active parameters per token, a 1-million-token context window, and text and image capabilities. Users can self-host the model or access it via API platforms for various text and vision tasks.",
+      "summary": "Tencent released Hy4.1 Flash, an open-weight multimodal model featuring 220 billion total parameters and an active count of 12 billion parameters per token. It supports text and image inputs alongside a one-million-token context window, introducing architectural changes including hybrid attention, latent MoE, and n-gram embeddings. The model is designed for everyday knowledge work, document processing, and computer use.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-26",
+        "status": "final",
+        "analyzed": "2027-01-01",
         "window": [
           "2026-12-25",
-          "2026-12-25"
+          "2026-12-31"
         ],
-        "collected": 28,
-        "sent": 28,
-        "labeled": 28,
+        "collected": 118,
+        "sent": 118,
+        "labeled": 118,
         "off_topic": 0,
         "by_source": {
-          "bluesky": 18,
-          "hn": 10
+          "bluesky": 52,
+          "hn": 66
         },
         "counts": {
-          "positive": 7,
-          "negative": 1,
-          "mixed": 20
+          "positive": 54,
+          "negative": 6,
+          "mixed": 58
         },
         "shares": {
-          "positive": 0.25,
-          "negative": 0.0357,
-          "mixed": 0.7143
+          "positive": 0.4576,
+          "negative": 0.0508,
+          "mixed": 0.4915
         },
-        "verdict": "Mostly neutral",
-        "reaction_summary": "People discussed the model's pricing, open weights, and performance benchmarks while comparing it to other affordable alternatives. Many expressed interest in its speed and capabilities for handling long-context tasks.",
+        "verdict": "Leans positive",
+        "reaction_summary": "Users discussed the model's cost, performance in coding and office tasks, hardware requirements, and self-hosting experiences, comparing it with other open models.",
         "sources": {
           "hn": "ok",
           "bluesky": "ok"
         }
       },
       "date": "2026-12-25",
-      "attention": 195,
+      "attention": 198,
       "listed": true,
       "conversations": [
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=51053113",
-          "points": 182,
-          "comments": 53
+          "points": 198,
+          "comments": 66
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/dexmac.bsky.social/post/3n5qpupcm5q25",
+          "points": 26
         }
       ],
       "page": "https://github.com/Tencent-Hunyuan/Hy4.1-flash"
@@ -453,25 +615,25 @@
         "date": "2026-12-25"
       },
       "found": "2026-12-26",
-      "summary": "Perplexity announced optimizations to make user sessions faster by reducing unnecessary page fetching, handling metadata through a separate endpoint, limiting UI mounts, and prefetching requests. For users, these changes mean a more responsive application with reduced loading times.",
+      "summary": "Perplexity released an optimization update focused on making user sessions faster. The improvements include reducing unnecessary page fetches, adding a separate metadata endpoint, limiting mounted interface elements, and prefetching requests on hover.",
       "analysis": {
-        "status": "early",
-        "analyzed": "2026-12-26",
+        "status": "final",
+        "analyzed": "2027-01-01",
         "window": [
           "2026-12-25",
-          "2026-12-25"
+          "2026-12-31"
         ],
-        "collected": 18,
-        "sent": 18,
-        "labeled": 18,
-        "off_topic": 0,
+        "collected": 20,
+        "sent": 20,
+        "labeled": 19,
+        "off_topic": 1,
         "by_source": {
-          "hn": 18
+          "hn": 19
         },
         "counts": {
-          "positive": 0,
+          "positive": 2,
           "negative": 9,
-          "mixed": 9
+          "mixed": 8
         },
         "shares": null,
         "verdict": null,
@@ -488,8 +650,8 @@
         {
           "source": "hn",
           "url": "https://news.ycombinator.com/item?id=51048822",
-          "points": 56,
-          "comments": 19
+          "points": 57,
+          "comments": 20
         }
       ],
       "page": null
@@ -997,6 +1159,15 @@
           "date": "2026-12-23",
           "points": 534,
           "comments": 201
+        },
+        {
+          "id": "hn:51132311",
+          "source": "hn",
+          "url": "https://twitter.com/casper_hansen_/status/2138353458055131327",
+          "hn_url": "https://news.ycombinator.com/item?id=51132311",
+          "date": "2026-12-31",
+          "points": 145,
+          "comments": 63
         }
       ],
       "official": {
@@ -1038,7 +1209,7 @@
         }
       },
       "date": "2026-12-22",
-      "attention": 1473,
+      "attention": 1618,
       "listed": true,
       "conversations": [
         {
