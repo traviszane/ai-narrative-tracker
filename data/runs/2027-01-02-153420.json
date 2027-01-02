@@ -1,0 +1,172 @@
+{
+  "run_date": "2027-01-02",
+  "days": [
+    "2026-12-16",
+    "2027-01-01"
+  ],
+  "provider": "gemini",
+  "generated_at": "2027-01-02T15:34:20+00:00",
+  "gemini_requests": 103,
+  "request_cap": 200,
+  "daily_cap": 200,
+  "used_today_before_run": 0,
+  "repaired": {
+    "2026-12-16": [
+      "bubble",
+      "mood",
+      "slop"
+    ]
+  },
+  "classification": {
+    "batches_ok": 46,
+    "batches_failed": 0,
+    "set_aside": 0,
+    "stopped": null,
+    "errors": []
+  },
+  "sources": {
+    "bluesky": {
+      "status": "ok",
+      "ok_queries": 160,
+      "errors": [],
+      "error_count": 0
+    },
+    "gdelt": {
+      "status": "down",
+      "ok_queries": 10,
+      "errors": [
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: <urlopen error timed out>",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429",
+        "api.gdeltproject.org: HTTP 429"
+      ],
+      "error_count": 6
+    },
+    "hn": {
+      "status": "ok",
+      "ok_queries": 160,
+      "errors": [],
+      "error_count": 0
+    }
+  },
+  "groups": [
+    {
+      "key": "bubble/2026-12-16",
+      "collected": 424,
+      "sampled": 424,
+      "classified": 424,
+      "off_topic": 10,
+      "by_source": {
+        "bluesky": 373,
+        "gdelt": 5,
+        "hn": 46
+      }
+    },
+    {
+      "key": "bubble/2027-01-01",
+      "collected": 353,
+      "sampled": 353,
+      "classified": 353,
+      "off_topic": 37,
+      "by_source": {
+        "bluesky": 237,
+        "gdelt": 61,
+        "hn": 55
+      }
+    },
+    {
+      "key": "slop/2026-12-16",
+      "collected": 658,
+      "sampled": 658,
+      "classified": 658,
+      "off_topic": 0,
+      "by_source": {
+        "bluesky": 534,
+        "hn": 124
+      }
+    },
+    {
+      "key": "slop/2027-01-01",
+      "collected": 711,
+      "sampled": 711,
+      "classified": 711,
+      "off_topic": 8,
+      "by_source": {
+        "bluesky": 557,
+        "gdelt": 23,
+        "hn": 131
+      }
+    }
+  ],
+  "off_topic_rate": {
+    "bluesky": {
+      "labeled": 1701,
+      "off_topic": 17,
+      "rate": 0.01
+    },
+    "gdelt": {
+      "labeled": 89,
+      "off_topic": 38,
+      "rate": 0.427
+    },
+    "hn": {
+      "labeled": 356,
+      "off_topic": 0,
+      "rate": 0.0
+    }
+  },
+  "kept_previous": [],
+  "spikes": [
+    "spikes/2026-12-16.json",
+    "spikes/2027-01-01.json"
+  ],
+  "mood": {
+    "sample_size": 40,
+    "days": [
+      {
+        "date": "2026-12-16",
+        "sample_size": 40,
+        "total_items": 388,
+        "doom_share": 0.1237,
+        "utopia_share": 0.0387,
+        "doom_utopia_balance": 0.0851
+      },
+      {
+        "date": "2027-01-01",
+        "sample_size": 40,
+        "total_items": 390,
+        "doom_share": 0.0846,
+        "utopia_share": 0.0103,
+        "doom_utopia_balance": 0.0744
+      }
+    ],
+    "queued": [],
+    "requests": 25,
+    "batches_failed": 0,
+    "stopped": null,
+    "kept_previous": []
+  },
+  "launches": {
+    "errors": {},
+    "candidates": 46,
+    "stories": 202,
+    "feed_posts": 0,
+    "triage": {
+      "requests": 2,
+      "failed": 0,
+      "stopped": null
+    },
+    "changed": [
+      "anthropic-removing-a-fraud-prevention-test-from-claude",
+      "microsoft-trellis-3-open-weights-3d-model-release"
+    ],
+    "listed": 97,
+    "analyzed": [
+      "microsoft-trellis-3-open-weights-3d-model-release (early)"
+    ],
+    "analysis_failed": [],
+    "stopped": null,
+    "requests": 3
+  }
+}

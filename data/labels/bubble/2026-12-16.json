@@ -52,7 +52,7 @@
       "stance": "skeptic",
       "subject": "other",
       "sentiment": "negative",
-      "framing": "economic"
+      "framing": "everyday"
     }
   },
   {
@@ -92,7 +92,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "capabilities",
+      "subject": "other",
       "sentiment": "negative",
       "framing": "everyday"
     }
@@ -133,10 +133,10 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
+      "stance": "analysis",
       "subject": "capabilities",
       "sentiment": "neutral",
-      "framing": "economic"
+      "framing": "everyday"
     }
   },
   {
@@ -234,7 +234,7 @@
       "stance": "analysis",
       "subject": "capabilities",
       "sentiment": "neutral",
-      "framing": "utopia"
+      "framing": "everyday"
     }
   },
   {
@@ -248,7 +248,7 @@
       "stance": "analysis",
       "subject": "capabilities",
       "sentiment": "neutral",
-      "framing": "utopia"
+      "framing": "everyday"
     }
   },
   {
@@ -262,7 +262,7 @@
       "stance": "skeptic",
       "subject": "capabilities",
       "sentiment": "negative",
-      "framing": "utopia"
+      "framing": "everyday"
     }
   },
   {
@@ -276,7 +276,7 @@
       "stance": "analysis",
       "subject": "capabilities",
       "sentiment": "neutral",
-      "framing": "utopia"
+      "framing": "economic"
     }
   },
   {
@@ -360,7 +360,7 @@
       "stance": "skeptic",
       "subject": "capabilities",
       "sentiment": "negative",
-      "framing": "regulation_ethics"
+      "framing": "doom"
     }
   },
   {
@@ -388,7 +388,7 @@
       "stance": "analysis",
       "subject": "capabilities",
       "sentiment": "neutral",
-      "framing": "utopia"
+      "framing": "economic"
     }
   },
   {
@@ -430,7 +430,7 @@
       "stance": "skeptic",
       "subject": "capabilities",
       "sentiment": "negative",
-      "framing": "utopia"
+      "framing": "everyday"
     }
   },
   {
@@ -486,7 +486,7 @@
       "stance": "analysis",
       "subject": "capabilities",
       "sentiment": "neutral",
-      "framing": "utopia"
+      "framing": "everyday"
     }
   },
   {
@@ -500,7 +500,7 @@
       "stance": "analysis",
       "subject": "capabilities",
       "sentiment": "neutral",
-      "framing": "utopia"
+      "framing": "everyday"
     }
   },
   {
@@ -511,9 +511,9 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
+      "stance": "booster",
       "subject": "capabilities",
-      "sentiment": "neutral",
+      "sentiment": "positive",
       "framing": "utopia"
     }
   },
@@ -567,10 +567,10 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
-      "subject": "other",
-      "sentiment": "neutral",
-      "framing": "everyday"
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
     }
   },
   {
@@ -598,7 +598,7 @@
       "stance": "skeptic",
       "subject": "capabilities",
       "sentiment": "negative",
-      "framing": "everyday"
+      "framing": "regulation_ethics"
     }
   },
   {
@@ -624,7 +624,7 @@
     "off_topic": false,
     "labels": {
       "stance": "analysis",
-      "subject": "other",
+      "subject": "capabilities",
       "sentiment": "neutral",
       "framing": "everyday"
     }
@@ -651,7 +651,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "joke",
+      "stance": "skeptic",
       "subject": "valuations",
       "sentiment": "negative",
       "framing": "economic"
@@ -693,7 +693,7 @@
     "score": 1,
     "off_topic": false,
     "labels": {
-      "stance": "joke",
+      "stance": "skeptic",
       "subject": "valuations",
       "sentiment": "negative",
       "framing": "economic"
@@ -705,8 +705,13 @@
     "url": "https://bsky.app/profile/colossalwave4270.bsky.social/post/3n4t5fki2nk25",
     "created": "2026-12-16T23:43:20Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:plfdzbr3ny263rftf5wj5dch/app.bsky.feed.post/3n4t56qfbec2q",
@@ -714,8 +719,13 @@
     "url": "https://bsky.app/profile/czunde.bsky.social/post/3n4t56qfbec2q",
     "created": "2026-12-16T23:39:32Z",
     "score": 11,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "capex",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:sww5q5cpz7ndbf4jg2o4pbo4/app.bsky.feed.post/3n4t4yb7kxs2v",
@@ -723,8 +733,13 @@
     "url": "https://bsky.app/profile/shopistar.bsky.social/post/3n4t4yb7kxs2v",
     "created": "2026-12-16T23:35:54Z",
     "score": 2,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:jcyaq5uglg4v22hfa74sp4lx/app.bsky.feed.post/3n4t4lhhg4227",
@@ -732,8 +747,13 @@
     "url": "https://bsky.app/profile/lavenderbean.bsky.social/post/3n4t4lhhg4227",
     "created": "2026-12-16T23:28:45Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "jobs",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:qcl7iz2r62sbbhv53vijb3tm/app.bsky.feed.post/3n4t3smmyqc2n",
@@ -741,8 +761,13 @@
     "url": "https://bsky.app/profile/johnmullinax.bsky.social/post/3n4t3smmyqc2n",
     "created": "2026-12-16T23:14:51Z",
     "score": 5,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:ju5ut5kwg637eivkzjnmigbi/app.bsky.feed.post/3n4t2ydbc5c27",
@@ -750,8 +775,13 @@
     "url": "https://bsky.app/profile/queenrayna1337.bsky.social/post/3n4t2ydbc5c27",
     "created": "2026-12-16T23:00:09Z",
     "score": 3,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:2twjljriay5trcurchxkpamo/app.bsky.feed.post/3n4t2y5lbwc2i",
@@ -759,8 +789,13 @@
     "url": "https://bsky.app/profile/popetherevxxviii.bsky.social/post/3n4t2y5lbwc2i",
     "created": "2026-12-16T23:00:03Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:jvzijdtzbzvor3hkqbxixylq/app.bsky.feed.post/3n4t2vjkltk2t",
@@ -768,17 +803,27 @@
     "url": "https://bsky.app/profile/pollybomb.bsky.social/post/3n4t2vjkltk2t",
     "created": "2026-12-16T22:58:35Z",
     "score": 1,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:z33fpnuirj6bq7dshnfqxwi7/app.bsky.feed.post/3n4szhqx4322p",
     "source": "bluesky",
     "url": "https://bsky.app/profile/digiblader.bsky.social/post/3n4szhqx4322p",
     "created": "2026-12-16T22:32:59Z",
-    "score": 54,
-    "off_topic": null,
-    "labels": null
+    "score": 56,
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:ubism5krjvktd32724wbqe5b/app.bsky.feed.post/3n4syovd5d22s",
@@ -786,8 +831,13 @@
     "url": "https://bsky.app/profile/rmhayes.bsky.social/post/3n4syovd5d22s",
     "created": "2026-12-16T22:19:05Z",
     "score": 3,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:cs4ofrnzdqobceywpkzhvmff/app.bsky.feed.post/3n4sxz6zbnc2g",
@@ -795,8 +845,13 @@
     "url": "https://bsky.app/profile/mcdeathbruger.bsky.social/post/3n4sxz6zbnc2g",
     "created": "2026-12-16T22:06:57Z",
     "score": 2,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:z7d4woe3nidwc2sfp7nw4fvh/app.bsky.feed.post/3n4swxwlpw22m",
@@ -804,8 +859,13 @@
     "url": "https://bsky.app/profile/tylergynticorp.bsky.social/post/3n4swxwlpw22m",
     "created": "2026-12-16T21:48:21Z",
     "score": 5,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:f6hnhmblmwgbaogqxk5v4smo/app.bsky.feed.post/3n4swsgsypc2l",
@@ -813,8 +873,13 @@
     "url": "https://bsky.app/profile/winterwhe.at/post/3n4swsgsypc2l",
     "created": "2026-12-16T21:45:16Z",
     "score": 7,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:y7umttzchavzwwsasguakagb/app.bsky.feed.post/3n4swjk5ht22b",
@@ -822,8 +887,13 @@
     "url": "https://bsky.app/profile/thegreer.bsky.social/post/3n4swjk5ht22b",
     "created": "2026-12-16T21:40:18Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "neutral",
+      "framing": "regulation_ethics"
+    }
   },
   {
     "id": "bluesky:at://did:plc:nv7oksm3v6tcm4jhm6rs7f5g/app.bsky.feed.post/3n4sw67vx4c27",
@@ -831,8 +901,13 @@
     "url": "https://bsky.app/profile/madopal.bsky.social/post/3n4sw67vx4c27",
     "created": "2026-12-16T21:33:58Z",
     "score": 2,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "positive",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:rl5zv5z3nyanfqcufgwdnarb/app.bsky.feed.post/3n4sw3clcts2n",
@@ -840,8 +915,13 @@
     "url": "https://bsky.app/profile/neilak20.bsky.social/post/3n4sw3clcts2n",
     "created": "2026-12-16T21:32:20Z",
     "score": 1,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "capabilities",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
   },
   {
     "id": "bluesky:at://did:plc:f7umomafksrxusu43s6nxc4v/app.bsky.feed.post/3n4sw2rtwz22m",
@@ -849,8 +929,13 @@
     "url": "https://bsky.app/profile/gingerlucas.bsky.social/post/3n4sw2rtwz22m",
     "created": "2026-12-16T21:32:03Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:qnqewxzleprqfrv2kmazomyk/app.bsky.feed.post/3n4svsgr6w22n",
@@ -858,8 +943,13 @@
     "url": "https://bsky.app/profile/rezzy404.bsky.social/post/3n4svsgr6w22n",
     "created": "2026-12-16T21:27:23Z",
     "score": 4,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:cyflytcyyyhawlrnnwiv25nd/app.bsky.feed.post/3n4svkbtqcc2p",
@@ -867,8 +957,13 @@
     "url": "https://bsky.app/profile/btoporek.bsky.social/post/3n4svkbtqcc2p",
     "created": "2026-12-16T21:22:49Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:2elfj6wfbi776kllm72xxuuj/app.bsky.feed.post/3n4suwcaqws2o",
@@ -876,8 +971,13 @@
     "url": "https://bsky.app/profile/cjharvey56.bsky.social/post/3n4suwcaqws2o",
     "created": "2026-12-16T21:11:38Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
   },
   {
     "id": "bluesky:at://did:plc:pkek2kzzzcz6lsr2r5frabm3/app.bsky.feed.post/3n4sukqgrgs2d",
@@ -885,8 +985,13 @@
     "url": "https://bsky.app/profile/netzilla.bsky.social/post/3n4sukqgrgs2d",
     "created": "2026-12-16T21:05:11Z",
     "score": 1,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:q4acwwatzuvtvd6arz6226oq/app.bsky.feed.post/3n4stsjpadk2x",
@@ -894,8 +999,13 @@
     "url": "https://bsky.app/profile/bowser1805.bsky.social/post/3n4stsjpadk2x",
     "created": "2026-12-16T20:51:38Z",
     "score": 1,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:5pjlqbpepj2a2rbfricj3rov/app.bsky.feed.post/3n4stsglkv22s",
@@ -903,8 +1013,13 @@
     "url": "https://bsky.app/profile/digitalz.bsky.social/post/3n4stsglkv22s",
     "created": "2026-12-16T20:51:35Z",
     "score": 7,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:dkf2bjccfsqmfbx3k54yyh3n/app.bsky.feed.post/3n4sr2i5gc625",
@@ -912,8 +1027,13 @@
     "url": "https://bsky.app/profile/alerts-app.bsky.social/post/3n4sr2i5gc625",
     "created": "2026-12-16T20:02:23Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:vogte65axm52kf7as66hb7og/app.bsky.feed.post/3n4sqicfkls24",
@@ -921,8 +1041,13 @@
     "url": "https://bsky.app/profile/fizzvstheworld.bsky.social/post/3n4sqicfkls24",
     "created": "2026-12-16T19:52:14Z",
     "score": 6,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:5aeim3q72b6ehdtp3lfgdr7l/app.bsky.feed.post/3n4spsa73a22n",
@@ -930,17 +1055,27 @@
     "url": "https://bsky.app/profile/liddokun.bsky.social/post/3n4spsa73a22n",
     "created": "2026-12-16T19:39:53Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:tjxcoue3yhj4q3fftxshxryh/app.bsky.feed.post/3n4spcjxuvs2i",
     "source": "bluesky",
     "url": "https://bsky.app/profile/coolzonemedia.bsky.social/post/3n4spcjxuvs2i",
     "created": "2026-12-16T19:31:07Z",
-    "score": 16,
-    "off_topic": null,
-    "labels": null
+    "score": 17,
+    "off_topic": false,
+    "labels": {
+      "stance": "analysis",
+      "subject": "capex",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:tyjigrk27p6ublp4skd4xzdo/app.bsky.feed.post/3n4so4pog522o",
@@ -948,8 +1083,13 @@
     "url": "https://bsky.app/profile/mattmark.bsky.social/post/3n4so4pog522o",
     "created": "2026-12-16T19:09:58Z",
     "score": 1,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:a4ocf7j7cewviiyflk6vpnnr/app.bsky.feed.post/3n4snrtzyos2l",
@@ -957,8 +1097,13 @@
     "url": "https://bsky.app/profile/silverspookguy.bsky.social/post/3n4snrtzyos2l",
     "created": "2026-12-16T19:03:53Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:i54eokswsbn2sc7wxtz5rj5t/app.bsky.feed.post/3n4snrfrjbc2j",
@@ -966,8 +1111,13 @@
     "url": "https://bsky.app/profile/complexabel.bsky.social/post/3n4snrfrjbc2j",
     "created": "2026-12-16T19:03:38Z",
     "score": 1,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:emrewydh7a2dxg3rta3vdpdq/app.bsky.feed.post/3n4snqszqv22n",
@@ -975,8 +1125,13 @@
     "url": "https://bsky.app/profile/enchantedhickie.bsky.social/post/3n4snqszqv22n",
     "created": "2026-12-16T19:03:18Z",
     "score": 11,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "analysis",
+      "subject": "valuations",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:j3ya4kgw5u764z2bxtfiyvd6/app.bsky.feed.post/3n4snmxemxc2b",
@@ -984,8 +1139,13 @@
     "url": "https://bsky.app/profile/peternimmo.bsky.social/post/3n4snmxemxc2b",
     "created": "2026-12-16T19:01:09Z",
     "score": 1,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:2rvlmxwkaznzwwmadvpmhou2/app.bsky.feed.post/3n4snisn6yc2u",
@@ -993,8 +1153,13 @@
     "url": "https://bsky.app/profile/thewiseoldbat.bsky.social/post/3n4snisn6yc2u",
     "created": "2026-12-16T18:58:50Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:mxnk2pdoeuqv2sz54wgazsmp/app.bsky.feed.post/3n4snc3arek2y",
@@ -1002,8 +1167,13 @@
     "url": "https://bsky.app/profile/trumplies.bsky.social/post/3n4snc3arek2y",
     "created": "2026-12-16T18:55:04Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "positive",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:wzlw5nsbpcebsiccs6iu7ipj/app.bsky.feed.post/3n4smgsi5pn2b",
@@ -1011,8 +1181,13 @@
     "url": "https://bsky.app/profile/polymarket.extwitter.link/post/3n4smgsi5pn2b",
     "created": "2026-12-16T18:39:49Z",
     "score": 1,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:6mdl2a2vgo7r52mp2e6pu5xd/app.bsky.feed.post/3n4slzuqdps25",
@@ -1020,8 +1195,13 @@
     "url": "https://bsky.app/profile/daggaroosta.bsky.social/post/3n4slzuqdps25",
     "created": "2026-12-16T18:32:35Z",
     "score": 22,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:sz6ebpqmyewf2hpylmillzaj/app.bsky.feed.post/3n4skrn73c225",
@@ -1029,8 +1209,13 @@
     "url": "https://bsky.app/profile/carithlee.bsky.social/post/3n4skrn73c225",
     "created": "2026-12-16T18:10:05Z",
     "score": 1,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "joke",
+      "subject": "valuations",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:rmgobe7sc2byppj6o27lfu6o/app.bsky.feed.post/3n4sjxjk3es2s",
@@ -1038,8 +1223,13 @@
     "url": "https://bsky.app/profile/bready-bear.bsky.social/post/3n4sjxjk3es2s",
     "created": "2026-12-16T17:55:28Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "capabilities",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
   },
   {
     "id": "bluesky:at://did:plc:fke7df5xgzldhrxur35n2lrp/app.bsky.feed.post/3n4sjuisno22l",
@@ -1047,8 +1237,13 @@
     "url": "https://bsky.app/profile/cappn.bsky.social/post/3n4sjuisno22l",
     "created": "2026-12-16T17:53:47Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "capex",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:za4uptztkqqzgk3ezpg3x3pi/app.bsky.feed.post/3n4siwdh7cc24",
@@ -1056,8 +1251,13 @@
     "url": "https://bsky.app/profile/joshdorfman.bsky.social/post/3n4siwdh7cc24",
     "created": "2026-12-16T17:36:55Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "analysis",
+      "subject": "capex",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:csfsbys5fhnyo5umurqmrh2y/app.bsky.feed.post/3n4sionjwvc2j",
@@ -1065,8 +1265,13 @@
     "url": "https://bsky.app/profile/mannwich.bsky.social/post/3n4sionjwvc2j",
     "created": "2026-12-16T17:32:37Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:w63nhuahh6egr2ht6gybdy7b/app.bsky.feed.post/3n4si3bt6vs2k",
@@ -1074,17 +1279,27 @@
     "url": "https://bsky.app/profile/thebeernerd.bsky.social/post/3n4si3bt6vs2k",
     "created": "2026-12-16T17:21:47Z",
     "score": 1,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:q3l7w4rqyagchhzcutn4374v/app.bsky.feed.post/3n4shjfczs223",
     "source": "bluesky",
     "url": "https://bsky.app/profile/cheryllynneaton.bsky.social/post/3n4shjfczs223",
     "created": "2026-12-16T17:11:47Z",
-    "score": 105,
-    "off_topic": null,
-    "labels": null
+    "score": 106,
+    "off_topic": false,
+    "labels": {
+      "stance": "joke",
+      "subject": "valuations",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:zec7uogupy3iwt3xvtocqmyf/app.bsky.feed.post/3n4shd2epgk2h",
@@ -1092,8 +1307,13 @@
     "url": "https://bsky.app/profile/oeishik.bsky.social/post/3n4shd2epgk2h",
     "created": "2026-12-16T17:08:14Z",
     "score": 3,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "neutral",
+      "framing": "doom"
+    }
   },
   {
     "id": "bluesky:at://did:plc:osuwow4kgfwndkiufrzcxgit/app.bsky.feed.post/3n4sgronrps2o",
@@ -1101,8 +1321,13 @@
     "url": "https://bsky.app/profile/cassidyjane.bsky.social/post/3n4sgronrps2o",
     "created": "2026-12-16T16:58:31Z",
     "score": 4,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "capabilities",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
   },
   {
     "id": "bluesky:at://did:plc:sg5onlyikvxwzob5kp573pxs/app.bsky.feed.post/3n4sgqxhhss2g",
@@ -1110,8 +1335,13 @@
     "url": "https://bsky.app/profile/podcasttenp.bsky.social/post/3n4sgqxhhss2g",
     "created": "2026-12-16T16:58:07Z",
     "score": 3,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "joke",
+      "subject": "valuations",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:cnegtbfzqsth4noxum3vhx3g/app.bsky.feed.post/3n4sgq7qzck2d",
@@ -1119,8 +1349,13 @@
     "url": "https://bsky.app/profile/suzythealpacagoth.bsky.social/post/3n4sgq7qzck2d",
     "created": "2026-12-16T16:57:42Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:623tlv3c37bmckel2sggg547/app.bsky.feed.post/3n4seaz67xf2h",
@@ -1128,17 +1363,27 @@
     "url": "https://bsky.app/profile/newsterr.bsky.social/post/3n4seaz67xf2h",
     "created": "2026-12-16T16:13:24Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "analysis",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:2tbozascn6otsbnlupdkbcbl/app.bsky.feed.post/3n4se3gete22b",
     "source": "bluesky",
     "url": "https://bsky.app/profile/dejasquietplace.bsky.social/post/3n4se3gete22b",
     "created": "2026-12-16T16:10:17Z",
-    "score": 58,
-    "off_topic": null,
-    "labels": null
+    "score": 62,
+    "off_topic": false,
+    "labels": {
+      "stance": "joke",
+      "subject": "jobs",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
   },
   {
     "id": "bluesky:at://did:plc:zz27ueqtx4v7pm5gjavvg4hx/app.bsky.feed.post/3n4sdyfmgfc2u",
@@ -1146,8 +1391,13 @@
     "url": "https://bsky.app/profile/linh.social/post/3n4sdyfmgfc2u",
     "created": "2026-12-16T16:08:35Z",
     "score": 1,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "capabilities",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
   },
   {
     "id": "bluesky:at://did:plc:tejifxrg46btrahh7buwqat6/app.bsky.feed.post/3n4sdnekzs226",
@@ -1171,7 +1421,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
+      "stance": "joke",
       "subject": "valuations",
       "sentiment": "negative",
       "framing": "economic"
@@ -1185,7 +1435,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
+      "stance": "analysis",
       "subject": "valuations",
       "sentiment": "neutral",
       "framing": "economic"
@@ -1201,7 +1451,7 @@
     "labels": {
       "stance": "skeptic",
       "subject": "valuations",
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "framing": "economic"
     }
   },
@@ -1210,7 +1460,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/joshdorfman.bsky.social/post/3n4sciz7dns2r",
     "created": "2026-12-16T15:42:05Z",
-    "score": 6,
+    "score": 8,
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
@@ -1255,9 +1505,9 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
-      "subject": "valuations",
-      "sentiment": "neutral",
+      "stance": "booster",
+      "subject": "capabilities",
+      "sentiment": "positive",
       "framing": "economic"
     }
   },
@@ -1300,7 +1550,7 @@
       "stance": "skeptic",
       "subject": "valuations",
       "sentiment": "negative",
-      "framing": "economic"
+      "framing": "regulation_ethics"
     }
   },
   {
@@ -1369,7 +1619,7 @@
     "labels": {
       "stance": "joke",
       "subject": "valuations",
-      "sentiment": "negative",
+      "sentiment": "neutral",
       "framing": "economic"
     }
   },
@@ -1411,7 +1661,7 @@
     "labels": {
       "stance": "skeptic",
       "subject": "valuations",
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "framing": "economic"
     }
   },
@@ -1423,7 +1673,7 @@
     "score": 2,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
+      "stance": "analysis",
       "subject": "valuations",
       "sentiment": "neutral",
       "framing": "economic"
@@ -1448,7 +1698,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/yoshifreakzx.bsky.social/post/3n4rzsjoo722k",
     "created": "2026-12-16T13:06:21Z",
-    "score": 3,
+    "score": 4,
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
@@ -1465,9 +1715,9 @@
     "score": 17,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
+      "stance": "joke",
       "subject": "valuations",
-      "sentiment": "negative",
+      "sentiment": "neutral",
       "framing": "economic"
     }
   },
@@ -1479,9 +1729,9 @@
     "score": 4,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
+      "stance": "joke",
       "subject": "valuations",
-      "sentiment": "neutral",
+      "sentiment": "positive",
       "framing": "economic"
     }
   },
@@ -1542,20 +1792,6 @@
     }
   },
   {
-    "id": "bluesky:at://did:plc:nhqevxj357brzr7kfvrfo2mp/app.bsky.feed.post/3n4rtfzbins2p",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/theopriestley.net/post/3n4rtfzbins2p",
-    "created": "2026-12-16T11:11:59Z",
-    "score": 25,
-    "off_topic": false,
-    "labels": {
-      "stance": "skeptic",
-      "subject": "jobs",
-      "sentiment": "negative",
-      "framing": "economic"
-    }
-  },
-  {
     "id": "bluesky:at://did:plc:ulhogg5uvhmfzkfbg4nmzpd2/app.bsky.feed.post/3n4rqnvvqgk24",
     "source": "bluesky",
     "url": "https://bsky.app/profile/vadaga.bsky.social/post/3n4rqnvvqgk24",
@@ -1565,7 +1801,7 @@
     "labels": {
       "stance": "skeptic",
       "subject": "valuations",
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "framing": "economic"
     }
   },
@@ -1579,7 +1815,7 @@
     "labels": {
       "stance": "skeptic",
       "subject": "valuations",
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "framing": "economic"
     }
   },
@@ -1621,7 +1857,7 @@
     "labels": {
       "stance": "skeptic",
       "subject": "valuations",
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "framing": "economic"
     }
   },
@@ -1664,7 +1900,7 @@
       "stance": "skeptic",
       "subject": "valuations",
       "sentiment": "negative",
-      "framing": "regulation_ethics"
+      "framing": "economic"
     }
   },
   {
@@ -1692,7 +1928,7 @@
       "stance": "skeptic",
       "subject": "valuations",
       "sentiment": "negative",
-      "framing": "economic"
+      "framing": "doom"
     }
   },
   {
@@ -1704,7 +1940,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "valuations",
+      "subject": "capabilities",
       "sentiment": "negative",
       "framing": "economic"
     }
@@ -1719,7 +1955,7 @@
     "labels": {
       "stance": "skeptic",
       "subject": "valuations",
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "framing": "economic"
     }
   },
@@ -1734,7 +1970,7 @@
       "stance": "booster",
       "subject": "capabilities",
       "sentiment": "positive",
-      "framing": "utopia"
+      "framing": "economic"
     }
   },
   {
@@ -1775,7 +2011,7 @@
     "labels": {
       "stance": "skeptic",
       "subject": "valuations",
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "framing": "economic"
     }
   },
@@ -1788,7 +2024,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "jobs",
+      "subject": "valuations",
       "sentiment": "negative",
       "framing": "economic"
     }
@@ -1798,7 +2034,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/shishiqiushi.bsky.social/post/3n4r5temyyk2q",
     "created": "2026-12-16T04:45:44Z",
-    "score": 3,
+    "score": 4,
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
@@ -1858,7 +2094,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "valuations",
+      "subject": "capex",
       "sentiment": "negative",
       "framing": "economic"
     }
@@ -1885,9 +2121,9 @@
     "score": 1,
     "off_topic": false,
     "labels": {
-      "stance": "joke",
+      "stance": "skeptic",
       "subject": "valuations",
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "framing": "economic"
     }
   },
@@ -1901,7 +2137,7 @@
     "labels": {
       "stance": "skeptic",
       "subject": "valuations",
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "framing": "economic"
     }
   },
@@ -1915,7 +2151,7 @@
     "labels": {
       "stance": "skeptic",
       "subject": "valuations",
-      "sentiment": "negative",
+      "sentiment": "neutral",
       "framing": "economic"
     }
   },
@@ -1985,7 +2221,7 @@
     "labels": {
       "stance": "skeptic",
       "subject": "valuations",
-      "sentiment": "positive",
+      "sentiment": "negative",
       "framing": "economic"
     }
   },
@@ -2041,7 +2277,7 @@
     "labels": {
       "stance": "skeptic",
       "subject": "valuations",
-      "sentiment": "positive",
+      "sentiment": "negative",
       "framing": "economic"
     }
   },
@@ -2053,7 +2289,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
+      "stance": "skeptic",
       "subject": "valuations",
       "sentiment": "neutral",
       "framing": "economic"
@@ -2180,7 +2416,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "capex",
+      "subject": "valuations",
       "sentiment": "negative",
       "framing": "economic"
     }
@@ -2236,7 +2472,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "capabilities",
+      "subject": "valuations",
       "sentiment": "neutral",
       "framing": "economic"
     }
@@ -2363,8 +2599,8 @@
     "labels": {
       "stance": "analysis",
       "subject": "capabilities",
-      "sentiment": "positive",
-      "framing": "utopia"
+      "sentiment": "neutral",
+      "framing": "everyday"
     }
   },
   {
@@ -2376,7 +2612,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "valuations",
+      "subject": "other",
       "sentiment": "positive",
       "framing": "economic"
     }
@@ -2398,7 +2634,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
+      "stance": "skeptic",
       "subject": "capabilities",
       "sentiment": "neutral",
       "framing": "economic"
@@ -2437,13 +2673,13 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/whstancil.bsky.social/post/3n4syjuxt6c22",
     "created": "2026-12-16T22:16:17Z",
-    "score": 580,
+    "score": 686,
     "off_topic": false,
     "labels": {
-      "stance": "booster",
+      "stance": "joke",
       "subject": "capabilities",
-      "sentiment": "positive",
-      "framing": "utopia"
+      "sentiment": "neutral",
+      "framing": "everyday"
     }
   },
   {
@@ -2451,12 +2687,12 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/haritellastory.bsky.social/post/3n4svzdd3hc2l",
     "created": "2026-12-16T21:31:14Z",
-    "score": 0,
+    "score": 2,
     "off_topic": false,
     "labels": {
       "stance": "joke",
-      "subject": "jobs",
-      "sentiment": "neutral",
+      "subject": "capabilities",
+      "sentiment": "positive",
       "framing": "economic"
     }
   },
@@ -2471,7 +2707,7 @@
       "stance": "joke",
       "subject": "capabilities",
       "sentiment": "positive",
-      "framing": "utopia"
+      "framing": "economic"
     }
   },
   {
@@ -2496,7 +2732,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
+      "stance": "booster",
       "subject": "capabilities",
       "sentiment": "neutral",
       "framing": "regulation_ethics"
@@ -2512,7 +2748,7 @@
     "labels": {
       "stance": "booster",
       "subject": "capabilities",
-      "sentiment": "positive",
+      "sentiment": "neutral",
       "framing": "regulation_ethics"
     }
   },
@@ -2524,9 +2760,9 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
+      "stance": "skeptic",
       "subject": "capabilities",
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "framing": "utopia"
     }
   },
@@ -2539,7 +2775,7 @@
     "off_topic": false,
     "labels": {
       "stance": "joke",
-      "subject": "jobs",
+      "subject": "capabilities",
       "sentiment": "positive",
       "framing": "economic"
     }
@@ -2549,7 +2785,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/facts80.bsky.social/post/3n4soi4dcyn2i",
     "created": "2026-12-16T19:16:19Z",
-    "score": 1,
+    "score": 2,
     "off_topic": true,
     "labels": null
   },
@@ -2640,7 +2876,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
+      "stance": "joke",
       "subject": "capabilities",
       "sentiment": "negative",
       "framing": "everyday"
@@ -2654,10 +2890,10 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "booster",
+      "stance": "joke",
       "subject": "capabilities",
-      "sentiment": "positive",
-      "framing": "utopia"
+      "sentiment": "neutral",
+      "framing": "doom"
     }
   },
   {
@@ -2679,12 +2915,12 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/earthsciweek.bsky.social/post/3n4sdiphzw22f",
     "created": "2026-12-16T15:59:49Z",
-    "score": 2,
+    "score": 3,
     "off_topic": false,
     "labels": {
       "stance": "joke",
       "subject": "capabilities",
-      "sentiment": "positive",
+      "sentiment": "neutral",
       "framing": "everyday"
     }
   },
@@ -2697,7 +2933,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "other",
+      "subject": "capabilities",
       "sentiment": "negative",
       "framing": "regulation_ethics"
     }
@@ -2713,7 +2949,7 @@
       "stance": "analysis",
       "subject": "capabilities",
       "sentiment": "neutral",
-      "framing": "utopia"
+      "framing": "everyday"
     }
   },
   {
@@ -2724,9 +2960,9 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
-      "subject": "other",
-      "sentiment": "negative",
+      "stance": "booster",
+      "subject": "capabilities",
+      "sentiment": "positive",
       "framing": "doom"
     }
   },
@@ -2735,7 +2971,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/chrisdamore.bsky.social/post/3n4scyae3is2n",
     "created": "2026-12-16T15:50:36Z",
-    "score": 10,
+    "score": 11,
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
@@ -2753,7 +2989,7 @@
     "off_topic": false,
     "labels": {
       "stance": "analysis",
-      "subject": "other",
+      "subject": "capabilities",
       "sentiment": "neutral",
       "framing": "regulation_ethics"
     }
@@ -2768,7 +3004,7 @@
     "labels": {
       "stance": "joke",
       "subject": "valuations",
-      "sentiment": "negative",
+      "sentiment": "neutral",
       "framing": "economic"
     }
   },
@@ -2781,7 +3017,7 @@
     "off_topic": false,
     "labels": {
       "stance": "other",
-      "subject": "other",
+      "subject": "capabilities",
       "sentiment": "neutral",
       "framing": "doom"
     }
@@ -2836,9 +3072,9 @@
     "score": 4,
     "off_topic": false,
     "labels": {
-      "stance": "joke",
+      "stance": "booster",
       "subject": "capabilities",
-      "sentiment": "neutral",
+      "sentiment": "positive",
       "framing": "everyday"
     }
   },
@@ -2859,7 +3095,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "joke",
+      "stance": "booster",
       "subject": "capabilities",
       "sentiment": "positive",
       "framing": "everyday"
@@ -2885,7 +3121,7 @@
       "stance": "booster",
       "subject": "capabilities",
       "sentiment": "positive",
-      "framing": "utopia"
+      "framing": "everyday"
     }
   },
   {
@@ -2919,7 +3155,7 @@
     "score": 7,
     "off_topic": false,
     "labels": {
-      "stance": "other",
+      "stance": "analysis",
       "subject": "capabilities",
       "sentiment": "neutral",
       "framing": "everyday"
@@ -2933,7 +3169,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
+      "stance": "booster",
       "subject": "capabilities",
       "sentiment": "positive",
       "framing": "everyday"
@@ -2950,7 +3186,7 @@
       "stance": "booster",
       "subject": "capabilities",
       "sentiment": "positive",
-      "framing": "utopia"
+      "framing": "everyday"
     }
   },
   {
@@ -2989,9 +3225,9 @@
     "score": 11,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
+      "stance": "booster",
       "subject": "capabilities",
-      "sentiment": "neutral",
+      "sentiment": "positive",
       "framing": "everyday"
     }
   },
@@ -3017,10 +3253,10 @@
     "score": 4,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
+      "stance": "booster",
       "subject": "jobs",
       "sentiment": "negative",
-      "framing": "doom"
+      "framing": "economic"
     }
   },
   {
@@ -3032,7 +3268,7 @@
     "off_topic": false,
     "labels": {
       "stance": "analysis",
-      "subject": "other",
+      "subject": "capabilities",
       "sentiment": "negative",
       "framing": "regulation_ethics"
     }
@@ -3079,20 +3315,6 @@
     "labels": {
       "stance": "joke",
       "subject": "capabilities",
-      "sentiment": "positive",
-      "framing": "everyday"
-    }
-  },
-  {
-    "id": "bluesky:at://did:plc:wncro6gk4esalneci2ansung/app.bsky.feed.post/3n4rkzuyjms2t",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/hexdecima.bsky.social/post/3n4rkzuyjms2t",
-    "created": "2026-12-16T08:42:02Z",
-    "score": 1,
-    "off_topic": false,
-    "labels": {
-      "stance": "joke",
-      "subject": "capabilities",
       "sentiment": "neutral",
       "framing": "everyday"
     }
@@ -3107,7 +3329,7 @@
     "labels": {
       "stance": "skeptic",
       "subject": "capabilities",
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "framing": "everyday"
     }
   },
@@ -3130,13 +3352,13 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/todepond.com/post/3n4ri2jpluc2v",
     "created": "2026-12-16T07:48:42Z",
-    "score": 105,
+    "score": 104,
     "off_topic": false,
     "labels": {
       "stance": "joke",
       "subject": "capabilities",
-      "sentiment": "negative",
-      "framing": "economic"
+      "sentiment": "neutral",
+      "framing": "utopia"
     }
   },
   {
@@ -3144,10 +3366,10 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/astrra.space/post/3n4resohm2c2n",
     "created": "2026-12-16T06:50:37Z",
-    "score": 25,
+    "score": 24,
     "off_topic": false,
     "labels": {
-      "stance": "joke",
+      "stance": "booster",
       "subject": "capabilities",
       "sentiment": "positive",
       "framing": "everyday"
@@ -3177,8 +3399,8 @@
     "labels": {
       "stance": "joke",
       "subject": "capabilities",
-      "sentiment": "negative",
-      "framing": "doom"
+      "sentiment": "neutral",
+      "framing": "everyday"
     }
   },
   {
@@ -3186,7 +3408,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/buttpraxis.bsky.social/post/3n4r6xowx2c2q",
     "created": "2026-12-16T05:06:03Z",
-    "score": 28,
+    "score": 29,
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
@@ -3204,7 +3426,7 @@
     "off_topic": false,
     "labels": {
       "stance": "booster",
-      "subject": "other",
+      "subject": "capabilities",
       "sentiment": "positive",
       "framing": "regulation_ethics"
     }
@@ -3234,7 +3456,7 @@
       "stance": "analysis",
       "subject": "capabilities",
       "sentiment": "neutral",
-      "framing": "utopia"
+      "framing": "doom"
     }
   },
   {
@@ -3273,7 +3495,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "joke",
+      "stance": "skeptic",
       "subject": "capabilities",
       "sentiment": "negative",
       "framing": "doom"
@@ -3284,12 +3506,12 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/jcorvinus.bsky.social/post/3n4qwit5kqc2t",
     "created": "2026-12-16T02:34:34Z",
-    "score": 4,
+    "score": 8,
     "off_topic": false,
     "labels": {
       "stance": "analysis",
       "subject": "capabilities",
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "framing": "doom"
     }
   },
@@ -3303,7 +3525,7 @@
     "labels": {
       "stance": "booster",
       "subject": "jobs",
-      "sentiment": "positive",
+      "sentiment": "neutral",
       "framing": "economic"
     }
   },
@@ -3315,10 +3537,10 @@
     "score": 2,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
+      "stance": "booster",
       "subject": "capabilities",
-      "sentiment": "neutral",
-      "framing": "everyday"
+      "sentiment": "positive",
+      "framing": "utopia"
     }
   },
   {
@@ -3332,7 +3554,7 @@
       "stance": "booster",
       "subject": "capabilities",
       "sentiment": "positive",
-      "framing": "utopia"
+      "framing": "everyday"
     }
   },
   {
@@ -3357,10 +3579,10 @@
     "score": 1,
     "off_topic": false,
     "labels": {
-      "stance": "joke",
+      "stance": "booster",
       "subject": "jobs",
       "sentiment": "positive",
-      "framing": "doom"
+      "framing": "everyday"
     }
   },
   {
@@ -3372,7 +3594,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "other",
+      "subject": "valuations",
       "sentiment": "negative",
       "framing": "doom"
     }
@@ -3382,7 +3604,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/doctorow.pluralistic.net/post/3n4t33mv6xiu3",
     "created": "2026-12-16T23:02:00Z",
-    "score": 1,
+    "score": 0,
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
@@ -3396,7 +3618,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/debcha.bsky.social/post/3n4syux62ic2w",
     "created": "2026-12-16T22:22:28Z",
-    "score": 1,
+    "score": 3,
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
@@ -3414,7 +3636,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "other",
+      "subject": "valuations",
       "sentiment": "negative",
       "framing": "economic"
     }
@@ -3442,7 +3664,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "other",
+      "subject": "valuations",
       "sentiment": "negative",
       "framing": "economic"
     }
@@ -3455,9 +3677,9 @@
     "score": 1,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
-      "subject": "other",
-      "sentiment": "neutral",
+      "stance": "booster",
+      "subject": "capabilities",
+      "sentiment": "positive",
       "framing": "everyday"
     }
   },
@@ -3466,11 +3688,11 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/chrononaut.bsky.social/post/3n4rxt52zg227",
     "created": "2026-12-16T12:30:54Z",
-    "score": 7,
+    "score": 8,
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "capabilities",
+      "subject": "valuations",
       "sentiment": "negative",
       "framing": "economic"
     }
@@ -3497,7 +3719,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
+      "stance": "booster",
       "subject": "valuations",
       "sentiment": "positive",
       "framing": "economic"
@@ -3512,7 +3734,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "other",
+      "subject": "valuations",
       "sentiment": "negative",
       "framing": "economic"
     }
@@ -3522,11 +3744,11 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/banditelli.org/post/3n4qyiggol22s",
     "created": "2026-12-16T03:10:09Z",
-    "score": 33,
+    "score": 35,
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "capex",
+      "subject": "valuations",
       "sentiment": "negative",
       "framing": "economic"
     }
@@ -3540,7 +3762,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "capabilities",
+      "subject": "valuations",
       "sentiment": "negative",
       "framing": "economic"
     }
@@ -3554,22 +3776,8 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "capabilities",
+      "subject": "valuations",
       "sentiment": "negative",
-      "framing": "economic"
-    }
-  },
-  {
-    "id": "bluesky:at://did:plc:acy4bywuzyjw2lro2veqmnfi/app.bsky.feed.post/3n4qshjg7lc2r",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/ai-news.at.thenote.app/post/3n4qshjg7lc2r",
-    "created": "2026-12-16T01:22:15Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "stance": "booster",
-      "subject": "jobs",
-      "sentiment": "positive",
       "framing": "economic"
     }
   },
@@ -3582,7 +3790,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "other",
+      "subject": "valuations",
       "sentiment": "negative",
       "framing": "economic"
     }
@@ -3592,7 +3800,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/the-pied-piper.bsky.social/post/3n4qousyvps2j",
     "created": "2026-12-16T00:18:07Z",
-    "score": 35,
+    "score": 36,
     "off_topic": false,
     "labels": {
       "stance": "analysis",
@@ -3624,7 +3832,7 @@
     "off_topic": false,
     "labels": {
       "stance": "analysis",
-      "subject": "valuations",
+      "subject": "capex",
       "sentiment": "neutral",
       "framing": "economic"
     }
@@ -3651,7 +3859,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
+      "stance": "skeptic",
       "subject": "capex",
       "sentiment": "neutral",
       "framing": "economic"
@@ -3721,9 +3929,9 @@
     "score": 2,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
+      "stance": "skeptic",
       "subject": "capex",
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "framing": "economic"
     }
   },
@@ -3798,23 +4006,9 @@
     }
   },
   {
-    "id": "bluesky:at://did:plc:7k4vfws3kkxokmrg5co7n2b6/app.bsky.feed.post/3n4s3ylibj52w",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/greatmatrix.bsky.social/post/3n4s3ylibj52w",
-    "created": "2026-12-16T13:45:30Z",
-    "score": 0,
-    "off_topic": false,
-    "labels": {
-      "stance": "analysis",
-      "subject": "valuations",
-      "sentiment": "neutral",
-      "framing": "economic"
-    }
-  },
-  {
     "id": "bluesky:at://did:plc:wo6i3eovgcjr4xjmiitpig2s/app.bsky.feed.post/3n4s3x3mvsk24",
     "source": "bluesky",
-    "url": "https://bsky.app/profile/chrysthalassa.bsky.social/post/3n4s3x3mvsk24",
+    "url": "https://bsky.app/profile/ckremidascourtney.bsky.social/post/3n4s3x3mvsk24",
     "created": "2026-12-16T13:44:41Z",
     "score": 1,
     "off_topic": false,
@@ -3861,9 +4055,9 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
+      "stance": "skeptic",
       "subject": "valuations",
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "framing": "economic"
     }
   },
@@ -3915,8 +4109,13 @@
     "url": "https://bsky.app/profile/hype-economics.bsky.social/post/3n4rjcyxsn227",
     "created": "2026-12-16T08:11:20Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:47kg2xynp6n3ej7mwr22tiy2/app.bsky.feed.post/3n4rai6cisc27",
@@ -3924,8 +4123,13 @@
     "url": "https://bsky.app/profile/bobmorris.bsky.social/post/3n4rai6cisc27",
     "created": "2026-12-16T05:33:10Z",
     "score": 7,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:enz3iw4rdvrmw2uyhshgfsze/app.bsky.feed.post/3n4qvme575e2d",
@@ -3933,8 +4137,13 @@
     "url": "https://bsky.app/profile/videocurator.bsky.social/post/3n4qvme575e2d",
     "created": "2026-12-16T02:18:39Z",
     "score": 1,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:ygfnlo3p5knfnh2kdnamemra/app.bsky.feed.post/3n4quq2gwlk2y",
@@ -3942,8 +4151,13 @@
     "url": "https://bsky.app/profile/aigotoday.bsky.social/post/3n4quq2gwlk2y",
     "created": "2026-12-16T02:02:49Z",
     "score": 1,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "booster",
+      "subject": "valuations",
+      "sentiment": "positive",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:vwajgkd45f5damhlwimo3bom/app.bsky.feed.post/3n4qs4woy4c27",
@@ -3951,8 +4165,13 @@
     "url": "https://bsky.app/profile/whodat35.bsky.social/post/3n4qs4woy4c27",
     "created": "2026-12-16T01:16:20Z",
     "score": 1,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:fsstod64p57ojhyuk2nlmpaf/app.bsky.feed.post/3n4swa7lv632o",
@@ -3960,8 +4179,13 @@
     "url": "https://bsky.app/profile/capitalsnitch.bsky.social/post/3n4swa7lv632o",
     "created": "2026-12-16T21:35:05Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "booster",
+      "subject": "capex",
+      "sentiment": "positive",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:fsstod64p57ojhyuk2nlmpaf/app.bsky.feed.post/3n4sit3bglx2n",
@@ -3969,8 +4193,13 @@
     "url": "https://bsky.app/profile/capitalsnitch.bsky.social/post/3n4sit3bglx2n",
     "created": "2026-12-16T17:35:05Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "analysis",
+      "subject": "capex",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:luj3t2ykqt5p5gbxjh6ghzql/app.bsky.feed.post/3n4s62zyct22i",
@@ -3978,8 +4207,13 @@
     "url": "https://bsky.app/profile/stasherbc.bsky.social/post/3n4s62zyct22i",
     "created": "2026-12-16T14:22:41Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:ztvxledew74v3zmjgx7lv74j/app.bsky.feed.post/3n4t3u5jhac2h",
@@ -3987,8 +4221,13 @@
     "url": "https://bsky.app/profile/thinkronicity.bsky.social/post/3n4t3u5jhac2h",
     "created": "2026-12-16T23:15:43Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:usdurluq6zw23pzbmjdcjbsc/app.bsky.feed.post/3n4szfiumhc2f",
@@ -3996,26 +4235,27 @@
     "url": "https://bsky.app/profile/zonomics.bsky.social/post/3n4szfiumhc2f",
     "created": "2026-12-16T22:31:44Z",
     "score": 1,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:7mzhepjvz65dzfuapfusodxg/app.bsky.feed.post/3n4syrv6ils27",
     "source": "bluesky",
     "url": "https://bsky.app/profile/bkeithb.bsky.social/post/3n4syrv6ils27",
     "created": "2026-12-16T22:20:45Z",
-    "score": 1,
-    "off_topic": null,
-    "labels": null
-  },
-  {
-    "id": "bluesky:at://did:plc:7k4vfws3kkxokmrg5co7n2b6/app.bsky.feed.post/3n4sypxynaj2d",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/greatmatrix.bsky.social/post/3n4sypxynaj2d",
-    "created": "2026-12-16T22:19:36Z",
-    "score": 0,
-    "off_topic": null,
-    "labels": null
+    "score": 2,
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "capex",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:4v6d5z5swzbd2artkfwkaewh/app.bsky.feed.post/3n4syaq237k2l",
@@ -4023,8 +4263,13 @@
     "url": "https://bsky.app/profile/macfluffers.bsky.social/post/3n4syaq237k2l",
     "created": "2026-12-16T22:11:09Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "capabilities",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:ymk4r2capguay47bvuqrm2gn/app.bsky.feed.post/3n4sx3cek6h2i",
@@ -4032,8 +4277,13 @@
     "url": "https://bsky.app/profile/theaiprism.bsky.social/post/3n4sx3cek6h2i",
     "created": "2026-12-16T21:50:13Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "capex",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:yrnnol53hgqbsvxl6hlotaaa/app.bsky.feed.post/3n4swpilfok2i",
@@ -4041,8 +4291,13 @@
     "url": "https://bsky.app/profile/globalingual.com/post/3n4swpilfok2i",
     "created": "2026-12-16T21:43:38Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "capabilities",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
   },
   {
     "id": "bluesky:at://did:plc:5cyyf5fjridt2skpastgqqhg/app.bsky.feed.post/3n4sw6jco5s2l",
@@ -4050,8 +4305,13 @@
     "url": "https://bsky.app/profile/maya-klenger.bsky.social/post/3n4sw6jco5s2l",
     "created": "2026-12-16T21:34:08Z",
     "score": 14,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:6l6325mjzztp52s6p5zfvhez/app.bsky.feed.post/3n4svlanm5k2z",
@@ -4059,8 +4319,13 @@
     "url": "https://bsky.app/profile/irynacranny.bsky.social/post/3n4svlanm5k2z",
     "created": "2026-12-16T21:23:21Z",
     "score": 3,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "joke",
+      "subject": "other",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
   },
   {
     "id": "bluesky:at://did:plc:dp3esfkgxmiqewf4rmnnxebs/app.bsky.feed.post/3n4stliszzc2b",
@@ -4068,8 +4333,13 @@
     "url": "https://bsky.app/profile/lanceicarus.bsky.social/post/3n4stliszzc2b",
     "created": "2026-12-16T20:47:42Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:4v5fmlg5l2ejyxnzumnzqtyp/app.bsky.feed.post/3n4stlcrmks2o",
@@ -4077,17 +4347,27 @@
     "url": "https://bsky.app/profile/michalhorak.bsky.social/post/3n4stlcrmks2o",
     "created": "2026-12-16T20:47:36Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "capabilities",
+      "sentiment": "negative",
+      "framing": "doom"
+    }
   },
   {
     "id": "bluesky:at://did:plc:flfa7b6kgjqp3bbh223tmpjk/app.bsky.feed.post/3n4st67pbpc2v",
     "source": "bluesky",
     "url": "https://bsky.app/profile/wajali.bsky.social/post/3n4st67pbpc2v",
     "created": "2026-12-16T20:40:17Z",
-    "score": 812,
-    "off_topic": null,
-    "labels": null
+    "score": 866,
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:vjeh6w4btzqcv5nmyrde4xjr/app.bsky.feed.post/3n4ssqnssxs25",
@@ -4095,8 +4375,13 @@
     "url": "https://bsky.app/profile/off-man.bsky.social/post/3n4ssqnssxs25",
     "created": "2026-12-16T20:32:42Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:7podp6nqn7ugcozciwc5pgyc/app.bsky.feed.post/3n4srid3ybs2d",
@@ -4104,8 +4389,13 @@
     "url": "https://bsky.app/profile/investwealth.com/post/3n4srid3ybs2d",
     "created": "2026-12-16T20:10:08Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "analysis",
+      "subject": "valuations",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:nfwu7qcaq22sjtpxkjbjzo7j/app.bsky.feed.post/3n4sqfkwdfk2i",
@@ -4113,8 +4403,13 @@
     "url": "https://bsky.app/profile/dtraslerwriting.bsky.social/post/3n4sqfkwdfk2i",
     "created": "2026-12-16T19:50:42Z",
     "score": 1,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "capex",
+      "sentiment": "negative",
+      "framing": "regulation_ethics"
+    }
   },
   {
     "id": "bluesky:at://did:plc:st7kclww2bjw5rhemrdren4y/app.bsky.feed.post/3n4spnhrn422a",
@@ -4122,8 +4417,13 @@
     "url": "https://bsky.app/profile/comrade-ishmael.bsky.social/post/3n4spnhrn422a",
     "created": "2026-12-16T19:37:14Z",
     "score": 4,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:gk762vj6xqt4xxyccyaayxtg/app.bsky.feed.post/3n4sperbbs22l",
@@ -4131,8 +4431,13 @@
     "url": "https://bsky.app/profile/danthezan.bsky.social/post/3n4sperbbs22l",
     "created": "2026-12-16T19:32:21Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:xuhwb4qwqmuhvhw7keljcdu2/app.bsky.feed.post/3n4soawrb6t2k",
@@ -4140,17 +4445,27 @@
     "url": "https://bsky.app/profile/aster-verite.bsky.social/post/3n4soawrb6t2k",
     "created": "2026-12-16T19:12:11Z",
     "score": 6,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:yfxaffryrhgnsnyc5vkwjjbg/app.bsky.feed.post/3n4snnrvxo22c",
     "source": "bluesky",
     "url": "https://bsky.app/profile/lschmeiser.bsky.social/post/3n4snnrvxo22c",
     "created": "2026-12-16T19:01:36Z",
-    "score": 13,
-    "off_topic": null,
-    "labels": null
+    "score": 14,
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "capabilities",
+      "sentiment": "negative",
+      "framing": "everyday"
+    }
   },
   {
     "id": "bluesky:at://did:plc:zir4jfkblizymlkqtd5frri5/app.bsky.feed.post/3n4skaw7zmx2v",
@@ -4158,8 +4473,13 @@
     "url": "https://bsky.app/profile/aiunzipped.bsky.social/post/3n4skaw7zmx2v",
     "created": "2026-12-16T18:00:44Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "analysis",
+      "subject": "other",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:y7umttzchavzwwsasguakagb/app.bsky.feed.post/3n4sjljqnjc2b",
@@ -4167,8 +4487,13 @@
     "url": "https://bsky.app/profile/thegreer.bsky.social/post/3n4sjljqnjc2b",
     "created": "2026-12-16T17:48:46Z",
     "score": 12,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:drrstoxu4to57dhv453ziznq/app.bsky.feed.post/3n4sj7f32lk25",
@@ -4176,17 +4501,27 @@
     "url": "https://bsky.app/profile/spin.pyokosmeme.group/post/3n4sj7f32lk25",
     "created": "2026-12-16T17:41:58Z",
     "score": 5,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "booster",
+      "subject": "capabilities",
+      "sentiment": "positive",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:eba5pmrflumhle24v2d4hgen/app.bsky.feed.post/3n4sixw2hpc2e",
     "source": "bluesky",
     "url": "https://bsky.app/profile/matthewus.bsky.social/post/3n4sixw2hpc2e",
     "created": "2026-12-16T17:37:48Z",
-    "score": 21,
-    "off_topic": null,
-    "labels": null
+    "score": 25,
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "capex",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:kurerabu4ure5madydycuzny/app.bsky.feed.post/3n4shthacg22x",
@@ -4194,17 +4529,27 @@
     "url": "https://bsky.app/profile/dave19.bsky.social/post/3n4shthacg22x",
     "created": "2026-12-16T17:17:24Z",
     "score": 4,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:wcmqvl44fwjywmzinpjrb6io/app.bsky.feed.post/3n4shbuchzs22",
     "source": "bluesky",
     "url": "https://bsky.app/profile/bekavalentine.bsky.social/post/3n4shbuchzs22",
     "created": "2026-12-16T17:07:34Z",
-    "score": 7,
-    "off_topic": null,
-    "labels": null
+    "score": 8,
+    "off_topic": false,
+    "labels": {
+      "stance": "analysis",
+      "subject": "capabilities",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:oygnwsm2hcilireigwwsziue/app.bsky.feed.post/3n4sgfnuegc2v",
@@ -4212,17 +4557,27 @@
     "url": "https://bsky.app/profile/barbosaguy.bsky.social/post/3n4sgfnuegc2v",
     "created": "2026-12-16T16:51:48Z",
     "score": 1,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "joke",
+      "subject": "capabilities",
+      "sentiment": "neutral",
+      "framing": "everyday"
+    }
   },
   {
     "id": "bluesky:at://did:plc:izxpomdyri45gzhppiiyattq/app.bsky.feed.post/3n4sgfez2yk2m",
     "source": "bluesky",
     "url": "https://bsky.app/profile/coachfinstock.bsky.social/post/3n4sgfez2yk2m",
     "created": "2026-12-16T16:51:39Z",
-    "score": 579,
-    "off_topic": null,
-    "labels": null
+    "score": 589,
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:phv4ox33kzqvqz3ndtdq5j4c/app.bsky.feed.post/3n4sgdncb6s2a",
@@ -4230,8 +4585,13 @@
     "url": "https://bsky.app/profile/heywillson.bsky.social/post/3n4sgdncb6s2a",
     "created": "2026-12-16T16:50:40Z",
     "score": 1,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:vrwsshiempyxqntxftynwj3f/app.bsky.feed.post/3n4sf6jjdzs2n",
@@ -4239,17 +4599,27 @@
     "url": "https://bsky.app/profile/effinggrim.bsky.social/post/3n4sf6jjdzs2n",
     "created": "2026-12-16T16:29:55Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:wu5loguf7uszgxnowhmcq532/app.bsky.feed.post/3n4sdrwdv6k25",
     "source": "bluesky",
     "url": "https://bsky.app/profile/halloimgreg.bsky.social/post/3n4sdrwdv6k25",
     "created": "2026-12-16T16:04:58Z",
-    "score": 58,
-    "off_topic": null,
-    "labels": null
+    "score": 57,
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "jobs",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:brxw5zrfrpzgmsmyzhzyft7p/app.bsky.feed.post/3n4sdkk4jrc2s",
@@ -4257,8 +4627,13 @@
     "url": "https://bsky.app/profile/nonrev321.bsky.social/post/3n4sdkk4jrc2s",
     "created": "2026-12-16T16:00:50Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "capex",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:7ilccpe4jsqmwptw6pz6v5uj/app.bsky.feed.post/3n4sckg5m322e",
@@ -4266,8 +4641,13 @@
     "url": "https://bsky.app/profile/capitolforum.bsky.social/post/3n4sckg5m322e",
     "created": "2026-12-16T15:42:53Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "analysis",
+      "subject": "other",
+      "sentiment": "neutral",
+      "framing": "regulation_ethics"
+    }
   },
   {
     "id": "bluesky:at://did:plc:usdurluq6zw23pzbmjdcjbsc/app.bsky.feed.post/3n4sawwgoe22e",
@@ -4275,8 +4655,13 @@
     "url": "https://bsky.app/profile/zonomics.bsky.social/post/3n4sawwgoe22e",
     "created": "2026-12-16T15:14:05Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "analysis",
+      "subject": "valuations",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:xjsipieuyf4hyum4mjaukzzg/app.bsky.feed.post/3n4s7ipdvfc26",
@@ -4284,8 +4669,13 @@
     "url": "https://bsky.app/profile/gbsooner.bsky.social/post/3n4s7ipdvfc26",
     "created": "2026-12-16T14:48:14Z",
     "score": 1,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "jobs",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:4len7drs5ouqechtqkp66van/app.bsky.feed.post/3n4s5k3df3k2h",
@@ -4293,8 +4683,13 @@
     "url": "https://bsky.app/profile/darkink.planetgeek.com/post/3n4s5k3df3k2h",
     "created": "2026-12-16T14:13:12Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:fpm3z3p6ph4csly2dbaoia3p/app.bsky.feed.post/3n4s3xc32ic2h",
@@ -4302,8 +4697,13 @@
     "url": "https://bsky.app/profile/dmzoutis.bsky.social/post/3n4s3xc32ic2h",
     "created": "2026-12-16T13:44:48Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "capex",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:mtoaxfzc4uqstiokmnd3dzjg/app.bsky.feed.post/3n4ruqlasoc2k",
@@ -4311,8 +4711,13 @@
     "url": "https://bsky.app/profile/horyzen3.bsky.social/post/3n4ruqlasoc2k",
     "created": "2026-12-16T11:35:47Z",
     "score": 2,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "analysis",
+      "subject": "valuations",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:jffyf5sspz2x3ckgu52rvtnx/app.bsky.feed.post/3n4rty44a722v",
@@ -4320,8 +4725,13 @@
     "url": "https://bsky.app/profile/peaceendspoverty.bsky.social/post/3n4rty44a722v",
     "created": "2026-12-16T11:22:06Z",
     "score": 1,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "capex",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:5zww7zorx2ajw7hqrhuix3ba/app.bsky.feed.post/3n4rq5cxs6f2h",
@@ -4329,8 +4739,13 @@
     "url": "https://bsky.app/profile/byteseu.bsky.social/post/3n4rq5cxs6f2h",
     "created": "2026-12-16T10:13:23Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:zhbelssine2n4omiz66u2rpb/app.bsky.feed.post/3n4rpotjq742t",
@@ -4338,8 +4753,13 @@
     "url": "https://bsky.app/profile/ranjit52.bsky.social/post/3n4rpotjq742t",
     "created": "2026-12-16T10:05:20Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:4oe272rjrbwy3i35ct4dqsqm/app.bsky.feed.post/3n4rhr5ezh32v",
@@ -4347,8 +4767,13 @@
     "url": "https://bsky.app/profile/econ-paper.bsky.social/post/3n4rhr5ezh32v",
     "created": "2026-12-16T07:43:27Z",
     "score": 0,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "analysis",
+      "subject": "valuations",
+      "sentiment": "neutral",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:t4qjao6o2xfwavfc5ewwvosg/app.bsky.feed.post/3n4rhqr3hzk2p",
@@ -4356,8 +4781,13 @@
     "url": "https://bsky.app/profile/pqpolitics.bsky.social/post/3n4rhqr3hzk2p",
     "created": "2026-12-16T07:43:14Z",
     "score": 1,
-    "off_topic": null,
-    "labels": null
+    "off_topic": false,
+    "labels": {
+      "stance": "skeptic",
+      "subject": "valuations",
+      "sentiment": "negative",
+      "framing": "economic"
+    }
   },
   {
     "id": "bluesky:at://did:plc:ormurtgq773jrhu2ryfoj3ke/app.bsky.feed.post/3n4rhnolcv22f",
@@ -4368,9 +4798,9 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "valuations",
+      "subject": "capex",
       "sentiment": "negative",
-      "framing": "economic"
+      "framing": "regulation_ethics"
     }
   },
   {
@@ -4424,9 +4854,9 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "valuations",
+      "subject": "capabilities",
       "sentiment": "negative",
-      "framing": "economic"
+      "framing": "everyday"
     }
   },
   {
@@ -4438,7 +4868,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "capabilities",
+      "subject": "valuations",
       "sentiment": "negative",
       "framing": "economic"
     }
@@ -4507,9 +4937,9 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
+      "stance": "analysis",
       "subject": "valuations",
-      "sentiment": "negative",
+      "sentiment": "neutral",
       "framing": "economic"
     }
   },
@@ -4551,7 +4981,7 @@
     "labels": {
       "stance": "skeptic",
       "subject": "valuations",
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "framing": "economic"
     }
   },
@@ -4564,9 +4994,9 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "capabilities",
+      "subject": "valuations",
       "sentiment": "negative",
-      "framing": "regulation_ethics"
+      "framing": "economic"
     }
   },
   {
@@ -4591,7 +5021,7 @@
     "score": 5,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
+      "stance": "analysis",
       "subject": "valuations",
       "sentiment": "neutral",
       "framing": "economic"
@@ -4640,25 +5070,11 @@
     }
   },
   {
-    "id": "bluesky:at://did:plc:rqlzvqpxfdzz4uioyvu2aahu/app.bsky.feed.post/3n4qnxdsqmk2u",
-    "source": "bluesky",
-    "url": "https://bsky.app/profile/subaruvagabond.com/post/3n4qnxdsqmk2u",
-    "created": "2026-12-16T00:01:38Z",
-    "score": 1,
-    "off_topic": false,
-    "labels": {
-      "stance": "skeptic",
-      "subject": "capex",
-      "sentiment": "negative",
-      "framing": "economic"
-    }
-  },
-  {
     "id": "bluesky:at://did:plc:dzqbruqmh6zs3orh3mfydyni/app.bsky.feed.post/3n4t5dghl6s2f",
     "source": "bluesky",
     "url": "https://bsky.app/profile/ashleylynch.bsky.social/post/3n4t5dghl6s2f",
     "created": "2026-12-16T23:42:09Z",
-    "score": 32,
+    "score": 33,
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
@@ -4734,7 +5150,7 @@
       "stance": "skeptic",
       "subject": "capabilities",
       "sentiment": "negative",
-      "framing": "economic"
+      "framing": "everyday"
     }
   },
   {
@@ -4746,7 +5162,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "capabilities",
+      "subject": "other",
       "sentiment": "neutral",
       "framing": "regulation_ethics"
     }
@@ -4756,11 +5172,11 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/calvinrestov.bsky.social/post/3n4swmxoixc24",
     "created": "2026-12-16T21:42:13Z",
-    "score": 0,
+    "score": 3,
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "capabilities",
+      "subject": "other",
       "sentiment": "negative",
       "framing": "regulation_ethics"
     }
@@ -4788,7 +5204,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "valuations",
+      "subject": "other",
       "sentiment": "negative",
       "framing": "economic"
     }
@@ -4801,9 +5217,9 @@
     "score": 1,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
-      "subject": "capabilities",
-      "sentiment": "negative",
+      "stance": "analysis",
+      "subject": "other",
+      "sentiment": "neutral",
       "framing": "doom"
     }
   },
@@ -4829,7 +5245,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "booster",
+      "stance": "analysis",
       "subject": "capabilities",
       "sentiment": "neutral",
       "framing": "everyday"
@@ -4845,7 +5261,7 @@
     "labels": {
       "stance": "analysis",
       "subject": "valuations",
-      "sentiment": "neutral",
+      "sentiment": "negative",
       "framing": "economic"
     }
   },
@@ -4868,7 +5284,7 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/jamesnik86.bsky.social/post/3n4snnuokms2q",
     "created": "2026-12-16T19:01:40Z",
-    "score": 1,
+    "score": 2,
     "off_topic": false,
     "labels": {
       "stance": "analysis",
@@ -4886,9 +5302,9 @@
     "off_topic": false,
     "labels": {
       "stance": "booster",
-      "subject": "valuations",
+      "subject": "capabilities",
       "sentiment": "positive",
-      "framing": "economic"
+      "framing": "everyday"
     }
   },
   {
@@ -4914,7 +5330,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "capabilities",
+      "subject": "other",
       "sentiment": "negative",
       "framing": "regulation_ethics"
     }
@@ -4927,9 +5343,9 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "analysis",
+      "stance": "booster",
       "subject": "capabilities",
-      "sentiment": "neutral",
+      "sentiment": "positive",
       "framing": "everyday"
     }
   },
@@ -4984,7 +5400,7 @@
     "off_topic": false,
     "labels": {
       "stance": "booster",
-      "subject": "valuations",
+      "subject": "jobs",
       "sentiment": "positive",
       "framing": "economic"
     }
@@ -4998,7 +5414,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "capabilities",
+      "subject": "capex",
       "sentiment": "negative",
       "framing": "doom"
     }
@@ -5014,7 +5430,7 @@
       "stance": "skeptic",
       "subject": "capabilities",
       "sentiment": "negative",
-      "framing": "economic"
+      "framing": "everyday"
     }
   },
   {
@@ -5026,7 +5442,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "capabilities",
+      "subject": "valuations",
       "sentiment": "negative",
       "framing": "economic"
     }
@@ -5050,13 +5466,13 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/ret.furry.engineer.ap.brid.gy/post/3n4rymuw33mg2",
     "created": "2026-12-16T12:45:08Z",
-    "score": 0,
+    "score": 1,
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "valuations",
+      "subject": "capabilities",
       "sentiment": "negative",
-      "framing": "economic"
+      "framing": "everyday"
     }
   },
   {
@@ -5070,7 +5486,7 @@
       "stance": "analysis",
       "subject": "capabilities",
       "sentiment": "neutral",
-      "framing": "everyday"
+      "framing": "economic"
     }
   },
   {
@@ -5078,13 +5494,13 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/elcee-rod.bsky.social/post/3n4rwokqzwp2p",
     "created": "2026-12-16T12:10:26Z",
-    "score": 12,
+    "score": 13,
     "off_topic": false,
     "labels": {
-      "stance": "other",
-      "subject": "other",
+      "stance": "analysis",
+      "subject": "jobs",
       "sentiment": "neutral",
-      "framing": "everyday"
+      "framing": "economic"
     }
   },
   {
@@ -5098,7 +5514,7 @@
       "stance": "skeptic",
       "subject": "capabilities",
       "sentiment": "negative",
-      "framing": "everyday"
+      "framing": "economic"
     }
   },
   {
@@ -5112,7 +5528,7 @@
       "stance": "analysis",
       "subject": "capabilities",
       "sentiment": "neutral",
-      "framing": "regulation_ethics"
+      "framing": "everyday"
     }
   },
   {
@@ -5138,9 +5554,9 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "other",
+      "subject": "valuations",
       "sentiment": "negative",
-      "framing": "regulation_ethics"
+      "framing": "economic"
     }
   },
   {
@@ -5166,8 +5582,8 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "other",
-      "sentiment": "neutral",
+      "subject": "capabilities",
+      "sentiment": "negative",
       "framing": "everyday"
     }
   },
@@ -5208,7 +5624,7 @@
     "off_topic": false,
     "labels": {
       "stance": "skeptic",
-      "subject": "capabilities",
+      "subject": "valuations",
       "sentiment": "negative",
       "framing": "economic"
     }
@@ -5238,7 +5654,7 @@
       "stance": "booster",
       "subject": "capabilities",
       "sentiment": "positive",
-      "framing": "everyday"
+      "framing": "utopia"
     }
   },
   {
@@ -5246,10 +5662,10 @@
     "source": "bluesky",
     "url": "https://bsky.app/profile/sarahz.bsky.social/post/3n4rebmcbn22x",
     "created": "2026-12-16T06:41:05Z",
-    "score": 67,
+    "score": 70,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
+      "stance": "joke",
       "subject": "other",
       "sentiment": "neutral",
       "framing": "everyday"
@@ -5266,7 +5682,7 @@
       "stance": "booster",
       "subject": "capabilities",
       "sentiment": "positive",
-      "framing": "everyday"
+      "framing": "utopia"
     }
   },
   {
@@ -5277,10 +5693,10 @@
     "score": 1,
     "off_topic": false,
     "labels": {
-      "stance": "skeptic",
+      "stance": "analysis",
       "subject": "capabilities",
-      "sentiment": "negative",
-      "framing": "everyday"
+      "sentiment": "neutral",
+      "framing": "regulation_ethics"
     }
   },
   {
@@ -5349,8 +5765,8 @@
     "labels": {
       "stance": "skeptic",
       "subject": "other",
-      "sentiment": "neutral",
-      "framing": "everyday"
+      "sentiment": "negative",
+      "framing": "economic"
     }
   },
   {
@@ -5361,7 +5777,7 @@
     "score": 0,
     "off_topic": false,
     "labels": {
-      "stance": "joke",
+      "stance": "skeptic",
       "subject": "capabilities",
       "sentiment": "negative",
       "framing": "regulation_ethics"

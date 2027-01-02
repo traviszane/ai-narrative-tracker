@@ -1,6 +1,84 @@
 {
-  "updated": "2027-01-01T16:44:54+00:00",
+  "updated": "2027-01-02T15:34:20+00:00",
   "launches": {
+    "microsoft-trellis-3-open-weights-3d-model-release": {
+      "id": "microsoft-trellis-3-open-weights-3d-model-release",
+      "company": "Microsoft",
+      "name": "TRELLIS.3 open-weights 3D model release",
+      "kind": "model",
+      "keywords": [
+        "TRELLIS.3",
+        "3D generation"
+      ],
+      "members": [
+        {
+          "id": "hn:51148915",
+          "source": "hn",
+          "url": "https://microsoft.github.io/TRELLIS.3/",
+          "hn_url": "https://news.ycombinator.com/item?id=51148915",
+          "date": "2027-01-01",
+          "points": 854,
+          "comments": 265
+        }
+      ],
+      "official": null,
+      "found": "2027-01-02",
+      "summary": "Microsoft has released TRELLIS.3, an open-weights 3.88B-parameter 3D generation model that uses explicit surface displacement fields and sparse voxel grids. The model decouples training from workflow design, allowing users and agents to iteratively generate, edit, and refine 3D geometry across different tasks.",
+      "analysis": {
+        "status": "early",
+        "analyzed": "2027-01-02",
+        "window": [
+          "2027-01-01",
+          "2027-01-01"
+        ],
+        "collected": 232,
+        "sent": 120,
+        "labeled": 120,
+        "off_topic": 0,
+        "by_source": {
+          "bluesky": 13,
+          "hn": 107
+        },
+        "counts": {
+          "positive": 19,
+          "negative": 38,
+          "mixed": 63
+        },
+        "shares": {
+          "positive": 0.1583,
+          "negative": 0.3167,
+          "mixed": 0.525
+        },
+        "verdict": "Leans negative",
+        "reaction_summary": "Commenters expressed excitement over the technical advancements and voxel-based approach, but grew frustrated by the missing model weights and lack of transparency regarding mesh topology.",
+        "sources": {
+          "hn": "ok",
+          "bluesky": "ok"
+        }
+      },
+      "date": "2027-01-01",
+      "attention": 854,
+      "listed": true,
+      "conversations": [
+        {
+          "source": "hn",
+          "url": "https://news.ycombinator.com/item?id=51148915",
+          "points": 854,
+          "comments": 265
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/hydroxide.dev/post/3n5zsrjxyjc2r",
+          "points": 22
+        },
+        {
+          "source": "bluesky",
+          "url": "https://bsky.app/profile/rachel.supply/post/3n633z45l2k2w",
+          "points": 7
+        }
+      ],
+      "page": "https://microsoft.github.io/TRELLIS.3/"
+    },
     "xai-grok-5-model-release": {
       "id": "xai-grok-5-model-release",
       "company": "xAI",
@@ -16,8 +94,8 @@
           "url": "https://spacexsi.com/news/grok-5",
           "hn_url": "https://news.ycombinator.com/item?id=51138528",
           "date": "2026-12-31",
-          "points": 1158,
-          "comments": 300
+          "points": 1214,
+          "comments": 852
         }
       ],
       "official": null,
@@ -56,7 +134,7 @@
         }
       },
       "date": "2026-12-31",
-      "attention": 1158,
+      "attention": 1214,
       "listed": true,
       "conversations": [
         {
@@ -83,8 +161,8 @@
           "url": "https://river.ai/river-1-base",
           "hn_url": "https://news.ycombinator.com/item?id=51136885",
           "date": "2026-12-31",
-          "points": 989,
-          "comments": 249
+          "points": 1137,
+          "comments": 273
         },
         {
           "id": "hn:51140320",
@@ -92,8 +170,8 @@
           "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
           "hn_url": "https://news.ycombinator.com/item?id=51140320",
           "date": "2026-12-31",
-          "points": 118,
-          "comments": 34
+          "points": 119,
+          "comments": 36
         }
       ],
       "official": {
@@ -135,7 +213,7 @@
         }
       },
       "date": "2026-12-31",
-      "attention": 1107,
+      "attention": 1256,
       "listed": true,
       "conversations": [
         {
@@ -265,7 +343,11 @@
       "kind": "feature",
       "keywords": [
         "fraud prevention test",
-        "Claude Desktop system checks"
+        "Claude Desktop system checks",
+        "fraud prevention",
+        "chat titles",
+        "location data",
+        "third party"
       ],
       "members": [
         {
@@ -294,6 +376,24 @@
           "date": "2026-12-28",
           "points": 83,
           "comments": 14
+        },
+        {
+          "id": "hn:51149095",
+          "source": "hn",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+          "hn_url": "https://news.ycombinator.com/item?id=51149095",
+          "date": "2027-01-01",
+          "points": 69,
+          "comments": 13
+        },
+        {
+          "id": "hn:51141937",
+          "source": "hn",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "hn_url": "https://news.ycombinator.com/item?id=51141937",
+          "date": "2027-01-01",
+          "points": 105,
+          "comments": 5
         }
       ],
       "official": {
@@ -335,7 +435,7 @@
         }
       },
       "date": "2026-12-29",
-      "attention": 1880,
+      "attention": 2054,
       "listed": true,
       "conversations": [
         {
