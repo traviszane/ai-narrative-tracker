@@ -1,0 +1,3008 @@
+{
+  "date": "2026-12-16",
+  "prompt": "classify_mood_v2",
+  "of": "ec842d01a796fd95",
+  "posts": 397,
+  "sent": 375,
+  "labeled": 375,
+  "tries": 1,
+  "rows": [
+    {
+      "id": "bluesky:at://did:plc:3prqgu25to4wbuy3l5dizkb2/app.bsky.feed.post/3n4svaaqves2g",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:5nlsl7j4mcfeln7tjku4gym6/app.bsky.feed.post/3n4swrh3asc2o",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:65ylosfuymjxkaprsixomzru/app.bsky.feed.post/3n4t6a3dqwk2h",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:6bddrwv3uu73a3lp7qvku3gy/app.bsky.feed.post/3n4t4if3avc2f",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:7dx5kvdrd4mlhjvxeivgmfmc/app.bsky.feed.post/3n4ssk3bm5k2a",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:cyr4eg7uvwknhtidzf6lssjn/app.bsky.feed.post/3n4t6bnfwhk2a",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:ekqgaqllesr77ksfwl7dqv5p/app.bsky.feed.post/3n4t44kfajk2z",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:fum3w4xzx34oraieuoexypw5/app.bsky.feed.post/3n4symjaj4k2t",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:gxerf4yx357gfpvr43pgaeyi/app.bsky.feed.post/3n4t66exlf22p",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:jrdbc6ihprjrlbwgt5p3w57p/app.bsky.feed.post/3n4t3rlq7bs23",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:lk2v6tvblgdk7t4ln4lrtubb/app.bsky.feed.post/3n4t4dvixcs26",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:ow5eygvcmxeeeorrlu72adk4/app.bsky.feed.post/3n4t66cmlxs2k",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:qgddtk5akhioa5ih7ecttlay/app.bsky.feed.post/3n4sta7b4pk2w",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:qxkeykszpqoob6dotcmifvur/app.bsky.feed.post/3n4svsbph522y",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:sbpa6nuyer7burq6n55fb3xe/app.bsky.feed.post/3n4t6bhqgts2n",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "positive",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:titddhkvzhc5ntt5dclhehke/app.bsky.feed.post/3n4stqyfizshp",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:v3qtai647k23ycb2jk5qaw44/app.bsky.feed.post/3n4t3og4jl22v",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:vqjym7sgqzfbpbu2peu36jty/app.bsky.feed.post/3n4svprtttk2w",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:xzinb6jermnsn26c2melbwtq/app.bsky.feed.post/3n4sydoijxk2r",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50922590",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "hn:50924661",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "hn:50927479",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "hn:50927900",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "hn:50928026",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "hn:50928089",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "positive",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:2yp3qbkyxd5znzhtsq4n2wml/app.bsky.feed.post/3n4s4fo3vuk2m",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:2ypxqrmway46ps34o4psxbci/app.bsky.feed.post/3n4sbw5un7c2u",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:3p6dq6fkvogo2424dmq7noiu/app.bsky.feed.post/3n4sityrpgl2c",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:47cb3kuieprok2jhmzolqixc/app.bsky.feed.post/3n4rdrjbqi224",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:4cb4ap6dfrm2cgfw64dpuwha/app.bsky.feed.post/3n4qufsqge42d",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "doom"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:4y3jqvhi5rhcwpvlc5yp6wnh/app.bsky.feed.post/3n4qpdl5zvs2s",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "doom"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:7g2v66r6ryaa5uemcuqnszw6/app.bsky.feed.post/3n4scnzrenk2d",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "doom"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:bjllo3bdrjpudzdepu2q5o7q/app.bsky.feed.post/3n4smqskjfs2s",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:blmw7rnrbbuxugaqxbhsc7vq/app.bsky.feed.post/3n4r3kkjtj22w",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "doom"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:f5qxblzbhvqmzcxxwqjikbwd/app.bsky.feed.post/3n4qq4c4znn2a",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "doom"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:gemtmcbdii7prs5t2nq7yspj/app.bsky.feed.post/3n4rslu26fc2k",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "doom"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:gu6o246hw4dlmpneekanj3xy/app.bsky.feed.post/3n4qw6ikz2s26",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:h7zxdcf27hbqwghtskommhhd/app.bsky.feed.post/3n4sfiuwgdk2r",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:is6y75mg2xenvguqb2pdfty3/app.bsky.feed.post/3n4rlnpwlec2k",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:l7fzfec2hyhxqeclgws6oaxi/app.bsky.feed.post/3n4r6n76upp2q",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:m2yuqynl2cttvi4k5453yegh/app.bsky.feed.post/3n4t3zrspp222",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:mad3z5j2wh6ntxzta3g4s7xj/app.bsky.feed.post/3n4ssio22uc2l",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "utopia"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:mv6loxcddhj3i6pzfvzicc36/app.bsky.feed.post/3n4sze6mktc2s",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "doom"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:o6wbwxdejlddyrhyhwg5a66l/app.bsky.feed.post/3n4sasuyvak2m",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "doom"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:p5hk4wwlaacsznqfe5t2wu6n/app.bsky.feed.post/3n4r7tnheik2t",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "doom"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:p6ulqdef5t3mw5qcacjpw2kz/app.bsky.feed.post/3n4qqi6nkik2p",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:qfstd2t2wf457mneag5frowg/app.bsky.feed.post/3n4sg3vutrc25",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:rjpbzn5tloskw3rubj4noxkt/app.bsky.feed.post/3n4s2g22cis2t",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "positive",
+        "framing": "utopia"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:ttmdw4fehwjzqz6euf55wlwv/app.bsky.feed.post/3n4stmr4esk2f",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:tzysdttawhqxlqsjezwf6y2z/app.bsky.feed.post/3n4qxhuoedrj2",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "doom"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:uhm4bhrprmgha4iulvlqk4gr/app.bsky.feed.post/3n4svdu2dus2o",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:us72fc2vd4zmt6u6mm4nl5nc/app.bsky.feed.post/3n4s5wgeesk2l",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:vumcfkahzs7ijqvpux4lcx4w/app.bsky.feed.post/3n4qowhhsdc2v",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:w3skmr2mtbav4dg6davyf6o6/app.bsky.feed.post/3n4rr375wdsjn",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "positive",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:xzjiijcz5s4zsef2c4bgpo64/app.bsky.feed.post/3n4rqoro46223",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "utopia"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:zqc6wd4qhj52drmmfpch7xsd/app.bsky.feed.post/3n4s27atxp22h",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "doom"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:zxev776wwtzw66iu4kvy2q7b/app.bsky.feed.post/3n4sn7himps2h",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50916118",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "hn:50918239",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50919674",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "hn:50921483",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "hn:50922077",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50922289",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "doom"
+      }
+    },
+    {
+      "id": "hn:50923451",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "doom"
+      }
+    },
+    {
+      "id": "hn:50923467",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:2k27drz6ks6t7zlkzdpobwyw/app.bsky.feed.post/3n4rwhxfifs2k",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:34cj5icvvdzqvgdfe4ktdkl3/app.bsky.feed.post/3n4rwr4ohpy2x",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:47cb3kuieprok2jhmzolqixc/app.bsky.feed.post/3n4rcppop2d23",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:47cb3kuieprok2jhmzolqixc/app.bsky.feed.post/3n4s6ggnunk25",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:4eodrcjo5gj6e2rtlud2tcov/app.bsky.feed.post/3n4shf5xej22q",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:4rp5bvxfb3qszdbhmftrm5p4/app.bsky.feed.post/3n4s6ohihtb2l",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:5zww7zorx2ajw7hqrhuix3ba/app.bsky.feed.post/3n4rsrailsj2n",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:67o3vyje5wbsvdzufzpauikr/app.bsky.feed.post/3n4rruu3uog2w",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:addb7xpgsgpfzlk5ifegmbu5/app.bsky.feed.post/3n4rr2zkdbk2a",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:aorjxo7zm7zxvszulmfgyw7s/app.bsky.feed.post/3n4rmvoskpi2x",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:aorjxo7zm7zxvszulmfgyw7s/app.bsky.feed.post/3n4sl37arti2x",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:ennd4vdu7clsiixhhg7qshx4/app.bsky.feed.post/3n4s2yuqqts2l",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:fbc54y72uamy6iixk5s3bcd3/app.bsky.feed.post/3n4smyi5vjk2p",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "positive",
+        "framing": "utopia"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:fkxust2s77tmzojjuhl37mxt/app.bsky.feed.post/3n4t4ifp77v27",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:gg5cwycu7qmmoslb7lyykp37/app.bsky.feed.post/3n4rvpbrar5s2",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:ghfoqntbt2w2dhyifn75nkzw/app.bsky.feed.post/3n4sjhavcts2e",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:hjcd5nfzva2gisjic7h7x2a7/app.bsky.feed.post/3n4rrfjz5ec2e",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:hrkwz7xle4xqn7d3kujmi7w2/app.bsky.feed.post/3n4r7nlxsw725",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:jfzsv5sdpibxranrtr5imtp2/app.bsky.feed.post/3n4rpu46iic2p",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "positive",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:js3rsez6n6jvfw3kqmfdjput/app.bsky.feed.post/3n4s5uc7wfc2d",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:m2yuqynl2cttvi4k5453yegh/app.bsky.feed.post/3n4somr5eitx2",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:mhqnbglrgmwiuz3kgexbi7uf/app.bsky.feed.post/3n4rcez53ef2a",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:ncphlqd2ek6arps77odi3sfc/app.bsky.feed.post/3n4quacfjve2b",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "positive",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:oofkyroaucp3tf7yjtkiszgs/app.bsky.feed.post/3n4sunxvd372x",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:p4uzb3tlc3ezafckmlu3dnd4/app.bsky.feed.post/3n4ska4ktfm26",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:qdzkz6gw4quvrfnnzv2ctoba/app.bsky.feed.post/3n4rnx5xjs72d",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:qdzkz6gw4quvrfnnzv2ctoba/app.bsky.feed.post/3n4rnx6lmd42w",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:qwbbjcz2h44oiym6zhmguym6/app.bsky.feed.post/3n4rgniyd6c2q",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:qwbbjcz2h44oiym6zhmguym6/app.bsky.feed.post/3n4rramxmxc2d",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:rnjqquk2wjz2ysqhlymonqsp/app.bsky.feed.post/3n4se4iw56w2w",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "utopia"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:rybvljaf2lcfw2tnuces3syx/app.bsky.feed.post/3n4scv2plfp2u",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:uzctzf6d6wkvefppurjpt76r/app.bsky.feed.post/3n4reiwd6622w",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:xnjpfv3rk5p7j63wyx662uti/app.bsky.feed.post/3n4s4ucffzc26",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:ywsvkykakrswao72vbndkfob/app.bsky.feed.post/3n4sfb24m622b",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "hn:50914501",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "hn:50914736",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50918031",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "hn:50918431",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "hn:50922132",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50928029",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "positive",
+        "framing": "utopia"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:3ecn7ssdpeml7rtydgb4s2og/app.bsky.feed.post/3n4smrxdgk22v",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:47cb3kuieprok2jhmzolqixc/app.bsky.feed.post/3n4sryc7z7j23",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:4l2oiwwy6tr7ts455r4tpqp5/app.bsky.feed.post/3n4swdurtys2i",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:54rvfogz5jljfqcrx6fpscgi/app.bsky.feed.post/3n4rwl4ji622j",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:5elorgsexuueze4i2ymlq2qz/app.bsky.feed.post/3n4sfdczsbk2q",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:6yv5dtmir7usk3jw5thm4ltc/app.bsky.feed.post/3n4srdqashn2f",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:abpxzmnfxtwjfnefrn35httn/app.bsky.feed.post/3n4s6ei4pik27",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "doom"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:apvptzhu5kdavkrg65ovrbq2/app.bsky.feed.post/3n4smswsacs2w",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:cabvqbqcyq75qu4assdmqbx7/app.bsky.feed.post/3n4swbnf3gt2x",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:desp5niypbonn6iujj3yb4xr/app.bsky.feed.post/3n4smsnlmlc2r",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:eej4ojwagi3xfdux5frlxzo2/app.bsky.feed.post/3n4sf4rfib22n",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:fh3bdc4tk4o5kesd6xtjwxs4/app.bsky.feed.post/3n4sfctelo2b2",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:hpm4i6iskgvm7vy7if774mgm/app.bsky.feed.post/3n4sdz4bccc2g",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:i4ip2h75ifija6zu7ib5tha5/app.bsky.feed.post/3n4sfwqyc5s2n",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:icbs4yl2ebvnkyhxo2irdisq/app.bsky.feed.post/3n4t32ixjdc23",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:k4jssy3jlqrtbk43agng4zgu/app.bsky.feed.post/3n4soe6e6dk2j",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:lcydfn4klubqjpgmhltgtd2z/app.bsky.feed.post/3n4sul2p4bk2g",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:m437lsav5qe5qia2lvzr4pue/app.bsky.feed.post/3n4sv4bia6k2e",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:m4y5t4bdpyzpmzlk73m2u7di/app.bsky.feed.post/3n4seehwbik2o",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:m4y5t4bdpyzpmzlk73m2u7di/app.bsky.feed.post/3n4sii37yik2o",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:nauhqzm5psttsjt6264szzyy/app.bsky.feed.post/3n4siha6n3k2l",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:o6vg4l6mnhntclyruzgs2irc/app.bsky.feed.post/3n4snfs2fpk2l",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:oodheeukne7lzyj737mln3vl/app.bsky.feed.post/3n4szovf7vk2k",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:owu2lfrumlvvpoputmlmcwpd/app.bsky.feed.post/3n4rshinjkj2i",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:pz3dalmbprs2uv5nupd2yahn/app.bsky.feed.post/3n4sxnt3gnk27",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:rdekoxzr7kibfivbkyr2ocdr/app.bsky.feed.post/3n4rtjphwjx2i",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:rl57t7eucco6ogv64jjrrqqi/app.bsky.feed.post/3n4sxskzvbs2g",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:tm7tfxnyj437iwggyww2ij6d/app.bsky.feed.post/3n4srzvt52k2l",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:tq6zaekim6am53mgjkfe3mls/app.bsky.feed.post/3n4shp65w5s2k",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:v2hxrodid2iujcdxtp44k4n5/app.bsky.feed.post/3n4ru26vnqc2l",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:v2hxrodid2iujcdxtp44k4n5/app.bsky.feed.post/3n4rympzbvq26",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "positive",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:v4b5krs6zdhmnctvbn3qpply/app.bsky.feed.post/3n4re6rl77224",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:vwt6opoyqeui2nnohjejp3ms/app.bsky.feed.post/3n4qw3i2hle2d",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:watxvc4ekbebw4fx3ydbu2co/app.bsky.feed.post/3n4rpr6p4xr2t",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:xawtfrxbrzrsxywmgxlpiuo4/app.bsky.feed.post/3n4srhqfbec2v",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:xxe3ksai7a6s6j5tyems6ayz/app.bsky.feed.post/3n4svthp6hc2h",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:yxkvsd5bm7hzhxcpzrwznpwg/app.bsky.feed.post/3n4sycyrplk2i",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "hn:50923285",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "hn:50923461",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "hn:50924642",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "positive",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:2to63cunlxajyzjq5jx7tbq5/app.bsky.feed.post/3n4sadktuds2r",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:2y4dxr6ptz3pxopsxmhhovpl/app.bsky.feed.post/3n4stslaejq2n",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:3d3jovnfufmh7o6hehpta6fr/app.bsky.feed.post/3n4t2nargkc2z",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:52x4hgh43acag3ecs2qi57tr/app.bsky.feed.post/3n4sogk4dlc2w",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:6ai4ph3yyrkyrdfqfygx7soj/app.bsky.feed.post/3n4sdgpwxjg2o",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:74p6hlotyn4wobqz4skumxuq/app.bsky.feed.post/3n4skl35mes2k",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:7m7mw66amhbw5jw4etvbjj2s/app.bsky.feed.post/3n4t3qkwank2e",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:7mo3jiknhfgtfrj5hgwkekx3/app.bsky.feed.post/3n4sqdglgwk2s",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:ejw2yalidokahtar27c6iuim/app.bsky.feed.post/3n4svdbtpds2p",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "doom"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:fnmgrjawizgnckezmnjco53z/app.bsky.feed.post/3n4sew22mh22x",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:gq244bgcpqide3jjeocnf65l/app.bsky.feed.post/3n4soeymf2k2x",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:h4yeef757cbkhy6ggvu4nfwf/app.bsky.feed.post/3n4sbvtxcvs2h",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:h6biiky6mo544zo2ay3wjjqe/app.bsky.feed.post/3n4sa5xbvas22",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:ib6ahsruorfwyb43zwkudyar/app.bsky.feed.post/3n4t5fqng3c2u",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:ioygz7vvlq6moft4jqlvs3wx/app.bsky.feed.post/3n4spi5neck2r",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:jlmrkyytarxtjzq5uqxumqxo/app.bsky.feed.post/3n4sc6qig6s2p",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:kvuaqglv7jzo6fqlhiikygee/app.bsky.feed.post/3n4rzqwc47s2b",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:m2jdc5qv7ptqvrb7ihzillzw/app.bsky.feed.post/3n4ssjaajjs2h",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:q727qvpra4vd33cotsgjc2yr/app.bsky.feed.post/3n4svkl25722n",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:qpyvsjongvk4oiuntlzd5go4/app.bsky.feed.post/3n4sw5r77n22f",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:sc3xgektwmyt5etuxdhxvbly/app.bsky.feed.post/3n4ssh27jmk2d",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:sutbip7z4yhl2co5a47wjsqs/app.bsky.feed.post/3n4sa7tgpy22z",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:uyo7cwem4rja73n64v3g2572/app.bsky.feed.post/3n4rwobivt427",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:v7hxrviu42jr2gzqcdi4uyvr/app.bsky.feed.post/3n4slkcyp5k2q",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:weypikbrwodr2fsanloqjx6s/app.bsky.feed.post/3n4sqfyrjzc25",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:x6hoxmx3ytimbhb2odtj4rx4/app.bsky.feed.post/3n4svzvfo422l",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:xf2q56v555ypn62bvs4yvv3x/app.bsky.feed.post/3n4r6zr24ls2k",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:xfrwohjwxmkytdzadc4lqqy6/app.bsky.feed.post/3n4st3j5rok2a",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:ykmznpw5gejz337wae6gfymy/app.bsky.feed.post/3n4t47rgtxk2y",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:zkckrtqx5kvcjgy6qv4gwwo4/app.bsky.feed.post/3n4sxr7dl6s2w",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50912821",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "hn:50915753",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "hn:50919852",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "hn:50920890",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "hn:50922007",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "hn:50923357",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "doom"
+      }
+    },
+    {
+      "id": "hn:50924300",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "hn:50924776",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "positive",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50924926",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "hn:50925874",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:37p4sk6d6bd6onjzh7edqn5y/app.bsky.feed.post/3n4t2zaqeu22g",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:7rg5jbbv7u3qbb3h27nzidzh/app.bsky.feed.post/3n4t5yjkfa22k",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:7rjg5hcnnloxgwuvwi23aixu/app.bsky.feed.post/3n4t4twzqwc23",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:begepasfozsgifk7dgtllxhv/app.bsky.feed.post/3n4t35dspm224",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:e3pclbmyrivufic66il5ulf7/app.bsky.feed.post/3n4szzlbjqk27",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:foixejf2kyzf33g3gegw2ti4/app.bsky.feed.post/3n4t62zq5ps2p",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:guj5g2ifcwcfnhfslwoumo2g/app.bsky.feed.post/3n4t2ad4m4c24",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:gwldqlb7urpu7hbyiozlovhu/app.bsky.feed.post/3n4t3qiiq6k2u",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:i5gdtucpzg75nul2kuk5uefq/app.bsky.feed.post/3n4t5rukmqc2x",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:l3ezie3npmou7nmokyp4vtti/app.bsky.feed.post/3n4t5dwcdyc2u",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:ldccarmez63zznp4d6jnrdyn/app.bsky.feed.post/3n4t3qx6q7s2m",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:lsoun5lvfpq5zwp3m4vxwwpg/app.bsky.feed.post/3n4t4lxm77k2t",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:mqhe6vldpblymgev5lugfkcz/app.bsky.feed.post/3n4t45gimyo2u",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:mrf5u3srufiwc64ymralgxxc/app.bsky.feed.post/3n4t3zbbuls2a",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:p6nqzgxs4todtzvxhd5rx3jw/app.bsky.feed.post/3n4t3e6zsys26",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:qyz6pl4auoos7cahbc42yaod/app.bsky.feed.post/3n4t4avq63226",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:syaubojmdao3rgedcstkvbfn/app.bsky.feed.post/3n4t3sqqcv22r",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:ta5ver67jf4zbu5swz7su6pc/app.bsky.feed.post/3n4t5ktqf6t2s",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:wmlfp7w4rdnbyph6y3ml2tdx/app.bsky.feed.post/3n4t3csdw6224",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:wvpm7l3yo3escxlmr2xd2pql/app.bsky.feed.post/3n4t53634ss2m",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:xavkpmbwo2xd6375u2qtwgpb/app.bsky.feed.post/3n4t5v36jp224",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:yrt5gwlcn3kn4xgeoef4hbpy/app.bsky.feed.post/3n4t5euwj7s2r",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:zbz2eu6ugaegcemhodpcwrcv/app.bsky.feed.post/3n4t65xrbpk2f",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:zjqez2ozccryvw3kfh74n3iq/app.bsky.feed.post/3n4t4cgenos24",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "hn:50914032",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "positive",
+        "framing": "utopia"
+      }
+    },
+    {
+      "id": "hn:50917520",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50918289",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50921119",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "hn:50921253",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "hn:50921659",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50921965",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50922321",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "hn:50922938",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50923996",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "hn:50924067",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50924624",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "hn:50927681",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "hn:50928053",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:2vd6ya5a4a2pdegg7ejtib4y/app.bsky.feed.post/3n4sz5nj6sk2b",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:2zjrspmm2m4lytp4t45mibkq/app.bsky.feed.post/3n4ss2z46ws2a",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:3355xpqovrs7rngoid6job4m/app.bsky.feed.post/3n4spmxgwk227",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:3aqginvlqozpbzis2meufp5a/app.bsky.feed.post/3n4syrrqstc2x",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:ahxdufpge3mltspefve6ahrn/app.bsky.feed.post/3n4srgzxwbs2u",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:b233rerobjlo2vx7p7vng2qv/app.bsky.feed.post/3n4srwduds22p",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:cvqbabkihmvrxv7beptfjych/app.bsky.feed.post/3n4sy4dtqpk2s",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "doom"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:e7q3orqjudaizju64afrwuss/app.bsky.feed.post/3n4t5rnm7kc2y",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:eos4mtduhmei5x2z344svodj/app.bsky.feed.post/3n4t3gsee422j",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:eyy4gor7xerk72df6h7hn2sf/app.bsky.feed.post/3n4ssaqgoi22b",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:fvedarynlaweuna5jfdvwe6d/app.bsky.feed.post/3n4sh5xzjpq24",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:h5i4yriyw3btoqxmei3dnwmx/app.bsky.feed.post/3n4t5d7eoh22h",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:hgffshtkz3poe2tdkxgmmixz/app.bsky.feed.post/3n4t25otpdc2k",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:hvxbisyxn5mkn6gms4gkav65/app.bsky.feed.post/3n4sl4htu2223",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:i7fwfzxeh3izxt7hqtnugtoq/app.bsky.feed.post/3n4sv7jvut22r",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:j3mz6q2an2d3sxvwweb5lpt5/app.bsky.feed.post/3n4sraxhwbs2s",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:jjf4fhvgqjkmp4p4aej3dsjr/app.bsky.feed.post/3n4r6fvvyjk2y",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:jkbmndprp6flhdr77ul6rbuq/app.bsky.feed.post/3n4t2i7suu22m",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:k655vvgqu3tggtkqn6jn5lhf/app.bsky.feed.post/3n4t62i33os2d",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "positive",
+        "framing": "utopia"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:knsoehpngmqnxajtc5enizxj/app.bsky.feed.post/3n4svitbpn226",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:mhqnbglrgmwiuz3kgexbi7uf/app.bsky.feed.post/3n4szcoyjir2u",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:o2mzgjgtsrx77kbqt246epkg/app.bsky.feed.post/3n4sflxmzj22p",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:o53v6friynrwm25uykunjntl/app.bsky.feed.post/3n4srpu4mas2j",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:tbuqmt45vauue7msmqcth2ay/app.bsky.feed.post/3n4ss2t7xis2y",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:wamidydbgu3u6fk3yckaglnz/app.bsky.feed.post/3n4sw57sfbk22",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:wqdu32lxydtabfs2hmyxixgs/app.bsky.feed.post/3n4t2wbpvwk2e",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:ztejvprwhqgzgvfiekcj73m2/app.bsky.feed.post/3n4t347faok24",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "hn:50913402",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50917337",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50918847",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "hn:50919060",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "positive",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50920428",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "hn:50920647",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50921514",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "positive",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50921688",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "positive",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50923513",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "hn:50923789",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50924511",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50925536",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "positive",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50926942",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "positive",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:3u2tgxbyvqbhltelbf6qu54w/app.bsky.feed.post/3n4sxekgagc2b",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:46kzslzdb5bzaojaii7hvx6u/app.bsky.feed.post/3n4r2ixzkn22o",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:4tyehq4uezw64vv256ollglt/app.bsky.feed.post/3n4rzix4x2s2j",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:4u66sb525uu6ktl2rtytyn23/app.bsky.feed.post/3n4sxu7b3sc2t",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:ak64dbljtaxqka3umcbgtt2t/app.bsky.feed.post/3n4stwzvhmc24",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:cdjf5jd26lvq6sopzjqponwl/app.bsky.feed.post/3n4rotkxj6p2e",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:cqstpytga44fd32su55kh2n6/app.bsky.feed.post/3n4t3cbkso226",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:dvlh4x4p34t7fn7fqxltbukf/app.bsky.feed.post/3n4qrevxuaa2t",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:ezdvwckq5kh5o5zwi6hexyqd/app.bsky.feed.post/3n4spv22mme2d",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:fldjsmoyxjpj4zsaf2tjcens/app.bsky.feed.post/3n4qpw4opwv2c",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:gtekmuqqlleybxuld6vel3fz/app.bsky.feed.post/3n4t62nnwir2l",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:lm7r7g2qcsv5ixvel4u3yyah/app.bsky.feed.post/3n4sxsiels22y",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:lrbprpdpkv6prjqqtd3qumrd/app.bsky.feed.post/3n4t2wd4fvn2j",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:mnile76pqnrklh3rjli3jkli/app.bsky.feed.post/3n4rplobrvu2o",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:ogp2tnoztn2x5iyorsidznve/app.bsky.feed.post/3n4sz7uqyvs2a",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:p2impjwbd7yoi44c7c6au4td/app.bsky.feed.post/3n4sx26uske2c",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:qdzkz6gw4quvrfnnzv2ctoba/app.bsky.feed.post/3n4rmj4zb3223",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:rakfqelzo7m6vwo4exkziulj/app.bsky.feed.post/3n4su4cokl226",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:rhdl6o3ojpt7jr6frbfk2ull/app.bsky.feed.post/3n2wg2amfu3xb",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:rkgd2gm5ylsj74t4pdg3xevs/app.bsky.feed.post/3n4t4ptyxy22y",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:sgzwcbgta3lha4gmnwvkgvbb/app.bsky.feed.post/3n4shkn33ts2z",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:t2rj3pygtcareyebacmsghzz/app.bsky.feed.post/3n4syefyx4c2d",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:taecrylrmffi3eviwieju2ct/app.bsky.feed.post/3n4srxhk3pl2w",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:teh77amlz35b7aym7lyst2ba/app.bsky.feed.post/3n4qv2zquvr2c",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:xt6264zyiasfyi7poj66oq3w/app.bsky.feed.post/3n4qvjobrrc2y",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:xwv5vjcyzctb6l24haanvi6j/app.bsky.feed.post/3n4rxoo4yrj2k",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50914132",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "positive",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50920719",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50921681",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50921860",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50923955",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "hn:50924358",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50924833",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50926835",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50927407",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:2djkj5eq2rpukgyv7mmv6dgl/app.bsky.feed.post/3i7qryqowybh6",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:4gcm5qkepuzcmd3wnooukccp/app.bsky.feed.post/3n4t23ygkjs25",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:4llyqwdqnd6t7ncyvvjzeih7/app.bsky.feed.post/3n4t2iaeq5c2d",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:4qr2w7bklwuzk47czdpx2ned/app.bsky.feed.post/3n4t3eskxv22u",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:7ym5av5ywody5hhho2juzoht/app.bsky.feed.post/3n4t3anxulk2w",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:ajnjngxsnvnu2e5qonhokfqo/app.bsky.feed.post/3n4swrsjapk2q",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:ardqqwoj2naqz6ahllphskrf/app.bsky.feed.post/3n4svc76has2x",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:asrtqkfas4np6jem42rpam2h/app.bsky.feed.post/3n4syxawnkc2d",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:b7xjcykrpgt4r53zvh5dbrrz/app.bsky.feed.post/3n4sufus6js2c",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:bfaocjwfopjgyvblms6ruqrp/app.bsky.feed.post/3n4t5sczsys2k",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:fjqzcbjevbgutbi6uckozhvm/app.bsky.feed.post/3n4t65wd5zc2j",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:hkymayju75fztvcvalleli3a/app.bsky.feed.post/3n4swidj2fc2g",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:hnirosea6lq4dxl6j4m3sk3o/app.bsky.feed.post/3n4szscokws2z",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:hzhf6m5qfkhyk75ifhvjzajo/app.bsky.feed.post/3n4t4gmmfdz2d",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:jhudlustldvkk3vfskvsu5dd/app.bsky.feed.post/3n4t5h3ydv22i",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:lgpfaulpd7lssf5tsq6uufsm/app.bsky.feed.post/3n4t2hwi4ufu6",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:nyglzeqiijg7jpqipym34yfm/app.bsky.feed.post/3n4smlp4st22l",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:o2mzgjgtsrx77kbqt246epkg/app.bsky.feed.post/3n4t323gayl2x",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:oecxpqxfjhyw7d4oco3jzdry/app.bsky.feed.post/3n4sxihl3xe26",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:ok5coyxzsu262ewfod4jmqbg/app.bsky.feed.post/3n4suzld5mk2p",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:p2pt6p5auv62jfccfufmkang/app.bsky.feed.post/3n4szbfm6fc2e",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:qewh2yezt7wj5yoztbraopzw/app.bsky.feed.post/3n4sv4m3fyc2d",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:sap3rllabzsr3feookvxlobw/app.bsky.feed.post/3n4t36e7gbd26",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:v4s5ohypd2olir4bq2aq7fhq/app.bsky.feed.post/3n4t5c3x32k2k",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:vcc675njvhnkjbbqkg4t6eeo/app.bsky.feed.post/3n4sveog7rs2j",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:vgedsvqgcugl352mzry3qfa2/app.bsky.feed.post/3n4swhxxvvc2v",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:vgedsvqgcugl352mzry3qfa2/app.bsky.feed.post/3n4t277t2m22m",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:vwfik2qco7sv3lv7oiw4bh65/app.bsky.feed.post/3n4sx4sien22w",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "hn:50913021",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "hn:50913476",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "hn:50914365",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50914532",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "positive",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50918378",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50918715",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "positive",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50922584",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50926046",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "hn:50926251",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "positive",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50926565",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50927703",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:2s3v4o372qs7usnf4cphbbk3/app.bsky.feed.post/3n4quhkfvls2g",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:4dltatq7ihso6qvyyodpacqb/app.bsky.feed.post/3n4s77mujak2s",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:4r5edmfkdilgdovt6whb2ocf/app.bsky.feed.post/3n4st5coiys27",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:556wmh4i3ku7c4drby4eo46r/app.bsky.feed.post/3n4rhoogtv226",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:6kuuqshwxlv76cy777dhg3yb/app.bsky.feed.post/3n4shv5v6bs22",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:6wwteclx6ruqmmbwf2hfipx4/app.bsky.feed.post/3n4remgxlxk26",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:7mew3i7qvh7hwfnjxoqhzdxr/app.bsky.feed.post/3n4rc7u73le2v",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:aesxmgqau5bmwvfmtd3wsex2/app.bsky.feed.post/3n4qo2k44o22d",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:c47zfxu3rljg24fscgq6hqef/app.bsky.feed.post/3n4qv5a2wbs2y",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:ciogn3biqwr3dz7gtazczmgo/app.bsky.feed.post/3n4r2vcqmxt2q",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:cvbmdcyx6mmme7liewx2kxnq/app.bsky.feed.post/3n4sv3uzxipna",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:cvbmdcyx6mmme7liewx2kxnq/app.bsky.feed.post/3n4sv4luscdyn",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:cvbmdcyx6mmme7liewx2kxnq/app.bsky.feed.post/3n4swtn4svput",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:cvbmdcyx6mmme7liewx2kxnq/app.bsky.feed.post/3n4swu3roagic",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:cvbmdcyx6mmme7liewx2kxnq/app.bsky.feed.post/3n4swvtzm2dk3",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:e2akymsrfoyk5on4h3umlkcu/app.bsky.feed.post/3n4t2ovuwys2d",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "positive",
+        "framing": "utopia"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:eqemdodgr3ja3zobq4pvyfcy/app.bsky.feed.post/3n4rfigzv4c2j",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:est2zybv3awibvogs6zrsp4l/app.bsky.feed.post/3n4qxyv2gb22u",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:fsstod64p57ojhyuk2nlmpaf/app.bsky.feed.post/3n4swa7lv632o",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:fxohvr2gu4xvlnbliqcp2zua/app.bsky.feed.post/3n4sftdnc2c2x",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:g5new7mdtlwzcoqgas2sz6gd/app.bsky.feed.post/3n4sosghwzg2r",
+      "off_topic": true,
+      "labels": null
+    },
+    {
+      "id": "bluesky:at://did:plc:gfqhqilo4i24vrc4maijz5r7/app.bsky.feed.post/3n4qzoqzezs2a",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:gjcytlpx25v7xddsukhwc6co/app.bsky.feed.post/3n4qywqgnrs2d",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:iccaxikpdrdycrmpjiplffn5/app.bsky.feed.post/3n4shy3v46s2o",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:iz7nhspvmhhlxxrtl4k3nv6w/app.bsky.feed.post/3n4suga6hr22d",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "economic"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:ow5eygvcmxeeeorrlu72adk4/app.bsky.feed.post/3n4swciesek2o",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:ow5eygvcmxeeeorrlu72adk4/app.bsky.feed.post/3n4t25xsstc2r",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:ow5eygvcmxeeeorrlu72adk4/app.bsky.feed.post/3n4t3dninxs2r",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:ow5eygvcmxeeeorrlu72adk4/app.bsky.feed.post/3n4t3onhi4s2r",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:rhdl6o3ojpt7jr6frbfk2ull/app.bsky.feed.post/3mevgd4evi3ct",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:rjwaybre3ujy3qngu6gqzsiv/app.bsky.feed.post/3n4s2x2rwe223",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:uaa6olbranctmk2qtzx6qnk7/app.bsky.feed.post/3n4r7lfijec2s",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "positive",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:vgwuzecx4luafqflwve5gt2v/app.bsky.feed.post/3n4s2i656hk2c",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:xgkky5h5fyqvzejkjpz3hgtg/app.bsky.feed.post/3n4sfhf3ruk2h",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:ywzcnswpgc7py552t4npps47/app.bsky.feed.post/3n4smgbb3r22l",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "bluesky:at://did:plc:zwio4syk7z3sndsoo3xbtoqq/app.bsky.feed.post/3n4shjo5dxs2x",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "negative",
+        "framing": "regulation_ethics"
+      }
+    },
+    {
+      "id": "hn:50922910",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    },
+    {
+      "id": "hn:50926788",
+      "off_topic": false,
+      "labels": {
+        "sentiment": "neutral",
+        "framing": "everyday"
+      }
+    }
+  ]
+}

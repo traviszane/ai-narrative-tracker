@@ -1,0 +1,23 @@
+{
+  "kind": "relabel",
+  "provider": "gemini",
+  "gemini_requests": 89,
+  "generated_at": "2027-01-02T15:49:50+00:00",
+  "modules": {
+    "mood": {
+      "days": 41,
+      "todo": 11,
+      "swapped": false
+    },
+    "bubble": {
+      "days": 42,
+      "todo": 42,
+      "swapped": false
+    },
+    "slop": {
+      "days": 42,
+      "todo": 39,
+      "swapped": false
+    }
+  }
+}
